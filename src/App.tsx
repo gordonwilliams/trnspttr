@@ -402,12 +402,17 @@ function SightingCard({
 }) {
   return (
     <button type="button" className="card sighting-card" onClick={() => onSelect(sighting.id)}>
-      {sighting.photoUrl && sighting.media_type === 'video' && (
-        <video src={sighting.photoUrl} muted playsInline preload="metadata" />
-      )}
-      {sighting.photoUrl && sighting.media_type !== 'video' && (
-        <img src={sighting.photoUrl} alt={sighting.title} loading="lazy" />
-      )}
+      <div className="sighting-media">
+        {sighting.photoUrl && sighting.media_type === 'video' && (
+          <video src={sighting.photoUrl} muted playsInline preload="metadata" />
+        )}
+        {sighting.photoUrl && sighting.media_type !== 'video' && (
+          <img src={sighting.photoUrl} alt={sighting.title} loading="lazy" />
+        )}
+        <span className="sighting-avatar">
+          <Avatar profile={profiles[sighting.user_id]} size="small" />
+        </span>
+      </div>
       <div className="body">
         <h3>{sighting.title}</h3>
         <div>
@@ -415,7 +420,6 @@ function SightingCard({
           {sighting.is_approximate && <span className="pill pill-green">Approx. location</span>}
         </div>
         <p className="muted small" style={{ marginBottom: 0 }}>
-          <Avatar profile={profiles[sighting.user_id]} size="tiny" />{' '}
           {profileName(profiles, sighting.user_id)}
           {sighting.location_name && <> · {sighting.location_name}</>}
           <br />{formatDateTime(sighting.spotted_at)}
