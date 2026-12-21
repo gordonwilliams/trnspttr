@@ -4,6 +4,7 @@ import {
   formatDateTime, profileName,
   type CommentRow, type Profile, type ProfileMap, type Sighting,
 } from '../lib/types';
+import Avatar from './Avatar';
 import MapView from './MapView';
 
 interface Props {
@@ -90,7 +91,7 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
           {sighting.is_approximate && <span className="pill pill-green">Approximate location</span>}
         </div>
         <p className="muted">
-          Spotted by <strong>{profileName(profiles, sighting.user_id)}</strong>
+          Spotted by <Avatar profile={profiles[sighting.user_id]} /> <strong>{profileName(profiles, sighting.user_id)}</strong>
           {sighting.location_name && <> at {sighting.location_name}</>}
           {' · '}{formatDateTime(sighting.spotted_at)}
         </p>
@@ -103,7 +104,7 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
         {comments.map((c) => (
           <div className="comment" key={c.id}>
             <div className="msg-head">
-              <strong>{profileName(profiles, c.user_id)}</strong>
+              <Avatar profile={profiles[c.user_id]} /> <strong>{profileName(profiles, c.user_id)}</strong>
               <span className="when">{formatDateTime(c.created_at)}</span>
               {(c.user_id === me.id || me.is_admin) && (
                 <button type="button" className="btn btn-small btn-ghost" onClick={() => void deleteComment(c.id)}>Delete</button>

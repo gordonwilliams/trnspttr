@@ -3,6 +3,8 @@ export interface Profile {
   username: string;
   display_name: string;
   avatar_url: string | null;
+  /** Short-lived signed URL for avatar_url (a storage path), filled in client-side. */
+  avatarUrl?: string;
   is_admin: boolean;
   created_at: string;
 }

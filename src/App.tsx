@@ -6,6 +6,7 @@ import {
   type Profile, type ProfileMap, type Sighting,
 } from './lib/types';
 import Auth from './components/Auth';
+import Avatar from './components/Avatar';
 import Chat from './components/Chat';
 import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
@@ -85,10 +86,22 @@ export default function App() {
   }, []);
 
   const refreshProfiles = useCallback(async () => {
-    const { data } = await db().from('profiles').select('*');
+    const supabase = db();
+    const { data } = await supabase.from('profiles').select('*');
     if (data) {
+      const rows = data as Profile[];
+      const paths = rows.map((p) => p.avatar_url).filter((p): p is string => Boolean(p));
+      if (paths.length > 0) {
+        const { data: signed } = await supabase.storage
+          .from('sighting-photos')
+          .createSignedUrls(paths, 3600);
+        const byPath = new Map((signed ?? []).map((s) => [s.path, s.signedUrl]));
+        for (const p of rows) {
+          if (p.avatar_url) p.avatarUrl = byPath.get(p.avatar_url) ?? undefined;
+        }
+      }
       const map: ProfileMap = {};
-      for (const p of data as Profile[]) map[p.id] = p;
+      for (const p of rows) map[p.id] = p;
       setProfiles(map);
     }
   }, []);
@@ -374,6 +387,7 @@ function SightingCard({
           {sighting.is_approximate && <span className="pill pill-green">Approx. location</span>}
         </div>
         <p className="muted small" style={{ marginBottom: 0 }}>
+          <Avatar profile={profiles[sighting.user_id]} />{' '}
           {profileName(profiles, sighting.user_id)}
           {sighting.location_name && <> · {sighting.location_name}</>}
           <br />{formatDateTime(sighting.spotted_at)}

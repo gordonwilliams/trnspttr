@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
+import { compressImage } from '../lib/image';
+import Avatar from './Avatar';
 import {
   formatDateTime, profileName,
   type InviteCode, type Profile, type ProfileMap, type Report,
@@ -28,6 +30,7 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
   const [maxUses, setMaxUses] = useState(5);
   const [note, setNote] = useState('');
   const [reports, setReports] = useState<Report[]>([]);
+  const [avatarBusy, setAvatarBusy] = useState(false);
 
   async function loadAdmin() {
     if (!me.is_admin) return;
@@ -55,6 +58,62 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
     else if (data) { onProfileUpdated(data as Profile); setNotice('Profile saved.'); }
   }
 
+  async function uploadAvatar(file: File | null) {
+    if (!file) return;
+    setError(null); setNotice(null); setAvatarBusy(true);
+    const supabase = db();
+    const oldPath = me.avatar_url;
+    try {
+      const blob = await compressImage(file, 512, 0.85);
+      const path = `${me.id}/avatar-${crypto.randomUUID()}.jpg`;
+      const { error: upErr } = await supabase.storage
+        .from('sighting-photos')
+        .upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+      if (upErr) throw upErr;
+      const { data, error: err } = await supabase
+        .from('profiles')
+        .update({ avatar_url: path })
+        .eq('id', me.id)
+        .select('*')
+        .single();
+      if (err) {
+        await supabase.storage.from('sighting-photos').remove([path]).catch(() => undefined);
+        throw err;
+      }
+      if (oldPath && oldPath !== path) {
+        await supabase.storage.from('sighting-photos').remove([oldPath]).catch(() => undefined);
+      }
+      const { data: signed } = await supabase.storage
+        .from('sighting-photos')
+        .createSignedUrl(path, 3600);
+      onProfileUpdated({ ...(data as Profile), avatarUrl: signed?.signedUrl });
+      setNotice('Profile picture updated.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not update your profile picture. Try a JPG or PNG.');
+    } finally {
+      setAvatarBusy(false);
+    }
+  }
+
+  async function removeAvatar() {
+    setError(null); setNotice(null); setAvatarBusy(true);
+    const supabase = db();
+    const oldPath = me.avatar_url;
+    const { data, error: err } = await supabase
+      .from('profiles')
+      .update({ avatar_url: null })
+      .eq('id', me.id)
+      .select('*')
+      .single();
+    if (err) setError(err.message);
+    else if (data) {
+      if (oldPath) await supabase.storage.from('sighting-photos').remove([oldPath]).catch(() => undefined);
+      onProfileUpdated({ ...(data as Profile), avatarUrl: undefined });
+      setNotice('Profile picture removed.');
+    }
+    setAvatarBusy(false);
+  }
+
   async function createCode(e: FormEvent) {
     e.preventDefault();
     setError(null); setNotice(null);
@@ -78,12 +137,32 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
   return (
     <section aria-label="Your profile">
       <div className="card">
-        <h2>👤 {me.display_name || me.username}</h2>
+        <div className="row" style={{ alignItems: 'center' }}>
+          <Avatar profile={profiles[me.id] ?? me} size="large" />
+          <h2 style={{ margin: 0 }}>{me.display_name || me.username}</h2>
+        </div>
         <p className="muted">
           @{me.username}{me.is_admin ? ' · Admin' : ''} · {mySightingCount} sighting{mySightingCount === 1 ? '' : 's'} posted
         </p>
         {error && <div className="error" role="alert">{error}</div>}
         {notice && <div className="notice" role="status">{notice}</div>}
+        <div className="field">
+          <label htmlFor="profile-picture">Profile picture</label>
+          <span className="hint">Shown beside your sightings, comments and chat messages. Compressed on your phone; photo GPS/EXIF is stripped.</span>
+          <input
+            id="profile-picture"
+            type="file"
+            accept="image/*"
+            disabled={avatarBusy}
+            onChange={(e) => void uploadAvatar(e.target.files?.[0] ?? null)}
+          />
+          {avatarBusy && <span className="hint">Updating picture…</span>}
+          {me.avatar_url && !avatarBusy && (
+            <button type="button" className="btn btn-small btn-ghost" onClick={() => void removeAvatar()}>
+              Remove profile picture
+            </button>
+          )}
+        </div>
         <form onSubmit={saveProfile}>
           <label className="field">
             Display name

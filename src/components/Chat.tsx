@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
 import { formatDateTime, profileName, type ChatMessage, type Profile, type ProfileMap } from '../lib/types';
+import Avatar from './Avatar';
 
 interface Props {
   me: Profile;
@@ -98,7 +99,7 @@ export default function Chat({ me, profiles, refreshProfiles, onReport }: Props)
           messages.map((m) => (
             <div className="chat-msg" key={m.id}>
               <div className="msg-head">
-                <strong>{profileName(profiles, m.user_id)}</strong>
+                <Avatar profile={profiles[m.user_id]} /> <strong>{profileName(profiles, m.user_id)}</strong>
                 <span className="when">{formatDateTime(m.created_at)}</span>
                 {(m.user_id === me.id || me.is_admin) && (
                   <button type="button" className="btn btn-small btn-ghost" onClick={() => void remove(m.id)}>Delete</button>
