@@ -107,6 +107,11 @@ export default function MapView({ sightings, onSelect, picker, className }: Prop
     } else {
       pickerMarkerRef.current.setLatLng([picker.lat, picker.lng]);
     }
+    // If the pin was moved from elsewhere (e.g. typing a location name),
+    // bring it into view.
+    if (!map.getBounds().contains([picker.lat, picker.lng])) {
+      map.flyTo([picker.lat, picker.lng], Math.max(map.getZoom(), 13));
+    }
   }, [picker]);
 
   return <div ref={containerRef} className={className ?? 'map'} role="application" aria-label="Map of train sightings" />;

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
 import { compressImage } from '../lib/image';
 import type { Profile, Sighting } from '../lib/types';
@@ -33,9 +33,43 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
   const [previewFailed, setPreviewFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [geoStatus, setGeoStatus] = useState<string | null>(null);
+  const lastGeocodedRef = useRef(editing?.location_name ?? '');
 
   const previewUrl = useMemo(() => (photo ? URL.createObjectURL(photo) : null), [photo]);
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
+
+  // Typing a location name moves the map pin there (OpenStreetMap search).
+  useEffect(() => {
+    const query = locationName.trim();
+    if (query.length < 3 || query === lastGeocodedRef.current) return;
+    const timer = window.setTimeout(async () => {
+      lastGeocodedRef.current = query;
+      setGeoStatus('Finding that place on the map…');
+      try {
+        const url =
+          'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1' +
+          '&countrycodes=au&accept-language=en-AU&q=' +
+          encodeURIComponent(query);
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('geocode failed');
+        const results = (await res.json()) as { lat: string; lon: string; display_name: string }[];
+        if (lastGeocodedRef.current !== query) return;
+        if (results.length === 0) {
+          setGeoStatus('Could not find that place — tap the map to place the pin instead.');
+          return;
+        }
+        setLat(Number(results[0].lat));
+        setLng(Number(results[0].lon));
+        setGeoStatus(`Pin moved to ${results[0].display_name.split(',').slice(0, 3).join(',')}. Drag it or tap the map to fine-tune.`);
+      } catch {
+        if (lastGeocodedRef.current === query) {
+          setGeoStatus('Could not look up that place — tap the map to place the pin instead.');
+        }
+      }
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [locationName]);
 
   function useMyLocation() {
     if (!navigator.geolocation) {
@@ -168,7 +202,9 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
         </label>
         <label className="field">
           Location name
-          <input type="text" maxLength={120} value={locationName} onChange={(e) => setLocationName(e.target.value)} placeholder="e.g. Waverley station, up end of platform 1" />
+          <input type="text" maxLength={120} value={locationName} onChange={(e) => setLocationName(e.target.value)} placeholder="e.g. Waverley station" />
+          <span className="hint">Typing a place name moves the map pin there automatically.</span>
+          {geoStatus && <span className="hint" role="status">{geoStatus}</span>}
         </label>
         <label className="field">
           Date &amp; time spotted
