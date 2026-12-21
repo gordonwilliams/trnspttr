@@ -389,7 +389,12 @@ function SightingCard({
 }) {
   return (
     <button type="button" className="card sighting-card" onClick={() => onSelect(sighting.id)}>
-      {sighting.photoUrl && <img src={sighting.photoUrl} alt={sighting.title} loading="lazy" />}
+      {sighting.photoUrl && sighting.media_type === 'video' && (
+        <video src={sighting.photoUrl} muted playsInline preload="metadata" />
+      )}
+      {sighting.photoUrl && sighting.media_type !== 'video' && (
+        <img src={sighting.photoUrl} alt={sighting.title} loading="lazy" />
+      )}
       <div className="body">
         <h3>{sighting.title}</h3>
         <div>

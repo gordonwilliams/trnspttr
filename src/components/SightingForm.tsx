@@ -90,7 +90,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
       return;
     }
     if (!editing && !photo) {
-      setError('Please choose a train photo.');
+      setError('Please choose a train photo or short video.');
       return;
     }
     setBusy(true);
@@ -102,13 +102,32 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
     let uploadedPath: string | null = null;
     try {
       let photoPath = editing?.photo_path ?? '';
+      let mediaType: 'photo' | 'video' = editing?.media_type ?? 'photo';
       if (photo) {
-        const blob = await compressImage(photo);
-        photoPath = `${me.id}/${crypto.randomUUID()}.jpg`;
-        const { error: upErr } = await supabase.storage
-          .from('sighting-photos')
-          .upload(photoPath, blob, { contentType: 'image/jpeg', upsert: false });
-        if (upErr) throw upErr;
+        if (photo.type.startsWith('video/')) {
+          if (photo.size > 50 * 1024 * 1024) {
+            throw new Error('That video is over 50 MB. Please choose a shorter clip.');
+          }
+          const duration = await videoDuration(photo);
+          if (duration > 60) {
+            throw new Error('Videos must be 60 seconds or shorter.');
+          }
+          const ext = photo.type === 'video/webm' ? 'webm' : photo.type === 'video/quicktime' ? 'mov' : 'mp4';
+          photoPath = `${me.id}/${crypto.randomUUID()}.${ext}`;
+          const { error: upErr } = await supabase.storage
+            .from('sighting-photos')
+            .upload(photoPath, photo, { contentType: photo.type, upsert: false });
+          if (upErr) throw upErr;
+          mediaType = 'video';
+        } else {
+          const blob = await compressImage(photo);
+          photoPath = `${me.id}/${crypto.randomUUID()}.jpg`;
+          const { error: upErr } = await supabase.storage
+            .from('sighting-photos')
+            .upload(photoPath, blob, { contentType: 'image/jpeg', upsert: false });
+          if (upErr) throw upErr;
+          mediaType = 'photo';
+        }
         uploadedPath = photoPath;
       }
       const row = {
@@ -121,6 +140,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
         is_approximate: approximate,
         spotted_at: new Date(spottedAt).toISOString(),
         photo_path: photoPath,
+        media_type: mediaType,
       };
       if (editing) {
         const { error: err } = await supabase.from('sightings').update(row).eq('id', editing.id);
@@ -155,13 +175,13 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
       <form onSubmit={onSubmit}>
         <div className="field">
           <label htmlFor="sighting-photo">
-            Train photo{editing ? ' (leave blank to keep the current photo)' : ''}
+            Train photo or short video{editing ? ' (leave blank to keep the current media)' : ''}
           </label>
-          <span className="hint">Compressed on your phone before upload; photo GPS/EXIF is stripped.</span>
+          <span className="hint">Photos are compressed and GPS/EXIF stripped. Videos: up to 60 seconds and 50 MB.</span>
           <input
             id="sighting-photo"
             type="file"
-            accept="image/*"
+            accept="image/*,video/mp4,video/webm,video/quicktime"
             onChange={(e) => {
               setPreviewFailed(false);
               setError(null);
@@ -177,7 +197,10 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
               : ' — add a title and map pin, then tap Post sighting to upload it.'}
           </p>
         )}
-        {previewUrl && !previewFailed && (
+        {previewUrl && !previewFailed && photo?.type.startsWith('video/') && (
+          <video className="photo-preview" src={previewUrl} controls playsInline />
+        )}
+        {previewUrl && !previewFailed && !photo?.type.startsWith('video/') && (
           <img
             className="photo-preview"
             src={previewUrl}
@@ -185,7 +208,10 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
             onError={() => setPreviewFailed(true)}
           />
         )}
-        {!previewUrl && editing?.photoUrl && (
+        {!previewUrl && editing?.photoUrl && editing.media_type === 'video' && (
+          <video className="photo-preview" src={editing.photoUrl} controls playsInline />
+        )}
+        {!previewUrl && editing?.photoUrl && editing.media_type !== 'video' && (
           <img className="photo-preview" src={editing.photoUrl} alt="Current sighting photo" />
         )}
         <label className="field">
@@ -250,4 +276,21 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
       </form>
     </section>
   );
+}
+
+function videoDuration(file: File): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    video.onloadedmetadata = () => {
+      URL.revokeObjectURL(url);
+      resolve(video.duration);
+    };
+    video.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('That video could not be read. Try an MP4 clip.'));
+    };
+    video.src = url;
+  });
 }

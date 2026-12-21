@@ -83,7 +83,12 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
         </div>
       </div>
       {error && <div className="error" role="alert">{error}</div>}
-      {sighting.photoUrl && <img className="detail-photo" src={sighting.photoUrl} alt={sighting.title} />}
+      {sighting.photoUrl && sighting.media_type === 'video' && (
+        <video className="detail-photo" src={sighting.photoUrl} controls playsInline />
+      )}
+      {sighting.photoUrl && sighting.media_type !== 'video' && (
+        <img className="detail-photo" src={sighting.photoUrl} alt={sighting.title} />
+      )}
       <div className="card">
         <h2 style={{ marginBottom: 6 }}>{sighting.title}</h2>
         <div>

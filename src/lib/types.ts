@@ -22,6 +22,7 @@ export interface Sighting {
   is_approximate: boolean;
   spotted_at: string;
   photo_path: string;
+  media_type?: 'photo' | 'video';
   created_at: string;
   updated_at: string;
   /** Short-lived signed URL, filled in client-side (bucket is private). */
