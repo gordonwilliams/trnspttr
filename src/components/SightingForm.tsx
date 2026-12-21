@@ -30,6 +30,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
   const [lng, setLng] = useState<number | null>(editing?.longitude ?? null);
   const [approximate, setApproximate] = useState(editing?.is_approximate ?? false);
   const [photo, setPhoto] = useState<File | null>(null);
+  const [previewFailed, setPreviewFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -107,7 +108,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
       if (uploadedPath) {
         await supabase.storage.from('sighting-photos').remove([uploadedPath]).catch(() => undefined);
       }
-      setError(err instanceof Error ? err.message : 'Could not save that sighting. Please try again.');
+      setError(err instanceof Error ? err.message : (err as { message?: string })?.message ?? 'Could not save that sighting. Please try again.');
     } finally {
       setBusy(false);
     }
@@ -121,9 +122,32 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
         <label className="field">
           Train photo{editing ? ' (leave blank to keep the current photo)' : ''}
           <span className="hint">Compressed on your phone before upload; photo GPS/EXIF is stripped.</span>
-          <input type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+            onChange={(e) => {
+              setPreviewFailed(false);
+              setError(null);
+              setPhoto(e.target.files?.[0] ?? null);
+            }}
+          />
         </label>
-        {previewUrl && <img className="photo-preview" src={previewUrl} alt="Your train photo preview" />}
+        {photo && (
+          <p className="muted small" role="status">
+            Selected: {photo.name} ({Math.max(1, Math.round(photo.size / 1024))} KB)
+            {previewFailed
+              ? ' — this browser cannot preview that format. If posting fails, choose a JPG or PNG copy of the photo.'
+              : ' — add a title and map pin, then tap Post sighting to upload it.'}
+          </p>
+        )}
+        {previewUrl && !previewFailed && (
+          <img
+            className="photo-preview"
+            src={previewUrl}
+            alt="Your train photo preview"
+            onError={() => setPreviewFailed(true)}
+          />
+        )}
         {!previewUrl && editing?.photoUrl && (
           <img className="photo-preview" src={editing.photoUrl} alt="Current sighting photo" />
         )}
