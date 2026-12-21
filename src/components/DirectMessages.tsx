@@ -75,7 +75,7 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
   const messageable = useMemo(
     () =>
       Object.values(profiles)
-        .filter((p) => p.id !== me.id && (p.dm_enabled || threadIds.includes(p.id)))
+        .filter((p) => p.id !== me.id && (me.is_admin || p.dm_enabled || threadIds.includes(p.id)))
         .sort((a, b) => profileName(profiles, a.id).localeCompare(profileName(profiles, b.id))),
     [profiles, me.id, threadIds],
   );
@@ -128,7 +128,9 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
     <section className="card" aria-label="Direct messages">
       <h2>✉️ Direct messages</h2>
       <p className="muted small">
-        Message members who have enabled direct messages on their profile.
+        {me.is_admin
+          ? 'As admin, you can message any member.'
+          : 'Message members who have enabled direct messages on their profile.'}
         {me.dm_enabled
           ? ' You have direct messages enabled, so members can message you too.'
           : ' Enable direct messages on your Profile tab if you would like members to message you.'}
