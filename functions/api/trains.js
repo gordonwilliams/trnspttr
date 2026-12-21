@@ -1,0 +1,168 @@
+// Cloudflare Pages Function: GET /api/trains?lat=-37.87&lng=145.16
+// Fetches Transport Victoria GTFS-Realtime vehicle positions (Metro + V/Line),
+// decodes the protobuf, and returns the 5 trains closest to the user.
+// Requires the PTV_KEYID environment variable (free key from
+// https://opendata-signup.transport.vic.gov.au/). The key stays server-side.
+
+const FEEDS = [
+  { mode: 'Metro', url: 'https://api.opendata.transport.vic.gov.au/opendata/public-transport/gtfs/realtime/v1/metro/vehicle-positions' },
+  { mode: 'V/Line', url: 'https://api.opendata.transport.vic.gov.au/opendata/public-transport/gtfs/realtime/v1/vline/vehicle-positions' },
+];
+
+// ---- minimal protobuf reader (varint / length-delimited / 32-bit float) ----
+function readVarint(buf, pos) {
+  let result = 0n;
+  let shift = 0n;
+  let i = pos;
+  for (;;) {
+    const byte = buf[i++];
+    result |= BigInt(byte & 0x7f) << shift;
+    if (!(byte & 0x80)) break;
+    shift += 7n;
+  }
+  return [result, i];
+}
+
+function* fields(buf) {
+  let pos = 0;
+  const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  while (pos < buf.length) {
+    let tag;
+    [tag, pos] = readVarint(buf, pos);
+    const num = Number(tag >> 3n);
+    const wire = Number(tag & 7n);
+    if (wire === 0) {
+      let v;
+      [v, pos] = readVarint(buf, pos);
+      yield [num, Number(v)];
+    } else if (wire === 2) {
+      let len;
+      [len, pos] = readVarint(buf, pos);
+      const n = Number(len);
+      yield [num, buf.subarray(pos, pos + n)];
+      pos += n;
+    } else if (wire === 5) {
+      yield [num, view.getFloat32(pos, true)];
+      pos += 4;
+    } else if (wire === 1) {
+      yield [num, view.getFloat64(pos, true)];
+      pos += 8;
+    } else {
+      return; // unknown wire type: stop rather than misparse
+    }
+  }
+}
+
+const text = (bytes) => new TextDecoder().decode(bytes);
+
+function parseVehicle(bytes) {
+  const v = {};
+  for (const [num, val] of fields(bytes)) {
+    if (num === 1 && val instanceof Uint8Array) {
+      // TripDescriptor: route_id = 5
+      for (const [n2, v2] of fields(val)) {
+        if (n2 === 5 && v2 instanceof Uint8Array) v.route = text(v2);
+        if (n2 === 1 && v2 instanceof Uint8Array) v.tripId = text(v2);
+      }
+    } else if (num === 2 && val instanceof Uint8Array) {
+      // Position: latitude 1, longitude 2, bearing 3, speed 5 (m/s)
+      for (const [n2, v2] of fields(val)) {
+        if (n2 === 1) v.lat = v2;
+        if (n2 === 2) v.lng = v2;
+        if (n2 === 3) v.bearing = v2;
+        if (n2 === 5) v.speed = v2;
+      }
+    } else if (num === 5) {
+      v.timestamp = val;
+    } else if (num === 8 && val instanceof Uint8Array) {
+      // VehicleDescriptor: id 1, label 2
+      for (const [n2, v2] of fields(val)) {
+        if (n2 === 1 && v2 instanceof Uint8Array) v.vehicleId = text(v2);
+        if (n2 === 2 && v2 instanceof Uint8Array) v.label = text(v2);
+      }
+    }
+  }
+  return v;
+}
+
+function parseFeed(buf) {
+  const trains = [];
+  for (const [num, val] of fields(buf)) {
+    if (num !== 2 || !(val instanceof Uint8Array)) continue; // FeedEntity
+    for (const [n2, v2] of fields(val)) {
+      if (n2 === 4 && v2 instanceof Uint8Array) {
+        const v = parseVehicle(v2);
+        if (typeof v.lat === 'number' && typeof v.lng === 'number') trains.push(v);
+      }
+    }
+  }
+  return trains;
+}
+
+function distanceKm(lat1, lng1, lat2, lng2) {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLng = ((lng2 - lng1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+export async function onRequestGet(context) {
+  const url = new URL(context.request.url);
+  const lat = Number(url.searchParams.get('lat'));
+  const lng = Number(url.searchParams.get('lng'));
+  const json = (body, status = 200) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+    });
+
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+    return json({ error: 'lat and lng query parameters are required.' }, 400);
+  }
+  const key = context.env.PTV_KEYID;
+  if (!key) {
+    return json(
+      { error: 'Live trains are not configured yet. The site admin needs to add a free Transport Victoria open data key.' },
+      503,
+    );
+  }
+
+  const all = [];
+  const errors = [];
+  await Promise.all(
+    FEEDS.map(async (feed) => {
+      try {
+        const res = await fetch(feed.url, { headers: { KeyID: key } });
+        if (!res.ok) {
+          errors.push(`${feed.mode}: HTTP ${res.status}`);
+          return;
+        }
+        const buf = new Uint8Array(await res.arrayBuffer());
+        for (const t of parseFeed(buf)) all.push({ ...t, mode: feed.mode });
+      } catch (e) {
+        errors.push(`${feed.mode}: ${e.message}`);
+      }
+    }),
+  );
+
+  const trains = all
+    .map((t) => ({ ...t, distanceKm: distanceKm(lat, lng, t.lat, t.lng) }))
+    .sort((a, b) => a.distanceKm - b.distanceKm)
+    .slice(0, 5)
+    .map((t) => ({
+      mode: t.mode,
+      label: t.label || t.vehicleId || 'Train',
+      route: t.route || null,
+      lat: t.lat,
+      lng: t.lng,
+      bearing: typeof t.bearing === 'number' ? Math.round(t.bearing) : null,
+      speedKmh: typeof t.speed === 'number' ? Math.round(t.speed * 3.6) : null,
+      distanceKm: Math.round(t.distanceKm * 100) / 100,
+      timestamp: t.timestamp || null,
+    }));
+
+  return json({ trains, total: all.length, errors, updatedAt: new Date().toISOString() });
+}

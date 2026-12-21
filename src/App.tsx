@@ -10,13 +10,14 @@ import Avatar from './components/Avatar';
 import Chat from './components/Chat';
 import DirectMessages from './components/DirectMessages';
 import InstallPrompt from './components/InstallPrompt';
+import LiveTrains from './components/LiveTrains';
 import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
 import ProfilePanel from './components/ProfilePanel';
 import SightingDetail from './components/SightingDetail';
 import SightingForm from './components/SightingForm';
 
-type Tab = 'map' | 'feed' | 'upload' | 'chat' | 'messages' | 'profile';
+type Tab = 'map' | 'feed' | 'upload' | 'live' | 'chat' | 'messages' | 'profile';
 type ReportTarget = { type: 'sighting' | 'comment' | 'chat_message'; id: string } | null;
 
 function SetupScreen() {
@@ -206,6 +207,7 @@ export default function App() {
     { id: 'map', label: 'Map', icon: '🗺️' },
     { id: 'feed', label: 'Sightings', icon: '🚂' },
     { id: 'upload', label: 'Upload', icon: '📸' },
+    { id: 'live', label: 'Live', icon: '📡' },
     { id: 'chat', label: 'Chat', icon: '💬' },
     { id: 'messages', label: 'Messages', icon: '✉️' },
     { id: 'profile', label: 'Profile', icon: '👤' },
@@ -311,6 +313,8 @@ export default function App() {
               onDone={async (id) => { await loadSightings(); setTab('feed'); setSelectedId(id); }}
             />
           )}
+
+          {tab === 'live' && <LiveTrains />}
 
           {tab === 'chat' && (
             <Chat

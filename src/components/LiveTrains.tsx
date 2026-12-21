@@ -1,0 +1,173 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+
+interface LiveTrain {
+  mode: string;
+  label: string;
+  route: string | null;
+  lat: number;
+  lng: number;
+  bearing: number | null;
+  speedKmh: number | null;
+  distanceKm: number;
+  timestamp: number | null;
+}
+
+const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+function compass(bearing: number | null): string {
+  if (bearing == null) return '';
+  return COMPASS[Math.round(bearing / 45) % 8];
+}
+
+export default function LiveTrains() {
+  const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
+  const [trains, setTrains] = useState<LiveTrain[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const markersRef = useRef<L.LayerGroup | null>(null);
+
+  const locate = useCallback(() => {
+    if (!navigator.geolocation) {
+      setError('This browser does not support GPS location.');
+      return;
+    }
+    setLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      (p) => setPos({ lat: p.coords.latitude, lng: p.coords.longitude }),
+      () => {
+        setLoading(false);
+        setError('Could not get your GPS location. Allow location access and try again.');
+      },
+      { timeout: 15000, enableHighAccuracy: true },
+    );
+  }, []);
+
+  useEffect(() => { locate(); }, [locate]);
+
+  const load = useCallback(async () => {
+    if (!pos) return;
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/trains?lat=${pos.lat}&lng=${pos.lng}`);
+      const data = (await res.json()) as { trains?: LiveTrain[]; error?: string; updatedAt?: string };
+      if (!res.ok) throw new Error(data.error || 'Live train data is unavailable right now.');
+      setTrains(data.trains ?? []);
+      setUpdatedAt(data.updatedAt ?? null);
+      setError(null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Live train data is unavailable right now.');
+    } finally {
+      setLoading(false);
+    }
+  }, [pos]);
+
+  useEffect(() => {
+    void load();
+    const t = window.setInterval(() => void load(), 20000);
+    return () => window.clearInterval(t);
+  }, [load]);
+
+  // Map
+  useEffect(() => {
+    if (!containerRef.current || mapRef.current) return;
+    const map = L.map(containerRef.current).setView([-37.8136, 144.9631], 12);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors',
+    }).addTo(map);
+    markersRef.current = L.layerGroup().addTo(map);
+    mapRef.current = map;
+    const t = window.setTimeout(() => map.invalidateSize(), 150);
+    return () => {
+      window.clearTimeout(t);
+      map.remove();
+      mapRef.current = null;
+      markersRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    const group = markersRef.current;
+    if (!map || !group) return;
+    group.clearLayers();
+    const bounds: L.LatLngExpression[] = [];
+    if (pos) {
+      L.circleMarker([pos.lat, pos.lng], {
+        radius: 8, color: '#fff', weight: 2, fillColor: '#2fbf71', fillOpacity: 1,
+      }).addTo(group).bindPopup('You are here');
+      bounds.push([pos.lat, pos.lng]);
+    }
+    trains.forEach((t, i) => {
+      const icon = L.divIcon({
+        className: 'trn-pin-wrap',
+        html: `<div class="trn-pin" aria-hidden="true">${i + 1}</div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 30],
+      });
+      L.marker([t.lat, t.lng], { icon, title: `${t.mode} ${t.label}` })
+        .addTo(group)
+        .bindPopup(
+          `<strong>${i + 1}. ${t.mode} ${t.label}</strong><br/>${t.distanceKm.toFixed(2)} km away` +
+            (t.speedKmh != null ? `<br/>${t.speedKmh} km/h ${compass(t.bearing)}` : ''),
+        );
+      bounds.push([t.lat, t.lng]);
+    });
+    if (bounds.length > 1) map.fitBounds(L.latLngBounds(bounds).pad(0.2), { maxZoom: 15 });
+    else if (bounds.length === 1) map.setView(bounds[0], 14);
+  }, [pos, trains]);
+
+  return (
+    <section aria-label="Live trains near you">
+      <div className="card">
+        <h2>📡 Live trains near you</h2>
+        <p className="muted small">
+          The 5 closest Metro and V/Line trains to your GPS location, refreshed every
+          20 seconds. Live data: Transport Victoria open data.
+        </p>
+        {error && <div className="error" role="alert">{error}</div>}
+        <div className="row">
+          <button type="button" className="btn btn-small" onClick={locate}>📍 Update my location</button>
+          <button type="button" className="btn btn-small" onClick={() => void load()} disabled={loading || !pos}>
+            {loading ? 'Loading…' : 'Refresh trains'}
+          </button>
+          {updatedAt && (
+            <span className="muted small">
+              Updated {new Date(updatedAt).toLocaleTimeString('en-AU')}
+            </span>
+          )}
+        </div>
+      </div>
+      <div ref={containerRef} className="map" role="application" aria-label="Map of live trains near you" />
+      <div className="card">
+        {trains.length === 0 && !error && (
+          <p className="muted">{loading ? 'Finding trains near you…' : 'No live trains found nearby right now.'}</p>
+        )}
+        {trains.map((t, i) => (
+          <div className="comment" key={`${t.mode}-${t.label}-${i}`}>
+            <div className="msg-head">
+              <strong>{i + 1}. {t.mode} {t.label}</strong>
+              <span className="pill pill-signal">{t.distanceKm.toFixed(2)} km</span>
+            </div>
+            <div className="muted small">
+              {t.route && <>Route {t.route} · </>}
+              {t.speedKmh != null
+                ? t.speedKmh === 0
+                  ? 'Stopped'
+                  : `${t.speedKmh} km/h heading ${compass(t.bearing)}`
+                : 'Speed unknown'}
+              {t.timestamp && (
+                <> · reported {new Date(t.timestamp * 1000).toLocaleTimeString('en-AU')}</>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
