@@ -8,13 +8,14 @@ import {
 import Auth from './components/Auth';
 import Avatar from './components/Avatar';
 import Chat from './components/Chat';
+import DirectMessages from './components/DirectMessages';
 import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
 import ProfilePanel from './components/ProfilePanel';
 import SightingDetail from './components/SightingDetail';
 import SightingForm from './components/SightingForm';
 
-type Tab = 'map' | 'feed' | 'upload' | 'chat' | 'profile';
+type Tab = 'map' | 'feed' | 'upload' | 'chat' | 'messages' | 'profile';
 type ReportTarget = { type: 'sighting' | 'comment' | 'chat_message'; id: string } | null;
 
 function SetupScreen() {
@@ -194,6 +195,7 @@ export default function App() {
     { id: 'feed', label: 'Sightings', icon: '🚂' },
     { id: 'upload', label: 'Upload', icon: '📸' },
     { id: 'chat', label: 'Chat', icon: '💬' },
+    { id: 'messages', label: 'Messages', icon: '✉️' },
     { id: 'profile', label: 'Profile', icon: '👤' },
   ];
 
@@ -303,6 +305,14 @@ export default function App() {
               profiles={profiles}
               refreshProfiles={() => void refreshProfiles()}
               onReport={(type, id) => setReportTarget({ type, id })}
+            />
+          )}
+
+          {tab === 'messages' && (
+            <DirectMessages
+              me={profile}
+              profiles={profiles}
+              refreshProfiles={() => void refreshProfiles()}
             />
           )}
 

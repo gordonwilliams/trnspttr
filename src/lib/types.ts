@@ -6,6 +6,7 @@ export interface Profile {
   /** Short-lived signed URL for avatar_url (a storage path), filled in client-side. */
   avatarUrl?: string;
   is_admin: boolean;
+  dm_enabled?: boolean;
   created_at: string;
 }
 
@@ -38,6 +39,14 @@ export interface CommentRow {
 export interface ChatMessage {
   id: string;
   user_id: string;
+  body: string;
+  created_at: string;
+}
+
+export interface DirectMessage {
+  id: string;
+  sender_id: string;
+  recipient_id: string;
   body: string;
   created_at: string;
 }

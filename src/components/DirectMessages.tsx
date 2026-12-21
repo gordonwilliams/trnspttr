@@ -1,0 +1,233 @@
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { db } from '../lib/supabase';
+import {
+  formatDateTime, profileName,
+  type DirectMessage, type Profile, type ProfileMap,
+} from '../lib/types';
+import Avatar from './Avatar';
+
+interface Props {
+  me: Profile;
+  profiles: ProfileMap;
+  refreshProfiles: () => void;
+}
+
+export default function DirectMessages({ me, profiles, refreshProfiles }: Props) {
+  const [messages, setMessages] = useState<DirectMessage[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [body, setBody] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const listRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const supabase = db();
+    let cancelled = false;
+    (async () => {
+      const { data, error: err } = await supabase
+        .from('direct_messages')
+        .select('*')
+        .order('created_at', { ascending: true })
+        .limit(500);
+      if (cancelled) return;
+      if (err) setError(err.message);
+      else setMessages((data ?? []) as DirectMessage[]);
+      setLoading(false);
+    })();
+
+    const channel = supabase
+      .channel('direct-messages')
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'direct_messages' },
+        (payload) => {
+          const msg = payload.new as DirectMessage;
+          if (msg.sender_id !== me.id && msg.recipient_id !== me.id) return;
+          setMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
+          refreshProfiles();
+        },
+      )
+      .on(
+        'postgres_changes',
+        { event: 'DELETE', schema: 'public', table: 'direct_messages' },
+        (payload) => {
+          const old = payload.old as { id?: string };
+          if (old.id) setMessages((prev) => prev.filter((m) => m.id !== old.id));
+        },
+      )
+      .subscribe();
+    return () => {
+      cancelled = true;
+      void supabase.removeChannel(channel);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const threadIds = useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const m of messages) {
+      const other = m.sender_id === me.id ? m.recipient_id : m.sender_id;
+      seen.set(other, m.created_at);
+    }
+    return [...seen.entries()].sort((a, b) => b[1].localeCompare(a[1])).map(([id]) => id);
+  }, [messages, me.id]);
+
+  const messageable = useMemo(
+    () =>
+      Object.values(profiles)
+        .filter((p) => p.id !== me.id && (p.dm_enabled || threadIds.includes(p.id)))
+        .sort((a, b) => profileName(profiles, a.id).localeCompare(profileName(profiles, b.id))),
+    [profiles, me.id, threadIds],
+  );
+
+  const thread = useMemo(
+    () =>
+      selectedId
+        ? messages.filter(
+            (m) =>
+              (m.sender_id === me.id && m.recipient_id === selectedId) ||
+              (m.sender_id === selectedId && m.recipient_id === me.id),
+          )
+        : [],
+    [messages, me.id, selectedId],
+  );
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [thread, selectedId]);
+
+  async function send(e: FormEvent) {
+    e.preventDefault();
+    const text = body.trim();
+    if (!text || !selectedId) return;
+    setBody('');
+    const { error: err } = await db()
+      .from('direct_messages')
+      .insert({ sender_id: me.id, recipient_id: selectedId, body: text.slice(0, 2000) });
+    if (err) {
+      setError(
+        err.message.includes('row-level security')
+          ? 'That member has not enabled direct messages.'
+          : err.message,
+      );
+      setBody(text);
+    }
+  }
+
+  async function remove(id: string) {
+    if (!window.confirm('Delete this message?')) return;
+    const { error: err } = await db().from('direct_messages').delete().eq('id', id);
+    if (err) setError(err.message);
+    else setMessages((prev) => prev.filter((m) => m.id !== id));
+  }
+
+  const selected = selectedId ? profiles[selectedId] : null;
+
+  return (
+    <section className="card" aria-label="Direct messages">
+      <h2>✉️ Direct messages</h2>
+      <p className="muted small">
+        Message members who have enabled direct messages on their profile.
+        {me.dm_enabled
+          ? ' You have direct messages enabled, so members can message you too.'
+          : ' Enable direct messages on your Profile tab if you would like members to message you.'}
+      </p>
+      {error && <div className="error" role="alert">{error}</div>}
+
+      {!selectedId ? (
+        loading ? (
+          <p className="muted">Loading messages…</p>
+        ) : (
+          <>
+            {threadIds.length > 0 && (
+              <>
+                <h3>Your conversations</h3>
+                {threadIds.map((id) => {
+                  const last = [...messages]
+                    .reverse()
+                    .find((m) => m.sender_id === id || m.recipient_id === id);
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      className="btn btn-block"
+                      style={{ textAlign: 'left', marginBottom: 8 }}
+                      onClick={() => setSelectedId(id)}
+                    >
+                      <Avatar profile={profiles[id]} />{' '}
+                      <strong>{profileName(profiles, id)}</strong>
+                      {last && <span className="muted small"> · {last.body.slice(0, 60)}</span>}
+                    </button>
+                  );
+                })}
+              </>
+            )}
+            <h3>Message a member</h3>
+            {messageable.length === 0 ? (
+              <p className="muted">
+                No members have enabled direct messages yet. When a friend joins and turns
+                them on in their Profile, they will appear here.
+              </p>
+            ) : (
+              messageable.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  className="btn btn-block"
+                  style={{ textAlign: 'left', marginBottom: 8 }}
+                  onClick={() => setSelectedId(p.id)}
+                >
+                  <Avatar profile={p} /> <strong>{profileName(profiles, p.id)}</strong>
+                  <span className="muted small"> @{p.username}</span>
+                </button>
+              ))
+            )}
+          </>
+        )
+      ) : (
+        <>
+          <div className="row" style={{ alignItems: 'center' }}>
+            <button type="button" className="btn btn-small btn-ghost" onClick={() => setSelectedId(null)}>
+              ← All messages
+            </button>
+            <Avatar profile={selected} />
+            <strong>{profileName(profiles, selectedId)}</strong>
+          </div>
+          <div className="chat-list" ref={listRef} style={{ marginTop: 12 }}>
+            {thread.length === 0 ? (
+              <div className="empty"><span className="big">✉️</span>No messages yet. Say g’day!</div>
+            ) : (
+              thread.map((m) => (
+                <div className="chat-msg" key={m.id}>
+                  <div className="msg-head">
+                    <Avatar profile={profiles[m.sender_id]} />{' '}
+                    <strong>{m.sender_id === me.id ? 'You' : profileName(profiles, m.sender_id)}</strong>
+                    <span className="when">{formatDateTime(m.created_at)}</span>
+                    {m.sender_id === me.id && (
+                      <button type="button" className="btn btn-small btn-ghost" onClick={() => void remove(m.id)}>
+                        Delete
+                      </button>
+                    )}
+                  </div>
+                  <div>{m.body}</div>
+                </div>
+              ))
+            )}
+          </div>
+          <form className="chat-form" onSubmit={send}>
+            <input
+              type="text"
+              value={body}
+              onChange={(e) => setBody(e.target.value)}
+              placeholder={`Message ${profileName(profiles, selectedId)}…`}
+              maxLength={2000}
+              aria-label="Direct message"
+            />
+            <button type="submit" className="btn btn-primary" disabled={!body.trim()}>Send</button>
+          </form>
+        </>
+      )}
+    </section>
+  );
+}

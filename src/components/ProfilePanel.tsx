@@ -114,6 +114,21 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
     setAvatarBusy(false);
   }
 
+  async function setDmEnabled(enabled: boolean) {
+    setError(null); setNotice(null);
+    const { data, error: err } = await db()
+      .from('profiles')
+      .update({ dm_enabled: enabled })
+      .eq('id', me.id)
+      .select('*')
+      .single();
+    if (err) setError(err.message);
+    else if (data) {
+      onProfileUpdated({ ...(data as Profile), avatarUrl: me.avatarUrl });
+      setNotice(enabled ? 'Direct messages enabled — members can message you.' : 'Direct messages disabled.');
+    }
+  }
+
   async function createCode(e: FormEvent) {
     e.preventDefault();
     setError(null); setNotice(null);
@@ -162,6 +177,18 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
               Remove profile picture
             </button>
           )}
+        </div>
+        <div className="field">
+          <label>
+            <input
+              type="checkbox"
+              checked={Boolean(me.dm_enabled)}
+              onChange={(e) => void setDmEnabled(e.target.checked)}
+              style={{ width: 'auto', marginRight: 8 }}
+            />
+            Allow direct messages
+          </label>
+          <span className="hint">Members can only message you directly if this is on. Replies in conversations you started always work.</span>
         </div>
         <form onSubmit={saveProfile}>
           <label className="field">
