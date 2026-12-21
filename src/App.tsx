@@ -9,6 +9,7 @@ import Auth from './components/Auth';
 import Avatar from './components/Avatar';
 import Chat from './components/Chat';
 import DirectMessages from './components/DirectMessages';
+import InstallPrompt from './components/InstallPrompt';
 import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
 import ProfilePanel from './components/ProfilePanel';
@@ -214,6 +215,7 @@ export default function App() {
         )}
       </header>
 
+      <InstallPrompt />
       {dataError && <div className="error" role="alert">{dataError}</div>}
       {reportNotice && <div className="notice" role="status">{reportNotice}</div>}
 
