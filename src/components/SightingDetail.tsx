@@ -59,6 +59,23 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
     else setComments((prev) => prev.filter((c) => c.id !== id));
   }
 
+  const [shareNotice, setShareNotice] = useState<string | null>(null);
+
+  async function share() {
+    const url = `${window.location.origin}/s/${sighting.id}`;
+    const text = `${sighting.title}${sighting.location_name ? ` at ${sighting.location_name}` : ''} — spotted on TRNSPTTR 🚂`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'TRNSPTTR sighting', text, url });
+      } else {
+        await navigator.clipboard.writeText(`${text}\n${url}`);
+        setShareNotice('Link copied — paste it anywhere to share this sighting.');
+      }
+    } catch {
+      // User cancelled the share sheet; nothing to do.
+    }
+  }
+
   async function deleteSighting() {
     if (!window.confirm('Delete this sighting and its photo? This cannot be undone.')) return;
     const supabase = db();
@@ -73,6 +90,7 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
       <div className="row-between" style={{ margin: '10px 0' }}>
         <button type="button" className="btn btn-small" onClick={onBack}>← Back</button>
         <div className="row">
+          <button type="button" className="btn btn-small" onClick={() => void share()}>🔗 Share</button>
           {mine && <button type="button" className="btn btn-small" onClick={() => onEdit(sighting)}>Edit</button>}
           {(mine || me.is_admin) && (
             <button type="button" className="btn btn-small btn-danger" onClick={() => void deleteSighting()}>Delete</button>
@@ -83,6 +101,7 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
         </div>
       </div>
       {error && <div className="error" role="alert">{error}</div>}
+      {shareNotice && <div className="notice" role="status">{shareNotice}</div>}
       {sighting.photoUrl && sighting.media_type === 'video' && (
         <video className="detail-photo" src={sighting.photoUrl} controls playsInline />
       )}

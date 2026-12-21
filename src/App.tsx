@@ -57,7 +57,10 @@ export default function App() {
   const [sightings, setSightings] = useState<Sighting[]>([]);
   const [dataError, setDataError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('map');
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(() => {
+    const match = window.location.pathname.match(/^\/s\/([0-9a-f-]{36})$/i);
+    return match ? match[1] : null;
+  });
   const [editing, setEditing] = useState<Sighting | null>(null);
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<'newest' | 'spotted'>('newest');
@@ -150,6 +153,14 @@ export default function App() {
     })();
     return () => { cancelled = true; };
   }, [session, refreshProfiles, loadSightings]);
+
+  // Keep the address bar shareable: /s/<id> while viewing a sighting.
+  useEffect(() => {
+    const path = selectedId ? `/s/${selectedId}` : '/';
+    if (window.location.pathname !== path) {
+      window.history.replaceState(null, '', path);
+    }
+  }, [selectedId]);
 
   const selected = useMemo(
     () => sightings.find((s) => s.id === selectedId) ?? null,
