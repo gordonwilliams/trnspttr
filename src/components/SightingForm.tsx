@@ -119,19 +119,22 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
       <h2>{editing ? '✏️ Edit sighting' : '📸 Upload a sighting'}</h2>
       {error && <div className="error" role="alert">{error}</div>}
       <form onSubmit={onSubmit}>
-        <label className="field">
-          Train photo{editing ? ' (leave blank to keep the current photo)' : ''}
+        <div className="field">
+          <label htmlFor="sighting-photo">
+            Train photo{editing ? ' (leave blank to keep the current photo)' : ''}
+          </label>
           <span className="hint">Compressed on your phone before upload; photo GPS/EXIF is stripped.</span>
           <input
+            id="sighting-photo"
             type="file"
-            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+            accept="image/*"
             onChange={(e) => {
               setPreviewFailed(false);
               setError(null);
               setPhoto(e.target.files?.[0] ?? null);
             }}
           />
-        </label>
+        </div>
         {photo && (
           <p className="muted small" role="status">
             Selected: {photo.name} ({Math.max(1, Math.round(photo.size / 1024))} KB)
