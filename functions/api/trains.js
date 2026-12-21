@@ -99,6 +99,18 @@ function parseFeed(buf) {
   return trains;
 }
 
+const LINE_NAMES = {
+  ALM: 'Alamein', BEG: 'Belgrave', CBE: 'Cranbourne', CGB: 'Craigieburn',
+  FKN: 'Frankston', GWY: 'Glen Waverley', HBE: 'Hurstbridge', LIL: 'Lilydale',
+  MER: 'Mernda', PKM: 'Pakenham', SHM: 'Sandringham', SUN: 'Sunbury',
+  UFD: 'Upfield', WBE: 'Werribee', WIL: 'Williamstown',
+};
+function lineName(route) {
+  if (!route) return null;
+  const m = route.match(/-([A-Z]{3}):?$/);
+  return m ? LINE_NAMES[m[1]] || route : route;
+}
+
 function distanceKm(lat1, lng1, lat2, lng2) {
   const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -155,10 +167,10 @@ export async function onRequestGet(context) {
     .map((t) => ({
       mode: t.mode,
       label: t.label || t.vehicleId || 'Train',
-      route: t.route || null,
+      route: lineName(t.route),
       lat: t.lat,
       lng: t.lng,
-      bearing: typeof t.bearing === 'number' ? Math.round(t.bearing) : null,
+      bearing: typeof t.bearing === 'number' ? ((Math.round(t.bearing) % 360) + 360) % 360 : null,
       speedKmh: typeof t.speed === 'number' ? Math.round(t.speed * 3.6) : null,
       distanceKm: Math.round(t.distanceKm * 100) / 100,
       timestamp: t.timestamp || null,

@@ -155,7 +155,7 @@ export default function LiveTrains() {
               <span className="pill pill-signal">{t.distanceKm.toFixed(2)} km</span>
             </div>
             <div className="muted small">
-              {t.route && <>Route {t.route} · </>}
+              {t.route && <>{t.route} line · </>}
               {t.speedKmh != null
                 ? t.speedKmh === 0
                   ? 'Stopped'
