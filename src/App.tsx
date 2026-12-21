@@ -387,7 +387,7 @@ function SightingCard({
           {sighting.is_approximate && <span className="pill pill-green">Approx. location</span>}
         </div>
         <p className="muted small" style={{ marginBottom: 0 }}>
-          <Avatar profile={profiles[sighting.user_id]} />{' '}
+          <Avatar profile={profiles[sighting.user_id]} size="tiny" />{' '}
           {profileName(profiles, sighting.user_id)}
           {sighting.location_name && <> · {sighting.location_name}</>}
           <br />{formatDateTime(sighting.spotted_at)}

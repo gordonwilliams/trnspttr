@@ -5,7 +5,7 @@ export default function Avatar({
   size = 'small',
 }: {
   profile?: Profile | null;
-  size?: 'small' | 'large';
+  size?: 'tiny' | 'small' | 'large';
 }) {
   const name = profile?.display_name || profile?.username || 'Spotter';
   if (profile?.avatarUrl) {

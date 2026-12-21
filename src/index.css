@@ -98,6 +98,7 @@ table.admin { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 
 .avatar { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; object-fit: cover; vertical-align: middle; flex: none; }
+.avatar-tiny { width: 20px; height: 20px; font-size: 0.65rem; }
 .avatar-small { width: 28px; height: 28px; font-size: 0.85rem; }
 .avatar-large { width: 72px; height: 72px; font-size: 1.8rem; }
 .avatar-fallback { background: var(--signal, #f5b301); color: #12212f; font-weight: 700; }
