@@ -1,0 +1,190 @@
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { db } from '../lib/supabase';
+import { compressImage } from '../lib/image';
+import type { Profile, Sighting } from '../lib/types';
+import MapView from './MapView';
+
+interface Props {
+  me: Profile;
+  /** When set, the form edits this sighting instead of creating one. */
+  editing?: Sighting | null;
+  onDone: (sightingId: string) => void;
+  onCancel?: () => void;
+}
+
+function toLocalInput(iso: string): string {
+  const d = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
+  const [title, setTitle] = useState(editing?.title ?? '');
+  const [description, setDescription] = useState(editing?.description ?? '');
+  const [loco, setLoco] = useState(editing?.loco ?? '');
+  const [locationName, setLocationName] = useState(editing?.location_name ?? '');
+  const [spottedAt, setSpottedAt] = useState(
+    toLocalInput(editing?.spotted_at ?? new Date().toISOString()),
+  );
+  const [lat, setLat] = useState<number | null>(editing?.latitude ?? null);
+  const [lng, setLng] = useState<number | null>(editing?.longitude ?? null);
+  const [approximate, setApproximate] = useState(editing?.is_approximate ?? false);
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const previewUrl = useMemo(() => (photo ? URL.createObjectURL(photo) : null), [photo]);
+  useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
+
+  function useMyLocation() {
+    if (!navigator.geolocation) {
+      setError('This browser does not support location. Tap the map to place your pin instead.');
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { setLat(pos.coords.latitude); setLng(pos.coords.longitude); },
+      () => setError('Could not get your location. Tap the map to place your pin instead.'),
+      { timeout: 10000 },
+    );
+  }
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (lat == null || lng == null) {
+      setError('Tap the map to place a pin where you spotted the train.');
+      return;
+    }
+    if (!editing && !photo) {
+      setError('Please choose a train photo.');
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    const supabase = db();
+    // Approximate pins are rounded to ~1 km before they ever leave the phone.
+    const finalLat = approximate ? Math.round(lat * 100) / 100 : Math.round(lat * 1e6) / 1e6;
+    const finalLng = approximate ? Math.round(lng * 100) / 100 : Math.round(lng * 1e6) / 1e6;
+    let uploadedPath: string | null = null;
+    try {
+      let photoPath = editing?.photo_path ?? '';
+      if (photo) {
+        const blob = await compressImage(photo);
+        photoPath = `${me.id}/${crypto.randomUUID()}.jpg`;
+        const { error: upErr } = await supabase.storage
+          .from('sighting-photos')
+          .upload(photoPath, blob, { contentType: 'image/jpeg', upsert: false });
+        if (upErr) throw upErr;
+        uploadedPath = photoPath;
+      }
+      const row = {
+        title: title.trim(),
+        description: description.trim(),
+        loco: loco.trim(),
+        location_name: locationName.trim(),
+        latitude: finalLat,
+        longitude: finalLng,
+        is_approximate: approximate,
+        spotted_at: new Date(spottedAt).toISOString(),
+        photo_path: photoPath,
+      };
+      if (editing) {
+        const { error: err } = await supabase.from('sightings').update(row).eq('id', editing.id);
+        if (err) throw err;
+        if (uploadedPath && editing.photo_path !== uploadedPath) {
+          await supabase.storage.from('sighting-photos').remove([editing.photo_path]);
+        }
+        onDone(editing.id);
+      } else {
+        const { data, error: err } = await supabase
+          .from('sightings')
+          .insert({ ...row, user_id: me.id })
+          .select('id')
+          .single();
+        if (err) throw err;
+        onDone((data as { id: string }).id);
+      }
+    } catch (err) {
+      if (uploadedPath) {
+        await supabase.storage.from('sighting-photos').remove([uploadedPath]).catch(() => undefined);
+      }
+      setError(err instanceof Error ? err.message : 'Could not save that sighting. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="card" aria-label={editing ? 'Edit sighting' : 'Upload a sighting'}>
+      <h2>{editing ? '✏️ Edit sighting' : '📸 Upload a sighting'}</h2>
+      {error && <div className="error" role="alert">{error}</div>}
+      <form onSubmit={onSubmit}>
+        <label className="field">
+          Train photo{editing ? ' (leave blank to keep the current photo)' : ''}
+          <span className="hint">Compressed on your phone before upload; photo GPS/EXIF is stripped.</span>
+          <input type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
+        </label>
+        {previewUrl && <img className="photo-preview" src={previewUrl} alt="Your train photo preview" />}
+        {!previewUrl && editing?.photoUrl && (
+          <img className="photo-preview" src={editing.photoUrl} alt="Current sighting photo" />
+        )}
+        <label className="field">
+          Title
+          <input type="text" required maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. NR class on the down freight" />
+        </label>
+        <label className="field">
+          Description
+          <textarea maxLength={2000} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="What did you see? Consist, direction, anything unusual…" />
+        </label>
+        <label className="field">
+          Loco class / number
+          <input type="text" maxLength={80} value={loco} onChange={(e) => setLoco(e.target.value)} placeholder="e.g. NR52, VLocity, XPT" />
+        </label>
+        <label className="field">
+          Location name
+          <input type="text" maxLength={120} value={locationName} onChange={(e) => setLocationName(e.target.value)} placeholder="e.g. Waverley station, up end of platform 1" />
+        </label>
+        <label className="field">
+          Date &amp; time spotted
+          <input type="datetime-local" required value={spottedAt} onChange={(e) => setSpottedAt(e.target.value)} />
+        </label>
+
+        <div className="field" style={{ fontWeight: 600 }}>
+          Map pin
+          <span className="hint" style={{ display: 'block', fontWeight: 400, color: 'var(--muted)', fontSize: '0.82rem' }}>
+            Tap the map (or drag the pin) to place it. Spot from public places only — never trespass for a photo.
+          </span>
+        </div>
+        <MapView
+          sightings={[]}
+          className="map map-picker"
+          picker={{ lat, lng, onPick: (a, b) => { setLat(a); setLng(b); } }}
+        />
+        <div className="row" style={{ marginTop: 10 }}>
+          <button type="button" className="btn btn-small" onClick={useMyLocation}>📍 Use my location</button>
+          <span className="muted small">
+            {lat != null && lng != null
+              ? `Pin: ${lat.toFixed(approximate ? 2 : 5)}, ${lng.toFixed(approximate ? 2 : 5)}${approximate ? ' (approximate)' : ''}`
+              : 'No pin placed yet.'}
+          </span>
+        </div>
+        <div className="toggle-row" role="group" aria-label="Pin precision">
+          <button type="button" className="btn" aria-pressed={!approximate} onClick={() => setApproximate(false)}>
+            Precise pin
+          </button>
+          <button type="button" className="btn" aria-pressed={approximate} onClick={() => setApproximate(true)}>
+            Approximate pin (~1 km)
+          </button>
+        </div>
+
+        <div className="row">
+          <button type="submit" className="btn btn-primary" disabled={busy}>
+            {busy ? 'Saving…' : editing ? 'Save changes' : 'Post sighting'}
+          </button>
+          {onCancel && (
+            <button type="button" className="btn btn-ghost" onClick={onCancel} disabled={busy}>Cancel</button>
+          )}
+        </div>
+      </form>
+    </section>
+  );
+}

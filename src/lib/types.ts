@@ -1,0 +1,80 @@
+export interface Profile {
+  id: string;
+  username: string;
+  display_name: string;
+  avatar_url: string | null;
+  is_admin: boolean;
+  created_at: string;
+}
+
+export interface Sighting {
+  id: string;
+  user_id: string;
+  title: string;
+  description: string;
+  loco: string;
+  location_name: string;
+  latitude: number;
+  longitude: number;
+  is_approximate: boolean;
+  spotted_at: string;
+  photo_path: string;
+  created_at: string;
+  updated_at: string;
+  /** Short-lived signed URL, filled in client-side (bucket is private). */
+  photoUrl?: string;
+}
+
+export interface CommentRow {
+  id: string;
+  sighting_id: string;
+  user_id: string;
+  body: string;
+  created_at: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  user_id: string;
+  body: string;
+  created_at: string;
+}
+
+export interface Report {
+  id: string;
+  reporter_id: string;
+  content_type: 'sighting' | 'comment' | 'chat_message';
+  content_id: string;
+  reason: string;
+  status: 'open' | 'resolved' | 'dismissed';
+  created_at: string;
+}
+
+export interface InviteCode {
+  code: string;
+  max_uses: number;
+  uses: number;
+  expires_at: string | null;
+  note: string | null;
+  created_at: string;
+}
+
+export type ProfileMap = Record<string, Profile>;
+
+export function profileName(profiles: ProfileMap, userId: string): string {
+  const p = profiles[userId];
+  if (!p) return 'A spotter';
+  return p.display_name || `@${p.username}`;
+}
+
+export function formatDateTime(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleString('en-AU', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}

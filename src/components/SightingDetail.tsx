@@ -1,0 +1,125 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { db } from '../lib/supabase';
+import {
+  formatDateTime, profileName,
+  type CommentRow, type Profile, type ProfileMap, type Sighting,
+} from '../lib/types';
+import MapView from './MapView';
+
+interface Props {
+  sighting: Sighting;
+  me: Profile;
+  profiles: ProfileMap;
+  onBack: () => void;
+  onEdit: (sighting: Sighting) => void;
+  onDeleted: () => void;
+  onReport: (contentType: 'sighting' | 'comment', contentId: string) => void;
+}
+
+export default function SightingDetail({ sighting, me, profiles, onBack, onEdit, onDeleted, onReport }: Props) {
+  const [comments, setComments] = useState<CommentRow[]>([]);
+  const [body, setBody] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const mine = sighting.user_id === me.id;
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { data, error: err } = await db()
+        .from('comments')
+        .select('*')
+        .eq('sighting_id', sighting.id)
+        .order('created_at', { ascending: true });
+      if (cancelled) return;
+      if (err) setError(err.message);
+      else setComments((data ?? []) as CommentRow[]);
+    })();
+    return () => { cancelled = true; };
+  }, [sighting.id]);
+
+  async function addComment(e: FormEvent) {
+    e.preventDefault();
+    const text = body.trim();
+    if (!text) return;
+    setBody('');
+    const { data, error: err } = await db()
+      .from('comments')
+      .insert({ sighting_id: sighting.id, user_id: me.id, body: text.slice(0, 1000) })
+      .select('*')
+      .single();
+    if (err) { setError(err.message); setBody(text); }
+    else if (data) setComments((prev) => [...prev, data as CommentRow]);
+  }
+
+  async function deleteComment(id: string) {
+    if (!window.confirm('Delete this comment?')) return;
+    const { error: err } = await db().from('comments').delete().eq('id', id);
+    if (err) setError(err.message);
+    else setComments((prev) => prev.filter((c) => c.id !== id));
+  }
+
+  async function deleteSighting() {
+    if (!window.confirm('Delete this sighting and its photo? This cannot be undone.')) return;
+    const supabase = db();
+    const { error: err } = await supabase.from('sightings').delete().eq('id', sighting.id);
+    if (err) { setError(err.message); return; }
+    await supabase.storage.from('sighting-photos').remove([sighting.photo_path]).catch(() => undefined);
+    onDeleted();
+  }
+
+  return (
+    <section aria-label="Sighting details">
+      <div className="row-between" style={{ margin: '10px 0' }}>
+        <button type="button" className="btn btn-small" onClick={onBack}>← Back</button>
+        <div className="row">
+          {mine && <button type="button" className="btn btn-small" onClick={() => onEdit(sighting)}>Edit</button>}
+          {(mine || me.is_admin) && (
+            <button type="button" className="btn btn-small btn-danger" onClick={() => void deleteSighting()}>Delete</button>
+          )}
+          {!mine && (
+            <button type="button" className="btn btn-small btn-ghost" onClick={() => onReport('sighting', sighting.id)}>Report</button>
+          )}
+        </div>
+      </div>
+      {error && <div className="error" role="alert">{error}</div>}
+      {sighting.photoUrl && <img className="detail-photo" src={sighting.photoUrl} alt={sighting.title} />}
+      <div className="card">
+        <h2 style={{ marginBottom: 6 }}>{sighting.title}</h2>
+        <div>
+          {sighting.loco && <span className="pill pill-signal">{sighting.loco}</span>}
+          {sighting.is_approximate && <span className="pill pill-green">Approximate location</span>}
+        </div>
+        <p className="muted">
+          Spotted by <strong>{profileName(profiles, sighting.user_id)}</strong>
+          {sighting.location_name && <> at {sighting.location_name}</>}
+          {' · '}{formatDateTime(sighting.spotted_at)}
+        </p>
+        {sighting.description && <p>{sighting.description}</p>}
+      </div>
+      <MapView sightings={[sighting]} className="map" />
+      <div className="card">
+        <h3>Comments</h3>
+        {comments.length === 0 && <p className="muted">No comments yet. Nice shot? Say so!</p>}
+        {comments.map((c) => (
+          <div className="comment" key={c.id}>
+            <div className="msg-head">
+              <strong>{profileName(profiles, c.user_id)}</strong>
+              <span className="when">{formatDateTime(c.created_at)}</span>
+              {(c.user_id === me.id || me.is_admin) && (
+                <button type="button" className="btn btn-small btn-ghost" onClick={() => void deleteComment(c.id)}>Delete</button>
+              )}
+              {c.user_id !== me.id && (
+                <button type="button" className="btn btn-small btn-ghost" onClick={() => onReport('comment', c.id)}>Report</button>
+              )}
+            </div>
+            <div>{c.body}</div>
+          </div>
+        ))}
+        <form className="chat-form" onSubmit={addComment}>
+          <input type="text" value={body} onChange={(e) => setBody(e.target.value)} placeholder="Add a comment…" maxLength={1000} aria-label="Add a comment" />
+          <button type="submit" className="btn btn-primary" disabled={!body.trim()}>Post</button>
+        </form>
+      </div>
+    </section>
+  );
+}

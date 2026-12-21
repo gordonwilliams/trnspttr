@@ -1,0 +1,450 @@
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import type { Session } from '@supabase/supabase-js';
+import { db, isConfigured } from './lib/supabase';
+import {
+  formatDateTime, profileName,
+  type Profile, type ProfileMap, type Sighting,
+} from './lib/types';
+import Auth from './components/Auth';
+import Chat from './components/Chat';
+import Legal, { type LegalPage } from './components/Legal';
+import MapView from './components/MapView';
+import ProfilePanel from './components/ProfilePanel';
+import SightingDetail from './components/SightingDetail';
+import SightingForm from './components/SightingForm';
+
+type Tab = 'map' | 'feed' | 'upload' | 'chat' | 'profile';
+type ReportTarget = { type: 'sighting' | 'comment' | 'chat_message'; id: string } | null;
+
+function SetupScreen() {
+  return (
+    <main className="app">
+      <header className="topbar">
+        <div>
+          <div className="wordmark">TRNS<span>PTTR</span></div>
+          <div className="tagline">Train Spotter</div>
+        </div>
+      </header>
+      <section className="card">
+        <h2>🚧 Almost ready — one setup step left</h2>
+        <p>
+          This copy of TRNSPTTR is not connected to its Supabase project yet, so logins,
+          uploads and chat are switched off. That is expected before deployment.
+        </p>
+        <p>To connect it, set these two environment variables (see <code>.env.example</code> and the README):</p>
+        <ul>
+          <li><code>VITE_SUPABASE_URL</code> — your Supabase project URL</li>
+          <li><code>VITE_SUPABASE_ANON_KEY</code> — the anon / publishable key</li>
+        </ul>
+        <p className="muted">
+          Never use the service-role key or database password in this app. Then rebuild/redeploy
+          (locally: restart <code>npm run dev</code>).
+        </p>
+      </section>
+    </main>
+  );
+}
+
+export default function App() {
+  const [session, setSession] = useState<Session | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [profileLoading, setProfileLoading] = useState(false);
+  const [profiles, setProfiles] = useState<ProfileMap>({});
+  const [sightings, setSightings] = useState<Sighting[]>([]);
+  const [dataError, setDataError] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>('map');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [editing, setEditing] = useState<Sighting | null>(null);
+  const [search, setSearch] = useState('');
+  const [sort, setSort] = useState<'newest' | 'spotted'>('newest');
+  const [legal, setLegal] = useState<LegalPage | null>(null);
+  const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
+  const [reportReason, setReportReason] = useState('');
+  const [reportNotice, setReportNotice] = useState<string | null>(null);
+
+  // ---- auth session
+  useEffect(() => {
+    if (!isConfigured) return;
+    const supabase = db();
+    void supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      setAuthLoading(false);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, next) => {
+      setSession(next);
+      setAuthLoading(false);
+      if (!next) {
+        setProfile(null);
+        setSightings([]);
+        setSelectedId(null);
+        setTab('map');
+      }
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  const refreshProfiles = useCallback(async () => {
+    const { data } = await db().from('profiles').select('*');
+    if (data) {
+      const map: ProfileMap = {};
+      for (const p of data as Profile[]) map[p.id] = p;
+      setProfiles(map);
+    }
+  }, []);
+
+  const loadSightings = useCallback(async () => {
+    const supabase = db();
+    const { data, error } = await supabase
+      .from('sightings')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(500);
+    if (error) {
+      setDataError(error.message);
+      return;
+    }
+    const rows = (data ?? []) as Sighting[];
+    if (rows.length > 0) {
+      const { data: signed } = await supabase.storage
+        .from('sighting-photos')
+        .createSignedUrls(rows.map((r) => r.photo_path), 3600);
+      const byPath = new Map((signed ?? []).map((s) => [s.path, s.signedUrl]));
+      for (const r of rows) r.photoUrl = byPath.get(r.photo_path) ?? undefined;
+    }
+    setSightings(rows);
+    setDataError(null);
+  }, []);
+
+  // ---- my profile
+  useEffect(() => {
+    if (!session) return;
+    let cancelled = false;
+    setProfileLoading(true);
+    (async () => {
+      const { data } = await db()
+        .from('profiles')
+        .select('*')
+        .eq('id', session.user.id)
+        .maybeSingle();
+      if (cancelled) return;
+      setProfile((data as Profile | null) ?? null);
+      setProfileLoading(false);
+      await refreshProfiles();
+      await loadSightings();
+    })();
+    return () => { cancelled = true; };
+  }, [session, refreshProfiles, loadSightings]);
+
+  const selected = useMemo(
+    () => sightings.find((s) => s.id === selectedId) ?? null,
+    [sightings, selectedId],
+  );
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const rows = q
+      ? sightings.filter((s) =>
+          [s.title, s.description, s.loco, s.location_name, profileName(profiles, s.user_id)]
+            .join(' ')
+            .toLowerCase()
+            .includes(q),
+        )
+      : [...sightings];
+    rows.sort((a, b) =>
+      sort === 'newest'
+        ? b.created_at.localeCompare(a.created_at)
+        : b.spotted_at.localeCompare(a.spotted_at),
+    );
+    return rows;
+  }, [sightings, search, sort, profiles]);
+
+  async function submitReport(e: FormEvent) {
+    e.preventDefault();
+    if (!reportTarget || !profile) return;
+    const { error } = await db().from('reports').insert({
+      reporter_id: profile.id,
+      content_type: reportTarget.type,
+      content_id: reportTarget.id,
+      reason: reportReason.trim().slice(0, 500),
+    });
+    if (error) setDataError(error.message);
+    else setReportNotice('Thanks — your report has been sent to the admin.');
+    setReportTarget(null);
+    setReportReason('');
+  }
+
+  if (!isConfigured) return <SetupScreen />;
+
+  const tabs: { id: Tab; label: string; icon: string }[] = [
+    { id: 'map', label: 'Map', icon: '🗺️' },
+    { id: 'feed', label: 'Sightings', icon: '🚂' },
+    { id: 'upload', label: 'Upload', icon: '📸' },
+    { id: 'chat', label: 'Chat', icon: '💬' },
+    { id: 'profile', label: 'Profile', icon: '👤' },
+  ];
+
+  return (
+    <main className="app">
+      <header className="topbar">
+        <div>
+          <div className="wordmark">TRNS<span>PTTR</span></div>
+          <div className="tagline">Train Spotter</div>
+        </div>
+        {profile && (
+          <div className="who">
+            G’day, <strong>{profile.display_name || profile.username}</strong>
+            {profile.is_admin && <><br /><span className="pill pill-signal">Admin</span></>}
+          </div>
+        )}
+      </header>
+
+      {dataError && <div className="error" role="alert">{dataError}</div>}
+      {reportNotice && <div className="notice" role="status">{reportNotice}</div>}
+
+      {authLoading || (session && profileLoading) ? (
+        <section className="card"><p className="muted">Loading TRNSPTTR…</p></section>
+      ) : !session ? (
+        <>
+          <section className="card">
+            <h2>Share the trains you spot 🚂</h2>
+            <p className="muted">
+              Post train photos with descriptions, see every sighting on the map, and chat with
+              fellow spotters. Invite-only for now — ask a member for a code.
+            </p>
+          </section>
+          <Auth />
+        </>
+      ) : !profile ? (
+        <CompleteProfile
+          userId={session.user.id}
+          onDone={(p) => { setProfile(p); void refreshProfiles(); void loadSightings(); }}
+        />
+      ) : editing ? (
+        <SightingForm
+          me={profile}
+          editing={editing}
+          onCancel={() => setEditing(null)}
+          onDone={async (id) => { setEditing(null); await loadSightings(); setSelectedId(id); }}
+        />
+      ) : selected ? (
+        <SightingDetail
+          sighting={selected}
+          me={profile}
+          profiles={profiles}
+          onBack={() => setSelectedId(null)}
+          onEdit={(s) => setEditing(s)}
+          onDeleted={async () => { setSelectedId(null); await loadSightings(); }}
+          onReport={(type, id) => setReportTarget({ type, id })}
+        />
+      ) : (
+        <>
+          {tab === 'map' && (
+            <section aria-label="Sightings map">
+              <MapView sightings={sightings} onSelect={(s) => setSelectedId(s.id)} />
+              <p className="muted small">
+                {sightings.length === 0
+                  ? 'No sightings yet — be the first to drop a pin from the Upload tab.'
+                  : `${sightings.length} sighting${sightings.length === 1 ? '' : 's'} on the map. Tap a pin for details. Green pins are approximate locations.`}
+              </p>
+              <RecentList sightings={filtered.slice(0, 6)} profiles={profiles} onSelect={setSelectedId} />
+            </section>
+          )}
+
+          {tab === 'feed' && (
+            <section aria-label="Sightings feed">
+              <div className="card">
+                <label className="field" style={{ margin: 0 }}>
+                  Search sightings
+                  <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Loco, place, title, spotter…" />
+                </label>
+                <div className="toggle-row" role="group" aria-label="Sort sightings">
+                  <button type="button" className="btn btn-small" aria-pressed={sort === 'newest'} onClick={() => setSort('newest')}>Newest posted</button>
+                  <button type="button" className="btn btn-small" aria-pressed={sort === 'spotted'} onClick={() => setSort('spotted')}>Recently spotted</button>
+                </div>
+              </div>
+              {filtered.length === 0 ? (
+                <div className="card empty"><span className="big">🛤️</span>
+                  {sightings.length === 0 ? 'No sightings yet. Post the first one!' : 'Nothing matches that search.'}
+                </div>
+              ) : (
+                <div className="feed">
+                  {filtered.map((s) => (
+                    <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={setSelectedId} />
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+
+          {tab === 'upload' && (
+            <SightingForm
+              me={profile}
+              onDone={async (id) => { await loadSightings(); setTab('feed'); setSelectedId(id); }}
+            />
+          )}
+
+          {tab === 'chat' && (
+            <Chat
+              me={profile}
+              profiles={profiles}
+              refreshProfiles={() => void refreshProfiles()}
+              onReport={(type, id) => setReportTarget({ type, id })}
+            />
+          )}
+
+          {tab === 'profile' && (
+            <ProfilePanel
+              me={profile}
+              profiles={profiles}
+              mySightingCount={sightings.filter((s) => s.user_id === profile.id).length}
+              onProfileUpdated={(p) => { setProfile(p); void refreshProfiles(); }}
+            />
+          )}
+        </>
+      )}
+
+      <footer className="footer-links">
+        <button type="button" onClick={() => setLegal('rules')}>Community rules</button>
+        <button type="button" onClick={() => setLegal('privacy')}>Privacy</button>
+        <button type="button" onClick={() => setLegal('terms')}>Terms</button>
+      </footer>
+
+      {profile && (
+        <nav className="bottomnav" aria-label="Main">
+          <div className="bottomnav-inner">
+            {tabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                aria-current={!selected && !editing && tab === t.id ? 'page' : undefined}
+                onClick={() => { setTab(t.id); setSelectedId(null); setEditing(null); }}
+              >
+                <span className="ico" aria-hidden="true">{t.icon}</span>
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
+
+      {legal && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true">
+          <div className="modal">
+            <Legal page={legal} />
+            <button type="button" className="btn btn-primary btn-block" onClick={() => setLegal(null)}>Close</button>
+          </div>
+        </div>
+      )}
+
+      {reportTarget && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Report content">
+          <form className="modal" onSubmit={submitReport}>
+            <h2>Report this {reportTarget.type.replace('_', ' ')}</h2>
+            <p className="muted small">Tell the admin what is wrong. They will take a look.</p>
+            <label className="field">
+              Reason
+              <textarea required maxLength={500} value={reportReason} onChange={(e) => setReportReason(e.target.value)} placeholder="e.g. Photo taken from inside the rail corridor" />
+            </label>
+            <div className="row">
+              <button type="submit" className="btn btn-primary" disabled={!reportReason.trim()}>Send report</button>
+              <button type="button" className="btn btn-ghost" onClick={() => setReportTarget(null)}>Cancel</button>
+            </div>
+          </form>
+        </div>
+      )}
+    </main>
+  );
+}
+
+function SightingCard({
+  sighting, profiles, onSelect,
+}: {
+  sighting: Sighting;
+  profiles: ProfileMap;
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <button type="button" className="card sighting-card" onClick={() => onSelect(sighting.id)}>
+      {sighting.photoUrl && <img src={sighting.photoUrl} alt={sighting.title} loading="lazy" />}
+      <div className="body">
+        <h3>{sighting.title}</h3>
+        <div>
+          {sighting.loco && <span className="pill pill-signal">{sighting.loco}</span>}
+          {sighting.is_approximate && <span className="pill pill-green">Approx. location</span>}
+        </div>
+        <p className="muted small" style={{ marginBottom: 0 }}>
+          {profileName(profiles, sighting.user_id)}
+          {sighting.location_name && <> · {sighting.location_name}</>}
+          <br />{formatDateTime(sighting.spotted_at)}
+        </p>
+      </div>
+    </button>
+  );
+}
+
+function RecentList({
+  sightings, profiles, onSelect,
+}: {
+  sightings: Sighting[];
+  profiles: ProfileMap;
+  onSelect: (id: string) => void;
+}) {
+  if (sightings.length === 0) return null;
+  return (
+    <>
+      <h2 style={{ marginTop: 20 }}>Latest sightings</h2>
+      <div className="feed">
+        {sightings.map((s) => (
+          <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={onSelect} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+function CompleteProfile({ userId, onDone }: { userId: string; onDone: (p: Profile) => void }) {
+  const [username, setUsername] = useState('');
+  const [displayName, setDisplayName] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    const clean = username.trim().toLowerCase();
+    if (!/^[a-z0-9_]{3,24}$/.test(clean)) {
+      setError('Username must be 3–24 characters: lowercase letters, numbers or underscores.');
+      return;
+    }
+    setBusy(true);
+    const { data, error: err } = await db()
+      .from('profiles')
+      .insert({ id: userId, username: clean, display_name: displayName.trim().slice(0, 60) })
+      .select('*')
+      .single();
+    setBusy(false);
+    if (err) setError(err.message);
+    else if (data) onDone(data as Profile);
+  }
+
+  return (
+    <section className="card">
+      <h2>One last step</h2>
+      <p className="muted">Choose your spotter handle to finish setting up your profile.</p>
+      {error && <div className="error" role="alert">{error}</div>}
+      <form onSubmit={submit}>
+        <label className="field">
+          Username
+          <input type="text" required value={username} onChange={(e) => setUsername(e.target.value)} placeholder="e.g. gordon_spots" />
+        </label>
+        <label className="field">
+          Display name
+          <input type="text" value={displayName} onChange={(e) => setDisplayName(e.target.value)} maxLength={60} />
+        </label>
+        <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
+          {busy ? 'Saving…' : 'Finish sign-up'}
+        </button>
+      </form>
+    </section>
+  );
+}
