@@ -244,7 +244,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
           Category
           <select value={category} onChange={(e) => setCategory(e.target.value as typeof category)}>
             <option value="passenger">🚆 Passenger</option>
-            <option value="freight">🚛 Freight</option>
+            <option value="freight">Freight train</option>
             <option value="heritage">🚂 Heritage / steam</option>
             <option value="other">Other</option>
           </select>

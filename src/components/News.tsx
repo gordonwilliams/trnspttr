@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import FreightIcon from './FreightIcon';
 
 interface HeritageItem { date: string; title: string; detail: string; url?: string }
 interface FreightItem { title: string; detail: string; url?: string }
@@ -46,7 +47,7 @@ export default function News() {
           </div>
 
           <div className="card">
-            <h3>🚛 Freight — scheduled paths &amp; info</h3>
+            <h3><FreightIcon size={34} /> Freight — scheduled paths &amp; info</h3>
             {data.freight.map((f) => (
               <div className="comment" key={f.title}>
                 <strong>{f.title}</strong>

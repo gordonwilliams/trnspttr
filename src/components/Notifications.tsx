@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { db } from '../lib/supabase';
 import { formatDateTime } from '../lib/types';
+import FreightIcon from './FreightIcon';
 
 export interface AppNotification {
   id: string;
@@ -104,7 +105,7 @@ export default function Notifications({ meId, onOpenSighting, onOpenMessages }: 
           {items.length === 0 && <p className="muted small">No notifications yet. Likes and messages will show up here.</p>}
           {items.map((n) => (
             <button key={n.id} type="button" className="notif-item" onClick={() => openItem(n)}>
-              <span>{n.kind === 'like' ? '❤️' : n.kind === 'freight' ? '🚛' : '✉️'} {n.body}</span>
+              <span>{n.kind === 'like' ? '❤️' : n.kind === 'freight' ? <FreightIcon size={30} /> : '✉️'} {n.body.replace(/^🚛 /, '')}</span>
               <span className="muted small">{formatDateTime(n.created_at)}</span>
             </button>
           ))}

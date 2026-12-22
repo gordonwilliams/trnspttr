@@ -14,6 +14,7 @@ import LiveTrains from './components/LiveTrains';
 import LikeButton from './components/LikeButton';
 import Notifications from './components/Notifications';
 import News from './components/News';
+import FreightIcon from './components/FreightIcon';
 import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
 import ProfilePanel from './components/ProfilePanel';
@@ -329,14 +330,14 @@ export default function App() {
                 <label className="field" style={{ margin: 0 }}>
                   Search sightings
                   <div className="row" role="group" aria-label="Filter by category" style={{ marginBottom: 10, flexWrap: 'wrap' }}>
-                    {([['all', 'All'], ['passenger', '🚆 Passenger'], ['freight', '🚛 Freight'], ['heritage', '🚂 Heritage']] as const).map(([id, label]) => (
+                    {([['all', 'All'], ['passenger', '🚆 Passenger'], ['freight', 'Freight'], ['heritage', '🚂 Heritage']] as const).map(([id, label]) => (
                       <button
                         key={id}
                         type="button"
                         className={`btn btn-small${categoryFilter === id ? ' btn-primary' : ''}`}
                         onClick={() => setCategoryFilter(id)}
                       >
-                        {label}
+                        {id === 'freight' && <><FreightIcon size={26} /> </>}{label}
                       </button>
                     ))}
                   </div>
@@ -480,7 +481,7 @@ function SightingCard({
         <h3>{sighting.title}</h3>
         <div>
           {sighting.loco && <span className="pill pill-signal">{sighting.loco}</span>}
-          {sighting.category === 'freight' && <span className="pill">🚛 Freight</span>}
+          {sighting.category === 'freight' && <span className="pill"><FreightIcon size={26} /> Freight</span>}
           {sighting.category === 'heritage' && <span className="pill">🚂 Heritage</span>}
           {sighting.is_approximate && <span className="pill pill-green">Approx. location</span>}
         </div>
