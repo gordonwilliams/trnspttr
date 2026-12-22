@@ -33,6 +33,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
   const [approximate, setApproximate] = useState(editing?.is_approximate ?? false);
   const [photo, setPhoto] = useState<File | null>(null);
   const [previewFailed, setPreviewFailed] = useState(false);
+  const [thumbUrl, setThumbUrl] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [geoStatus, setGeoStatus] = useState<string | null>(null);
@@ -89,6 +90,21 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
     setPreviewFailed(false);
     setError(null);
     setPhoto(file);
+    setThumbUrl(null);
+    if (file && (file.type.startsWith('image/') || !file.type)) {
+      // Build a small preview thumbnail (camera photos can be huge).
+      void (async () => {
+        try {
+          const bitmap = await createImageBitmap(file);
+          const scale = Math.min(1, 800 / Math.max(bitmap.width, bitmap.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+          canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+          canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+          setThumbUrl(canvas.toDataURL('image/jpeg', 0.8));
+        } catch { /* fall back to object URL preview */ }
+      })();
+    }
     if (file && file.type.startsWith('image/')) {
       void readPhotoGps(file).then((gps) => {
         if (gps) {
@@ -237,10 +253,10 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
         {previewUrl && !previewFailed && photo?.type.startsWith('video/') && (
           <video className="photo-preview" src={previewUrl} controls playsInline />
         )}
-        {previewUrl && !previewFailed && !photo?.type.startsWith('video/') && (
+        {(thumbUrl || previewUrl) && !previewFailed && !photo?.type.startsWith('video/') && (
           <img
             className="photo-preview"
-            src={previewUrl}
+            src={thumbUrl ?? previewUrl ?? undefined}
             alt="Your train photo preview"
             onError={() => setPreviewFailed(true)}
           />
