@@ -118,7 +118,7 @@ table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(
 .notif-wrap { position: relative; }
 .notif-bell { position: relative; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; width: 42px; height: 42px; font-size: 1.1rem; cursor: pointer; }
 .notif-badge { position: absolute; top: -4px; right: -4px; background: #e5484d; color: #fff; border-radius: 999px; min-width: 20px; height: 20px; font-size: .72rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px; }
-.notif-panel { position: absolute; right: 0; top: 50px; width: min(340px, 88vw); max-height: 70vh; overflow: auto; background: #102a44; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 12px; z-index: 1200; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.notif-panel { position: fixed; right: 12px; left: auto; top: 150px; width: min(340px, calc(100vw - 24px)); max-height: 70vh; overflow: auto; background: #102a44; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 12px; z-index: 1200; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
 .notif-item { display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; background: rgba(255,255,255,.04); border: 0; border-radius: 10px; color: var(--ink); padding: 10px; margin-top: 8px; cursor: pointer; font-size: .95rem; }
 
 .live-train-icon { position: relative; width: 64px; height: 56px; padding: 8px 6px 0; box-sizing: border-box; filter: drop-shadow(0 2px 5px rgba(0,0,0,.55)); }
