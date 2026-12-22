@@ -8,3 +8,6 @@ alter table public.sightings
   add column if not exists notified_at timestamptz;
 
 notify pgrst, 'reload schema';
+
+-- Members may toggle their own opt-in (row access still governed by RLS).
+grant update (email_notifications) on public.profiles to authenticated;
