@@ -25,7 +25,7 @@ function SetupScreen() {
     <main className="app">
       <header className="topbar">
         <div>
-          <div className="wordmark">TRNS<span>PTTR</span></div>
+          <div className="wordmark"><span>TRN</span>SPTTR</div>
           <div className="tagline">Train Spotter</div>
         </div>
       </header>
@@ -217,7 +217,7 @@ export default function App() {
     <main className="app">
       <header className="topbar">
         <div>
-          <div className="wordmark">TRNS<span>PTTR</span></div>
+          <div className="wordmark"><span>TRN</span>SPTTR</div>
           <div className="tagline">Train Spotter</div>
         </div>
         {profile && (
