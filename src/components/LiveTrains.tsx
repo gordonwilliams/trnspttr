@@ -156,7 +156,8 @@ export default function LiveTrains() {
         ...t,
         distanceKm: Math.round(haversineKm(pos.lat, pos.lng, t.lat, t.lng) * 100) / 100,
       }));
-      setTrains([...live, ...estimated].sort((a, b) => a.distanceKm - b.distanceKm).slice(0, 10));
+      // Puffing Billy estimates are additional to the 10 closest live trains.
+      setTrains([...live.slice(0, 10), ...estimated.sort((a, b) => a.distanceKm - b.distanceKm)]);
       setUpdatedAt(data.updatedAt ?? null);
       setError(null);
     } catch (e) {
@@ -234,7 +235,7 @@ export default function LiveTrains() {
       <div className="card">
         <h2>📡 Live trains near you</h2>
         <p className="muted small">
-          The 10 closest Metro and V/Line trains to your GPS location, refreshed every
+          The 10 closest Metro and V/Line trains to your GPS location, plus Puffing Billy estimates, refreshed every
           20 seconds. Live data: Transport Victoria open data.
         </p>
         <p className="muted small">
