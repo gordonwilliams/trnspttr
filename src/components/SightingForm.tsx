@@ -39,6 +39,9 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
   const [geoStatus, setGeoStatus] = useState<string | null>(null);
   const lastGeocodedRef = useRef(editing?.location_name ?? '');
   const cameraInputRef = useRef<HTMLInputElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const [cameraOpen, setCameraOpen] = useState(false);
 
   const previewUrl = useMemo(() => (photo ? URL.createObjectURL(photo) : null), [photo]);
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
@@ -115,6 +118,55 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
         }
       });
     }
+  }
+
+  async function openCamera() {
+    setError(null);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment' },
+        audio: false,
+      });
+      streamRef.current = stream;
+      setCameraOpen(true);
+      window.setTimeout(() => {
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          void videoRef.current.play();
+        }
+      }, 50);
+    } catch {
+      // Fall back to the phone camera app.
+      cameraInputRef.current?.click();
+    }
+  }
+  function closeCamera() {
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+    setCameraOpen(false);
+  }
+  function snapPhoto() {
+    const video = videoRef.current;
+    if (!video || video.videoWidth === 0) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d')?.drawImage(video, 0, 0);
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      chooseFile(new File([blob], `trnspttr-${Date.now()}.jpg`, { type: 'image/jpeg' }));
+      // Pin on current GPS (camera location).
+      navigator.geolocation?.getCurrentPosition(
+        (pos) => {
+          setLat(pos.coords.latitude);
+          setLng(pos.coords.longitude);
+          setGeoStatus('📍 Pin dropped on your camera location. Drag it or tap the map to fine-tune, or tick approximate below.');
+        },
+        () => undefined,
+        { timeout: 10000 },
+      );
+      closeCamera();
+    }, 'image/jpeg', 0.92);
   }
 
   async function onSubmit(e: FormEvent) {
@@ -235,7 +287,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
             type="button"
             className="camera-button"
             aria-label="Take a photo with your camera"
-            onClick={() => cameraInputRef.current?.click()}
+            onClick={() => void openCamera()}
           >
             <span aria-hidden="true">📷</span> Take photo
           </button>
@@ -346,6 +398,16 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
           )}
         </div>
       </form>
+      {cameraOpen && (
+        <div className="camera-modal" role="dialog" aria-label="Camera">
+          <video ref={videoRef} playsInline muted className="camera-video" />
+          <div className="camera-controls">
+            <button type="button" className="btn btn-ghost" onClick={closeCamera}>Cancel</button>
+            <button type="button" className="camera-snap" onClick={snapPhoto} aria-label="Take photo">📸</button>
+            <span style={{ width: 76 }} />
+          </div>
+        </div>
+      )}
     </section>
   );
 }
