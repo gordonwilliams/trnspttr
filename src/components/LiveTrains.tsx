@@ -31,6 +31,8 @@ interface HeritageStation { name: string; lat: number; lng: number }
 interface HeritageJourney { from: number; to: number; dep: string; arr: string; days: string }
 interface HeritageRailway {
   name: string; state: string; url?: string;
+  // Annual closures as MM-DD, e.g. Puffing Billy does not run on Christmas Day.
+  closedMonthDays?: string[];
   stations: HeritageStation[]; journeys: HeritageJourney[];
 }
 function minutes(t: string): number {
@@ -55,9 +57,11 @@ function estimatedHeritage(
   railways: HeritageRailway[], now: Date, pos: { lat: number; lng: number },
 ): LiveTrain[] {
   const day = now.getDay();
+  const monthDay = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
   const out: LiveTrain[] = [];
   for (const r of railways) {
+    if (r.closedMonthDays?.includes(monthDay)) continue;
     for (const j of r.journeys) {
       if (!dayMatches(j.days, day)) continue;
       const dep = minutes(j.dep);
@@ -215,7 +219,8 @@ export default function LiveTrains() {
         <h2>📡 Live trains near you</h2>
         <p className="muted small">
           The 10 closest Metro and V/Line trains to your GPS location, plus scheduled heritage trains within 50 km (estimated from timetables), refreshed every
-          20 seconds. Live data: Transport Victoria open data.
+          20 seconds. Heritage services can be cancelled for fire bans or extreme weather — check with the operator before heading out.
+          Live data: Transport Victoria open data.
         </p>
         <p className="muted small">
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Metro', 36) }} /> Metro suburban
