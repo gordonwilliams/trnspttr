@@ -103,14 +103,19 @@ function parseFeed(buf) {
 }
 
 const LINE_NAMES = {
-  ALM: 'Alamein', BEG: 'Belgrave', CBE: 'Cranbourne', CGB: 'Craigieburn',
-  FKN: 'Frankston', GWY: 'Glen Waverley', HBE: 'Hurstbridge', LIL: 'Lilydale',
-  MER: 'Mernda', PKM: 'Pakenham', SHM: 'Sandringham', SUN: 'Sunbury',
-  UFD: 'Upfield', WBE: 'Werribee', WIL: 'Williamstown',
+  ALM: 'Alamein', BEG: 'Belgrave', CBE: 'Cranbourne', CCL: 'City Circle',
+  CGB: 'Craigieburn', FKN: 'Frankston', GWY: 'Glen Waverley', HBE: 'Hurstbridge',
+  LIL: 'Lilydale', MDD: 'Mernda', PKM: 'Pakenham', RCE: 'Flemington Racecourse',
+  SHM: 'Sandringham', STY: 'Stony Point', SUY: 'Sunbury', UFD: 'Upfield',
+  WER: 'Werribee', WIL: 'Williamstown',
+  ABY: 'Seymour', ART: 'Ballarat', BAT: 'Ballarat', BDE: 'Traralgon',
+  BGO: 'Bendigo', ECH: 'Bendigo', GEL: 'Geelong', MBY: 'Ballarat',
+  SER: 'Seymour', SNH: 'Seymour', SWL: 'Bendigo', TRN: 'Traralgon',
+  WBL: 'Geelong',
 };
 function lineName(route) {
   if (!route) return null;
-  const m = route.match(/-([A-Z]{3}):?$/);
+  const m = route.match(/-([A-Z]{3})(?:-R)?:?$/);
   return m ? LINE_NAMES[m[1]] || route : route;
 }
 
@@ -163,6 +168,20 @@ export async function onRequestGet(context) {
     }),
   );
 
+  // Destination lookup from the static GTFS timetable (trip_headsign),
+  // bundled as a static asset and refreshed weekly.
+  let headsigns = null;
+  try {
+    const assetUrl = new URL('/trip-headsigns.json', url.origin);
+    const assetRes = await fetch(assetUrl, { cf: { cacheTtl: 3600, cacheEverything: true } });
+    if (assetRes.ok) headsigns = await assetRes.json();
+  } catch { /* destinations are optional */ }
+  const destination = (tripId) => {
+    if (!headsigns || !tripId) return null;
+    const i = headsigns.trips[tripId];
+    return typeof i === 'number' ? headsigns.headsigns[i] : null;
+  };
+
   const trains = all
     .map((t) => ({ ...t, distanceKm: distanceKm(lat, lng, t.lat, t.lng) }))
     .sort((a, b) => a.distanceKm - b.distanceKm)
@@ -171,8 +190,7 @@ export async function onRequestGet(context) {
       mode: t.mode,
       label: t.label || t.vehicleId || 'Train',
       route: lineName(t.route),
-      tripId: t.tripId || null,
-      directionId: typeof t.directionId === 'number' ? t.directionId : null,
+      destination: destination(t.tripId),
       lat: t.lat,
       lng: t.lng,
       bearing: typeof t.bearing === 'number' ? ((Math.round(t.bearing) % 360) + 360) % 360 : null,

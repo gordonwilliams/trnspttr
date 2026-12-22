@@ -6,6 +6,7 @@ interface LiveTrain {
   mode: string;
   label: string;
   route: string | null;
+  destination: string | null;
   lat: number;
   lng: number;
   bearing: number | null;
@@ -134,7 +135,9 @@ export default function LiveTrains() {
       L.marker([t.lat, t.lng], { icon, title: `${t.mode} ${t.label}` })
         .addTo(group)
         .bindPopup(
-          `<strong>${i + 1}. ${t.mode} ${t.label}</strong><br/>${t.distanceKm.toFixed(2)} km away` +
+          `<strong>${i + 1}. ${t.mode} ${t.label}</strong>` +
+            (t.destination ? `<br/>to ${t.destination}` : '') +
+            `<br/>${t.distanceKm.toFixed(2)} km away` +
             (t.speedKmh != null ? `<br/>${t.speedKmh} km/h ${compass(t.bearing)}` : ''),
         );
       bounds.push([t.lat, t.lng]);
@@ -184,6 +187,7 @@ export default function LiveTrains() {
               <span className="pill pill-signal">{t.distanceKm.toFixed(2)} km</span>
             </div>
             <div className="muted small">
+              {t.destination && <><strong>to {t.destination}</strong> · </>}
               {t.route && <>{t.route} line · </>}
               {t.speedKmh != null
                 ? t.speedKmh === 0
