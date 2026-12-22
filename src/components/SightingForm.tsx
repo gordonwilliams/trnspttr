@@ -22,6 +22,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
   const [title, setTitle] = useState(editing?.title ?? '');
   const [description, setDescription] = useState(editing?.description ?? '');
   const [loco, setLoco] = useState(editing?.loco ?? '');
+  const [category, setCategory] = useState(editing?.category ?? 'passenger');
   const [locationName, setLocationName] = useState(editing?.location_name ?? '');
   const [spottedAt, setSpottedAt] = useState(
     toLocalInput(editing?.spotted_at ?? new Date().toISOString()),
@@ -141,6 +142,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
         spotted_at: new Date(spottedAt).toISOString(),
         photo_path: photoPath,
         media_type: mediaType,
+        category,
       };
       if (editing) {
         const { error: err } = await supabase.from('sightings').update(row).eq('id', editing.id);
@@ -237,6 +239,18 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
         <label className="field">
           Loco class / number
           <input type="text" maxLength={80} value={loco} onChange={(e) => setLoco(e.target.value)} placeholder="e.g. NR52, VLocity, XPT" />
+        </label>
+        <label className="field">
+          Category
+          <select value={category} onChange={(e) => setCategory(e.target.value as typeof category)}>
+            <option value="passenger">🚆 Passenger</option>
+            <option value="freight">🚛 Freight</option>
+            <option value="heritage">🚂 Heritage / steam</option>
+            <option value="other">Other</option>
+          </select>
+          {category === 'freight' && (
+            <span className="hint">Members with Freight alerts on will be notified straight away.</span>
+          )}
         </label>
         <label className="field">
           Location name

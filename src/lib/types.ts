@@ -8,6 +8,7 @@ export interface Profile {
   is_admin: boolean;
   dm_enabled?: boolean;
   email_notifications?: boolean;
+  freight_alerts?: boolean;
   created_at: string;
 }
 
@@ -24,6 +25,7 @@ export interface Sighting {
   spotted_at: string;
   photo_path: string;
   media_type?: 'photo' | 'video';
+  category?: 'passenger' | 'freight' | 'heritage' | 'other';
   created_at: string;
   updated_at: string;
   /** Short-lived signed URL, filled in client-side (bucket is private). */

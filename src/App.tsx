@@ -13,13 +13,14 @@ import InstallPrompt from './components/InstallPrompt';
 import LiveTrains from './components/LiveTrains';
 import LikeButton from './components/LikeButton';
 import Notifications from './components/Notifications';
+import News from './components/News';
 import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
 import ProfilePanel from './components/ProfilePanel';
 import SightingDetail from './components/SightingDetail';
 import SightingForm from './components/SightingForm';
 
-type Tab = 'map' | 'feed' | 'upload' | 'live' | 'chat' | 'messages' | 'profile';
+type Tab = 'map' | 'feed' | 'upload' | 'live' | 'news' | 'chat' | 'messages' | 'profile';
 type ReportTarget = { type: 'sighting' | 'comment' | 'chat_message'; id: string } | null;
 
 function SetupScreen() {
@@ -66,6 +67,7 @@ export default function App() {
   });
   const [editing, setEditing] = useState<Sighting | null>(null);
   const [search, setSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState<'all' | 'passenger' | 'freight' | 'heritage' | 'other'>('all');
   const [sort, setSort] = useState<'newest' | 'spotted'>('newest');
   const [legal, setLegal] = useState<LegalPage | null>(null);
   const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
@@ -184,21 +186,24 @@ export default function App() {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
+    const byCategory = categoryFilter === 'all'
+      ? sightings
+      : sightings.filter((s) => (s.category ?? 'passenger') === categoryFilter);
     const rows = q
-      ? sightings.filter((s) =>
+      ? byCategory.filter((s) =>
           [s.title, s.description, s.loco, s.location_name, profileName(profiles, s.user_id)]
             .join(' ')
             .toLowerCase()
             .includes(q),
         )
-      : [...sightings];
+      : [...byCategory];
     rows.sort((a, b) =>
       sort === 'newest'
         ? b.created_at.localeCompare(a.created_at)
         : b.spotted_at.localeCompare(a.spotted_at),
     );
     return rows;
-  }, [sightings, search, sort, profiles]);
+  }, [sightings, search, sort, profiles, categoryFilter]);
 
   async function submitReport(e: FormEvent) {
     e.preventDefault();
@@ -234,6 +239,7 @@ export default function App() {
     { id: 'feed', label: 'Sightings', icon: '🚂' },
     { id: 'upload', label: 'Upload', icon: '📸' },
     { id: 'live', label: 'Live', icon: '📡' },
+    { id: 'news', label: 'News', icon: '📰' },
     { id: 'chat', label: 'Chat', icon: '💬' },
     { id: 'messages', label: 'Messages', icon: '✉️' },
     { id: 'profile', label: 'Profile', icon: '👤' },
@@ -322,6 +328,18 @@ export default function App() {
               <div className="card">
                 <label className="field" style={{ margin: 0 }}>
                   Search sightings
+                  <div className="row" role="group" aria-label="Filter by category" style={{ marginBottom: 10, flexWrap: 'wrap' }}>
+                    {([['all', 'All'], ['passenger', '🚆 Passenger'], ['freight', '🚛 Freight'], ['heritage', '🚂 Heritage']] as const).map(([id, label]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        className={`btn btn-small${categoryFilter === id ? ' btn-primary' : ''}`}
+                        onClick={() => setCategoryFilter(id)}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
                   <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Loco, place, title, spotter…" />
                 </label>
                 <div className="toggle-row" role="group" aria-label="Sort sightings">
@@ -351,6 +369,7 @@ export default function App() {
           )}
 
           {tab === 'live' && <LiveTrains />}
+          {tab === 'news' && <News />}
 
           {tab === 'chat' && (
             <Chat
@@ -461,6 +480,8 @@ function SightingCard({
         <h3>{sighting.title}</h3>
         <div>
           {sighting.loco && <span className="pill pill-signal">{sighting.loco}</span>}
+          {sighting.category === 'freight' && <span className="pill">🚛 Freight</span>}
+          {sighting.category === 'heritage' && <span className="pill">🚂 Heritage</span>}
           {sighting.is_approximate && <span className="pill pill-green">Approx. location</span>}
         </div>
         <p className="muted small" style={{ marginBottom: 0 }}>

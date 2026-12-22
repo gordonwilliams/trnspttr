@@ -147,6 +147,23 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
     }
   }
 
+  async function setFreightAlerts(enabled: boolean) {
+    setError(null); setNotice(null);
+    const { data, error: err } = await db()
+      .from('profiles')
+      .update({ freight_alerts: enabled })
+      .eq('id', me.id)
+      .select('*')
+      .single();
+    if (err) setError(err.message);
+    else if (data) {
+      onProfileUpdated({ ...(data as Profile), avatarUrl: me.avatarUrl });
+      setNotice(enabled
+        ? 'Freight alerts on — you’ll be notified when a member posts a freight sighting.'
+        : 'Freight alerts off.');
+    }
+  }
+
   async function createCode(e: FormEvent) {
     e.preventDefault();
     setError(null); setNotice(null);
@@ -219,6 +236,18 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
             Email me about new sightings
           </label>
           <span className="hint">We’ll email you the basics when another member uploads a sighting. Untick any time to opt out.</span>
+        </div>
+        <div className="field">
+          <label>
+            <input
+              type="checkbox"
+              checked={Boolean(me.freight_alerts)}
+              onChange={(e) => void setFreightAlerts(e.target.checked)}
+              style={{ width: 'auto', marginRight: 8 }}
+            />
+            Freight alerts
+          </label>
+          <span className="hint">Get a notification the moment a member posts a freight sighting, so you can intercept it down the line.</span>
         </div>
         <form onSubmit={saveProfile}>
           <label className="field">
