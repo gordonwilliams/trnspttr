@@ -62,6 +62,34 @@ export async function onRequestPost(context) {
     .filter((r) => r.email);
   if (!recipients.length) return json({ sent: 0 });
 
+  // Automatic welcome DM from the first admin.
+  const welcomeAdmin = admins[0];
+  if (welcomeAdmin && welcomeAdmin.id !== member.id) {
+    const firstName = (member.display_name || member.username).split(' ')[0];
+    const welcome = [
+      `Welcome to TRNSPTTR, ${firstName}! 🚂 Great to have you aboard.`,
+      ``,
+      `A few quick tips to get started:`,
+      `- Upload your first sighting from the Upload tab — photo or short video, drop the pin on the map, done. On Android, open the site in Chrome for uploads (in-app browsers can swallow the photo picker).`,
+      `- Check the Live tab to see the 5 closest Metro/V/Line trains to you right now.`,
+      `- In your Profile you can add a profile picture, turn on "Email me about new sightings", and allow direct messages if you'd like other spotters to message you.`,
+      `- You can also install TRNSPTTR like an app from your browser menu.`,
+      ``,
+      `It's brand new and invite-only, so if anything looks odd, message me here and I'll get it fixed. Happy spotting! 📸`,
+      ``,
+      `— ${welcomeAdmin.display_name || welcomeAdmin.username}`,
+    ].join('\n');
+    await fetch(`${SUPABASE_URL}/rest/v1/direct_messages`, {
+      method: 'POST',
+      headers: { ...svc, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        sender_id: welcomeAdmin.id,
+        recipient_id: member.id,
+        body: welcome.slice(0, 2000),
+      }),
+    }).catch(() => undefined);
+  }
+
   const memberEmail = emailById.get(member.id) || 'unknown';
   const joined = new Date(member.created_at).toLocaleString('en-AU', {
     timeZone: 'Australia/Sydney',
