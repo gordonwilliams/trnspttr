@@ -20,6 +20,27 @@ function compass(bearing: number | null): string {
   return COMPASS[Math.round(bearing / 45) % 8];
 }
 
+
+// Train-type icons: Metro suburban set (blue) vs V/Line VLocity (purple/orange).
+function trainIconSvg(mode: string, size = 44): string {
+  const vline = /v\/?line/i.test(mode);
+  const body = vline ? '#5b2d8e' : '#0072bc';
+  const stripe = vline ? '#f26522' : '#ffc72c';
+  const nose = vline ? '#f26522' : '#0b2a4a';
+  return `<svg width="${size}" height="${Math.round(size * 0.62)}" viewBox="0 0 64 40" aria-hidden="true">
+    <path d="M4 26 L4 12 Q4 8 9 8 L42 8 Q52 8 58 18 L60 22 Q61 26 56 26 Z" fill="${body}"/>
+    <path d="M46 10 Q53 12 57 19 L44 19 Z" fill="${nose}"/>
+    <rect x="8" y="12" width="7" height="6" rx="1" fill="#d9f2ff"/>
+    <rect x="17" y="12" width="7" height="6" rx="1" fill="#d9f2ff"/>
+    <rect x="26" y="12" width="7" height="6" rx="1" fill="#d9f2ff"/>
+    <rect x="35" y="12" width="6" height="6" rx="1" fill="#d9f2ff"/>
+    <rect x="4" y="21" width="56" height="3" fill="${stripe}"/>
+    <circle cx="14" cy="30" r="4" fill="#12212f"/><circle cx="14" cy="30" r="1.6" fill="#9fb3c8"/>
+    <circle cx="48" cy="30" r="4" fill="#12212f"/><circle cx="48" cy="30" r="1.6" fill="#9fb3c8"/>
+    <rect x="2" y="34" width="60" height="2" rx="1" fill="#5b7186"/>
+  </svg>`;
+}
+
 export default function LiveTrains() {
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
   const [trains, setTrains] = useState<LiveTrain[]>([]);
@@ -106,9 +127,9 @@ export default function LiveTrains() {
     trains.forEach((t, i) => {
       const icon = L.divIcon({
         className: 'trn-pin-wrap',
-        html: `<div class="trn-pin" aria-hidden="true">${i + 1}</div>`,
-        iconSize: [34, 34],
-        iconAnchor: [17, 30],
+        html: `<div class="live-train-icon" aria-hidden="true">${trainIconSvg(t.mode)}<span class="live-train-num">${i + 1}</span></div>`,
+        iconSize: [52, 40],
+        iconAnchor: [26, 34],
       });
       L.marker([t.lat, t.lng], { icon, title: `${t.mode} ${t.label}` })
         .addTo(group)
@@ -129,6 +150,11 @@ export default function LiveTrains() {
         <p className="muted small">
           The 5 closest Metro and V/Line trains to your GPS location, refreshed every
           20 seconds. Live data: Transport Victoria open data.
+        </p>
+        <p className="muted small">
+          <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Metro', 36) }} /> Metro suburban
+          {'  '}
+          <span dangerouslySetInnerHTML={{ __html: trainIconSvg('V/Line', 36) }} /> V/Line regional
         </p>
         {error && <div className="error" role="alert">{error}</div>}
         <div className="row">
@@ -151,7 +177,10 @@ export default function LiveTrains() {
         {trains.map((t, i) => (
           <div className="comment" key={`${t.mode}-${t.label}-${i}`}>
             <div className="msg-head">
-              <strong>{i + 1}. {t.mode} {t.label}</strong>
+              <strong>
+                <span dangerouslySetInnerHTML={{ __html: trainIconSvg(t.mode, 40) }} />{' '}
+                {i + 1}. {t.mode} {t.label}
+              </strong>
               <span className="pill pill-signal">{t.distanceKm.toFixed(2)} km</span>
             </div>
             <div className="muted small">
