@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
 import { compressImage } from '../lib/image';
+import { readPhotoGps } from '../lib/exif';
 import type { Profile, Sighting } from '../lib/types';
 import MapView from './MapView';
 
@@ -199,7 +200,17 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
             onChange={(e) => {
               setPreviewFailed(false);
               setError(null);
-              setPhoto(e.target.files?.[0] ?? null);
+              const file = e.target.files?.[0] ?? null;
+              setPhoto(file);
+              if (file && file.type.startsWith('image/')) {
+                void readPhotoGps(file).then((gps) => {
+                  if (gps) {
+                    setLat(gps.lat);
+                    setLng(gps.lng);
+                    setGeoStatus('📍 Pin dropped on the camera location from your photo. Drag it or tap the map to fine-tune, or tick approximate below.');
+                  }
+                });
+              }
             }}
           />
         </div>
