@@ -38,6 +38,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [geoStatus, setGeoStatus] = useState<string | null>(null);
   const lastGeocodedRef = useRef(editing?.location_name ?? '');
+  const cameraInputRef = useRef<HTMLInputElement | null>(null);
 
   const previewUrl = useMemo(() => (photo ? URL.createObjectURL(photo) : null), [photo]);
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
@@ -230,15 +231,21 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
             accept="image/*,video/mp4,video/webm,video/quicktime"
             onChange={(e) => chooseFile(e.target.files?.[0] ?? null)}
           />
-          <label htmlFor="sighting-camera" className="camera-button" aria-label="Take a photo with your camera">
+          <button
+            type="button"
+            className="camera-button"
+            aria-label="Take a photo with your camera"
+            onClick={() => cameraInputRef.current?.click()}
+          >
             <span aria-hidden="true">📷</span> Take photo
-          </label>
+          </button>
           <input
+            ref={cameraInputRef}
             id="sighting-camera"
             type="file"
             accept="image/*"
             capture="environment"
-            className="visually-hidden"
+            style={{ display: 'none' }}
             onChange={(e) => chooseFile(e.target.files?.[0] ?? null)}
           />
         </div>
