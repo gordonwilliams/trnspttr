@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
 import { compressImage } from '../lib/image';
 import Avatar from './Avatar';
+import AdminReports from './AdminReports';
 import {
   formatDateTime, profileName,
   type InviteCode, type Profile, type ProfileMap, type Report,
@@ -235,6 +236,7 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
 
       {me.is_admin && (
         <>
+          <AdminReports profiles={profiles} />
           <div className="card">
             <h2>🎟️ Admin — invite codes</h2>
             <p className="muted small">
