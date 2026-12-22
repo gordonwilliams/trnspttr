@@ -12,6 +12,7 @@ import DirectMessages from './components/DirectMessages';
 import InstallPrompt from './components/InstallPrompt';
 import LiveTrains from './components/LiveTrains';
 import LikeButton from './components/LikeButton';
+import Notifications from './components/Notifications';
 import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
 import ProfilePanel from './components/ProfilePanel';
@@ -245,6 +246,13 @@ export default function App() {
           <div className="wordmark"><span>TRN</span>SPTTR</div>
           <div className="tagline">Train Spotter</div>
         </div>
+        {profile && (
+          <Notifications
+            meId={profile.id}
+            onOpenSighting={(id) => setSelectedId(id)}
+            onOpenMessages={() => { setTab('messages'); setSelectedId(null); }}
+          />
+        )}
         {profile && (
           <div className="who">
             G’day, <strong>{profile.display_name || profile.username}</strong>
