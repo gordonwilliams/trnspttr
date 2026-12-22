@@ -11,6 +11,7 @@ import Chat from './components/Chat';
 import DirectMessages from './components/DirectMessages';
 import InstallPrompt from './components/InstallPrompt';
 import LiveTrains from './components/LiveTrains';
+import LikeButton from './components/LikeButton';
 import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
 import ProfilePanel from './components/ProfilePanel';
@@ -69,6 +70,8 @@ export default function App() {
   const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
   const [reportReason, setReportReason] = useState('');
   const [reportNotice, setReportNotice] = useState<string | null>(null);
+  const [likeCounts, setLikeCounts] = useState<Record<string, number>>({});
+  const [myLikes, setMyLikes] = useState<Set<string>>(new Set());
 
   // ---- auth session
   useEffect(() => {
@@ -151,6 +154,16 @@ export default function App() {
       setProfileLoading(false);
       await refreshProfiles();
       await loadSightings();
+      const { data: likes } = await db()
+        .from('sighting_likes')
+        .select('sighting_id, user_id');
+      const counts: Record<string, number> = {};
+      const mine = new Set<string>();
+      for (const l of likes ?? []) {
+        counts[l.sighting_id as string] = (counts[l.sighting_id as string] ?? 0) + 1;
+        if (l.user_id === session.user.id) mine.add(l.sighting_id as string);
+      }
+      if (!cancelled) { setLikeCounts(counts); setMyLikes(mine); }
     })();
     return () => { cancelled = true; };
   }, [session, refreshProfiles, loadSightings]);
@@ -202,6 +215,18 @@ export default function App() {
   }
 
   if (!isConfigured) return <SetupScreen />;
+
+  const handleLikeChange = useCallback((sightingId: string, liked: boolean) => {
+    setMyLikes((prev) => {
+      const next = new Set(prev);
+      if (liked) next.add(sightingId); else next.delete(sightingId);
+      return next;
+    });
+    setLikeCounts((prev) => ({
+      ...prev,
+      [sightingId]: Math.max(0, (prev[sightingId] ?? 0) + (liked ? 1 : -1)),
+    }));
+  }, []);
 
   const tabs: { id: Tab; label: string; icon: string }[] = [
     { id: 'map', label: 'Map', icon: '🗺️' },
@@ -261,6 +286,9 @@ export default function App() {
         <SightingDetail
           sighting={selected}
           me={profile}
+          likeCount={likeCounts[selected.id] ?? 0}
+          liked={myLikes.has(selected.id)}
+          onLikeChange={handleLikeChange}
           profiles={profiles}
           onBack={() => setSelectedId(null)}
           onEdit={(s) => setEditing(s)}
@@ -277,7 +305,7 @@ export default function App() {
                   ? 'No sightings yet — be the first to drop a pin from the Upload tab.'
                   : `${sightings.length} sighting${sightings.length === 1 ? '' : 's'} on the map. Tap a pin for details. Green pins are approximate locations.`}
               </p>
-              <RecentList sightings={filtered.slice(0, 6)} profiles={profiles} onSelect={setSelectedId} />
+              <RecentList sightings={filtered.slice(0, 6)} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCounts={likeCounts} myLikes={myLikes} onLikeChange={handleLikeChange} />
             </section>
           )}
 
@@ -300,7 +328,7 @@ export default function App() {
               ) : (
                 <div className="feed">
                   {filtered.map((s) => (
-                    <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={setSelectedId} />
+                    <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCount={likeCounts[s.id] ?? 0} liked={myLikes.has(s.id)} onLikeChange={handleLikeChange} />
                   ))}
                 </div>
               )}
@@ -398,14 +426,18 @@ export default function App() {
 }
 
 function SightingCard({
-  sighting, profiles, onSelect,
+  sighting, profiles, onSelect, meId, likeCount, liked, onLikeChange,
 }: {
   sighting: Sighting;
   profiles: ProfileMap;
   onSelect: (id: string) => void;
+  meId: string;
+  likeCount: number;
+  liked: boolean;
+  onLikeChange: (sightingId: string, liked: boolean) => void;
 }) {
   return (
-    <button type="button" className="card sighting-card" onClick={() => onSelect(sighting.id)}>
+    <article className="card sighting-card" onClick={() => onSelect(sighting.id)}>
       <div className="sighting-media">
         {sighting.photoUrl && sighting.media_type === 'video' && (
           <video src={sighting.photoUrl} muted playsInline preload="metadata" />
@@ -428,17 +460,24 @@ function SightingCard({
           {sighting.location_name && <> · {sighting.location_name}</>}
           <br />{formatDateTime(sighting.spotted_at)}
         </p>
+        <div style={{ marginTop: 8 }}>
+          <LikeButton sightingId={sighting.id} meId={meId} count={likeCount} liked={liked} onChange={onLikeChange} />
+        </div>
       </div>
-    </button>
+    </article>
   );
 }
 
 function RecentList({
-  sightings, profiles, onSelect,
+  sightings, profiles, onSelect, meId, likeCounts, myLikes, onLikeChange,
 }: {
   sightings: Sighting[];
   profiles: ProfileMap;
   onSelect: (id: string) => void;
+  meId: string;
+  likeCounts: Record<string, number>;
+  myLikes: Set<string>;
+  onLikeChange: (sightingId: string, liked: boolean) => void;
 }) {
   if (sightings.length === 0) return null;
   return (
@@ -446,7 +485,7 @@ function RecentList({
       <h2 style={{ marginTop: 20 }}>Latest sightings</h2>
       <div className="feed">
         {sightings.map((s) => (
-          <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={onSelect} />
+          <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={onSelect} meId={meId} likeCount={likeCounts[s.id] ?? 0} liked={myLikes.has(s.id)} onLikeChange={onLikeChange} />
         ))}
       </div>
     </>

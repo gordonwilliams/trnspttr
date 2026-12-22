@@ -6,6 +6,7 @@ import {
 } from '../lib/types';
 import Avatar from './Avatar';
 import MapView from './MapView';
+import LikeButton from './LikeButton';
 
 interface Props {
   sighting: Sighting;
@@ -15,9 +16,12 @@ interface Props {
   onEdit: (sighting: Sighting) => void;
   onDeleted: () => void;
   onReport: (contentType: 'sighting' | 'comment', contentId: string) => void;
+  likeCount: number;
+  liked: boolean;
+  onLikeChange: (sightingId: string, liked: boolean) => void;
 }
 
-export default function SightingDetail({ sighting, me, profiles, onBack, onEdit, onDeleted, onReport }: Props) {
+export default function SightingDetail({ sighting, me, profiles, onBack, onEdit, onDeleted, onReport, likeCount, liked, onLikeChange }: Props) {
   const [comments, setComments] = useState<CommentRow[]>([]);
   const [body, setBody] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -102,6 +106,9 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
       </div>
       {error && <div className="error" role="alert">{error}</div>}
       {shareNotice && <div className="notice" role="status">{shareNotice}</div>}
+      <div style={{ margin: '8px 0' }}>
+        <LikeButton sightingId={sighting.id} meId={me.id} count={likeCount} liked={liked} onChange={onLikeChange} />
+      </div>
       {sighting.photoUrl && sighting.media_type === 'video' && (
         <video className="detail-photo" src={sighting.photoUrl} controls playsInline />
       )}
