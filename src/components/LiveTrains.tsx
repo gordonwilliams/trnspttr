@@ -155,7 +155,7 @@ export default function LiveTrains() {
       <div className="card">
         <h2>📡 Live trains near you</h2>
         <p className="muted small">
-          The 5 closest Metro and V/Line trains to your GPS location, refreshed every
+          The 10 closest Metro and V/Line trains to your GPS location, refreshed every
           20 seconds. Live data: Transport Victoria open data.
         </p>
         <p className="muted small">
