@@ -85,6 +85,21 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
     );
   }
 
+  function chooseFile(file: File | null) {
+    setPreviewFailed(false);
+    setError(null);
+    setPhoto(file);
+    if (file && file.type.startsWith('image/')) {
+      void readPhotoGps(file).then((gps) => {
+        if (gps) {
+          setLat(gps.lat);
+          setLng(gps.lng);
+          setGeoStatus('📍 Pin dropped on the camera location from your photo. Drag it or tap the map to fine-tune, or tick approximate below.');
+        }
+      });
+    }
+  }
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (lat == null || lng == null) {
@@ -197,21 +212,18 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
             id="sighting-photo"
             type="file"
             accept="image/*,video/mp4,video/webm,video/quicktime"
-            onChange={(e) => {
-              setPreviewFailed(false);
-              setError(null);
-              const file = e.target.files?.[0] ?? null;
-              setPhoto(file);
-              if (file && file.type.startsWith('image/')) {
-                void readPhotoGps(file).then((gps) => {
-                  if (gps) {
-                    setLat(gps.lat);
-                    setLng(gps.lng);
-                    setGeoStatus('📍 Pin dropped on the camera location from your photo. Drag it or tap the map to fine-tune, or tick approximate below.');
-                  }
-                });
-              }
-            }}
+            onChange={(e) => chooseFile(e.target.files?.[0] ?? null)}
+          />
+          <label htmlFor="sighting-camera" className="camera-button" aria-label="Take a photo with your camera">
+            <span aria-hidden="true">📷</span> Take photo
+          </label>
+          <input
+            id="sighting-camera"
+            type="file"
+            accept="image/*"
+            capture="environment"
+            className="visually-hidden"
+            onChange={(e) => chooseFile(e.target.files?.[0] ?? null)}
           />
         </div>
         {photo && (

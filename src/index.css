@@ -128,3 +128,7 @@ table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(
 
 .map-train-icon { width: 54px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(255,199,44,.92); border: 2px solid var(--navy); border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.45); }
 .map-train-icon--approx { background: rgba(47,191,113,.92); }
+
+.camera-button { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 12px 18px; border-radius: 999px; background: var(--yellow); color: var(--navy); font-weight: 800; font-size: 1.05rem; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.camera-button:active { transform: scale(.98); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
