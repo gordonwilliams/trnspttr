@@ -7,6 +7,7 @@ interface LiveTrain {
   label: string;
   route: string | null;
   destination: string | null;
+  estimated?: boolean;
   lat: number;
   lng: number;
   bearing: number | null;
@@ -25,9 +26,10 @@ function compass(bearing: number | null): string {
 // Train-type icons: Metro suburban set (blue) vs V/Line VLocity (purple/orange).
 function trainIconSvg(mode: string, size = 44): string {
   const vline = /v\/?line/i.test(mode);
-  const body = vline ? '#5b2d8e' : '#0072bc';
-  const stripe = vline ? '#f26522' : '#ffc72c';
-  const nose = vline ? '#f26522' : '#0b2a4a';
+  const puffing = /puffing/i.test(mode);
+  const body = puffing ? '#1d7a3a' : vline ? '#5b2d8e' : '#0072bc';
+  const stripe = puffing ? '#c0392b' : vline ? '#f26522' : '#ffc72c';
+  const nose = puffing ? '#14532d' : vline ? '#f26522' : '#0b2a4a';
   return `<svg width="${size}" height="${Math.round(size * 0.62)}" viewBox="0 0 64 40" aria-hidden="true">
     <path d="M4 26 L4 12 Q4 8 9 8 L42 8 Q52 8 58 18 L60 22 Q61 26 56 26 Z" fill="${body}"/>
     <path d="M46 10 Q53 12 57 19 L44 19 Z" fill="${nose}"/>
@@ -40,6 +42,78 @@ function trainIconSvg(mode: string, size = 44): string {
     <circle cx="48" cy="30" r="4" fill="#12212f"/><circle cx="48" cy="30" r="1.6" fill="#9fb3c8"/>
     <rect x="2" y="34" width="60" height="2" rx="1" fill="#5b7186"/>
   </svg>`;
+}
+
+
+// Puffing Billy has no live GPS feed; estimate positions from the published
+// timetable along the Belgrave-Lakeside-Gembrook line.
+const PB_STATIONS: { name: string; lat: number; lng: number }[] = [
+  { name: 'Belgrave', lat: -37.9115, lng: 145.3555 },
+  { name: 'Selby', lat: -37.9197, lng: 145.3736 },
+  { name: 'Menzies Creek', lat: -37.9258, lng: 145.3997 },
+  { name: 'Clematis', lat: -37.9297, lng: 145.4136 },
+  { name: 'Emerald', lat: -37.9325, lng: 145.4386 },
+  { name: 'Lakeside', lat: -37.9397, lng: 145.4678 },
+  { name: 'Wright', lat: -37.9447, lng: 145.4986 },
+  { name: 'Cockatoo', lat: -37.9358, lng: 145.5247 },
+  { name: 'Gembrook', lat: -37.9353, lng: 145.5458 },
+];
+interface PbJourney { from: number; to: number; dep: string; arr: string; days: 'daily' | 'fri-sun' }
+const PB_JOURNEYS: PbJourney[] = [
+  { from: 0, to: 5, dep: '10:00', arr: '11:00', days: 'daily' },
+  { from: 0, to: 5, dep: '11:00', arr: '12:00', days: 'daily' },
+  { from: 0, to: 5, dep: '12:30', arr: '13:30', days: 'daily' },
+  { from: 0, to: 5, dep: '14:15', arr: '15:15', days: 'daily' },
+  { from: 5, to: 0, dep: '11:30', arr: '12:30', days: 'daily' },
+  { from: 5, to: 0, dep: '13:00', arr: '14:00', days: 'daily' },
+  { from: 5, to: 0, dep: '14:30', arr: '15:30', days: 'daily' },
+  { from: 5, to: 0, dep: '16:00', arr: '17:00', days: 'daily' },
+  { from: 0, to: 8, dep: '11:00', arr: '12:50', days: 'fri-sun' },
+  { from: 8, to: 0, dep: '15:00', arr: '16:50', days: 'fri-sun' },
+];
+function pbMinutes(t: string): number {
+  const [h, m] = t.split(':').map(Number);
+  return h * 60 + m;
+}
+function estimatedPuffingBilly(now: Date): Omit<LiveTrain, 'distanceKm'>[] {
+  const day = now.getDay(); // 0 Sun .. 6 Sat, local time
+  const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+  const out: Omit<LiveTrain, 'distanceKm'>[] = [];
+  for (const j of PB_JOURNEYS) {
+    if (j.days === 'fri-sun' && ![0, 5, 6].includes(day)) continue;
+    const dep = pbMinutes(j.dep);
+    const arr = pbMinutes(j.arr);
+    if (mins < dep || mins > arr) continue;
+    const frac = (mins - dep) / (arr - dep);
+    const idx = j.from + frac * (j.to - j.from);
+    const a = PB_STATIONS[Math.floor(idx)];
+    const b = PB_STATIONS[Math.min(PB_STATIONS.length - 1, Math.ceil(idx))];
+    const f = idx - Math.floor(idx);
+    const lat = a.lat + (b.lat - a.lat) * f;
+    const lng = a.lng + (b.lng - a.lng) * f;
+    const bearing = (Math.atan2(b.lng - a.lng, b.lat - a.lat) * 180) / Math.PI;
+    out.push({
+      mode: 'Puffing Billy',
+      label: 'Steam train (estimated)',
+      route: 'Belgrave line',
+      destination: PB_STATIONS[j.to].name,
+      estimated: true,
+      lat,
+      lng,
+      bearing: ((Math.round(bearing) % 360) + 360) % 360,
+      speedKmh: null,
+      timestamp: null,
+    });
+  }
+  return out;
+}
+function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLng = ((lng2 - lng1) * Math.PI) / 180;
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
 }
 
 export default function LiveTrains() {
@@ -77,7 +151,12 @@ export default function LiveTrains() {
       const res = await fetch(`/api/trains?lat=${pos.lat}&lng=${pos.lng}`);
       const data = (await res.json()) as { trains?: LiveTrain[]; error?: string; updatedAt?: string };
       if (!res.ok) throw new Error(data.error || 'Live train data is unavailable right now.');
-      setTrains(data.trains ?? []);
+      const live = data.trains ?? [];
+      const estimated = estimatedPuffingBilly(new Date()).map((t) => ({
+        ...t,
+        distanceKm: Math.round(haversineKm(pos.lat, pos.lng, t.lat, t.lng) * 100) / 100,
+      }));
+      setTrains([...live, ...estimated].sort((a, b) => a.distanceKm - b.distanceKm).slice(0, 10));
       setUpdatedAt(data.updatedAt ?? null);
       setError(null);
     } catch (e) {
@@ -162,6 +241,8 @@ export default function LiveTrains() {
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Metro', 36) }} /> Metro suburban
           {'  '}
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('V/Line', 36) }} /> V/Line regional
+          {'  '}
+          <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Puffing Billy', 36) }} /> Puffing Billy (estimated from timetable)
         </p>
         {error && <div className="error" role="alert">{error}</div>}
         <div className="row">
@@ -192,6 +273,7 @@ export default function LiveTrains() {
             </div>
             <div className="muted small">
               {t.destination && <><strong>to {t.destination}</strong> · </>}
+              {t.estimated && <>estimated from timetable · </>}
               {t.route && <>{t.route} line · </>}
               {t.speedKmh != null
                 ? t.speedKmh === 0
