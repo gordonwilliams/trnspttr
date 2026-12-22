@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Sighting } from '../lib/types';
+import { sightingIconMode, trainIconSvg } from '../lib/trainIcon';
 
 interface Props {
   sightings: Sighting[];
@@ -17,12 +18,13 @@ interface Props {
 
 const SYDNEY: [number, number] = [-33.8688, 151.2093];
 
-function pinIcon(approx: boolean): L.DivIcon {
+function pinIcon(approx: boolean, sighting?: Sighting): L.DivIcon {
+  const mode = sighting ? sightingIconMode(sighting) : 'Metro';
   return L.divIcon({
     className: 'trn-pin-wrap',
-    html: `<div class="trn-pin${approx ? ' trn-pin--approx' : ''}" aria-hidden="true">🚂</div>`,
-    iconSize: [34, 34],
-    iconAnchor: [17, 30],
+    html: `<div class="map-train-icon${approx ? ' map-train-icon--approx' : ''}" aria-hidden="true">${trainIconSvg(mode, 46)}</div>`,
+    iconSize: [54, 40],
+    iconAnchor: [27, 34],
   });
 }
 
@@ -74,7 +76,7 @@ export default function MapView({ sightings, onSelect, picker, className }: Prop
     const bounds: L.LatLngExpression[] = [];
     for (const s of sightings) {
       const marker = L.marker([s.latitude, s.longitude], {
-        icon: pinIcon(s.is_approximate),
+        icon: pinIcon(s.is_approximate, s),
         title: s.title,
       });
       marker.on('click', () => onSelectRef.current?.(s));

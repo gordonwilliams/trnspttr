@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import { trainIconSvg } from '../lib/trainIcon';
 
 interface LiveTrain {
   mode: string;
@@ -20,28 +21,6 @@ const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 function compass(bearing: number | null): string {
   if (bearing == null) return '';
   return COMPASS[Math.round(bearing / 45) % 8];
-}
-
-
-// Train-type icons: Metro suburban set (blue) vs V/Line VLocity (purple/orange).
-function trainIconSvg(mode: string, size = 44): string {
-  const vline = /v\/?line/i.test(mode);
-  const puffing = !vline && !/metro/i.test(mode);
-  const body = puffing ? '#1d7a3a' : vline ? '#5b2d8e' : '#0072bc';
-  const stripe = puffing ? '#c0392b' : vline ? '#f26522' : '#ffc72c';
-  const nose = puffing ? '#14532d' : vline ? '#f26522' : '#0b2a4a';
-  return `<svg width="${size}" height="${Math.round(size * 0.62)}" viewBox="0 0 64 40" aria-hidden="true">
-    <path d="M4 26 L4 12 Q4 8 9 8 L42 8 Q52 8 58 18 L60 22 Q61 26 56 26 Z" fill="${body}"/>
-    <path d="M46 10 Q53 12 57 19 L44 19 Z" fill="${nose}"/>
-    <rect x="8" y="12" width="7" height="6" rx="1" fill="#d9f2ff"/>
-    <rect x="17" y="12" width="7" height="6" rx="1" fill="#d9f2ff"/>
-    <rect x="26" y="12" width="7" height="6" rx="1" fill="#d9f2ff"/>
-    <rect x="35" y="12" width="6" height="6" rx="1" fill="#d9f2ff"/>
-    <rect x="4" y="21" width="56" height="3" fill="${stripe}"/>
-    <circle cx="14" cy="30" r="4" fill="#12212f"/><circle cx="14" cy="30" r="1.6" fill="#9fb3c8"/>
-    <circle cx="48" cy="30" r="4" fill="#12212f"/><circle cx="48" cy="30" r="1.6" fill="#9fb3c8"/>
-    <rect x="2" y="34" width="60" height="2" rx="1" fill="#5b7186"/>
-  </svg>`;
 }
 
 
