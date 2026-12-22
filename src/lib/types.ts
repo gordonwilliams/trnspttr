@@ -7,6 +7,7 @@ export interface Profile {
   avatarUrl?: string;
   is_admin: boolean;
   dm_enabled?: boolean;
+  email_notifications?: boolean;
   created_at: string;
 }
 

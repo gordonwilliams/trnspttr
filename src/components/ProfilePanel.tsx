@@ -129,6 +129,23 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
     }
   }
 
+  async function setEmailNotifications(enabled: boolean) {
+    setError(null); setNotice(null);
+    const { data, error: err } = await db()
+      .from('profiles')
+      .update({ email_notifications: enabled })
+      .eq('id', me.id)
+      .select('*')
+      .single();
+    if (err) setError(err.message);
+    else if (data) {
+      onProfileUpdated({ ...(data as Profile), avatarUrl: me.avatarUrl });
+      setNotice(enabled
+        ? 'Email notifications on — we’ll email you when a new sighting is uploaded.'
+        : 'Email notifications off.');
+    }
+  }
+
   async function createCode(e: FormEvent) {
     e.preventDefault();
     setError(null); setNotice(null);
@@ -189,6 +206,18 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
             Allow direct messages
           </label>
           <span className="hint">Members can only message you directly if this is on. Replies in conversations you started always work.</span>
+        </div>
+        <div className="field">
+          <label>
+            <input
+              type="checkbox"
+              checked={Boolean(me.email_notifications)}
+              onChange={(e) => void setEmailNotifications(e.target.checked)}
+              style={{ width: 'auto', marginRight: 8 }}
+            />
+            Email me about new sightings
+          </label>
+          <span className="hint">We’ll email you the basics when another member uploads a sighting. Untick any time to opt out.</span>
         </div>
         <form onSubmit={saveProfile}>
           <label className="field">

@@ -156,7 +156,19 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
           .select('id')
           .single();
         if (err) throw err;
-        onDone((data as { id: string }).id);
+        const newId = (data as { id: string }).id;
+        // Fire-and-forget: email members who opted in to notifications.
+        void (async () => {
+          const { data: sess } = await supabase.auth.getSession();
+          const token = sess.session?.access_token;
+          if (!token) return;
+          await fetch('/api/notify-sighting', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+            body: JSON.stringify({ sightingId: newId }),
+          }).catch(() => undefined);
+        })();
+        onDone(newId);
       }
     } catch (err) {
       if (uploadedPath) {
