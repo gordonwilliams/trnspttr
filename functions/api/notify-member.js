@@ -70,7 +70,7 @@ export async function onRequestPost(context) {
       `Welcome to TRNSPTTR, ${firstName}! 🚂 Great to have you aboard.`,
       ``,
       `A few quick tips to get started:`,
-      `- Upload your first sighting from the Upload tab — photo or short video, drop the pin on the map, done. On Android, open the site in Chrome for uploads (in-app browsers can swallow the photo picker).`,
+      `- Post your first sighting: tap 📷 Take photo on the Upload tab to snap a train in-app — the pin drops on your GPS spot automatically. Geotagged older photos pin where they were taken, too. (On Android, open TRNSPTTR in Chrome for uploads.)`,
       `- Check the Live tab to see the 10 closest Metro/V/Line trains to you right now, with destinations and direction of travel, plus scheduled heritage trains within 50 km of you.`,
       `- The 🔔 bell up top alerts you when someone messages you or likes your sighting — tap it to enable phone alerts.`,
       `- The 📰 News tab lists heritage tour dates and freight info, updated weekly.`,
