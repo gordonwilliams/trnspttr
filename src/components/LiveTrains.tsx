@@ -26,7 +26,7 @@ function compass(bearing: number | null): string {
 // Train-type icons: Metro suburban set (blue) vs V/Line VLocity (purple/orange).
 function trainIconSvg(mode: string, size = 44): string {
   const vline = /v\/?line/i.test(mode);
-  const puffing = /puffing/i.test(mode);
+  const puffing = !vline && !/metro/i.test(mode);
   const body = puffing ? '#1d7a3a' : vline ? '#5b2d8e' : '#0072bc';
   const stripe = puffing ? '#c0392b' : vline ? '#f26522' : '#ffc72c';
   const nose = puffing ? '#14532d' : vline ? '#f26522' : '#0b2a4a';
@@ -45,67 +45,24 @@ function trainIconSvg(mode: string, size = 44): string {
 }
 
 
-// Puffing Billy has no live GPS feed; estimate positions from the published
-// timetable along the Belgrave-Lakeside-Gembrook line.
-const PB_STATIONS: { name: string; lat: number; lng: number }[] = [
-  { name: 'Belgrave', lat: -37.9115, lng: 145.3555 },
-  { name: 'Selby', lat: -37.9197, lng: 145.3736 },
-  { name: 'Menzies Creek', lat: -37.9258, lng: 145.3997 },
-  { name: 'Clematis', lat: -37.9297, lng: 145.4136 },
-  { name: 'Emerald', lat: -37.9325, lng: 145.4386 },
-  { name: 'Lakeside', lat: -37.9397, lng: 145.4678 },
-  { name: 'Wright', lat: -37.9447, lng: 145.4986 },
-  { name: 'Cockatoo', lat: -37.9358, lng: 145.5247 },
-  { name: 'Gembrook', lat: -37.9353, lng: 145.5458 },
-];
-interface PbJourney { from: number; to: number; dep: string; arr: string; days: 'daily' | 'fri-sun' }
-const PB_JOURNEYS: PbJourney[] = [
-  { from: 0, to: 5, dep: '10:00', arr: '11:00', days: 'daily' },
-  { from: 0, to: 5, dep: '11:00', arr: '12:00', days: 'daily' },
-  { from: 0, to: 5, dep: '12:30', arr: '13:30', days: 'daily' },
-  { from: 0, to: 5, dep: '14:15', arr: '15:15', days: 'daily' },
-  { from: 5, to: 0, dep: '11:30', arr: '12:30', days: 'daily' },
-  { from: 5, to: 0, dep: '13:00', arr: '14:00', days: 'daily' },
-  { from: 5, to: 0, dep: '14:30', arr: '15:30', days: 'daily' },
-  { from: 5, to: 0, dep: '16:00', arr: '17:00', days: 'daily' },
-  { from: 0, to: 8, dep: '11:00', arr: '12:50', days: 'fri-sun' },
-  { from: 8, to: 0, dep: '15:00', arr: '16:50', days: 'fri-sun' },
-];
-function pbMinutes(t: string): number {
+// Heritage railways have no live GPS feeds; estimate positions from published
+// timetables (public/heritage.json, refreshed weekly) and show those within
+// 50 km of the member, additional to the 10 closest live trains.
+interface HeritageStation { name: string; lat: number; lng: number }
+interface HeritageJourney { from: number; to: number; dep: string; arr: string; days: string }
+interface HeritageRailway {
+  name: string; state: string; url?: string;
+  stations: HeritageStation[]; journeys: HeritageJourney[];
+}
+function minutes(t: string): number {
   const [h, m] = t.split(':').map(Number);
   return h * 60 + m;
 }
-function estimatedPuffingBilly(now: Date): Omit<LiveTrain, 'distanceKm'>[] {
-  const day = now.getDay(); // 0 Sun .. 6 Sat, local time
-  const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
-  const out: Omit<LiveTrain, 'distanceKm'>[] = [];
-  for (const j of PB_JOURNEYS) {
-    if (j.days === 'fri-sun' && ![0, 5, 6].includes(day)) continue;
-    const dep = pbMinutes(j.dep);
-    const arr = pbMinutes(j.arr);
-    if (mins < dep || mins > arr) continue;
-    const frac = (mins - dep) / (arr - dep);
-    const idx = j.from + frac * (j.to - j.from);
-    const a = PB_STATIONS[Math.floor(idx)];
-    const b = PB_STATIONS[Math.min(PB_STATIONS.length - 1, Math.ceil(idx))];
-    const f = idx - Math.floor(idx);
-    const lat = a.lat + (b.lat - a.lat) * f;
-    const lng = a.lng + (b.lng - a.lng) * f;
-    const bearing = (Math.atan2(b.lng - a.lng, b.lat - a.lat) * 180) / Math.PI;
-    out.push({
-      mode: 'Puffing Billy',
-      label: 'Steam train (estimated)',
-      route: 'Belgrave line',
-      destination: PB_STATIONS[j.to].name,
-      estimated: true,
-      lat,
-      lng,
-      bearing: ((Math.round(bearing) % 360) + 360) % 360,
-      speedKmh: null,
-      timestamp: null,
-    });
-  }
-  return out;
+function dayMatches(days: string, day: number): boolean {
+  if (days === 'daily') return true;
+  if (days === 'fri-sun') return [0, 5, 6].includes(day);
+  const map: Record<string, number> = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+  return days.split(',').some((d) => map[d.trim()] === day);
 }
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const R = 6371;
@@ -114,6 +71,45 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
   const a = Math.sin(dLat / 2) ** 2 +
     Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(a));
+}
+function estimatedHeritage(
+  railways: HeritageRailway[], now: Date, pos: { lat: number; lng: number },
+): LiveTrain[] {
+  const day = now.getDay();
+  const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+  const out: LiveTrain[] = [];
+  for (const r of railways) {
+    for (const j of r.journeys) {
+      if (!dayMatches(j.days, day)) continue;
+      const dep = minutes(j.dep);
+      const arr = minutes(j.arr);
+      if (mins < dep || mins > arr) continue;
+      const frac = (mins - dep) / (arr - dep);
+      const idx = j.from + frac * (j.to - j.from);
+      const a = r.stations[Math.floor(idx)];
+      const b = r.stations[Math.min(r.stations.length - 1, Math.ceil(idx))];
+      const f = idx - Math.floor(idx);
+      const lat = a.lat + (b.lat - a.lat) * f;
+      const lng = a.lng + (b.lng - a.lng) * f;
+      const distanceKm = Math.round(haversineKm(pos.lat, pos.lng, lat, lng) * 100) / 100;
+      if (distanceKm > 50) continue;
+      const bearing = (Math.atan2(b.lng - a.lng, b.lat - a.lat) * 180) / Math.PI;
+      out.push({
+        mode: r.name,
+        label: 'Heritage train (estimated)',
+        route: `${r.state} heritage`,
+        destination: r.stations[j.to].name,
+        estimated: true,
+        lat,
+        lng,
+        bearing: ((Math.round(bearing) % 360) + 360) % 360,
+        speedKmh: null,
+        distanceKm,
+        timestamp: null,
+      });
+    }
+  }
+  return out.sort((a, b) => a.distanceKm - b.distanceKm);
 }
 
 export default function LiveTrains() {
@@ -152,12 +148,16 @@ export default function LiveTrains() {
       const data = (await res.json()) as { trains?: LiveTrain[]; error?: string; updatedAt?: string };
       if (!res.ok) throw new Error(data.error || 'Live train data is unavailable right now.');
       const live = data.trains ?? [];
-      const estimated = estimatedPuffingBilly(new Date()).map((t) => ({
-        ...t,
-        distanceKm: Math.round(haversineKm(pos.lat, pos.lng, t.lat, t.lng) * 100) / 100,
-      }));
-      // Puffing Billy estimates are additional to the 10 closest live trains.
-      setTrains([...live.slice(0, 10), ...estimated.sort((a, b) => a.distanceKm - b.distanceKm)]);
+      let estimated: LiveTrain[] = [];
+      try {
+        const hRes = await fetch('/heritage.json');
+        if (hRes.ok) {
+          const hData = (await hRes.json()) as { railways: HeritageRailway[] };
+          estimated = estimatedHeritage(hData.railways, new Date(), pos);
+        }
+      } catch { /* heritage estimates are optional */ }
+      // Heritage estimates (within 50 km) are additional to the 10 closest.
+      setTrains([...live.slice(0, 10), ...estimated]);
       setUpdatedAt(data.updatedAt ?? null);
       setError(null);
     } catch (e) {
@@ -235,7 +235,7 @@ export default function LiveTrains() {
       <div className="card">
         <h2>📡 Live trains near you</h2>
         <p className="muted small">
-          The 10 closest Metro and V/Line trains to your GPS location, plus Puffing Billy estimates, refreshed every
+          The 10 closest Metro and V/Line trains to your GPS location, plus scheduled heritage trains within 50 km (estimated from timetables), refreshed every
           20 seconds. Live data: Transport Victoria open data.
         </p>
         <p className="muted small">
@@ -243,7 +243,7 @@ export default function LiveTrains() {
           {'  '}
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('V/Line', 36) }} /> V/Line regional
           {'  '}
-          <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Puffing Billy', 36) }} /> Puffing Billy (estimated from timetable)
+          <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Heritage', 36) }} /> Heritage (estimated, within 50 km)
         </p>
         {error && <div className="error" role="alert">{error}</div>}
         <div className="row">
