@@ -1,0 +1,109 @@
+// Cloudflare Pages Function: POST /api/notify-member { profileId }
+// Called by a Supabase database trigger when a new member joins.
+// Emails every admin the new member's details via Brevo.
+// Secrets: MEMBER_WEBHOOK_SECRET, SUPABASE_SERVICE_ROLE_KEY,
+//          BREVO_API_KEY, EMAIL_FROM (Cloudflare environment variables).
+
+const SUPABASE_URL = 'https://nwchirihrxzedskiiitc.supabase.co';
+const SITE = 'https://trnspttr.pages.dev';
+
+export async function onRequestPost(context) {
+  const json = (body, status = 200) =>
+    new Response(JSON.stringify(body), {
+      status,
+      headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+    });
+
+  const secret = context.env.MEMBER_WEBHOOK_SECRET;
+  const serviceKey = context.env.SUPABASE_SERVICE_ROLE_KEY;
+  const brevoKey = context.env.BREVO_API_KEY;
+  const emailFrom = context.env.EMAIL_FROM;
+  if (!secret || !serviceKey || !brevoKey || !emailFrom) {
+    return json({ error: 'Member notifications are not configured yet.' }, 503);
+  }
+  if (context.request.headers.get('x-webhook-secret') !== secret) {
+    return json({ error: 'Unauthorised.' }, 401);
+  }
+
+  let profileId;
+  try {
+    ({ profileId } = await context.request.json());
+  } catch {
+    return json({ error: 'Bad request.' }, 400);
+  }
+  if (!profileId) return json({ error: 'profileId required.' }, 400);
+
+  const svc = { apikey: serviceKey, authorization: `Bearer ${serviceKey}` };
+
+  // Claim this member for admin notification (only once).
+  const claimRes = await fetch(
+    `${SUPABASE_URL}/rest/v1/profiles?id=eq.${profileId}&admin_notified_at=is.null`,
+    {
+      method: 'PATCH',
+      headers: { ...svc, 'content-type': 'application/json', prefer: 'return=representation' },
+      body: JSON.stringify({ admin_notified_at: new Date().toISOString() }),
+    },
+  );
+  const claimed = claimRes.ok ? await claimRes.json() : [];
+  if (!claimed.length) return json({ sent: 0, note: 'Already notified.' });
+  const member = claimed[0];
+
+  // Admins + email addresses
+  const adminsRes = await fetch(
+    `${SUPABASE_URL}/rest/v1/profiles?is_admin=is.true&select=id,display_name,username`,
+    { headers: svc },
+  );
+  const admins = adminsRes.ok ? await adminsRes.json() : [];
+  const usersRes = await fetch(`${SUPABASE_URL}/auth/v1/admin/users?per_page=1000`, { headers: svc });
+  const usersData = usersRes.ok ? await usersRes.json() : { users: [] };
+  const emailById = new Map((usersData.users || []).map((u) => [u.id, u.email]));
+  const recipients = admins
+    .map((a) => ({ email: emailById.get(a.id), name: a.display_name || a.username }))
+    .filter((r) => r.email);
+  if (!recipients.length) return json({ sent: 0 });
+
+  const memberEmail = emailById.get(member.id) || 'unknown';
+  const joined = new Date(member.created_at).toLocaleString('en-AU', {
+    timeZone: 'Australia/Sydney',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+  const displayName = member.display_name || member.username;
+  const subject = `👋 New TRNSPTTR member: ${displayName} (@${member.username})`;
+  const textContent = [
+    `G'day admin,`,
+    ``,
+    `A new member just joined TRNSPTTR:`,
+    ``,
+    `Display name: ${displayName}`,
+    `Username: @${member.username}`,
+    `Email: ${memberEmail}`,
+    `Joined: ${joined}`,
+    ``,
+    `Say hello in the chat or send them a direct message (as admin you can message any member): ${SITE}`,
+  ].join('\n');
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const htmlContent =
+    `<p>G'day admin,</p><p>A new member just joined TRNSPTTR:</p>` +
+    `<p><strong>${esc(displayName)}</strong> (@${esc(member.username)})` +
+    `<br>Email: ${esc(memberEmail)}<br>Joined: ${esc(joined)}</p>` +
+    `<p>Say hello in the chat or send them a direct message (as admin you can message any member): ` +
+    `<a href="${SITE}">${SITE}</a></p>`;
+
+  const sendRes = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': brevoKey, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      sender: { name: 'TRNSPTTR', email: emailFrom },
+      subject,
+      textContent,
+      htmlContent,
+      messageVersions: recipients.map((r) => ({ to: [{ email: r.email, name: r.name }] })),
+    }),
+  });
+  if (!sendRes.ok) {
+    const detail = await sendRes.text().catch(() => '');
+    return json({ error: 'Email provider rejected the send.', detail: detail.slice(0, 200) }, 502);
+  }
+  return json({ sent: recipients.length });
+}
