@@ -4,16 +4,23 @@ import FreightIcon from './FreightIcon';
 interface HeritageItem { date: string; title: string; detail: string; url?: string }
 interface FreightItem { title: string; detail: string; url?: string }
 interface NewsData { updated: string; heritage: HeritageItem[]; freight: FreightItem[] }
+interface UpdateDay { date: string; items: string[] }
+interface UpdatesData { updated: string; updates: UpdateDay[] }
 
 export default function News() {
   const [data, setData] = useState<NewsData | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [updates, setUpdates] = useState<UpdatesData | null>(null);
 
   useEffect(() => {
     fetch('/news.json')
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('unavailable'))))
       .then(setData)
       .catch(() => setError('News is unavailable right now.'));
+    fetch('/updates.json')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('unavailable'))))
+      .then(setUpdates)
+      .catch(() => setUpdates(null));
   }, []);
 
   return (
@@ -27,6 +34,23 @@ export default function News() {
         {error && <div className="error" role="alert">{error}</div>}
         {!data && !error && <p className="muted">Loading news…</p>}
       </div>
+
+      {updates && updates.updates.length > 0 && (
+        <div className="card">
+          <h3>✨ Recent app updates</h3>
+          <p className="muted small">What's changed on TRNSPTTR in the last 7 days · updated {updates.updated}</p>
+          {updates.updates.map((day) => (
+            <div className="comment" key={day.date}>
+              <div className="msg-head">
+                <strong>{new Date(`${day.date}T00:00:00`).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' })}</strong>
+              </div>
+              <ul className="updates-list">
+                {day.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
 
       {data && (
         <>
