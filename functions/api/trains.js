@@ -63,6 +63,9 @@ function parseVehicle(bytes) {
       for (const [n2, v2] of fields(val)) {
         if (n2 === 5 && v2 instanceof Uint8Array) v.route = text(v2);
         if (n2 === 1 && v2 instanceof Uint8Array) v.tripId = text(v2);
+        if (n2 === 2 && v2 instanceof Uint8Array) v.startTime = text(v2);
+        if (n2 === 3 && v2 instanceof Uint8Array) v.startDate = text(v2);
+        if (n2 === 6) v.directionId = v2;
       }
     } else if (num === 2 && val instanceof Uint8Array) {
       // Position: latitude 1, longitude 2, bearing 3, speed 5 (m/s)
@@ -168,6 +171,8 @@ export async function onRequestGet(context) {
       mode: t.mode,
       label: t.label || t.vehicleId || 'Train',
       route: lineName(t.route),
+      tripId: t.tripId || null,
+      directionId: typeof t.directionId === 'number' ? t.directionId : null,
       lat: t.lat,
       lng: t.lng,
       bearing: typeof t.bearing === 'number' ? ((Math.round(t.bearing) % 360) + 360) % 360 : null,
