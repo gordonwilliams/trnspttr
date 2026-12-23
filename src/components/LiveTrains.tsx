@@ -191,22 +191,23 @@ function estimatedWA(now: Date, pos: { lat: number; lng: number }, showAll: bool
 // point on a rail segment (within 600 m) and takes the track's direction.
 type RailSegment = [number, number, number, number]; // lat1,lng1,lat2,lng2
 const railCache = new Map<string, RailSegment[]>();
+const RAIL_CITIES: [string, number, number, number, number][] = [
+  ['melbourne', -38.6, 144.4, -37.4, 145.6], ['sydney', -34.2, 150.6, -33.4, 151.4],
+  ['brisbane', -28.0, 152.7, -27.0, 153.4], ['perth', -32.7, 115.6, -31.4, 116.2],
+  ['adelaide', -35.3, 138.4, -34.6, 138.8], ['canberra', -35.5, 149.0, -35.1, 149.3],
+  ['goldcoast', -28.3, 153.3, -27.7, 153.6], ['newcastle', -33.1, 151.5, -32.7, 151.9],
+  ['hobart', -43.0, 147.2, -42.7, 147.5], ['darwin', -12.6, 130.8, -12.3, 131.1],
+];
 async function railSegments(lat: number, lng: number): Promise<RailSegment[]> {
-  const key = `${lat.toFixed(1)},${lng.toFixed(1)}`;
-  const hit = railCache.get(key);
+  const city = RAIL_CITIES.find(([, s, w, n, e]) => lat >= s && lat <= n && lng >= w && lng <= e);
+  if (!city) return [];
+  const hit = railCache.get(city[0]);
   if (hit) return hit;
-  const d = 0.09;
-  const q = `[out:json][timeout:20];way["railway"~"^(rail|light_rail|tram|subway|narrow_gauge|monorail)$"](${lat - d},${lng - d},${lat + d},${lng + d});out geom;`;
-  const res = await fetch(`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(q)}`);
-  if (!res.ok) throw new Error('overpass');
-  const data = (await res.json()) as { elements?: { geometry?: { lat: number; lon: number }[] }[] };
-  const segs: RailSegment[] = [];
-  for (const el of data.elements ?? []) {
-    const g = el.geometry ?? [];
-    for (let i = 0; i + 1 < g.length; i++) segs.push([g[i].lat, g[i].lon, g[i + 1].lat, g[i + 1].lon]);
-  }
-  railCache.set(key, segs);
-  return segs;
+  const res = await fetch(`/rail/${city[0]}.json`);
+  if (!res.ok) throw new Error('rail segments');
+  const data = (await res.json()) as { segments: RailSegment[] };
+  railCache.set(city[0], data.segments);
+  return data.segments;
 }
 function snapToRail(trains: LiveTrain[], segs: RailSegment[]): LiveTrain[] {
   if (!segs.length) return trains;
@@ -223,7 +224,7 @@ function snapToRail(trains: LiveTrain[], segs: RailSegment[]): LiveTrain[] {
       const f = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2));
       const px = ax + dx * f, py = ay + dy * f;
       const dist = Math.hypot(px, py);
-      if (dist > 600) continue;
+      if (dist > 1500) continue;
       let bearing = (Math.atan2(dx, dy) * 180) / Math.PI;
       if (t.bearing != null) {
         const diff = ((bearing - t.bearing + 540) % 360) - 180;
@@ -322,7 +323,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         try {
           const segs = await Promise.race([
             railSegments(pos.lat, pos.lng),
-            new Promise<RailSegment[]>((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000)),
+            new Promise<RailSegment[]>((_, reject) => setTimeout(() => reject(new Error('timeout')), 15000)),
           ]);
           railSegsRef.current = segs;
           shown = snapToRail(shown, segs);
