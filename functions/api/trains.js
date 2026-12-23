@@ -188,7 +188,7 @@ export async function onRequestGet(context) {
     if (token && supaUrl && serviceKey) {
       try {
         const userRes = await fetch(`${supaUrl}/auth/v1/user`, {
-          headers: { apikey: serviceKey, authorization: `Bearer ${token}` },
+          headers: { apikey: 'sb_publishable_RIuKcmRkIbMKleVfNbbZUw_cYSJ6_w6', authorization: `Bearer ${token}` },
         });
         adminReason = `auth-${userRes.status}`;
         const userId = userRes.ok ? (await userRes.json()).id : null;
