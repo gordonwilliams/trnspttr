@@ -413,7 +413,20 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       const existing = trainMarkersRef.current.get(key);
       if (existing) {
         existing.marker.setIcon(icon).setPopupContent(popup);
-        animations.push({ entry: existing, fromLat: existing.lat, fromLng: existing.lng, toLat, toLng });
+        // Keep travelling through refreshes: if the new target is behind
+        // where the pin has already glided to (same reported position),
+        // extend the glide from the pin's current spot instead of stopping.
+        let destLat = toLat;
+        let destLng = toLng;
+        if (driftM > 0) {
+          const aheadM = ((existing.lat - t.lat) * Math.cos(brg) +
+            (existing.lng - t.lng) * Math.sin(brg) * Math.cos((t.lat * Math.PI) / 180)) * 111320;
+          if (aheadM > driftM - speedMs * 20) {
+            destLat = existing.lat + (speedMs * 20 * Math.cos(brg)) / 111320;
+            destLng = existing.lng + (speedMs * 20 * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
+          }
+        }
+        animations.push({ entry: existing, fromLat: existing.lat, fromLng: existing.lng, toLat: destLat, toLng: destLng });
       } else {
         // New pin: start at the reported position and glide immediately,
         // so there's no static wait for the first refresh.
