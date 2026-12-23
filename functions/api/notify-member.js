@@ -73,7 +73,7 @@ export async function onRequestPost(context) {
       `- Post your first sighting: tap 📷 Take photo on the Upload tab to snap a train in-app — the pin drops on your GPS spot automatically. Geotagged older photos pin where they were taken, too. (On Android, open TRNSPTTR in Chrome for uploads.)`,
       `- Check the Live tab to see the 10 closest trains to you right now — live across Victoria, NSW, Queensland, South Australia and the ACT, estimated from the timetable in WA — with destinations and direction of travel, plus scheduled heritage trains within 50 km of you.`,
       `- The 🔔 bell up top alerts you when someone messages you or likes your sighting — tap it to enable phone alerts.`,
-      `- The 🚂 Heritage tab has timetables for 21 heritage railways Australia-wide (Puffing Billy, Thirlmere, Kuranda and more), and the 📰 News tab has the Christmas challenge, app updates and freight info.`,
+      `- The 🚂 Heritage tab has timetables and tour dates for 24 heritage railways and operators Australia-wide (Puffing Billy, Thirlmere, Kuranda, Steamrail tours and more), and the 📰 News tab has the Christmas challenge, app updates and freight info.`,
       `- The 📝 Notes tab is your private spot for free-form notes — loco numbers, planned trips, anything. Only you can see yours.`,
       `- In your Profile you can add a profile picture, turn on "Email me about new sightings" and Freight alerts, and allow direct messages if you'd like other spotters to message you.`,
       `- You can also install TRNSPTTR like an app from your browser menu.`,
