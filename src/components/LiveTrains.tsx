@@ -251,6 +251,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
   const fittedRef = useRef(false);
   const trainMarkersRef = useRef(new Map<string, { marker: L.Marker; lat: number; lng: number }>());
   const railSegsRef = useRef<RailSegment[]>([]);
+  const prevPosRef = useRef(new Map<string, { lat: number; lng: number; at: number; speed: number | null }>());
 
   const locate = useCallback(() => {
     if (!navigator.geolocation) {
@@ -328,6 +329,27 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           railSegsRef.current = segs;
           shown = snapToRail(shown, segs);
         } catch { /* unsnapped pins are fine */ }
+      }
+      // Calculate speed from movement between position updates when the
+      // feed doesn't report it (e.g. Metro).
+      for (const t of shown) {
+        if (t.estimated) continue;
+        const key = `${t.mode}|${t.label}`;
+        const at = t.timestamp ? t.timestamp * 1000 : Date.now();
+        const prev = prevPosRef.current.get(key);
+        if (t.speedKmh == null && prev && at > prev.at) {
+          const distKm = haversineKm(prev.lat, prev.lng, t.lat, t.lng);
+          const hours = (at - prev.at) / 3600000;
+          if (distKm > 0.02 && hours > 0) {
+            const calc = Math.min(200, Math.round(distKm / hours));
+            t.speedKmh = prev.speed != null ? Math.round((prev.speed + calc) / 2) : calc;
+          } else if (prev.speed != null) {
+            t.speedKmh = prev.speed;
+          }
+        }
+        if (!prev || at > prev.at) {
+          prevPosRef.current.set(key, { lat: t.lat, lng: t.lng, at, speed: t.speedKmh });
+        }
       }
       setTrains(shown);
       setUpdatedAt(data.updatedAt ?? null);
