@@ -218,18 +218,32 @@ export async function onRequestGet(context) {
     .map((t) => ({ ...t, distanceKm: distanceKm(lat, lng, t.lat, t.lng) }))
     .sort((a, b) => a.distanceKm - b.distanceKm)
     .slice(0, 10)
-    .map((t) => ({
+    .map((t) => {
+      // NSW labels look like "14:56 Central Station to Leppington Station".
+      let label = t.label || t.vehicleId || 'Train';
+      let dest = destination(t.tripId);
+      const m = label.match(/^\d{1,2}:\d{2}\s+(.+?)\s+to\s+(.+?)\s*$/);
+      if (m) {
+        dest = dest || m[2].replace(/ Station$/, '');
+        label = `${m[1].replace(/ Station$/, '')} to ${dest}`;
+      } else if (t.mode === 'Sydney Metro' && typeof t.bearing === 'number') {
+        // Metro runs NW (Tallawong) / SE (Sydenham).
+        const b = ((t.bearing % 360) + 360) % 360;
+        dest = dest || (b > 180 ? 'Tallawong' : 'Sydenham');
+      }
+      return {
       mode: t.mode,
-      label: t.label || t.vehicleId || 'Train',
+      label,
       route: lineName(t.route),
-      destination: destination(t.tripId),
+      destination: dest,
       lat: t.lat,
       lng: t.lng,
       bearing: typeof t.bearing === 'number' ? ((Math.round(t.bearing) % 360) + 360) % 360 : null,
       speedKmh: typeof t.speed === 'number' ? Math.round(t.speed * 3.6) : null,
       distanceKm: Math.round(t.distanceKm * 100) / 100,
       timestamp: t.timestamp || null,
-    }));
+      };
+    });
 
   return json({ trains, total: all.length, errors, updatedAt: new Date().toISOString() });
 }
