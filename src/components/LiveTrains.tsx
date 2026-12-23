@@ -215,6 +215,32 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
 
   useEffect(() => { locate(); }, [locate]);
 
+  // Keep the screen awake while watching the live map (Wake Lock API;
+  // re-acquired when the tab becomes visible again, released on leaving).
+  useEffect(() => {
+    let lock: { release: () => Promise<void> } | null = null;
+    let cancelled = false;
+    const acquire = async () => {
+      try {
+        const nav = navigator as Navigator & {
+          wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
+        };
+        if (nav.wakeLock && document.visibilityState === 'visible') {
+          lock = await nav.wakeLock.request('screen');
+          if (cancelled) void lock.release().catch(() => undefined);
+        }
+      } catch { /* wake lock unavailable; screen may sleep as usual */ }
+    };
+    void acquire();
+    const onVisible = () => { if (document.visibilityState === 'visible') void acquire(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVisible);
+      void lock?.release().catch(() => undefined);
+    };
+  }, []);
+
   const load = useCallback(async () => {
     if (!pos) return;
     setLoading(true);
