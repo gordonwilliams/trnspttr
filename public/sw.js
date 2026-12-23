@@ -1,6 +1,6 @@
 /* TRNSPTTR service worker: makes the site installable and keeps the
    app shell available offline. Live data always comes from the network. */
-const CACHE = 'trnspttr-v1';
+const CACHE = 'trnspttr-v2';
 const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -45,7 +45,11 @@ self.addEventListener('fetch', (event) => {
       (cached) =>
         cached ||
         fetch(request).then((res) => {
-          if (res.ok) {
+          // Never cache the SPA HTML fallback as a JS/CSS asset: after a
+          // deploy, an old shell can request a hashed asset that no longer
+          // exists and get index.html back, which black-screens the app.
+          const type = res.headers.get('content-type') || '';
+          if (res.ok && !type.includes('text/html')) {
             const copy = res.clone();
             caches.open(CACHE).then((cache) => cache.put(request, copy));
           }
