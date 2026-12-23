@@ -11,6 +11,16 @@ const VIC_FEEDS = [
 // NSW: Sydney Trains, NSW TrainLink (intercity/regional) and Sydney Metro.
 // Requires TFNSW_API_KEY (free, opendata.transport.nsw.gov.au) with the
 // Public Transport - Realtime Vehicle Positions products enabled.
+// QLD (Translink) and SA (Adelaide Metro) feeds are keyless.
+const QLD_FEEDS = [
+  { mode: 'Queensland Rail', url: 'https://gtfsrt.api.translink.com.au/api/realtime/SEQ/VehiclePositions/Rail' },
+];
+const SA_TRAIN_ROUTES = new Set(['SEAFRD','GAW','GAWC','BEL','OUTHA','GRNG','FLNDRS','PTDOCK','INDSTB','GLNELG','BTANIC']);
+const SA_FEEDS = [
+  { mode: 'Adelaide Metro', url: 'https://gtfs.adelaidemetro.com.au/v1/realtime/vehicle_positions',
+    headers: { accept: 'application/x-google-protobuf' },
+    filter: (t) => SA_TRAIN_ROUTES.has(String(t.route || '').toUpperCase()) },
+];
 const NSW_FEEDS = [
   { mode: 'Sydney Trains', url: 'https://api.transport.nsw.gov.au/v2/gtfs/vehiclepos/sydneytrains' },
   { mode: 'NSW TrainLink', url: 'https://api.transport.nsw.gov.au/v1/gtfs/vehiclepos/nswtrains' },
@@ -136,7 +146,21 @@ const NSW_LINES = {
   WOL: 'Wollongong', NEW: 'Newcastle', GOS: 'Gosford', KAT: 'Katoomba',
   LIT: 'Lithgow', PEN: 'Penrith', EMB: 'Emu Plains',
 };
+const QLD_LINES = {
+  RWBR: 'Rosewood', IPCA: 'Ipswich / Caboolture', CAIP: 'Caboolture / Ipswich',
+  IPRW: 'Ipswich / Rosewood', FGBN: 'Ferny Grove / Beenleigh', BNFG: 'Beenleigh / Ferny Grove',
+  SHCL: 'Shorncliffe', CLVL: 'Cleveland', DBVL: 'Doomben', APBR: 'Airport',
+  BNGL: 'Beenleigh / Gold Coast', GLBN: 'Gold Coast / Beenleigh', SPBR: 'Springfield',
+  MBRL: 'Redcliffe Peninsula', GYBR: 'Gympie North', NABR: 'Nambour / Sunshine Coast',
+};
+const SA_LINES = {
+  SEAFRD: 'Seaford', GAW: 'Gawler', GAWC: 'Gawler Central', BEL: 'Belair',
+  OUTHA: 'Outer Harbor', GRNG: 'Grange', FLNDRS: 'Flinders', PTDOCK: 'Port Dock',
+  INDSTB: 'Outer Harbor', GLNELG: 'Glenelg tram', BTANIC: 'Botanic tram',
+};
 function lineName(route) {
+  if (route && QLD_LINES[String(route).toUpperCase()]) return QLD_LINES[String(route).toUpperCase()];
+  if (route && SA_LINES[String(route).toUpperCase()]) return SA_LINES[String(route).toUpperCase()];
   if (!route) return null;
   const m = route.match(/-([A-Z]{3})(?:-R)?:?$/);
   if (m && LINE_NAMES[m[1]]) return LINE_NAMES[m[1]];
@@ -216,6 +240,7 @@ export async function onRequestGet(context) {
   const all = [];
   const errors = [];
   const feeds = VIC_FEEDS.map((f) => ({ ...f, headers: { KeyID: key } }));
+  for (const f of [...QLD_FEEDS, ...SA_FEEDS]) feeds.push({ ...f, headers: f.headers || {} });
   if (context.env.TFNSW_API_KEY) {
     for (const f of NSW_FEEDS) {
       feeds.push({ ...f, headers: { Authorization: `apikey ${context.env.TFNSW_API_KEY}` } });
@@ -230,7 +255,7 @@ export async function onRequestGet(context) {
           return;
         }
         const buf = new Uint8Array(await res.arrayBuffer());
-        for (const t of parseFeed(buf)) all.push({ ...t, mode: feed.mode });
+        for (const t of parseFeed(buf)) { if (!feed.filter || feed.filter(t)) all.push({ ...t, mode: feed.mode }); }
       } catch (e) {
         errors.push(`${feed.mode}: ${e.message}`);
       }
