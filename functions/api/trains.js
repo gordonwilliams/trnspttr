@@ -325,7 +325,7 @@ export async function onRequestGet(context) {
   if (!showAll) {
     try {
       const d = 0.09;
-      const q = `[out:json][timeout:20];(way["railway"~"^(rail|light_rail|tram|subway|narrow_gauge|monorail)$"](${lat - d},${lng - d},${lat + d},${lng + d});node["railway"~"^(station|halt|tram_stop)$"];node["public_transport"~"^(station|stop_position)$"](${lat - d},${lng - d},${lat + d},${lng + d}););out geom;`;
+      const q = `[out:json][timeout:20];(way["railway"~"^(rail|light_rail|tram|subway|narrow_gauge|monorail)$"](${lat - d},${lng - d},${lat + d},${lng + d});node["railway"~"^(station|halt|tram_stop)$"](${lat - d},${lng - d},${lat + d},${lng + d});node["public_transport"~"^(station|stop_position)$"](${lat - d},${lng - d},${lat + d},${lng + d}););out geom;`;
       const res = await fetch(`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(q)}`, {
         headers: { 'user-agent': 'TRNSPTTR/1.0 (trnspttr.pages.dev)' },
         cf: { cacheTtl: 86400, cacheEverything: true },
