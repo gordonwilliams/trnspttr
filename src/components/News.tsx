@@ -40,20 +40,22 @@ export default function News() {
         <div className="card">
           <h3>🎄🚂 Christmas–New Year Spotter Challenge</h3>
           <p className="muted small" style={{ margin: '4px 0' }}>
-            From Christmas Day to New Year's Day, can you spot one of each? 🚆 a suburban set
-            (Metro, Sydney Trains or Sydney Metro) · 🟣 a regional train (V/Line VLocity or NSW
-            TrainLink) · 🚂 a heritage train (Puffing Billy and the NSW Rail Museum at Thirlmere
-            both rest Christmas Day and are back Boxing Day) · bonus: a freight train.
+            From Christmas Day to New Year's Day, can you spot one of each — anywhere in
+            Australia? 🚆 a suburban set (Metro, Sydney Trains, Sydney Metro, Queensland Rail,
+            Adelaide Metro, Transperth or Canberra Light Rail) · 🟣 a regional train (V/Line
+            VLocity or NSW TrainLink) · 🚂 a heritage train (most heritage railways rest
+            Christmas Day and are back Boxing Day — check the Heritage tab) · bonus: a freight
+            train. The Live tab now tracks trains nationally to help you find them.
           </p>
           <p className="muted small" style={{ margin: '4px 0' }}>
-            In Victoria, Christmas Day travel is free (Sunday timetable), and Melbourne is forecast
-            around 22°C and mostly fine for Christmas and Boxing Day — good spotting weather. Tap
+            In Victoria, Christmas Day travel is free (Sunday timetable). Wherever you are, check
+            your local holiday timetable — and the forecast before heading out. Tap
             📷 Take photo and your pin drops on your spot automatically. Post your catches, like your
             favourites, and the most-liked becomes Sighting of the Week. Spot it. Snap it. Share it. 📸
           </p>
           <p className="muted small" style={{ margin: '4px 0' }}>
-            Heads-up: Tuesday 29 Dec is forecast around 36°C, so heritage steam may be cancelled for
-            heat or a fire ban that day — check the operator before travelling.
+            Heads-up: hot days and fire bans can cancel heritage steam (Melbourne is forecast
+            around 36°C on Tuesday 29 Dec) — check the operator before travelling.
           </p>
         </div>
       )}
