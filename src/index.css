@@ -124,7 +124,7 @@ table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(
 .live-train-icon { position: relative; width: 64px; height: 56px; padding: 8px 6px 0; box-sizing: border-box; filter: drop-shadow(0 2px 5px rgba(0,0,0,.55)); }
 .live-train-num { position: absolute; top: -6px; right: -2px; background: var(--signal); color: #12212f; border: 2px solid #fff; border-radius: 999px; min-width: 20px; height: 20px; font-size: .72rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
 
-.live-train-arrow { position: absolute; left: 50%; top: 50%; color: var(--signal); font-size: 15px; line-height: 1; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+.live-train-arrow { position: absolute; left: 28px; top: 22px; z-index: 2; color: var(--signal); font-size: 15px; line-height: 1; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
 
 .map-train-icon { width: 54px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(255,199,44,.92); border: 2px solid var(--navy); border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.45); }
 .map-train-icon--approx { background: rgba(47,191,113,.92); }

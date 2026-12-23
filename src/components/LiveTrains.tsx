@@ -392,7 +392,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       const icon = L.divIcon({
         className: 'trn-pin-wrap',
         html: `<div class="live-train-icon" aria-hidden="true">
-          ${t.bearing != null ? `<span class="live-train-arrow" style="transform: translate(-50%,-50%) rotate(${t.bearing}deg) translateY(-26px)">▲</span>` : ''}
+          ${t.bearing != null ? `<span class="live-train-arrow" style="transform: translate(-50%,-50%) rotate(${t.bearing}deg)">▲</span>` : ''}
           <span style="display:block;${t.bearing != null && t.bearing > 180 ? 'transform: scaleX(-1);' : ''}">${trainIconSvg(t.mode)}</span>
           <span class="live-train-num">${i + 1}</span>
         </div>`,
