@@ -26,12 +26,13 @@ export async function onRequestPost(context) {
   }
 
   let profileId;
+  let username;
   try {
-    ({ profileId } = await context.request.json());
+    ({ profileId, username } = await context.request.json());
   } catch {
     return json({ error: 'Bad request.' }, 400);
   }
-  if (!profileId) return json({ error: 'profileId required.' }, 400);
+  if (!profileId && !username) return json({ error: 'profileId required.' }, 400);
 
   // Send the key on both headers: PostgREST takes the role from
   // Authorization, and Supabase's gateway translates a matching
@@ -42,8 +43,11 @@ export async function onRequestPost(context) {
   // Claim this member for admin notification (only once). Read first, then
   // mark notified best-effort: a failed claim PATCH must not silently drop
   // the admin email (that is exactly what happened for mattdrives).
+  const memberFilter = profileId
+    ? `id=eq.${profileId}`
+    : `username=eq.${encodeURIComponent(username)}`;
   const memberRes = await fetch(
-    `${SUPABASE_URL}/rest/v1/profiles?id=eq.${profileId}&select=*`,
+    `${SUPABASE_URL}/rest/v1/profiles?${memberFilter}&select=*`,
     { headers: { ...svc, 'cache-control': 'no-cache' }, cache: 'no-store' },
   );
   const members = memberRes.ok ? await memberRes.json() : [];
@@ -80,7 +84,7 @@ export async function onRequestPost(context) {
   }
   const member = members[0];
   if (member.admin_notified_at) return json({ sent: 0, note: 'Already notified.' });
-  await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${profileId}`, {
+  await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${member.id}`, {
     method: 'PATCH',
     headers: { ...svc, 'content-type': 'application/json' },
     body: JSON.stringify({ admin_notified_at: new Date().toISOString() }),
