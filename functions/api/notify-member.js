@@ -33,11 +33,11 @@ export async function onRequestPost(context) {
   }
   if (!profileId) return json({ error: 'profileId required.' }, 400);
 
-  // New sb_secret_ keys are not JWTs: send them on apikey only.
-  // Legacy service_role JWTs go on both headers.
-  const svc = serviceKey.startsWith('sb_')
-    ? { apikey: serviceKey }
-    : { apikey: serviceKey, authorization: `Bearer ${serviceKey}` };
+  // Send the key on both headers: PostgREST takes the role from
+  // Authorization, and Supabase's gateway translates a matching
+  // sb_secret_ key there into the service_role role. apikey alone
+  // runs as anon and RLS returns no rows.
+  const svc = { apikey: serviceKey, authorization: `Bearer ${serviceKey}` };
 
   // Claim this member for admin notification (only once). Read first, then
   // mark notified best-effort: a failed claim PATCH must not silently drop
