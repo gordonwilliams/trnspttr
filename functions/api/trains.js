@@ -193,15 +193,19 @@ export async function onRequestGet(context) {
         adminReason = `auth-${userRes.status}`;
         const userId = userRes.ok ? (await userRes.json()).id : null;
         if (userId) {
-          const profRes = await fetch(
-            `${supaUrl}/rest/v1/profiles?id=eq.${userId}&select=is_admin`,
-            { headers: { apikey: serviceKey, authorization: `Bearer ${serviceKey}` } },
-          );
-          adminReason = `profile-${profRes.status}`;
-          if (profRes.ok) {
-            const rows = await profRes.json();
-            adminReason = `is_admin-${rows[0]?.is_admin}`;
-            showAll = Boolean(rows[0]?.is_admin);
+          const rpcRes = await fetch(`${supaUrl}/rest/v1/rpc/is_admin`, {
+            method: 'POST',
+            headers: {
+              apikey: 'sb_publishable_RIuKcmRkIbMKleVfNbbZUw_cYSJ6_w6',
+              authorization: `Bearer ${token}`,
+              'content-type': 'application/json',
+            },
+            body: '{}',
+          });
+          adminReason = `is_admin-rpc-${rpcRes.status}`;
+          if (rpcRes.ok) {
+            showAll = Boolean(await rpcRes.json());
+            adminReason = `is_admin-${showAll}`;
           }
         }
       } catch { /* fall back to closest 10 */ }
