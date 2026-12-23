@@ -35,18 +35,24 @@ export async function onRequestPost(context) {
 
   const svc = { apikey: serviceKey, authorization: `Bearer ${serviceKey}` };
 
-  // Claim this member for admin notification (only once).
-  const claimRes = await fetch(
-    `${SUPABASE_URL}/rest/v1/profiles?id=eq.${profileId}&admin_notified_at=is.null`,
-    {
-      method: 'PATCH',
-      headers: { ...svc, 'content-type': 'application/json', prefer: 'return=representation' },
-      body: JSON.stringify({ admin_notified_at: new Date().toISOString() }),
-    },
+  // Claim this member for admin notification (only once). Read first, then
+  // mark notified best-effort: a failed claim PATCH must not silently drop
+  // the admin email (that is exactly what happened for mattdrives).
+  const memberRes = await fetch(
+    `${SUPABASE_URL}/rest/v1/profiles?id=eq.${profileId}&select=*`,
+    { headers: svc },
   );
-  const claimed = claimRes.ok ? await claimRes.json() : [];
-  if (!claimed.length) return json({ sent: 0, note: 'Already notified.' });
-  const member = claimed[0];
+  const members = memberRes.ok ? await memberRes.json() : [];
+  if (!members.length) {
+    return json({ sent: 0, note: `Member lookup failed (${memberRes.status}).` });
+  }
+  const member = members[0];
+  if (member.admin_notified_at) return json({ sent: 0, note: 'Already notified.' });
+  await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${profileId}`, {
+    method: 'PATCH',
+    headers: { ...svc, 'content-type': 'application/json' },
+    body: JSON.stringify({ admin_notified_at: new Date().toISOString() }),
+  }).catch(() => undefined);
 
   // Admins + email addresses
   const adminsRes = await fetch(
