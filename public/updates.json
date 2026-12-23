@@ -1,9 +1,20 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "updates": [
+    {
+      "date": "2026-12-24",
+      "items": [
+        "\ud83d\ude89 Live trains now pause at stations instead of gliding through, and stop closer to the station rather than well before it",
+        "\ud83d\ude84 The live speed readout is steadier, keeping its baseline between refreshes"
+      ]
+    },
     {
       "date": "2026-12-23",
       "items": [
+        "\ud83d\uddfa\ufe0f Live train pins now glide smoothly between refreshes and snap onto the railway line, and the Live map no longer recentres on you when it refreshes",
+        "\ud83d\ude84 Live trains now show a calculated speed when the feed doesn't report one",
+        "\ud83d\udd06 Your screen now stays awake while you're watching the Live tab",
+        "\ud83c\udf84 The heritage tracker now knows which railways are closed on Christmas Day, so there are no phantom heritage trains",
         "\ud83c\udde6\ud83c\uddfa Live tracker goes national \u2014 Queensland Rail, Adelaide Metro trains & trams and Canberra Light Rail join Victoria and NSW, with estimated Transperth (WA) trains from the timetable",
         "\ud83d\ude82 Heritage estimates grow to 21 railways Australia-wide, adding Kuranda, Pemberton, Bennett Brook and Busselton Jetty, each in its own state timezone",
         "\ud83d\ude82 New Heritage tab with heritage railway timetables Australia-wide \u2014 Puffing Billy, Thirlmere, Zig Zag, Kuranda and more",
