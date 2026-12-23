@@ -76,6 +76,96 @@
       "title": "East Coast Heritage Rail \u2014 Cockatoo Run (NSW)",
       "detail": "Vintage train from Sydney along the Illawarra coast and up to Robertson on selected dates. Check their site for the next Cockatoo Run.",
       "url": "https://eastcoastheritagerail.com.au/"
+    },
+    {
+      "title": "Walhalla Goldfields Railway (VIC)",
+      "date": "Wed, Sat & Sun",
+      "detail": "Heritage train through the Thomson River gorge between Thomson and Walhalla, usually Wednesdays, Saturdays and Sundays.",
+      "url": "https://www.walhallarail.com.au/"
+    },
+    {
+      "title": "Mornington Tourist Railway (VIC)",
+      "date": "Sundays",
+      "detail": "Heritage trains between Moorooduc and Mornington on Sundays.",
+      "url": "https://morningtonrailway.org.au/"
+    },
+    {
+      "title": "Bellarine Railway (VIC)",
+      "date": "Sundays",
+      "detail": "Heritage trains between Queenscliff and Drysdale on Sundays.",
+      "url": "https://bellarinerailway.com.au/"
+    },
+    {
+      "title": "Yarra Valley Railway (VIC)",
+      "date": "Sundays",
+      "detail": "Heritage railmotor trips from Healesville to Tunnel Hill on Sundays.",
+      "url": "https://www.yarravalleyrailway.org.au/"
+    },
+    {
+      "title": "Mary Valley Rattler, Gympie (QLD)",
+      "date": "Wed, Sat & Sun",
+      "detail": "Heritage steam train from Gympie to Amamoor through the Mary Valley, usually Wednesdays, Saturdays and Sundays.",
+      "url": "https://www.maryvalleyrattler.com.au/"
+    },
+    {
+      "title": "Queensland Pioneer Steam Railway, Swanbank (QLD)",
+      "date": "Sundays",
+      "detail": "Heritage steam rides at Swanbank near Ipswich on Sundays.",
+      "url": "https://www.qpsr.org/"
+    },
+    {
+      "title": "Kuranda Scenic Railway (QLD)",
+      "date": "Daily (except Christmas Day)",
+      "detail": "Cairns to Kuranda through the rainforest: departures 8:45am and 9:30am, returning 2:45pm and 3:30pm. Bookings recommended.",
+      "url": "https://www.ksr.com.au/"
+    },
+    {
+      "title": "SteamRanger Heritage Railway (SA)",
+      "date": "Sundays",
+      "detail": "Heritage trains between Mount Barker and Victor Harbor on Sundays, including the Cockle Train along the coast.",
+      "url": "https://steamrangerheritagerailway.org/"
+    },
+    {
+      "title": "Pichi Richi Railway, Quorn (SA)",
+      "date": "Weekends",
+      "detail": "Heritage steam through Pichi Richi Pass between Quorn and Port Augusta on weekends.",
+      "url": "https://www.pichirichirailway.org.au/"
+    },
+    {
+      "title": "Hotham Valley Tourist Railway, Dwellingup (WA)",
+      "date": "Sundays",
+      "detail": "Heritage train through the jarrah forest from Dwellingup on Sundays.",
+      "url": "https://www.hothamvalleyrailway.com.au/"
+    },
+    {
+      "title": "Pemberton Tramway (WA)",
+      "date": "Mon, Tue, Thu, Fri & Sat",
+      "detail": "Tram rides from Pemberton to The Cascades at 10:30am and 2:00pm (plus 12:15pm Saturdays). Closed Wednesdays, Sundays and Christmas/Boxing/New Year's Day.",
+      "url": "https://pemtram.com.au/"
+    },
+    {
+      "title": "Bennett Brook Railway, Whiteman Park (WA)",
+      "date": "Weekends",
+      "detail": "Narrow-gauge heritage rides in Whiteman Park, Perth, weekends 11am\u20134pm.",
+      "url": "https://www.bbr.org.au/"
+    },
+    {
+      "title": "Busselton Jetty Train (WA)",
+      "date": "Daily",
+      "detail": "Train along the 1.8 km Busselton Jetty to the Underwater Observatory, several trips daily.",
+      "url": "https://www.busseltonjetty.com.au/"
+    },
+    {
+      "title": "West Coast Wilderness Railway (TAS)",
+      "date": "Daily",
+      "detail": "Rack-and-pinion heritage railway between Queenstown and Strahan through Tasmanian rainforest, daily departures.",
+      "url": "https://www.wcwr.com.au/"
+    },
+    {
+      "title": "Don River Railway (TAS)",
+      "date": "Weekends",
+      "detail": "Heritage rides from Don to Coles Beach near Devonport on weekends.",
+      "url": "https://donriverrailway.com.au/"
     }
   ],
   "updated": "2026-12-23"
