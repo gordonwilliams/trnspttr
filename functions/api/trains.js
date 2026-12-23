@@ -320,5 +320,51 @@ export async function onRequestGet(context) {
       };
     });
 
+  // Snap pins onto OpenStreetMap railway lines server-side (cached), so
+  // they sit on the track. Client-side snapping proved unreliable.
+  if (!showAll) {
+    try {
+      const d = 0.09;
+      const q = `[out:json][timeout:20];way["railway"~"^(rail|light_rail|tram|subway|narrow_gauge|monorail)$"](${lat - d},${lng - d},${lat + d},${lng + d});out geom;`;
+      const res = await fetch(`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(q)}`, {
+        headers: { 'user-agent': 'TRNSPTTR/1.0 (trnspttr.pages.dev)' },
+        cf: { cacheTtl: 86400, cacheEverything: true },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const segs = [];
+        for (const el of data.elements || []) {
+          const g = el.geometry || [];
+          for (let i = 0; i + 1 < g.length; i++) segs.push([g[i].lat, g[i].lon, g[i + 1].lat, g[i + 1].lon]);
+        }
+        for (const t of trains) {
+          let best = null;
+          const kx = 111320 * Math.cos((t.lat * Math.PI) / 180);
+          for (const [lat1, lng1, lat2, lng2] of segs) {
+            if (Math.abs(lat1 - t.lat) > 0.03 || Math.abs(lng1 - t.lng) > 0.03) continue;
+            const ax = (lng1 - t.lng) * kx, ay = (lat1 - t.lat) * 111320;
+            const bx = (lng2 - t.lng) * kx, by = (lat2 - t.lat) * 111320;
+            const dx = bx - ax, dy = by - ay;
+            const len2 = dx * dx + dy * dy;
+            if (!len2) continue;
+            const f = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2));
+            const px = ax + dx * f, py = ay + dy * f;
+            const dist = Math.hypot(px, py);
+            if (dist > 1500) continue;
+            let bearing = (Math.atan2(dx, dy) * 180) / Math.PI;
+            if (t.bearing != null) {
+              const diff = ((bearing - t.bearing + 540) % 360) - 180;
+              if (Math.abs(diff) > 90) bearing += 180;
+            }
+            if (!best || dist < best.dist) {
+              best = { lat: t.lat + py / 111320, lng: t.lng + px / kx, dist, bearing: ((Math.round(bearing) % 360) + 360) % 360 };
+            }
+          }
+          if (best) { t.lat = best.lat; t.lng = best.lng; t.bearing = best.bearing; t.snappedM = Math.round(best.dist); }
+        }
+      }
+    } catch { /* unsnapped is fine */ }
+  }
+
   return json({ trains, total: all.length, errors, updatedAt: new Date().toISOString() });
 }
