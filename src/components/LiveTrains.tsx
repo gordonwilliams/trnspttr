@@ -339,20 +339,24 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         (t.destination ? `<br/>to ${t.destination}` : '') +
         `<br/>${t.distanceKm.toFixed(2)} km away` +
         (t.speedKmh != null ? `<br/>${t.speedKmh} km/h ${compass(t.bearing)}` : '');
+      const speedMs = ((t.speedKmh ?? 35) * 1000) / 3600;
+      const ageS = t.timestamp ? Math.min(180, Math.max(0, Date.now() / 1000 - t.timestamp)) : 0;
+      const driftM = t.estimated ? 0 : speedMs * (ageS + 25);
+      const brg = ((t.bearing ?? 0) * Math.PI) / 180;
+      const toLat = t.lat + (driftM * Math.cos(brg)) / 111320;
+      const toLng = t.lng + (driftM * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
       const existing = trainMarkersRef.current.get(key);
       if (existing) {
         existing.marker.setIcon(icon).setPopupContent(popup);
-        const speedMs = ((t.speedKmh ?? 35) * 1000) / 3600;
-        const ageS = t.timestamp ? Math.min(180, Math.max(0, Date.now() / 1000 - t.timestamp)) : 0;
-        const driftM = t.estimated ? 0 : speedMs * (ageS + 25);
-        const brg = ((t.bearing ?? 0) * Math.PI) / 180;
-        const toLat = t.lat + (driftM * Math.cos(brg)) / 111320;
-        const toLng = t.lng + (driftM * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
         animations.push({ entry: existing, fromLat: existing.lat, fromLng: existing.lng, toLat, toLng });
       } else {
+        // New pin: start at the reported position and glide immediately,
+        // so there's no static wait for the first refresh.
         const marker = L.marker([t.lat, t.lng], { icon, title: `${t.mode} ${t.label}` })
           .addTo(group).bindPopup(popup);
-        trainMarkersRef.current.set(key, { marker, lat: t.lat, lng: t.lng });
+        const entry = { marker, lat: t.lat, lng: t.lng };
+        trainMarkersRef.current.set(key, entry);
+        animations.push({ entry, fromLat: t.lat, fromLng: t.lng, toLat, toLng });
       }
       bounds.push([t.lat, t.lng]);
     });
