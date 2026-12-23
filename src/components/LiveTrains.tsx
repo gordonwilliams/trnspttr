@@ -195,6 +195,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
   const fittedRef = useRef(false);
+  const trainMarkersRef = useRef(new Map<string, { marker: L.Marker; lat: number; lng: number }>());
 
   const locate = useCallback(() => {
     if (!navigator.geolocation) {
@@ -276,15 +277,24 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
     const map = mapRef.current;
     const group = markersRef.current;
     if (!map || !group) return;
-    group.clearLayers();
     const bounds: L.LatLngExpression[] = [];
+    // User dot: replace each time (it rarely moves).
+    group.eachLayer((layer) => {
+      if ((layer as L.CircleMarker).options?.fillColor === '#2fbf71') group.removeLayer(layer);
+    });
     if (pos) {
       L.circleMarker([pos.lat, pos.lng], {
         radius: 8, color: '#fff', weight: 2, fillColor: '#2fbf71', fillOpacity: 1,
       }).addTo(group).bindPopup('You are here');
       bounds.push([pos.lat, pos.lng]);
     }
+    // Reuse train markers and glide them to their new reported position over
+    // ~15s, so movement is visible between 20s refreshes instead of jumping.
+    const seen = new Set<string>();
+    const animations: { entry: { marker: L.Marker; lat: number; lng: number }; fromLat: number; fromLng: number; toLat: number; toLng: number }[] = [];
     trains.forEach((t, i) => {
+      const key = `${t.mode}|${t.label}|${t.destination ?? ''}|${i}`;
+      seen.add(key);
       const icon = L.divIcon({
         className: 'trn-pin-wrap',
         html: `<div class="live-train-icon" aria-hidden="true">
@@ -295,16 +305,43 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         iconSize: [64, 56],
         iconAnchor: [32, 42],
       });
-      L.marker([t.lat, t.lng], { icon, title: `${t.mode} ${t.label}` })
-        .addTo(group)
-        .bindPopup(
-          `<strong>${i + 1}. ${t.mode} ${t.label}</strong>` +
-            (t.destination ? `<br/>to ${t.destination}` : '') +
-            `<br/>${t.distanceKm.toFixed(2)} km away` +
-            (t.speedKmh != null ? `<br/>${t.speedKmh} km/h ${compass(t.bearing)}` : ''),
-        );
+      const popup = `<strong>${i + 1}. ${t.mode} ${t.label}</strong>` +
+        (t.destination ? `<br/>to ${t.destination}` : '') +
+        `<br/>${t.distanceKm.toFixed(2)} km away` +
+        (t.speedKmh != null ? `<br/>${t.speedKmh} km/h ${compass(t.bearing)}` : '');
+      const existing = trainMarkersRef.current.get(key);
+      if (existing) {
+        existing.marker.setIcon(icon).setPopupContent(popup);
+        animations.push({ entry: existing, fromLat: existing.lat, fromLng: existing.lng, toLat: t.lat, toLng: t.lng });
+      } else {
+        const marker = L.marker([t.lat, t.lng], { icon, title: `${t.mode} ${t.label}` })
+          .addTo(group).bindPopup(popup);
+        trainMarkersRef.current.set(key, { marker, lat: t.lat, lng: t.lng });
+      }
       bounds.push([t.lat, t.lng]);
     });
+    for (const [key, entry] of trainMarkersRef.current) {
+      if (!seen.has(key)) { group.removeLayer(entry.marker); trainMarkersRef.current.delete(key); }
+    }
+    let raf = 0;
+    if (animations.length && animations.length <= 60) {
+      const start = performance.now();
+      const step = (nowMs: number) => {
+        const f = Math.min(1, (nowMs - start) / 15000);
+        for (const a of animations) {
+          a.entry.lat = a.fromLat + (a.toLat - a.fromLat) * f;
+          a.entry.lng = a.fromLng + (a.toLng - a.fromLng) * f;
+          a.entry.marker.setLatLng([a.entry.lat, a.entry.lng]);
+        }
+        if (f < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    } else {
+      for (const a of animations) {
+        a.entry.lat = a.toLat; a.entry.lng = a.toLng;
+        a.entry.marker.setLatLng([a.toLat, a.toLng]);
+      }
+    }
     // Only frame the trains on first load (or when toggling admin all-states);
     // refreshes just move the pins so the map stays where the member left it.
     if (!fittedRef.current && bounds.length > 0) {
@@ -312,6 +349,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       if (bounds.length > 1) map.fitBounds(L.latLngBounds(bounds).pad(0.2), { maxZoom: 15 });
       else map.setView(bounds[0], 14);
     }
+    return () => cancelAnimationFrame(raf);
   }, [pos, trains]);
 
   return (
