@@ -191,6 +191,11 @@ function estimatedWA(now: Date, pos: { lat: number; lng: number }, showAll: bool
 // point on a rail segment (within 600 m) and takes the track's direction.
 type RailSegment = [number, number, number, number]; // lat1,lng1,lat2,lng2
 const railCache = new Map<string, RailSegment[]>();
+const stationCache = new Map<string, [number, number][]>();
+export function stationsNear(lat: number, lng: number): [number, number][] {
+  const city = RAIL_CITIES.find(([, s, w, n, e]) => lat >= s && lat <= n && lng >= w && lng <= e);
+  return city ? stationCache.get(city[0]) ?? [] : [];
+}
 const RAIL_CITIES: [string, number, number, number, number][] = [
   ['melbourne', -38.6, 144.4, -37.4, 145.6], ['sydney', -34.2, 150.6, -33.4, 151.4],
   ['brisbane', -28.0, 152.7, -27.0, 153.4], ['perth', -32.7, 115.6, -31.4, 116.2],
@@ -207,6 +212,13 @@ async function railSegments(lat: number, lng: number): Promise<RailSegment[]> {
   if (!res.ok) throw new Error('rail segments');
   const data = (await res.json()) as { segments: RailSegment[] };
   railCache.set(city[0], data.segments);
+  try {
+    const sRes = await fetch(`/rail/${city[0]}-stations.json`);
+    if (sRes.ok) {
+      const sData = (await sRes.json()) as { stations: [number, number][] };
+      stationCache.set(city[0], sData.stations);
+    }
+  } catch { /* stations optional */ }
   return data.segments;
 }
 function snapToRail(trains: LiveTrain[], segs: RailSegment[]): LiveTrain[] {
@@ -328,6 +340,12 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           ]);
           railSegsRef.current = segs;
           shown = snapToRail(shown, segs);
+          const stations = stationsNear(pos.lat, pos.lng);
+          if (stations.length) {
+            for (const t of shown) {
+              if (stations.some(([slat, slng]) => haversineKm(t.lat, t.lng, slat, slng) < 0.25)) t.atStation = true;
+            }
+          }
         } catch { /* unsnapped pins are fine */ }
       }
       // Calculate speed from movement between position updates when the
