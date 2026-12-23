@@ -194,6 +194,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
   const mapRef = useRef<L.Map | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
+  const fittedRef = useRef(false);
 
   const locate = useCallback(() => {
     if (!navigator.geolocation) {
@@ -304,8 +305,13 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         );
       bounds.push([t.lat, t.lng]);
     });
-    if (bounds.length > 1) map.fitBounds(L.latLngBounds(bounds).pad(0.2), { maxZoom: 15 });
-    else if (bounds.length === 1) map.setView(bounds[0], 14);
+    // Only frame the trains on first load (or when toggling admin all-states);
+    // refreshes just move the pins so the map stays where the member left it.
+    if (!fittedRef.current && bounds.length > 0) {
+      fittedRef.current = true;
+      if (bounds.length > 1) map.fitBounds(L.latLngBounds(bounds).pad(0.2), { maxZoom: 15 });
+      else map.setView(bounds[0], 14);
+    }
   }, [pos, trains]);
 
   return (
@@ -341,7 +347,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           </button>
           {me?.is_admin && (
             <label className="muted small" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-              <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} />
+              <input type="checkbox" checked={showAll} onChange={(e) => { fittedRef.current = false; setShowAll(e.target.checked); }} />
               Admin: show all trains in all states ({trains.length} shown)
             </label>
           )}
