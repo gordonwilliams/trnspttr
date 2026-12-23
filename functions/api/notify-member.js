@@ -33,7 +33,11 @@ export async function onRequestPost(context) {
   }
   if (!profileId) return json({ error: 'profileId required.' }, 400);
 
-  const svc = { apikey: serviceKey, authorization: `Bearer ${serviceKey}` };
+  // New sb_secret_ keys are not JWTs: send them on apikey only.
+  // Legacy service_role JWTs go on both headers.
+  const svc = serviceKey.startsWith('sb_')
+    ? { apikey: serviceKey }
+    : { apikey: serviceKey, authorization: `Bearer ${serviceKey}` };
 
   // Claim this member for admin notification (only once). Read first, then
   // mark notified best-effort: a failed claim PATCH must not silently drop

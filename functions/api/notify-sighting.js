@@ -33,7 +33,11 @@ export async function onRequestPost(context) {
   }
   if (!sightingId) return json({ error: 'sightingId required.' }, 400);
 
-  const svc = { apikey: serviceKey, authorization: `Bearer ${serviceKey}` };
+  // New sb_secret_ keys are not JWTs: send them on apikey only.
+  // Legacy service_role JWTs go on both headers.
+  const svc = serviceKey.startsWith('sb_')
+    ? { apikey: serviceKey }
+    : { apikey: serviceKey, authorization: `Bearer ${serviceKey}` };
 
   // Who is calling?
   const userRes = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
