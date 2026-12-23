@@ -176,6 +176,34 @@ export async function onRequestGet(context) {
     );
   }
 
+  // Admin-only testing mode: ?all=1 returns every train in every state.
+  let showAll = false;
+  if (url.searchParams.get('all') === '1') {
+    const auth = context.request.headers.get('authorization') || '';
+    const token = auth.replace(/^Bearer\s+/i, '');
+    const supaUrl = context.env.VITE_SUPABASE_URL;
+    const serviceKey = context.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (token && supaUrl && serviceKey) {
+      try {
+        const userRes = await fetch(`${supaUrl}/auth/v1/user`, {
+          headers: { apikey: serviceKey, authorization: `Bearer ${token}` },
+        });
+        if (userRes.ok) {
+          const user = await userRes.json();
+          const profRes = await fetch(
+            `${supaUrl}/rest/v1/profiles?id=eq.${user.id}&select=is_admin`,
+            { headers: { apikey: serviceKey, authorization: `Bearer ${serviceKey}` } },
+          );
+          if (profRes.ok) {
+            const rows = await profRes.json();
+            showAll = Boolean(rows[0]?.is_admin);
+          }
+        }
+      } catch { /* fall back to closest 10 */ }
+    }
+    if (!showAll) return json({ error: 'Admin only.' }, 403);
+  }
+
   const all = [];
   const errors = [];
   const feeds = VIC_FEEDS.map((f) => ({ ...f, headers: { KeyID: key } }));
@@ -217,7 +245,7 @@ export async function onRequestGet(context) {
   const trains = all
     .map((t) => ({ ...t, distanceKm: distanceKm(lat, lng, t.lat, t.lng) }))
     .sort((a, b) => a.distanceKm - b.distanceKm)
-    .slice(0, 10)
+    .slice(0, showAll ? undefined : 10)
     .map((t) => {
       // NSW labels look like "14:56 Central Station to Leppington Station".
       let label = t.label || t.vehicleId || 'Train';

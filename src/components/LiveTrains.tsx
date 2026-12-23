@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
+import { db } from '../lib/supabase';
+import type { Profile } from '../lib/types';
 import 'leaflet/dist/leaflet.css';
 import { trainIconSvg } from '../lib/trainIcon';
 
@@ -95,12 +97,13 @@ function estimatedHeritage(
   return out.sort((a, b) => a.distanceKm - b.distanceKm);
 }
 
-export default function LiveTrains() {
+export default function LiveTrains({ me }: { me?: Profile | null }) {
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
   const [trains, setTrains] = useState<LiveTrain[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const mapRef = useRef<L.Map | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
@@ -127,7 +130,12 @@ export default function LiveTrains() {
     if (!pos) return;
     setLoading(true);
     try {
-      const res = await fetch(`/api/trains?lat=${pos.lat}&lng=${pos.lng}`);
+      const headers: Record<string, string> = {};
+      if (showAll) {
+        const { data: sess } = await db().auth.getSession();
+        if (sess.session) headers.authorization = `Bearer ${sess.session.access_token}`;
+      }
+      const res = await fetch(`/api/trains?lat=${pos.lat}&lng=${pos.lng}${showAll ? '&all=1' : ''}`, { headers });
       const data = (await res.json()) as { trains?: LiveTrain[]; error?: string; updatedAt?: string };
       if (!res.ok) throw new Error(data.error || 'Live train data is unavailable right now.');
       const live = data.trains ?? [];
@@ -140,7 +148,7 @@ export default function LiveTrains() {
         }
       } catch { /* heritage estimates are optional */ }
       // Heritage estimates (within 50 km) are additional to the 10 closest.
-      setTrains([...live.slice(0, 10), ...estimated]);
+      setTrains(showAll ? [...live, ...estimated] : [...live.slice(0, 10), ...estimated]);
       setUpdatedAt(data.updatedAt ?? null);
       setError(null);
     } catch (e) {
@@ -148,7 +156,7 @@ export default function LiveTrains() {
     } finally {
       setLoading(false);
     }
-  }, [pos]);
+  }, [pos, showAll]);
 
   useEffect(() => {
     void load();
@@ -237,6 +245,12 @@ export default function LiveTrains() {
           <button type="button" className="btn btn-small" onClick={() => void load()} disabled={loading || !pos}>
             {loading ? 'Loading…' : 'Refresh trains'}
           </button>
+          {me?.is_admin && (
+            <label className="muted small" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+              <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} />
+              Admin: show all trains in all states ({trains.length} shown)
+            </label>
+          )}
           {updatedAt && (
             <span className="muted small">
               Updated {new Date(updatedAt).toLocaleTimeString('en-AU')}
