@@ -58,11 +58,20 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 function estimatedHeritage(
   railways: HeritageRailway[], now: Date, pos: { lat: number; lng: number },
 ): LiveTrain[] {
-  const day = now.getDay();
-  const monthDay = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
   const out: LiveTrain[] = [];
+  const TZ: Record<string, string> = {
+    VIC: 'Australia/Melbourne', NSW: 'Australia/Sydney', ACT: 'Australia/Sydney',
+    QLD: 'Australia/Brisbane', SA: 'Australia/Adelaide', WA: 'Australia/Perth', TAS: 'Australia/Hobart',
+  };
   for (const r of railways) {
+    const parts = new Intl.DateTimeFormat('en-AU', {
+      timeZone: TZ[r.state] ?? 'Australia/Sydney', weekday: 'short',
+      month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+    }).formatToParts(now);
+    const get = (t: string) => parts.find((x) => x.type === t)?.value ?? '';
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+    const monthDay = `${get('month')}-${get('day')}`;
+    const mins = Number(get('hour')) % 24 * 60 + Number(get('minute')) + Number(get('second')) / 60;
     if (r.closedMonthDays?.includes(monthDay)) continue;
     for (const j of r.journeys) {
       if (!dayMatches(j.days, day)) continue;
@@ -92,6 +101,84 @@ function estimatedHeritage(
         distanceKm,
         timestamp: null,
       });
+    }
+  }
+  return out.sort((a, b) => a.distanceKm - b.distanceKm);
+}
+
+// Transperth publishes no live feed, so estimate Perth trains from the
+// timetable pattern: every 15 minutes each way, 5am-midnight AWST, along
+// each line's key stations. Labelled estimated, like heritage.
+const WA_LINES: { name: string; mins: number; stations: HeritageStation[] }[] = [
+  { name: 'Yanchep Line', mins: 50, stations: [
+    { name: 'Elizabeth Quay', lat: -31.9558, lng: 115.8580 }, { name: 'Perth Underground', lat: -31.9517, lng: 115.8586 },
+    { name: 'Leederville', lat: -31.9340, lng: 115.8418 }, { name: 'Glendalough', lat: -31.9186, lng: 115.8270 },
+    { name: 'Stirling', lat: -31.8936, lng: 115.8078 }, { name: 'Warwick', lat: -31.8458, lng: 115.7967 },
+    { name: 'Whitfords', lat: -31.7972, lng: 115.7775 }, { name: 'Joondalup', lat: -31.7447, lng: 115.7664 },
+    { name: 'Clarkson', lat: -31.6947, lng: 115.7186 }, { name: 'Butler', lat: -31.6289, lng: 115.7008 },
+    { name: 'Yanchep', lat: -31.5472, lng: 115.6336 } ] },
+  { name: 'Mandurah Line', mins: 51, stations: [
+    { name: 'Elizabeth Quay', lat: -31.9558, lng: 115.8580 }, { name: 'Canning Bridge', lat: -32.0111, lng: 115.8589 },
+    { name: 'Murdoch', lat: -32.0667, lng: 115.8517 }, { name: 'Cockburn Central', lat: -32.1253, lng: 115.8536 },
+    { name: 'Kwinana', lat: -32.2389, lng: 115.8039 }, { name: 'Wellard', lat: -32.2767, lng: 115.8031 },
+    { name: 'Rockingham', lat: -32.2989, lng: 115.7694 }, { name: 'Warnbro', lat: -32.3561, lng: 115.7608 },
+    { name: 'Mandurah', lat: -32.5350, lng: 115.7286 } ] },
+  { name: 'Fremantle Line', mins: 30, stations: [
+    { name: 'Perth', lat: -31.9514, lng: 115.8605 }, { name: 'City West', lat: -31.9467, lng: 115.8433 },
+    { name: 'Subiaco', lat: -31.9458, lng: 115.8253 }, { name: 'Claremont', lat: -31.9811, lng: 115.7822 },
+    { name: 'Cottesloe', lat: -32.0011, lng: 115.7589 }, { name: 'Fremantle', lat: -32.0556, lng: 115.7503 } ] },
+  { name: 'Midland Line', mins: 26, stations: [
+    { name: 'Perth', lat: -31.9514, lng: 115.8605 }, { name: 'East Perth', lat: -31.9428, lng: 115.8803 },
+    { name: 'Maylands', lat: -31.9311, lng: 115.8872 }, { name: 'Bayswater', lat: -31.9181, lng: 115.9122 },
+    { name: 'Bassendean', lat: -31.9047, lng: 115.9453 }, { name: 'Guildford', lat: -31.8997, lng: 115.9669 },
+    { name: 'Midland', lat: -31.8897, lng: 116.0039 } ] },
+  { name: 'Armadale Line', mins: 46, stations: [
+    { name: 'Perth', lat: -31.9514, lng: 115.8605 }, { name: 'Burswood', lat: -31.9625, lng: 115.8903 },
+    { name: 'Victoria Park', lat: -31.9739, lng: 115.8939 }, { name: 'Cannington', lat: -32.0139, lng: 115.9353 },
+    { name: 'Maddington', lat: -32.0558, lng: 115.9919 }, { name: 'Gosnells', lat: -32.0839, lng: 116.0108 },
+    { name: 'Kelmscott', lat: -32.1167, lng: 116.0169 }, { name: 'Armadale', lat: -32.1539, lng: 116.0153 },
+    { name: 'Byford', lat: -32.2239, lng: 116.0089 } ] },
+  { name: 'Airport Line', mins: 18, stations: [
+    { name: 'Claremont', lat: -31.9811, lng: 115.7822 }, { name: 'Perth', lat: -31.9514, lng: 115.8605 },
+    { name: 'Bayswater', lat: -31.9181, lng: 115.9122 }, { name: 'Redcliffe', lat: -31.9389, lng: 115.9436 },
+    { name: 'Airport Central', lat: -31.9447, lng: 115.9639 }, { name: 'High Wycombe', lat: -31.9361, lng: 116.0003 } ] },
+  { name: 'Ellenbrook Line', mins: 31, stations: [
+    { name: 'Perth', lat: -31.9514, lng: 115.8605 }, { name: 'Bayswater', lat: -31.9181, lng: 115.9122 },
+    { name: 'Morley', lat: -31.8947, lng: 115.9139 }, { name: 'Noranda', lat: -31.8697, lng: 115.9108 },
+    { name: 'Ballajura', lat: -31.8458, lng: 115.9053 }, { name: 'Whiteman Park', lat: -31.8308, lng: 115.9397 },
+    { name: 'Ellenbrook', lat: -31.7808, lng: 115.9639 } ] },
+];
+function estimatedWA(now: Date, pos: { lat: number; lng: number }, showAll: boolean): LiveTrain[] {
+  const parts = new Intl.DateTimeFormat('en-AU', {
+    timeZone: 'Australia/Perth', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+  }).formatToParts(now);
+  const get = (t: string) => Number(parts.find((x) => x.type === t)?.value ?? 0);
+  const mins = (get('hour') % 24) * 60 + get('minute') + get('second') / 60;
+  if (mins < 300 || mins > 1440) return [];
+  const out: LiveTrain[] = [];
+  for (const line of WA_LINES) {
+    for (const dir of [1, -1]) {
+      for (let dep = 300; dep <= 1440; dep += 15) {
+        const elapsed = mins - dep;
+        if (elapsed < 0 || elapsed > line.mins) continue;
+        const frac = dir === 1 ? elapsed / line.mins : 1 - elapsed / line.mins;
+        const idx = frac * (line.stations.length - 1);
+        const a = line.stations[Math.floor(idx)];
+        const b = line.stations[Math.min(line.stations.length - 1, Math.ceil(idx))];
+        const f = idx - Math.floor(idx);
+        const lat = a.lat + (b.lat - a.lat) * f;
+        const lng = a.lng + (b.lng - a.lng) * f;
+        const distanceKm = Math.round(haversineKm(pos.lat, pos.lng, lat, lng) * 100) / 100;
+        if (!showAll && distanceKm > 50) continue;
+        const bearing = (Math.atan2((b.lng - a.lng) * dir, (b.lat - a.lat) * dir) * 180) / Math.PI;
+        out.push({
+          mode: 'Transperth (estimated)', label: 'Transperth train (estimated)', route: line.name,
+          destination: dir === 1 ? line.stations[line.stations.length - 1].name : line.stations[0].name,
+          estimated: true, lat, lng,
+          bearing: ((Math.round(bearing) % 360) + 360) % 360,
+          speedKmh: null, distanceKm, timestamp: null,
+        });
+      }
     }
   }
   return out.sort((a, b) => a.distanceKm - b.distanceKm);
@@ -144,7 +231,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         const hRes = await fetch(`/heritage.json?v=${Date.now()}`);
         if (hRes.ok) {
           const hData = (await hRes.json()) as { railways: HeritageRailway[] };
-          estimated = estimatedHeritage(hData.railways, new Date(), pos);
+          estimated = [...estimatedHeritage(hData.railways, new Date(), pos), ...estimatedWA(new Date(), pos, showAll)];
         }
       } catch { /* heritage estimates are optional */ }
       // Heritage estimates (within 50 km) are additional to the 10 closest.
@@ -226,7 +313,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       <div className="card">
         <h2>📡 Live trains near you</h2>
         <p className="muted small">
-          The 10 closest live trains to your GPS location — Metro & V/Line (VIC), Sydney Trains, TrainLink & Sydney Metro (NSW), Queensland Rail (QLD) Adelaide Metro trains & trams (SA) and Canberra Light Rail (ACT) — plus scheduled heritage trains within 50 km (estimated from timetables), refreshed every
+          The 10 closest live trains to your GPS location — Metro & V/Line (VIC), Sydney Trains, TrainLink & Sydney Metro (NSW), Queensland Rail (QLD) Adelaide Metro trains & trams (SA) and Canberra Light Rail (ACT) — plus estimated Transperth (WA) trains and scheduled heritage trains within 50 km (estimated from timetables, since WA publishes no live feed), refreshed every
           20 seconds. Heritage services can be cancelled for fire bans or extreme weather — check with the operator before heading out.
           Live data: Transport Victoria, Transport for NSW, Translink Queensland, Adelaide Metro and Transport Canberra open data.
         </p>
@@ -241,6 +328,8 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Adelaide Metro', 36) }} /> Adelaide Metro
           {'  '}
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Canberra Light Rail', 36) }} /> Canberra Light Rail
+          {'  '}
+          <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Transperth', 36) }} /> Transperth WA (estimated)
           {'  '}
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Heritage', 36) }} /> Heritage (estimated, within 50 km)
         </p>

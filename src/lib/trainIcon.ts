@@ -8,6 +8,7 @@ export function trainIconSvg(mode: string, size = 44): string {
   const qld = /queensland/i.test(mode);
   const adelaide = /adelaide/i.test(mode);
   const canberra = /canberra/i.test(mode);
+  const perth = /transperth/i.test(mode);
   const freight = /freight/i.test(mode);
   if (freight) {
     return `<svg width="${size}" height="${Math.round(size * 0.55)}" viewBox="0 0 72 40" aria-hidden="true">
@@ -23,10 +24,10 @@ export function trainIconSvg(mode: string, size = 44): string {
       <rect x="0" y="34" width="72" height="2" rx="1" fill="#5b7186"/>
     </svg>`;
   }
-  const heritage = !vline && !sydney && !sydMetro && !qld && !adelaide && !canberra && !/metro/i.test(mode);
-  const body = heritage ? '#1d7a3a' : vline ? '#5b2d8e' : sydney ? '#f6891f' : sydMetro ? '#009b77' : qld ? '#d22630' : adelaide ? '#e31837' : canberra ? '#00a651' : '#0072bc';
-  const stripe = heritage ? '#c0392b' : vline ? '#f26522' : sydney || sydMetro || qld || adelaide || canberra ? '#ffffff' : '#ffc72c';
-  const nose = heritage ? '#14532d' : vline ? '#f26522' : sydney ? '#8a4b08' : sydMetro ? '#00664d' : qld ? '#7a1218' : adelaide ? '#7a0d1d' : canberra ? '#005c2e' : '#0b2a4a';
+  const heritage = !vline && !sydney && !sydMetro && !qld && !adelaide && !canberra && !perth && !/metro/i.test(mode);
+  const body = heritage ? '#1d7a3a' : vline ? '#5b2d8e' : sydney ? '#f6891f' : sydMetro ? '#009b77' : qld ? '#d22630' : adelaide ? '#e31837' : canberra ? '#00a651' : perth ? '#0072bc' : '#0072bc';
+  const stripe = heritage ? '#c0392b' : vline ? '#f26522' : sydney || sydMetro || qld || adelaide || canberra || perth ? '#ffffff' : '#ffc72c';
+  const nose = heritage ? '#14532d' : vline ? '#f26522' : sydney ? '#8a4b08' : sydMetro ? '#00664d' : qld ? '#7a1218' : adelaide ? '#7a0d1d' : canberra ? '#005c2e' : perth ? '#0b2a4a' : '#0b2a4a';
   return `<svg width="${size}" height="${Math.round(size * 0.62)}" viewBox="0 0 64 40" aria-hidden="true">
     <path d="M4 26 L4 12 Q4 8 9 8 L42 8 Q52 8 58 18 L60 22 Q61 26 56 26 Z" fill="${body}"/>
     <path d="M46 10 Q53 12 57 19 L44 19 Z" fill="${nose}"/>
