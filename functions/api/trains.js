@@ -178,30 +178,35 @@ export async function onRequestGet(context) {
 
   // Admin-only testing mode: ?all=1 returns every train in every state.
   let showAll = false;
+  let adminReason = 'no-token';
   if (url.searchParams.get('all') === '1') {
     const auth = context.request.headers.get('authorization') || '';
     const token = auth.replace(/^Bearer\s+/i, '');
     const supaUrl = 'https://nwchirihrxzedskiiitc.supabase.co';
     const serviceKey = context.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!serviceKey) adminReason = 'no-service-key';
     if (token && supaUrl && serviceKey) {
       try {
         const userRes = await fetch(`${supaUrl}/auth/v1/user`, {
           headers: { apikey: serviceKey, authorization: `Bearer ${token}` },
         });
+        adminReason = `auth-${userRes.status}`;
         const userId = userRes.ok ? (await userRes.json()).id : null;
         if (userId) {
           const profRes = await fetch(
             `${supaUrl}/rest/v1/profiles?id=eq.${userId}&select=is_admin`,
             { headers: { apikey: serviceKey, authorization: `Bearer ${serviceKey}` } },
           );
+          adminReason = `profile-${profRes.status}`;
           if (profRes.ok) {
             const rows = await profRes.json();
+            adminReason = `is_admin-${rows[0]?.is_admin}`;
             showAll = Boolean(rows[0]?.is_admin);
           }
         }
       } catch { /* fall back to closest 10 */ }
     }
-    if (!showAll) return json({ error: 'Admin only.' }, 403);
+    if (!showAll) return json({ error: `Admin only (${adminReason}).` }, 403);
   }
 
   const all = [];
