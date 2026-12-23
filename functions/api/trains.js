@@ -334,6 +334,7 @@ export async function onRequestGet(context) {
           res = await fetch(`https://${host}/api/interpreter?data=${encodeURIComponent(q)}`, {
             headers: { 'user-agent': 'TRNSPTTR/1.0 (trnspttr.pages.dev)' },
             cf: { cacheTtl: 86400, cacheEverything: true },
+            signal: AbortSignal.timeout(4000),
           });
           if (res.ok) break;
         } catch { res = null; }
