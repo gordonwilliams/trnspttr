@@ -2,7 +2,9 @@
 // Metro suburban (blue), V/Line VLocity (purple/orange), heritage steam
 // (green), freight loco with container wagons.
 export function trainIconSvg(mode: string, size = 44): string {
-  const vline = /v\/?line/i.test(mode);
+  const vline = /v\/?line|trainlink|regional/i.test(mode);
+  const sydney = /sydney trains/i.test(mode);
+  const sydMetro = /sydney metro/i.test(mode);
   const freight = /freight/i.test(mode);
   if (freight) {
     return `<svg width="${size}" height="${Math.round(size * 0.55)}" viewBox="0 0 72 40" aria-hidden="true">
@@ -18,10 +20,10 @@ export function trainIconSvg(mode: string, size = 44): string {
       <rect x="0" y="34" width="72" height="2" rx="1" fill="#5b7186"/>
     </svg>`;
   }
-  const heritage = !vline && !/metro/i.test(mode);
-  const body = heritage ? '#1d7a3a' : vline ? '#5b2d8e' : '#0072bc';
-  const stripe = heritage ? '#c0392b' : vline ? '#f26522' : '#ffc72c';
-  const nose = heritage ? '#14532d' : vline ? '#f26522' : '#0b2a4a';
+  const heritage = !vline && !sydney && !sydMetro && !/metro/i.test(mode);
+  const body = heritage ? '#1d7a3a' : vline ? '#5b2d8e' : sydney ? '#f6891f' : sydMetro ? '#009b77' : '#0072bc';
+  const stripe = heritage ? '#c0392b' : vline ? '#f26522' : sydney ? '#ffffff' : sydMetro ? '#ffffff' : '#ffc72c';
+  const nose = heritage ? '#14532d' : vline ? '#f26522' : sydney ? '#8a4b08' : sydMetro ? '#00664d' : '#0b2a4a';
   return `<svg width="${size}" height="${Math.round(size * 0.62)}" viewBox="0 0 64 40" aria-hidden="true">
     <path d="M4 26 L4 12 Q4 8 9 8 L42 8 Q52 8 58 18 L60 22 Q61 26 56 26 Z" fill="${body}"/>
     <path d="M46 10 Q53 12 57 19 L44 19 Z" fill="${nose}"/>
@@ -45,6 +47,8 @@ export function sightingIconMode(s: {
   const text = `${s.title ?? ''} ${s.loco ?? ''} ${s.description ?? ''}`.toLowerCase();
   if (/\b(freight|container|intermodal|grain|coal|steel train|nr class|g class|bl class|82 class|92 class|tt class|qrn|aurizon|pacific national|sct|qube)\b/.test(text)) return 'Freight';
   if (/\b(steam|heritage|puffing billy|r class|k class|a2|d3|vintage)\b/.test(text)) return 'Heritage';
-  if (/\b(v\/?line|vlocity|sprinter|n class|p class|a class|b class|t class|xpt|endeavour|hunter)\b/.test(text)) return 'V/Line';
+  if (/\b(sydney trains|waratah|tangara|millennium|k set|c set|t set|m set|a set|b set|t1|t2|t3|t4|t5|t6|t7|t8|t9)\b/.test(text)) return 'Sydney Trains';
+  if (/\b(sydney metro|metro northwest|metro city)\b/.test(text)) return 'Sydney Metro';
+  if (/\b(v\/?line|vlocity|sprinter|n class|p class|a class|b class|t class|xpt|endeavour|hunter|trainlink|intercity|oscar|v set|d set|mariyung)\b/.test(text)) return 'Regional';
   return 'Metro';
 }

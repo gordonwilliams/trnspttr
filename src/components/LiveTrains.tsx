@@ -218,14 +218,16 @@ export default function LiveTrains() {
       <div className="card">
         <h2>📡 Live trains near you</h2>
         <p className="muted small">
-          The 10 closest Metro and V/Line trains to your GPS location, plus scheduled heritage trains within 50 km (estimated from timetables), refreshed every
+          The 10 closest live trains to your GPS location — Metro & V/Line in Victoria, Sydney Trains, NSW TrainLink & Sydney Metro in NSW — plus scheduled heritage trains within 50 km (estimated from timetables), refreshed every
           20 seconds. Heritage services can be cancelled for fire bans or extreme weather — check with the operator before heading out.
-          Live data: Transport Victoria open data.
+          Live data: Transport Victoria and Transport for NSW open data.
         </p>
         <p className="muted small">
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Metro', 36) }} /> Metro suburban
           {'  '}
-          <span dangerouslySetInnerHTML={{ __html: trainIconSvg('V/Line', 36) }} /> V/Line regional
+          <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Regional', 36) }} /> Regional (V/Line / TrainLink)
+          <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Sydney Trains', 36) }} /> Sydney Trains
+          <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Sydney Metro', 36) }} /> Sydney Metro
           {'  '}
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Heritage', 36) }} /> Heritage (estimated, within 50 km)
         </p>

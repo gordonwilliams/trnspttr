@@ -4,9 +4,17 @@
 // Requires the PTV_KEYID environment variable (free key from
 // https://opendata-signup.transport.vic.gov.au/). The key stays server-side.
 
-const FEEDS = [
+const VIC_FEEDS = [
   { mode: 'Metro', url: 'https://api.opendata.transport.vic.gov.au/opendata/public-transport/gtfs/realtime/v1/metro/vehicle-positions' },
   { mode: 'V/Line', url: 'https://api.opendata.transport.vic.gov.au/opendata/public-transport/gtfs/realtime/v1/vline/vehicle-positions' },
+];
+// NSW: Sydney Trains, NSW TrainLink (intercity/regional) and Sydney Metro.
+// Requires TFNSW_API_KEY (free, opendata.transport.nsw.gov.au) with the
+// Public Transport - Realtime Vehicle Positions products enabled.
+const NSW_FEEDS = [
+  { mode: 'Sydney Trains', url: 'https://api.transport.nsw.gov.au/v2/gtfs/vehiclepos/sydneytrains' },
+  { mode: 'NSW TrainLink', url: 'https://api.transport.nsw.gov.au/v1/gtfs/vehiclepos/nswtrains' },
+  { mode: 'Sydney Metro', url: 'https://api.transport.nsw.gov.au/v2/gtfs/vehiclepos/metro' },
 ];
 
 // ---- minimal protobuf reader (varint / length-delimited / 32-bit float) ----
@@ -152,10 +160,16 @@ export async function onRequestGet(context) {
 
   const all = [];
   const errors = [];
+  const feeds = VIC_FEEDS.map((f) => ({ ...f, headers: { KeyID: key } }));
+  if (context.env.TFNSW_API_KEY) {
+    for (const f of NSW_FEEDS) {
+      feeds.push({ ...f, headers: { Authorization: `apikey ${context.env.TFNSW_API_KEY}` } });
+    }
+  }
   await Promise.all(
-    FEEDS.map(async (feed) => {
+    feeds.map(async (feed) => {
       try {
-        const res = await fetch(feed.url, { headers: { KeyID: key } });
+        const res = await fetch(feed.url, { headers: feed.headers });
         if (!res.ok) {
           errors.push(`${feed.mode}: HTTP ${res.status}`);
           return;
