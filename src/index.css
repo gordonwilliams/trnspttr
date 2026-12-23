@@ -12,7 +12,7 @@ body { background: var(--navy); color: var(--ink); }
 a { color: var(--signal); }
 button { font: inherit; cursor: pointer; }
 input, textarea, select { font: inherit; }
-.app { max-width: 1100px; margin: 0 auto; padding: 0 14px 96px; }
+.app { max-width: 1100px; margin: 0 auto; padding: 0 14px 152px; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 2px 10px; }
 .wordmark { font-size: 1.55rem; font-weight: 900; letter-spacing: 0.14em; }
 .wordmark span { color: var(--signal); }
@@ -76,7 +76,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--signal); ou
 .bottomnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
   background: rgba(10,31,51,.97); border-top: 2px solid var(--signal);
   display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); }
-.bottomnav-inner { display: flex; width: 100%; max-width: 720px; }
+.bottomnav-inner { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; max-width: 720px; margin: 0 auto; }
 .bottomnav button { flex: 1; background: none; border: none; color: var(--muted);
   padding: 9px 2px 11px; font-size: 0.78rem; font-weight: 700;
   display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px; }
