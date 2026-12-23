@@ -244,6 +244,15 @@ export async function onRequestGet(context) {
   const errors = [];
   const feeds = VIC_FEEDS.map((f) => ({ ...f, headers: { KeyID: key } }));
   for (const f of [...QLD_FEEDS, ...SA_FEEDS]) feeds.push({ ...f, headers: f.headers || {} });
+  if (context.env.ACT_CLIENT_ID && context.env.ACT_CLIENT_SECRET) {
+    feeds.push({
+      mode: 'Canberra Light Rail',
+      url: 'https://transport.api.act.gov.au/gtfs/data/gtfs/v2/vehicle-positions-mywayplus.pb',
+      headers: { authorization: `Basic ${btoa(`${context.env.ACT_CLIENT_ID}:${context.env.ACT_CLIENT_SECRET}`)}` },
+      // Light rail vehicles report route ids containing LR / RAIL; buses are numeric/R-routes.
+      filter: (t) => /lr|rail|light/i.test(String(t.route || '')) || /lr|rail/i.test(String(t.label || '')),
+    });
+  }
   if (context.env.TFNSW_API_KEY) {
     for (const f of NSW_FEEDS) {
       feeds.push({ ...f, headers: { Authorization: `apikey ${context.env.TFNSW_API_KEY}` } });

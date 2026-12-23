@@ -226,9 +226,9 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       <div className="card">
         <h2>📡 Live trains near you</h2>
         <p className="muted small">
-          The 10 closest live trains to your GPS location — Metro & V/Line (VIC), Sydney Trains, TrainLink & Sydney Metro (NSW), Queensland Rail (QLD) and Adelaide Metro trains & trams (SA) — plus scheduled heritage trains within 50 km (estimated from timetables), refreshed every
+          The 10 closest live trains to your GPS location — Metro & V/Line (VIC), Sydney Trains, TrainLink & Sydney Metro (NSW), Queensland Rail (QLD) Adelaide Metro trains & trams (SA) and Canberra Light Rail (ACT) — plus scheduled heritage trains within 50 km (estimated from timetables), refreshed every
           20 seconds. Heritage services can be cancelled for fire bans or extreme weather — check with the operator before heading out.
-          Live data: Transport Victoria, Transport for NSW, Translink Queensland and Adelaide Metro open data.
+          Live data: Transport Victoria, Transport for NSW, Translink Queensland, Adelaide Metro and Transport Canberra open data.
         </p>
         <p className="muted small">
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Metro', 36) }} /> Metro suburban
@@ -239,6 +239,8 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           {'  '}
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Queensland Rail', 36) }} /> Queensland Rail
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Adelaide Metro', 36) }} /> Adelaide Metro
+          {'  '}
+          <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Canberra Light Rail', 36) }} /> Canberra Light Rail
           {'  '}
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Heritage', 36) }} /> Heritage (estimated, within 50 km)
         </p>
