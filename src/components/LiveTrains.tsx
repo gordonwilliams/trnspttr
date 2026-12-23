@@ -404,8 +404,8 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         `<br/>${t.distanceKm.toFixed(2)} km away` +
         (t.speedKmh != null ? `<br/>${t.speedKmh} km/h ${compass(t.bearing)}` : '');
       const speedMs = ((t.speedKmh ?? 35) * 1000) / 3600;
-      const ageS = t.timestamp ? Math.min(180, Math.max(0, Date.now() / 1000 - t.timestamp)) : 0;
-      const driftM = t.estimated ? 0 : speedMs * (ageS + 25);
+      const ageS = t.timestamp ? Math.min(20, Math.max(0, Date.now() / 1000 - t.timestamp)) : 0;
+      const driftM = t.estimated ? 0 : speedMs * Math.min(ageS, 10);
       const brg = ((t.bearing ?? 0) * Math.PI) / 180;
       const toLat = t.lat + (driftM * Math.cos(brg)) / 111320;
       const toLng = t.lng + (driftM * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
