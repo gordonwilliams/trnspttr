@@ -56,9 +56,20 @@ export async function onRequestPost(context) {
         : serviceKey.startsWith('eyJ')
           ? 'legacy-jwt'
           : 'other';
+    let roleInfo = '';
+    try {
+      const whoRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/whoami_role`, {
+        method: 'POST',
+        headers: { ...svc, 'content-type': 'application/json' },
+        body: '{}',
+      });
+      roleInfo = ` whoami=${whoRes.status} ${(await whoRes.text()).slice(0, 160)}`;
+    } catch (e) {
+      roleInfo = ` whoami-error=${String(e).slice(0, 80)}`;
+    }
     return json({
       sent: 0,
-      note: `Member lookup failed (${memberRes.status}, key=${keyKind}, len=${serviceKey.length}). ${detail}`,
+      note: `Member lookup failed (${memberRes.status}, key=${keyKind}, len=${serviceKey.length}). ${detail}${roleInfo}`,
     });
   }
   const member = members[0];
