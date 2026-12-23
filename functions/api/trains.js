@@ -325,12 +325,20 @@ export async function onRequestGet(context) {
   if (!showAll) {
     try {
       const d = 0.09;
-      const q = `[out:json][timeout:20];(way["railway"~"^(rail|light_rail|tram|subway|narrow_gauge|monorail)$"](${lat - d},${lng - d},${lat + d},${lng + d});node["railway"~"^(station|halt|tram_stop)$"](${lat - d},${lng - d},${lat + d},${lng + d});node["public_transport"~"^(station|stop_position)$"](${lat - d},${lng - d},${lat + d},${lng + d}););out geom;`;
-      const res = await fetch(`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(q)}`, {
-        headers: { 'user-agent': 'TRNSPTTR/1.0 (trnspttr.pages.dev)' },
-        cf: { cacheTtl: 86400, cacheEverything: true },
-      });
-      if (res.ok) {
+      const rlat = Math.round(lat * 10) / 10;
+      const rlng = Math.round(lng * 10) / 10;
+      const q = `[out:json][timeout:20];(way["railway"~"^(rail|light_rail|tram|subway|narrow_gauge|monorail)$"](${rlat - d},${rlng - d},${rlat + d},${rlng + d});node["railway"~"^(station|halt|tram_stop)$"](${rlat - d},${rlng - d},${rlat + d},${rlng + d});node["public_transport"~"^(station|stop_position)$"](${rlat - d},${rlng - d},${rlat + d},${rlng + d}););out geom;`;
+      let res = null;
+      for (const host of ['overpass-api.de', 'overpass.kumi.systems']) {
+        try {
+          res = await fetch(`https://${host}/api/interpreter?data=${encodeURIComponent(q)}`, {
+            headers: { 'user-agent': 'TRNSPTTR/1.0 (trnspttr.pages.dev)' },
+            cf: { cacheTtl: 86400, cacheEverything: true },
+          });
+          if (res.ok) break;
+        } catch { res = null; }
+      }
+      if (res && res.ok) {
         const data = await res.json();
         const segs = [];
         const stations = [];
