@@ -184,6 +184,58 @@ function estimatedWA(now: Date, pos: { lat: number; lng: number }, showAll: bool
   return out.sort((a, b) => a.distanceKm - b.distanceKm);
 }
 
+// Snap train pins onto the actual railway lines from OpenStreetMap, so they
+// sit on the track rather than beside it. Segments around the member are
+// fetched once from Overpass and cached; each train moves to the nearest
+// point on a rail segment (within 600 m) and takes the track's direction.
+type RailSegment = [number, number, number, number]; // lat1,lng1,lat2,lng2
+const railCache = new Map<string, RailSegment[]>();
+async function railSegments(lat: number, lng: number): Promise<RailSegment[]> {
+  const key = `${lat.toFixed(1)},${lng.toFixed(1)}`;
+  const hit = railCache.get(key);
+  if (hit) return hit;
+  const d = 0.09;
+  const q = `[out:json][timeout:20];way["railway"~"^(rail|light_rail|tram|subway|narrow_gauge|monorail)$"](${lat - d},${lng - d},${lat + d},${lng + d});out geom;`;
+  const res = await fetch(`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(q)}`);
+  if (!res.ok) throw new Error('overpass');
+  const data = (await res.json()) as { elements?: { geometry?: { lat: number; lon: number }[] }[] };
+  const segs: RailSegment[] = [];
+  for (const el of data.elements ?? []) {
+    const g = el.geometry ?? [];
+    for (let i = 0; i + 1 < g.length; i++) segs.push([g[i].lat, g[i].lon, g[i + 1].lat, g[i + 1].lon]);
+  }
+  railCache.set(key, segs);
+  return segs;
+}
+function snapToRail(trains: LiveTrain[], segs: RailSegment[]): LiveTrain[] {
+  if (!segs.length) return trains;
+  return trains.map((t) => {
+    let best: { lat: number; lng: number; dist: number; bearing: number } | null = null;
+    const kx = 111320 * Math.cos((t.lat * Math.PI) / 180);
+    for (const [lat1, lng1, lat2, lng2] of segs) {
+      if (Math.abs(lat1 - t.lat) > 0.02 || Math.abs(lng1 - t.lng) > 0.02) continue;
+      const ax = (lng1 - t.lng) * kx, ay = (lat1 - t.lat) * 111320;
+      const bx = (lng2 - t.lng) * kx, by = (lat2 - t.lat) * 111320;
+      const dx = bx - ax, dy = by - ay;
+      const len2 = dx * dx + dy * dy;
+      if (!len2) continue;
+      const f = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2));
+      const px = ax + dx * f, py = ay + dy * f;
+      const dist = Math.hypot(px, py);
+      if (dist > 600) continue;
+      let bearing = (Math.atan2(dx, dy) * 180) / Math.PI;
+      if (t.bearing != null) {
+        const diff = ((bearing - t.bearing + 540) % 360) - 180;
+        if (Math.abs(diff) > 90) bearing += 180;
+      }
+      if (!best || dist < best.dist) {
+        best = { lat: t.lat + py / 111320, lng: t.lng + px / kx, dist, bearing: ((Math.round(bearing) % 360) + 360) % 360 };
+      }
+    }
+    return best ? { ...t, lat: best.lat, lng: best.lng, bearing: best.bearing } : t;
+  });
+}
+
 export default function LiveTrains({ me }: { me?: Profile | null }) {
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
   const [trains, setTrains] = useState<LiveTrain[]>([]);
@@ -263,7 +315,17 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         }
       } catch { /* heritage estimates are optional */ }
       // Heritage estimates (within 50 km) are additional to the 10 closest.
-      setTrains(showAll ? [...live, ...estimated] : [...live.slice(0, 10), ...estimated]);
+      let shown = showAll ? [...live, ...estimated] : [...live.slice(0, 10), ...estimated];
+      if (!showAll) {
+        try {
+          const segs = await Promise.race([
+            railSegments(pos.lat, pos.lng),
+            new Promise<RailSegment[]>((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000)),
+          ]);
+          shown = snapToRail(shown, segs);
+        } catch { /* unsnapped pins are fine */ }
+      }
+      setTrains(shown);
       setUpdatedAt(data.updatedAt ?? null);
       setError(null);
     } catch (e) {
