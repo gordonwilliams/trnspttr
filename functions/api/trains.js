@@ -159,7 +159,8 @@ const SA_LINES = {
   OUTHA: 'Outer Harbor', GRNG: 'Grange', FLNDRS: 'Flinders', PTDOCK: 'Port Dock',
   INDSTB: 'Outer Harbor', GLNELG: 'Glenelg tram', BTANIC: 'Botanic tram',
 };
-function lineName(route) {
+function lineName(route, mode) {
+  if (mode === 'Canberra Light Rail') return 'Gungahlin – Civic';
   const qldCode = String(route || '').toUpperCase().replace(/-\d+$/, '');
   if (QLD_LINES[qldCode]) return QLD_LINES[qldCode];
   if (/^[A-Z]{4}$/.test(qldCode)) return qldCode;
@@ -308,7 +309,7 @@ export async function onRequestGet(context) {
       return {
       mode: t.mode,
       label,
-      route: lineName(t.route),
+      route: lineName(t.route, t.mode),
       destination: dest,
       lat: t.lat,
       lng: t.lng,
