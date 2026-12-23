@@ -52,6 +52,30 @@
       "detail": "Heritage railmotor trips from Daylesford to Bullarto and Musk on Sundays and public holidays.",
       "title": "Daylesford Spa Country Railway",
       "url": "https://www.dscr.com.au/"
+    },
+    {
+      "date": "Daily \u2014 4 rides",
+      "title": "Zig Zag Railway, Clarence (NSW)",
+      "detail": "Heritage steam/diesel rides down the Great Lithgow Zig Zag from Clarence to Top Points (45 min) or Bottom Points (90 min), four rides daily, seven days a week. Online booking essential.",
+      "url": "https://zigzagrailway.com.au/"
+    },
+    {
+      "date": "Regular running days",
+      "title": "Richmond Vale Railway Museum, Kurri Kurri (NSW)",
+      "detail": "Heritage train rides on the Richmond Vale line near Kurri Kurri in the Hunter, usually Sundays \u2014 check the museum for running days and times.",
+      "url": "https://www.richmondvalerailwaymuseum.org/"
+    },
+    {
+      "date": "Monthly rides",
+      "title": "Lachlan Valley Railway, Cowra (NSW)",
+      "detail": "Heritage rides from Cowra, usually monthly, plus special tours around NSW. Check their site for the next running day.",
+      "url": "https://www.lvr.com.au/"
+    },
+    {
+      "date": "Selected dates",
+      "title": "East Coast Heritage Rail \u2014 Cockatoo Run (NSW)",
+      "detail": "Vintage train from Sydney along the Illawarra coast and up to Robertson on selected dates. Check their site for the next Cockatoo Run.",
+      "url": "https://eastcoastheritagerail.com.au/"
     }
   ],
   "updated": "2026-12-23"

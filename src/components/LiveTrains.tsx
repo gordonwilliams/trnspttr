@@ -133,7 +133,7 @@ export default function LiveTrains() {
       const live = data.trains ?? [];
       let estimated: LiveTrain[] = [];
       try {
-        const hRes = await fetch('/heritage.json');
+        const hRes = await fetch(`/heritage.json?v=${Date.now()}`);
         if (hRes.ok) {
           const hData = (await hRes.json()) as { railways: HeritageRailway[] };
           estimated = estimatedHeritage(hData.railways, new Date(), pos);

@@ -13,11 +13,11 @@ export default function News() {
   const [updates, setUpdates] = useState<UpdatesData | null>(null);
 
   useEffect(() => {
-    fetch('/news.json')
+    fetch(`/news.json?v=${Date.now()}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('unavailable'))))
       .then(setData)
       .catch(() => setError('News is unavailable right now.'));
-    fetch('/updates.json')
+    fetch(`/updates.json?v=${Date.now()}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('unavailable'))))
       .then(setUpdates)
       .catch(() => setUpdates(null));
