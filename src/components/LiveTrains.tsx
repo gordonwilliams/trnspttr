@@ -397,7 +397,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           <span class="live-train-num">${i + 1}</span>
         </div>`,
         iconSize: [64, 56],
-        iconAnchor: [32, 42],
+        iconAnchor: [28, 22],
       });
       const popup = `<strong>${i + 1}. ${t.mode} ${t.label}</strong>` +
         (t.destination ? `<br/>to ${t.destination}` : '') +
