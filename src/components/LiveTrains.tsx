@@ -248,6 +248,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
   const markersRef = useRef<L.LayerGroup | null>(null);
   const fittedRef = useRef(false);
   const trainMarkersRef = useRef(new Map<string, { marker: L.Marker; lat: number; lng: number }>());
+  const railSegsRef = useRef<RailSegment[]>([]);
 
   const locate = useCallback(() => {
     if (!navigator.geolocation) {
@@ -322,6 +323,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
             railSegments(pos.lat, pos.lng),
             new Promise<RailSegment[]>((_, reject) => setTimeout(() => reject(new Error('timeout')), 8000)),
           ]);
+          railSegsRef.current = segs;
           shown = snapToRail(shown, segs);
         } catch { /* unsnapped pins are fine */ }
       }
@@ -433,6 +435,16 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         for (const a of animations) {
           a.entry.lat = a.fromLat + (a.toLat - a.fromLat) * f;
           a.entry.lng = a.fromLng + (a.toLng - a.fromLng) * f;
+          // Keep gliding pins on the track through curves, not cutting
+          // across roads on a straight line.
+          if (railSegsRef.current.length) {
+            const snapped = snapToRail(
+              [{ mode: '', label: '', route: null, destination: null, lat: a.entry.lat, lng: a.entry.lng, bearing: null, speedKmh: null, distanceKm: 0, timestamp: null }],
+              railSegsRef.current,
+            )[0];
+            a.entry.lat = snapped.lat;
+            a.entry.lng = snapped.lng;
+          }
           a.entry.marker.setLatLng([a.entry.lat, a.entry.lng]);
         }
         if (f < 1) raf = requestAnimationFrame(step);
