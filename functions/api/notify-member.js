@@ -48,7 +48,8 @@ export async function onRequestPost(context) {
   );
   const members = memberRes.ok ? await memberRes.json() : [];
   if (!members.length) {
-    return json({ sent: 0, note: `Member lookup failed (${memberRes.status}).` });
+    const detail = memberRes.ok ? '' : (await memberRes.text().catch(() => '')).slice(0, 200);
+    return json({ sent: 0, note: `Member lookup failed (${memberRes.status}). ${detail}` });
   }
   const member = members[0];
   if (member.admin_notified_at) return json({ sent: 0, note: 'Already notified.' });
