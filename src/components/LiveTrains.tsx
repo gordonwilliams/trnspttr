@@ -263,7 +263,9 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
   const fittedRef = useRef(false);
   const trainMarkersRef = useRef(new Map<string, { marker: L.Marker; lat: number; lng: number }>());
   const railSegsRef = useRef<RailSegment[]>([]);
-  const prevPosRef = useRef(new Map<string, { lat: number; lng: number; at: number; speed: number | null }>());
+  const prevPosRef = useRef(new Map<string, { lat: number; lng: number; at: number; speed: number | null }>(
+    (() => { try { return JSON.parse(localStorage.getItem('trnspttr-prev-pos') || '[]'); } catch { return []; } })(),
+  ));
 
   const locate = useCallback(() => {
     if (!navigator.geolocation) {
@@ -343,7 +345,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           const stations = stationsNear(pos.lat, pos.lng);
           if (stations.length) {
             for (const t of shown) {
-              if (stations.some(([slat, slng]) => haversineKm(t.lat, t.lng, slat, slng) < 0.25)) t.atStation = true;
+              if (stations.some(([slat, slng]) => haversineKm(t.lat, t.lng, slat, slng) < 0.4)) t.atStation = true;
             }
           }
         } catch { /* unsnapped pins are fine */ }
@@ -373,6 +375,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           prev.speed = t.speedKmh;
         }
       }
+      try { localStorage.setItem('trnspttr-prev-pos', JSON.stringify([...prevPosRef.current.entries()].slice(-100))); } catch { /* ignore */ }
       setTrains(shown);
       setUpdatedAt(data.updatedAt ?? null);
       setError(null);
@@ -451,7 +454,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         (t.speedKmh != null ? `<br/>${t.speedKmh} km/h ${compass(t.bearing)}` : '');
       const speedMs = ((t.speedKmh ?? 35) * 1000) / 3600;
       const ageS = t.timestamp ? Math.min(20, Math.max(0, Date.now() / 1000 - t.timestamp)) : 0;
-      const driftM = t.estimated || t.atStation || t.speedKmh === 0 ? 0 : speedMs * Math.min(ageS + 15, 25);
+      const driftM = t.estimated || t.atStation || (t.speedKmh != null && t.speedKmh < 5) ? 0 : speedMs * Math.min(ageS + 15, 25);
       const brg = ((t.bearing ?? 0) * Math.PI) / 180;
       const toLat = t.lat + (driftM * Math.cos(brg)) / 111320;
       const toLng = t.lng + (driftM * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
