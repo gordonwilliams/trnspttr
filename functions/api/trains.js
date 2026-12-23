@@ -152,6 +152,7 @@ const QLD_LINES = {
   SHCL: 'Shorncliffe', CLVL: 'Cleveland', DBVL: 'Doomben', APBR: 'Airport',
   BNGL: 'Beenleigh / Gold Coast', GLBN: 'Gold Coast / Beenleigh', SPBR: 'Springfield',
   MBRL: 'Redcliffe Peninsula', GYBR: 'Gympie North', NABR: 'Nambour / Sunshine Coast',
+  FGBR: 'Ferny Grove', BDVL: 'Cleveland', RPIP: 'Redcliffe Peninsula / Ipswich', RPBR: 'Redcliffe Peninsula',
 };
 const SA_LINES = {
   SEAFRD: 'Seaford', GAW: 'Gawler', GAWC: 'Gawler Central', BEL: 'Belair',
@@ -159,7 +160,9 @@ const SA_LINES = {
   INDSTB: 'Outer Harbor', GLNELG: 'Glenelg tram', BTANIC: 'Botanic tram',
 };
 function lineName(route) {
-  if (route && QLD_LINES[String(route).toUpperCase()]) return QLD_LINES[String(route).toUpperCase()];
+  const qldCode = String(route || '').toUpperCase().replace(/-\d+$/, '');
+  if (QLD_LINES[qldCode]) return QLD_LINES[qldCode];
+  if (/^[A-Z]{4}$/.test(qldCode)) return qldCode;
   if (route && SA_LINES[String(route).toUpperCase()]) return SA_LINES[String(route).toUpperCase()];
   if (!route) return null;
   const m = route.match(/-([A-Z]{3})(?:-R)?:?$/);
