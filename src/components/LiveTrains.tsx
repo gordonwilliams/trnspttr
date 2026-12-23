@@ -335,7 +335,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       for (const t of shown) {
         if (t.estimated) continue;
         const key = `${t.mode}|${t.label}`;
-        const at = t.timestamp ? t.timestamp * 1000 : Date.now();
+        const at = Date.now(); // receipt time; feed timestamps often repeat
         const prev = prevPosRef.current.get(key);
         if (t.speedKmh == null && prev && at > prev.at) {
           const distKm = haversineKm(prev.lat, prev.lng, t.lat, t.lng);
@@ -347,8 +347,12 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
             t.speedKmh = prev.speed;
           }
         }
-        if (!prev || at > prev.at) {
+        // Only move the baseline when the train actually moved, so speed
+        // is measured over the full distance/time between real updates.
+        if (!prev || haversineKm(prev.lat, prev.lng, t.lat, t.lng) > 0.02) {
           prevPosRef.current.set(key, { lat: t.lat, lng: t.lng, at, speed: t.speedKmh });
+        } else if (t.speedKmh != null) {
+          prev.speed = t.speedKmh;
         }
       }
       setTrains(shown);
