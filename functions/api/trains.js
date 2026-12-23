@@ -121,10 +121,28 @@ const LINE_NAMES = {
   SER: 'Seymour', SNH: 'Seymour', SWL: 'Bendigo', TRN: 'Traralgon',
   WBL: 'Geelong',
 };
+const NSW_LINES = {
+  T1: 'T1 North Shore & Western', T2: 'T2 Inner West & Leppington',
+  T3: 'T3 Bankstown', T4: 'T4 Eastern Suburbs & Illawarra',
+  T5: 'T5 Cumberland', T6: 'T6 Lidcombe & Bankstown', T7: 'T7 Olympic Park',
+  T8: 'T8 Airport & South', T9: 'T9 Northern',
+  BMT: 'Blue Mountains Line', CCN: 'Central Coast & Newcastle Line',
+  SCO: 'South Coast Line', SHL: 'Southern Highlands Line', HUN: 'Hunter Line',
+  SMNW: 'Metro North West & Bankstown', ESI: 'Eastern Suburbs & Illawarra',
+  APS: 'Airport & South', IWL: 'Inner West', WST: 'Western',
+  NTH: 'North Shore', NTN: 'Northern', OPK: 'Olympic Park',
+  LEP: 'Leppington', EPP: 'Epping', HBY: 'Hornsby', RIC: 'Richmond',
+  BWD: 'Bankstown', LID: 'Lidcombe', MAC: 'Macarthur', CAM: 'Campbelltown',
+  WOL: 'Wollongong', NEW: 'Newcastle', GOS: 'Gosford', KAT: 'Katoomba',
+  LIT: 'Lithgow', PEN: 'Penrith', EMB: 'Emu Plains',
+};
 function lineName(route) {
   if (!route) return null;
   const m = route.match(/-([A-Z]{3})(?:-R)?:?$/);
-  return m ? LINE_NAMES[m[1]] || route : route;
+  if (m && LINE_NAMES[m[1]]) return LINE_NAMES[m[1]];
+  const prefix = route.split('_')[0].toUpperCase();
+  if (NSW_LINES[prefix]) return NSW_LINES[prefix];
+  return m ? route : route;
 }
 
 function distanceKm(lat1, lng1, lat2, lng2) {
