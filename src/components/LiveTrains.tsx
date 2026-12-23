@@ -292,8 +292,12 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
     // ~15s, so movement is visible between 20s refreshes instead of jumping.
     const seen = new Set<string>();
     const animations: { entry: { marker: L.Marker; lat: number; lng: number }; fromLat: number; fromLng: number; toLat: number; toLng: number }[] = [];
+    const occurrences = new Map<string, number>();
     trains.forEach((t, i) => {
-      const key = `${t.mode}|${t.label}|${t.destination ?? ''}|${i}`;
+      const baseKey = `${t.mode}|${t.label}|${t.destination ?? ''}`;
+      const occ = occurrences.get(baseKey) ?? 0;
+      occurrences.set(baseKey, occ + 1);
+      const key = `${baseKey}|${occ}`;
       seen.add(key);
       const icon = L.divIcon({
         className: 'trn-pin-wrap',
@@ -312,7 +316,12 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       const existing = trainMarkersRef.current.get(key);
       if (existing) {
         existing.marker.setIcon(icon).setPopupContent(popup);
-        animations.push({ entry: existing, fromLat: existing.lat, fromLng: existing.lng, toLat: t.lat, toLng: t.lng });
+        const speedMs = ((t.speedKmh ?? 35) * 1000) / 3600;
+        const driftM = t.estimated ? 0 : speedMs * 15;
+        const brg = ((t.bearing ?? 0) * Math.PI) / 180;
+        const toLat = t.lat + (driftM * Math.cos(brg)) / 111320;
+        const toLng = t.lng + (driftM * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
+        animations.push({ entry: existing, fromLat: existing.lat, fromLng: existing.lng, toLat, toLng });
       } else {
         const marker = L.marker([t.lat, t.lng], { icon, title: `${t.mode} ${t.label}` })
           .addTo(group).bindPopup(popup);
