@@ -181,23 +181,14 @@ export async function onRequestGet(context) {
   if (url.searchParams.get('all') === '1') {
     const auth = context.request.headers.get('authorization') || '';
     const token = auth.replace(/^Bearer\s+/i, '');
-    const supaUrl = context.env.VITE_SUPABASE_URL;
+    const supaUrl = 'https://nwchirihrxzedskiiitc.supabase.co';
     const serviceKey = context.env.SUPABASE_SERVICE_ROLE_KEY;
     if (token && supaUrl && serviceKey) {
       try {
-        // Decode the JWT subject, then confirm admin status server-side
-        // with the service role (the token itself is verified by checking
-        // it against Supabase Auth as well).
-        const parts = token.split('.');
-        let sub = null;
-        if (parts.length === 3) {
-          const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
-          sub = payload.sub;
-        }
         const userRes = await fetch(`${supaUrl}/auth/v1/user`, {
           headers: { apikey: serviceKey, authorization: `Bearer ${token}` },
         });
-        const userId = userRes.ok ? (await userRes.json()).id : sub;
+        const userId = userRes.ok ? (await userRes.json()).id : null;
         if (userId) {
           const profRes = await fetch(
             `${supaUrl}/rest/v1/profiles?id=eq.${userId}&select=is_admin`,
