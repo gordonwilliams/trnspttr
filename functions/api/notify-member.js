@@ -44,7 +44,7 @@ export async function onRequestPost(context) {
   // the admin email (that is exactly what happened for mattdrives).
   const memberRes = await fetch(
     `${SUPABASE_URL}/rest/v1/profiles?id=eq.${profileId}&select=*`,
-    { headers: svc },
+    { headers: { ...svc, 'cache-control': 'no-cache' }, cache: 'no-store' },
   );
   const members = memberRes.ok ? await memberRes.json() : [];
   if (!members.length) {
@@ -64,6 +64,12 @@ export async function onRequestPost(context) {
         body: '{}',
       });
       roleInfo = ` whoami=${whoRes.status} ${(await whoRes.text()).slice(0, 160)}`;
+      const dbgRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/debug_profiles`, {
+        method: 'POST',
+        headers: { ...svc, 'content-type': 'application/json' },
+        body: '{}',
+      });
+      roleInfo += ` debug=${dbgRes.status} ${(await dbgRes.text()).slice(0, 300)} profileId=${profileId}`;
     } catch (e) {
       roleInfo = ` whoami-error=${String(e).slice(0, 80)}`;
     }
