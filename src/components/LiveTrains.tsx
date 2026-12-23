@@ -289,7 +289,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       bounds.push([pos.lat, pos.lng]);
     }
     // Reuse train markers and glide them to their new reported position over
-    // ~15s, so movement is visible between 20s refreshes instead of jumping.
+    // ~25s, so movement is visible between 20s refreshes instead of jumping.
     const seen = new Set<string>();
     const animations: { entry: { marker: L.Marker; lat: number; lng: number }; fromLat: number; fromLng: number; toLat: number; toLng: number }[] = [];
     const occurrences = new Map<string, number>();
@@ -317,7 +317,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       if (existing) {
         existing.marker.setIcon(icon).setPopupContent(popup);
         const speedMs = ((t.speedKmh ?? 35) * 1000) / 3600;
-        const driftM = t.estimated ? 0 : speedMs * 15;
+        const driftM = t.estimated ? 0 : speedMs * 25;
         const brg = ((t.bearing ?? 0) * Math.PI) / 180;
         const toLat = t.lat + (driftM * Math.cos(brg)) / 111320;
         const toLng = t.lng + (driftM * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
@@ -336,7 +336,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
     if (animations.length && animations.length <= 60) {
       const start = performance.now();
       const step = (nowMs: number) => {
-        const f = Math.min(1, (nowMs - start) / 15000);
+        const f = Math.min(1, (nowMs - start) / 25000);
         for (const a of animations) {
           a.entry.lat = a.fromLat + (a.toLat - a.fromLat) * f;
           a.entry.lng = a.fromLng + (a.toLng - a.fromLng) * f;
