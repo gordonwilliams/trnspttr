@@ -28,7 +28,7 @@ export default function News() {
       <div className="card">
         <h2>📰 Rail news</h2>
         <p className="muted small">
-          Heritage tour dates and freight info, updated regularly
+          App updates and freight info, updated regularly. Heritage timetables now live on the Heritage tab.
           {data && <> · last updated {data.updated}</>}. Always confirm times with the operator before travelling.
         </p>
         {error && <div className="error" role="alert">{error}</div>}
@@ -77,22 +77,6 @@ export default function News() {
 
       {data && (
         <>
-          <div className="card">
-            <h3>🚂 Heritage tours &amp; steam specials</h3>
-            {data.heritage.map((h) => (
-              <div className="comment" key={h.title}>
-                <div className="msg-head">
-                  <strong>{h.title}</strong>
-                  <span className="pill pill-signal">{h.date}</span>
-                </div>
-                <p className="muted small" style={{ margin: '4px 0' }}>{h.detail}</p>
-                {h.url && (
-                  <a href={h.url} target="_blank" rel="noreferrer">Dates, times &amp; bookings ↗</a>
-                )}
-              </div>
-            ))}
-          </div>
-
           <div className="card">
             <h3><FreightIcon size={34} /> Freight — scheduled paths &amp; info</h3>
             {data.freight.map((f) => (

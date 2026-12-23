@@ -14,6 +14,8 @@ import LiveTrains from './components/LiveTrains';
 import LikeButton from './components/LikeButton';
 import Notifications from './components/Notifications';
 import News from './components/News';
+import Heritage from './components/Heritage';
+import Notes from './components/Notes';
 import FreightIcon from './components/FreightIcon';
 import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
@@ -21,7 +23,7 @@ import ProfilePanel from './components/ProfilePanel';
 import SightingDetail from './components/SightingDetail';
 import SightingForm from './components/SightingForm';
 
-type Tab = 'map' | 'feed' | 'upload' | 'live' | 'news' | 'chat' | 'messages' | 'profile';
+type Tab = 'map' | 'feed' | 'upload' | 'live' | 'news' | 'heritage' | 'notes' | 'chat' | 'messages' | 'profile';
 type ReportTarget = { type: 'sighting' | 'comment' | 'chat_message'; id: string } | null;
 
 function SetupScreen() {
@@ -241,6 +243,8 @@ export default function App() {
     { id: 'upload', label: 'Upload', icon: '📸' },
     { id: 'live', label: 'Live', icon: '📡' },
     { id: 'news', label: 'News', icon: '📰' },
+    { id: 'heritage', label: 'Heritage', icon: '🚂' },
+    { id: 'notes', label: 'Notes', icon: '📝' },
     { id: 'chat', label: 'Chat', icon: '💬' },
     { id: 'messages', label: 'Messages', icon: '✉️' },
     { id: 'profile', label: 'Profile', icon: '👤' },
@@ -371,6 +375,8 @@ export default function App() {
 
           {tab === 'live' && <LiveTrains />}
           {tab === 'news' && <News />}
+          {tab === 'heritage' && <Heritage />}
+          {tab === 'notes' && <Notes me={profile} />}
 
           {tab === 'chat' && (
             <Chat
