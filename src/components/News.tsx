@@ -35,6 +35,28 @@ export default function News() {
         {!data && !error && <p className="muted">Loading news…</p>}
       </div>
 
+
+      {new Date() < new Date('2027-01-02T00:00:00+11:00') && (
+        <div className="card">
+          <h3>🎄🚂 Christmas–New Year Spotter Challenge</h3>
+          <p className="muted small" style={{ margin: '4px 0' }}>
+            From Christmas Day to New Year's Day, can you spot one of each? 🚆 a Metro suburban set ·
+            🟣 a V/Line VLocity · 🚂 a heritage train (Puffing Billy rests Christmas Day and is back
+            Boxing Day) · bonus: a freight train.
+          </p>
+          <p className="muted small" style={{ margin: '4px 0' }}>
+            Christmas Day travel is free across Victoria (Sunday timetable), and Melbourne is forecast
+            around 22°C and mostly fine for Christmas and Boxing Day — good spotting weather. Tap
+            📷 Take photo and your pin drops on your spot automatically. Post your catches, like your
+            favourites, and the most-liked becomes Sighting of the Week. Spot it. Snap it. Share it. 📸
+          </p>
+          <p className="muted small" style={{ margin: '4px 0' }}>
+            Heads-up: Tuesday 29 Dec is forecast around 36°C, so heritage steam may be cancelled for
+            heat or a fire ban that day — check the operator before travelling.
+          </p>
+        </div>
+      )}
+
       {updates && updates.updates.length > 0 && (
         <div className="card">
           <h3>✨ Recent app updates</h3>
