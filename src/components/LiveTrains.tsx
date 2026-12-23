@@ -250,7 +250,6 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
   const fittedRef = useRef(false);
   const trainMarkersRef = useRef(new Map<string, { marker: L.Marker; lat: number; lng: number }>());
   const railSegsRef = useRef<RailSegment[]>([]);
-  const lastReportedRef = useRef(new Map<string, string>());
 
   const locate = useCallback(() => {
     if (!navigator.geolocation) {
