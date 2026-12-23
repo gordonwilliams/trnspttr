@@ -345,7 +345,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           const stations = stationsNear(pos.lat, pos.lng);
           if (stations.length) {
             for (const t of shown) {
-              if (stations.some(([slat, slng]) => haversineKm(t.lat, t.lng, slat, slng) < 0.4)) t.atStation = true;
+              if (stations.some(([slat, slng]) => haversineKm(t.lat, t.lng, slat, slng) < 0.15)) t.atStation = true;
             }
           }
         } catch { /* unsnapped pins are fine */ }
