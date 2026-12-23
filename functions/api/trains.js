@@ -325,7 +325,7 @@ export async function onRequestGet(context) {
   if (!showAll) {
     try {
       const d = 0.09;
-      const q = `[out:json][timeout:20];way["railway"~"^(rail|light_rail|tram|subway|narrow_gauge|monorail)$"](${lat - d},${lng - d},${lat + d},${lng + d});out geom;`;
+      const q = `[out:json][timeout:20];(way["railway"~"^(rail|light_rail|tram|subway|narrow_gauge|monorail)$"](${lat - d},${lng - d},${lat + d},${lng + d});node["railway"~"^(station|halt|tram_stop)$"](${lat - d},${lng - d},${lat + d},${lng + d}););out geom;`;
       const res = await fetch(`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(q)}`, {
         headers: { 'user-agent': 'TRNSPTTR/1.0 (trnspttr.pages.dev)' },
         cf: { cacheTtl: 86400, cacheEverything: true },
@@ -333,7 +333,9 @@ export async function onRequestGet(context) {
       if (res.ok) {
         const data = await res.json();
         const segs = [];
+        const stations = [];
         for (const el of data.elements || []) {
+          if (el.type === 'node' && typeof el.lat === 'number') stations.push([el.lat, el.lon]);
           const g = el.geometry || [];
           for (let i = 0; i + 1 < g.length; i++) segs.push([g[i].lat, g[i].lon, g[i + 1].lat, g[i + 1].lon]);
         }
@@ -361,6 +363,7 @@ export async function onRequestGet(context) {
             }
           }
           if (best) { t.lat = best.lat; t.lng = best.lng; t.bearing = best.bearing; t.snappedM = Math.round(best.dist); }
+          t.atStation = stations.some(([slat, slng]) => distanceKm(t.lat, t.lng, slat, slng) < 0.25);
         }
       }
     } catch { /* unsnapped is fine */ }
