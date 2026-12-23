@@ -60,26 +60,9 @@ export async function onRequestPost(context) {
         : serviceKey.startsWith('eyJ')
           ? 'legacy-jwt'
           : 'other';
-    let roleInfo = '';
-    try {
-      const whoRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/whoami_role`, {
-        method: 'POST',
-        headers: { ...svc, 'content-type': 'application/json' },
-        body: '{}',
-      });
-      roleInfo = ` whoami=${whoRes.status} ${(await whoRes.text()).slice(0, 160)}`;
-      const dbgRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/debug_profiles`, {
-        method: 'POST',
-        headers: { ...svc, 'content-type': 'application/json' },
-        body: '{}',
-      });
-      roleInfo += ` debug=${dbgRes.status} ${(await dbgRes.text()).slice(0, 300)} profileId=${profileId}`;
-    } catch (e) {
-      roleInfo = ` whoami-error=${String(e).slice(0, 80)}`;
-    }
     return json({
       sent: 0,
-      note: `Member lookup failed (${memberRes.status}, key=${keyKind}, len=${serviceKey.length}). ${detail}${roleInfo}`,
+      note: `Member lookup failed (${memberRes.status}, key=${keyKind}, len=${serviceKey.length}). ${detail}`,
     });
   }
   const member = members[0];
