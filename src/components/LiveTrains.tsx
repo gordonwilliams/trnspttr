@@ -504,7 +504,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
             : (((t.speedKmh ?? 35) * 1000) / 3600) * Math.min(ageS + 15, 25);
       const brg = ((t.bearing ?? 0) * Math.PI) / 180;
       let cappedDriftM = driftM;
-      if (driftM > 0 && departM === 0 && !t.atStation && (t.speedKmh == null || t.speedKmh < 65)) {
+      if (driftM > 0 && departM === 0 && !t.atStation && (t.speedKmh == null || t.speedKmh < 85)) {
         const kx = 111320 * Math.cos((t.lat * Math.PI) / 180);
         for (const [slat, slng] of stationsNear(pos?.lat ?? t.lat, pos?.lng ?? t.lng)) {
           const dx = (slng - t.lng) * kx;
@@ -550,6 +550,45 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           if (cappedDriftM === driftM && aheadM > cappedDriftM - speedMs * 20) {
             destLat = existing.lat + (speedMs * 20 * Math.cos(brg)) / 111320;
             destLng = existing.lng + (speedMs * 20 * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
+          }
+        }
+        // The feed often jumps from before a station to beyond it in one
+        // update, so the station never appears ahead of the reported
+        // position. Catch that case: if a station lies between the pin
+        // and its destination, stop there first.
+        const holding = existing.stopUntil != null && Date.now() < existing.stopUntil &&
+          destLat === existing.stopLat && destLng === existing.stopLng;
+        if (!holding && !t.estimated && departM === 0 && (t.speedKmh == null || t.speedKmh < 85)) {
+          const kx = 111320 * Math.cos((existing.lat * Math.PI) / 180);
+          const vx = (destLng - existing.lng) * kx;
+          const vy = (destLat - existing.lat) * 111320;
+          const len2 = vx * vx + vy * vy;
+          if (len2 > 100 * 100) {
+            let bestF = 1;
+            let bestStation: [number, number] | null = null;
+            for (const [slat, slng] of stationsNear(pos?.lat ?? t.lat, pos?.lng ?? t.lng)) {
+              const sx = (slng - existing.lng) * kx;
+              const sy = (slat - existing.lat) * 111320;
+              const f = (sx * vx + sy * vy) / len2;
+              if (f <= 0.05 || f >= 0.95 || f >= bestF) continue;
+              const lateralM = Math.abs(sx * vy - sy * vx) / Math.sqrt(len2);
+              if (lateralM >= 70) continue;
+              // Don't re-stop at a station whose hold just expired.
+              if (
+                existing.stopUntil && Date.now() >= existing.stopUntil &&
+                existing.stopLat != null && existing.stopLng != null &&
+                haversineKm(existing.stopLat, existing.stopLng, slat, slng) < 0.1
+              ) continue;
+              bestF = f;
+              bestStation = [slat, slng];
+            }
+            if (bestStation) {
+              destLat = bestStation[0];
+              destLng = bestStation[1];
+              existing.stopUntil = Date.now() + 18000 + 22000;
+              existing.stopLat = destLat;
+              existing.stopLng = destLng;
+            }
           }
         }
         animations.push({ entry: existing, fromLat: existing.lat, fromLng: existing.lng, toLat: destLat, toLng: destLng });
