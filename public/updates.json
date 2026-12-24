@@ -4,6 +4,7 @@
     {
       "date": "2026-12-24",
       "items": [
+        "💬 Sighting cards now show the number of comments next to the likes",
         "📡 Live tracker now shows the 20 closest trains (up from 10), by member request",
         "🚉 Live trains now pause at stations instead of gliding through, and stop closer to the station rather than well before it",
         "🚄 The live speed readout is steadier, keeping its baseline between refreshes"

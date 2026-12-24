@@ -19,9 +19,10 @@ interface Props {
   likeCount: number;
   liked: boolean;
   onLikeChange: (sightingId: string, liked: boolean) => void;
+  onCommentCountChange?: (sightingId: string, delta: number) => void;
 }
 
-export default function SightingDetail({ sighting, me, profiles, onBack, onEdit, onDeleted, onReport, likeCount, liked, onLikeChange }: Props) {
+export default function SightingDetail({ sighting, me, profiles, onBack, onEdit, onDeleted, onReport, likeCount, liked, onLikeChange, onCommentCountChange }: Props) {
   const [comments, setComments] = useState<CommentRow[]>([]);
   const [body, setBody] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -53,14 +54,14 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
       .select('*')
       .single();
     if (err) { setError(err.message); setBody(text); }
-    else if (data) setComments((prev) => [...prev, data as CommentRow]);
+    else if (data) { setComments((prev) => [...prev, data as CommentRow]); onCommentCountChange?.(sighting.id, 1); }
   }
 
   async function deleteComment(id: string) {
     if (!window.confirm('Delete this comment?')) return;
     const { error: err } = await db().from('comments').delete().eq('id', id);
     if (err) setError(err.message);
-    else setComments((prev) => prev.filter((c) => c.id !== id));
+    else { setComments((prev) => prev.filter((c) => c.id !== id)); onCommentCountChange?.(sighting.id, -1); }
   }
 
   const [shareNotice, setShareNotice] = useState<string | null>(null);

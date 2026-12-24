@@ -77,6 +77,7 @@ export default function App() {
   const [reportReason, setReportReason] = useState('');
   const [reportNotice, setReportNotice] = useState<string | null>(null);
   const [likeCounts, setLikeCounts] = useState<Record<string, number>>({});
+  const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
   const [myLikes, setMyLikes] = useState<Set<string>>(new Set());
 
   // ---- auth session
@@ -160,9 +161,15 @@ export default function App() {
       setProfileLoading(false);
       await refreshProfiles();
       await loadSightings();
-      const { data: likes } = await db()
-        .from('sighting_likes')
-        .select('sighting_id, user_id');
+      const [{ data: likes }, { data: commentRows }] = await Promise.all([
+        db().from('sighting_likes').select('sighting_id, user_id'),
+        db().from('comments').select('sighting_id'),
+      ]);
+      const cCounts: Record<string, number> = {};
+      for (const c of commentRows ?? []) {
+        cCounts[c.sighting_id as string] = (cCounts[c.sighting_id as string] ?? 0) + 1;
+      }
+      if (!cancelled) setCommentCounts(cCounts);
       const counts: Record<string, number> = {};
       const mine = new Set<string>();
       for (const l of likes ?? []) {
@@ -224,6 +231,13 @@ export default function App() {
   }
 
   if (!isConfigured) return <SetupScreen />;
+
+  const handleCommentCountChange = useCallback((sightingId: string, delta: number) => {
+    setCommentCounts((prev) => ({
+      ...prev,
+      [sightingId]: Math.max(0, (prev[sightingId] ?? 0) + delta),
+    }));
+  }, []);
 
   const handleLikeChange = useCallback((sightingId: string, liked: boolean) => {
     setMyLikes((prev) => {
@@ -308,6 +322,7 @@ export default function App() {
           likeCount={likeCounts[selected.id] ?? 0}
           liked={myLikes.has(selected.id)}
           onLikeChange={handleLikeChange}
+          onCommentCountChange={handleCommentCountChange}
           profiles={profiles}
           onBack={() => setSelectedId(null)}
           onEdit={(s) => setEditing(s)}
@@ -324,7 +339,7 @@ export default function App() {
                   ? 'No sightings yet — be the first to drop a pin from the Upload tab.'
                   : `${sightings.length} sighting${sightings.length === 1 ? '' : 's'} on the map. Tap a pin for details. Green pins are approximate locations.`}
               </p>
-              <RecentList sightings={filtered.slice(0, 6)} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCounts={likeCounts} myLikes={myLikes} onLikeChange={handleLikeChange} />
+              <RecentList sightings={filtered.slice(0, 6)} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCounts={likeCounts} commentCounts={commentCounts} myLikes={myLikes} onLikeChange={handleLikeChange} />
             </section>
           )}
 
@@ -359,7 +374,7 @@ export default function App() {
               ) : (
                 <div className="feed">
                   {filtered.map((s) => (
-                    <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCount={likeCounts[s.id] ?? 0} liked={myLikes.has(s.id)} onLikeChange={handleLikeChange} />
+                    <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCount={likeCounts[s.id] ?? 0} commentCount={commentCounts[s.id] ?? 0} liked={myLikes.has(s.id)} onLikeChange={handleLikeChange} />
                   ))}
                 </div>
               )}
@@ -460,13 +475,14 @@ export default function App() {
 }
 
 function SightingCard({
-  sighting, profiles, onSelect, meId, likeCount, liked, onLikeChange,
+  sighting, profiles, onSelect, meId, likeCount, commentCount, liked, onLikeChange,
 }: {
   sighting: Sighting;
   profiles: ProfileMap;
   onSelect: (id: string) => void;
   meId: string;
   likeCount: number;
+  commentCount: number;
   liked: boolean;
   onLikeChange: (sightingId: string, liked: boolean) => void;
 }) {
@@ -496,8 +512,11 @@ function SightingCard({
           {sighting.location_name && <> · {sighting.location_name}</>}
           <br />{formatDateTime(sighting.spotted_at)}
         </p>
-        <div style={{ marginTop: 8 }}>
+        <div style={{ marginTop: 8, display: 'flex', gap: 8, alignItems: 'center' }}>
           <LikeButton sightingId={sighting.id} meId={meId} count={likeCount} liked={liked} onChange={onLikeChange} />
+          <span className="comment-count" aria-label={`${commentCount} comment${commentCount === 1 ? '' : 's'}`}>
+            💬 {commentCount}
+          </span>
         </div>
       </div>
     </article>
@@ -505,13 +524,14 @@ function SightingCard({
 }
 
 function RecentList({
-  sightings, profiles, onSelect, meId, likeCounts, myLikes, onLikeChange,
+  sightings, profiles, onSelect, meId, likeCounts, commentCounts, myLikes, onLikeChange,
 }: {
   sightings: Sighting[];
   profiles: ProfileMap;
   onSelect: (id: string) => void;
   meId: string;
   likeCounts: Record<string, number>;
+  commentCounts: Record<string, number>;
   myLikes: Set<string>;
   onLikeChange: (sightingId: string, liked: boolean) => void;
 }) {
@@ -521,7 +541,7 @@ function RecentList({
       <h2 style={{ marginTop: 20 }}>Latest sightings</h2>
       <div className="feed">
         {sightings.map((s) => (
-          <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={onSelect} meId={meId} likeCount={likeCounts[s.id] ?? 0} liked={myLikes.has(s.id)} onLikeChange={onLikeChange} />
+          <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={onSelect} meId={meId} likeCount={likeCounts[s.id] ?? 0} commentCount={commentCounts[s.id] ?? 0} liked={myLikes.has(s.id)} onLikeChange={onLikeChange} />
         ))}
       </div>
     </>
