@@ -25,7 +25,9 @@ const SA_FEEDS = [
 ];
 const NSW_FEEDS = [
   { mode: 'Sydney Trains', url: 'https://api.transport.nsw.gov.au/v2/gtfs/vehiclepos/sydneytrains' },
-  { mode: 'NSW TrainLink', url: 'https://api.transport.nsw.gov.au/v1/gtfs/vehiclepos/nswtrains' },
+  { mode: 'NSW TrainLink', url: 'https://api.transport.nsw.gov.au/v1/gtfs/vehiclepos/nswtrains',
+    // 4T.C.* route ids are coaches, not trains.
+    filter: (t) => !/^4T\.C\./i.test(String(t.route || '')) },
   { mode: 'Sydney Metro', url: 'https://api.transport.nsw.gov.au/v2/gtfs/vehiclepos/metro' },
 ];
 
@@ -140,22 +142,34 @@ const NSW_LINES = {
   T8: 'T8 Airport & South', T9: 'T9 Northern',
   BMT: 'Blue Mountains Line', CCN: 'Central Coast & Newcastle Line',
   SCO: 'South Coast Line', SHL: 'Southern Highlands Line', HUN: 'Hunter Line',
-  SMNW: 'Metro North West & Bankstown', ESI: 'Eastern Suburbs & Illawarra',
-  APS: 'Airport & South', IWL: 'Inner West', WST: 'Western',
-  NTH: 'North Shore', NTN: 'Northern', OPK: 'Olympic Park',
-  LEP: 'Leppington', EPP: 'Epping', HBY: 'Hornsby', RIC: 'Richmond',
-  BWD: 'Bankstown', LID: 'Lidcombe', MAC: 'Macarthur', CAM: 'Campbelltown',
+  SMNW: 'Metro North West & Bankstown', ESI: 'T4 Eastern Suburbs & Illawarra',
+  APS: 'T8 Airport & South', IWL: 'T2 Inner West & Leppington',
+  WST: 'T1 North Shore & Western', NTH: 'T1 North Shore & Western',
+  NTN: 'T9 Northern', NSN: 'T9 Northern', OPK: 'T7 Olympic Park',
+  OLY: 'T7 Olympic Park', CMB: 'T5 Cumberland',
+  LEP: 'T2 Inner West & Leppington', EPP: 'Epping', HBY: 'Hornsby', RIC: 'Richmond',
+  BWD: 'T3 Bankstown', LID: 'T6 Lidcombe & Bankstown',
+  MAC: 'T8 Airport & South', CAM: 'T8 Airport & South',
   WOL: 'Wollongong', NEW: 'Newcastle', GOS: 'Gosford', KAT: 'Katoomba',
   LIT: 'Lithgow', PEN: 'Penrith', EMB: 'Emu Plains',
 };
-const QLD_LINES = {
-  RWBR: 'Rosewood', IPCA: 'Ipswich / Caboolture', CAIP: 'Caboolture / Ipswich',
-  IPRW: 'Ipswich / Rosewood', FGBN: 'Ferny Grove / Beenleigh', BNFG: 'Beenleigh / Ferny Grove',
-  SHCL: 'Shorncliffe', CLVL: 'Cleveland', DBVL: 'Doomben', APBR: 'Airport',
-  BNGL: 'Beenleigh / Gold Coast', GLBN: 'Gold Coast / Beenleigh', SPBR: 'Springfield',
-  MBRL: 'Redcliffe Peninsula', GYBR: 'Gympie North', NABR: 'Nambour / Sunshine Coast',
-  FGBR: 'Ferny Grove', BDVL: 'Cleveland', RPIP: 'Redcliffe Peninsula / Ipswich', RPBR: 'Redcliffe Peninsula',
+// Queensland route ids are two-letter codes for each end of the run,
+// e.g. BDVL = Airport (Brisbane Domestic) to Varsity Lakes. Decode to a
+// direction-independent line name so both directions group together.
+const QLD_ENDS = {
+  BD: 'Airport', AP: 'Airport', BR: 'Brisbane City', BN: 'Beenleigh',
+  FG: 'Ferny Grove', VL: 'Varsity Lakes', GL: 'Gold Coast', CL: 'Cleveland',
+  SH: 'Shorncliffe', DB: 'Doomben', CA: 'Caboolture', IP: 'Ipswich',
+  RW: 'Rosewood', NA: 'Nambour', GY: 'Gympie North', SP: 'Springfield',
+  RP: 'Redcliffe Peninsula', MB: 'Redcliffe Peninsula',
 };
+function qldLineName(code) {
+  if (!/^[A-Z]{4}$/.test(code)) return null;
+  const ends = [QLD_ENDS[code.slice(0, 2)], QLD_ENDS[code.slice(2)]]
+    .filter((name) => name && name !== 'Brisbane City');
+  const unique = [...new Set(ends)].sort();
+  return unique.length ? unique.join(' / ') : 'Brisbane City';
+}
 const SA_LINES = {
   SEAFRD: 'Seaford', GAW: 'Gawler', GAWC: 'Gawler Central', BEL: 'Belair',
   OUTHA: 'Outer Harbor', GRNG: 'Grange', FLNDRS: 'Flinders', PTDOCK: 'Port Dock',
@@ -163,16 +177,28 @@ const SA_LINES = {
 };
 function lineName(route, mode) {
   if (mode === 'Canberra Light Rail') return 'Gungahlin – Civic';
-  const qldCode = String(route || '').toUpperCase().replace(/-\d+$/, '');
-  if (QLD_LINES[qldCode]) return QLD_LINES[qldCode];
-  if (/^[A-Z]{4}$/.test(qldCode)) return qldCode;
-  if (route && SA_LINES[String(route).toUpperCase()]) return SA_LINES[String(route).toUpperCase()];
   if (!route) return null;
-  const m = route.match(/-([A-Z]{3})(?:-R)?:?$/);
+  const raw = String(route);
+  if (mode === 'Queensland Rail') {
+    return qldLineName(raw.toUpperCase().replace(/-\d+$/, '')) || 'Other';
+  }
+  if (mode === 'Adelaide Metro') {
+    const code = raw.toUpperCase().split(/[^A-Z]/)[0];
+    return SA_LINES[code] || 'Other';
+  }
+  if (mode === 'NSW TrainLink') {
+    // Route ids look like 4T.T.BMT (train) or 4T.C.141 (coach, filtered out).
+    const code = raw.toUpperCase().split('.').pop();
+    return NSW_LINES[code] || 'Regional XPT / Xplorer';
+  }
+  const m = raw.match(/-([A-Z]{3})(?:-R)?:?$/);
   if (m && LINE_NAMES[m[1]]) return LINE_NAMES[m[1]];
-  const prefix = route.split('_')[0].toUpperCase();
+  if (/^CTY_NC/i.test(raw)) return 'North Coast (regional)';
+  const prefix = raw.split('_')[0].toUpperCase();
   if (NSW_LINES[prefix]) return NSW_LINES[prefix];
-  return m ? route : route;
+  // Unrecognised feed codes (e.g. empty-stock workings) group as Other.
+  if (mode === 'Sydney Trains' || mode === 'Sydney Metro') return 'Other';
+  return raw;
 }
 
 const MODE_STATE = {
