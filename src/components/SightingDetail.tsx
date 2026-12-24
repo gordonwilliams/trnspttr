@@ -24,6 +24,8 @@ interface Props {
 
 export default function SightingDetail({ sighting, me, profiles, onBack, onEdit, onDeleted, onReport, likeCount, liked, onLikeChange, onCommentCountChange }: Props) {
   const [comments, setComments] = useState<CommentRow[]>([]);
+  const [commentLikeCounts, setCommentLikeCounts] = useState<Record<string, number>>({});
+  const [myCommentLikes, setMyCommentLikes] = useState<Set<string>>(new Set());
   const [body, setBody] = useState('');
   const [error, setError] = useState<string | null>(null);
   const mine = sighting.user_id === me.id;
@@ -37,11 +39,27 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
         .eq('sighting_id', sighting.id)
         .order('created_at', { ascending: true });
       if (cancelled) return;
-      if (err) setError(err.message);
-      else setComments((data ?? []) as CommentRow[]);
+      if (err) { setError(err.message); return; }
+      const rows = (data ?? []) as CommentRow[];
+      setComments(rows);
+      if (rows.length) {
+        const { data: likes } = await db()
+          .from('comment_likes')
+          .select('comment_id, user_id')
+          .in('comment_id', rows.map((r) => r.id));
+        if (cancelled) return;
+        const counts: Record<string, number> = {};
+        const mine = new Set<string>();
+        for (const l of likes ?? []) {
+          counts[l.comment_id as string] = (counts[l.comment_id as string] ?? 0) + 1;
+          if (l.user_id === me.id) mine.add(l.comment_id as string);
+        }
+        setCommentLikeCounts(counts);
+        setMyCommentLikes(mine);
+      }
     })();
     return () => { cancelled = true; };
-  }, [sighting.id]);
+  }, [sighting.id, me.id]);
 
   async function addComment(e: FormEvent) {
     e.preventDefault();
@@ -55,6 +73,35 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
       .single();
     if (err) { setError(err.message); setBody(text); }
     else if (data) { setComments((prev) => [...prev, data as CommentRow]); onCommentCountChange?.(sighting.id, 1); }
+  }
+
+  async function toggleCommentLike(commentId: string) {
+    const liked = myCommentLikes.has(commentId);
+    // Optimistic update, reverted if the write fails.
+    setMyCommentLikes((prev) => {
+      const next = new Set(prev);
+      if (liked) next.delete(commentId); else next.add(commentId);
+      return next;
+    });
+    setCommentLikeCounts((prev) => ({
+      ...prev,
+      [commentId]: Math.max(0, (prev[commentId] ?? 0) + (liked ? -1 : 1)),
+    }));
+    const { error: err } = liked
+      ? await db().from('comment_likes').delete().eq('comment_id', commentId).eq('user_id', me.id)
+      : await db().from('comment_likes').insert({ comment_id: commentId, user_id: me.id });
+    if (err) {
+      setError(err.message);
+      setMyCommentLikes((prev) => {
+        const next = new Set(prev);
+        if (liked) next.add(commentId); else next.delete(commentId);
+        return next;
+      });
+      setCommentLikeCounts((prev) => ({
+        ...prev,
+        [commentId]: Math.max(0, (prev[commentId] ?? 0) + (liked ? 1 : -1)),
+      }));
+    }
   }
 
   async function deleteComment(id: string) {
@@ -146,6 +193,17 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
               )}
             </div>
             <div>{c.body}</div>
+            <div style={{ marginTop: 6 }}>
+              <button
+                type="button"
+                className={`like-btn like-btn-small${myCommentLikes.has(c.id) ? ' liked' : ''}`}
+                aria-pressed={myCommentLikes.has(c.id)}
+                aria-label={myCommentLikes.has(c.id) ? 'Unlike this comment' : 'Like this comment'}
+                onClick={() => void toggleCommentLike(c.id)}
+              >
+                {myCommentLikes.has(c.id) ? '❤️' : '🤍'} {commentLikeCounts[c.id] ?? 0}
+              </button>
+            </div>
           </div>
         ))}
         <form className="chat-form" onSubmit={addComment}>

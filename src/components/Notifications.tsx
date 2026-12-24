@@ -5,7 +5,7 @@ import FreightIcon from './FreightIcon';
 
 export interface AppNotification {
   id: string;
-  kind: 'message' | 'like' | 'freight' | 'comment';
+  kind: 'message' | 'like' | 'freight' | 'comment' | 'comment_like';
   sighting_id: string | null;
   body: string;
   is_read: boolean;
@@ -77,7 +77,7 @@ export default function Notifications({ meId, onOpenSighting, onOpenMessages }: 
 
   function openItem(n: AppNotification) {
     setOpen(false);
-    if ((n.kind === 'like' || n.kind === 'freight' || n.kind === 'comment') && n.sighting_id) onOpenSighting(n.sighting_id);
+    if ((n.kind === 'like' || n.kind === 'freight' || n.kind === 'comment' || n.kind === 'comment_like') && n.sighting_id) onOpenSighting(n.sighting_id);
     else onOpenMessages();
   }
 
@@ -105,7 +105,7 @@ export default function Notifications({ meId, onOpenSighting, onOpenMessages }: 
           {items.length === 0 && <p className="muted small">No notifications yet. Likes and messages will show up here.</p>}
           {items.map((n) => (
             <button key={n.id} type="button" className="notif-item" onClick={() => openItem(n)}>
-              <span>{n.kind === 'like' ? '❤️' : n.kind === 'comment' ? '💬' : n.kind === 'freight' ? <FreightIcon size={30} /> : '✉️'} {n.body.replace(/^🚛 /, '')}</span>
+              <span>{n.kind === 'like' || n.kind === 'comment_like' ? '❤️' : n.kind === 'comment' ? '💬' : n.kind === 'freight' ? <FreightIcon size={30} /> : '✉️'} {n.body.replace(/^🚛 /, '')}</span>
               <span className="muted small">{formatDateTime(n.created_at)}</span>
             </button>
           ))}
