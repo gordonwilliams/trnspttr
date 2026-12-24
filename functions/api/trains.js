@@ -1,6 +1,8 @@
 // Cloudflare Pages Function: GET /api/trains?lat=-37.87&lng=145.16
 // Fetches Transport Victoria GTFS-Realtime vehicle positions (Metro + V/Line),
-// decodes the protobuf, and returns the 20 trains closest to the user.
+// decodes the protobuf, and returns the 20 trains closest to the user,
+// or up to 100 trains on member-selected lines (?lines=Mode|Line,...),
+// plus a per-line summary for the filter tree.
 // Requires the PTV_KEYID environment variable (free key from
 // https://opendata-signup.transport.vic.gov.au/). The key stays server-side.
 
@@ -173,6 +175,18 @@ function lineName(route, mode) {
   return m ? route : route;
 }
 
+const MODE_STATE = {
+  Metro: 'Victoria', 'V/Line': 'Victoria',
+  'Sydney Trains': 'New South Wales', 'NSW TrainLink': 'New South Wales',
+  'Sydney Metro': 'New South Wales',
+  'Queensland Rail': 'Queensland',
+  'Adelaide Metro': 'South Australia',
+  'Canberra Light Rail': 'ACT',
+};
+function lineKey(t) {
+  return `${t.mode}|${lineName(t.route, t.mode) || 'Other'}`;
+}
+
 function distanceKm(lat1, lng1, lat2, lng2) {
   const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -289,10 +303,32 @@ export async function onRequestGet(context) {
     return typeof i === 'number' ? headsigns.headsigns[i] : null;
   };
 
-  const trains = all
+  // Per-line counts for the state > service > line filter tree.
+  const summaryMap = new Map();
+  for (const t of all) {
+    const line = lineName(t.route, t.mode) || 'Other';
+    const key = `${t.mode}|${line}`;
+    const entry = summaryMap.get(key) ||
+      { state: MODE_STATE[t.mode] || 'Other', mode: t.mode, line, count: 0 };
+    entry.count += 1;
+    summaryMap.set(key, entry);
+  }
+  const summary = [...summaryMap.values()];
+
+  // ?lines=Mode|Line,Mode|Line restricts to member-ticked lines
+  // (present-but-empty means no live lines ticked).
+  const linesParam = url.searchParams.get('lines');
+  const selectedLines = linesParam === null
+    ? null
+    : new Set(linesParam.split(',').filter(Boolean));
+
+  const matched = all
     .map((t) => ({ ...t, distanceKm: distanceKm(lat, lng, t.lat, t.lng) }))
-    .sort((a, b) => a.distanceKm - b.distanceKm)
-    .slice(0, showAll ? undefined : 20)
+    .filter((t) => showAll || !selectedLines || selectedLines.has(lineKey(t)))
+    .sort((a, b) => a.distanceKm - b.distanceKm);
+  const matchedTotal = matched.length;
+  const trains = matched
+    .slice(0, showAll ? undefined : selectedLines ? 100 : 20)
     .map((t) => {
       // NSW labels look like "14:56 Central Station to Leppington Station".
       let label = t.label || t.vehicleId || 'Train';
@@ -378,5 +414,5 @@ export async function onRequestGet(context) {
     } catch { /* unsnapped is fine */ }
   }
 
-  return json({ trains, total: all.length, errors, updatedAt: new Date().toISOString() });
+  return json({ trains, total: all.length, matchedTotal, summary, errors, updatedAt: new Date().toISOString() });
 }

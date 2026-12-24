@@ -59,6 +59,7 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 }
 function estimatedHeritage(
   railways: HeritageRailway[], now: Date, pos: { lat: number; lng: number },
+  maxKm = 50,
 ): LiveTrain[] {
   const out: LiveTrain[] = [];
   const TZ: Record<string, string> = {
@@ -88,7 +89,7 @@ function estimatedHeritage(
       const lat = a.lat + (b.lat - a.lat) * f;
       const lng = a.lng + (b.lng - a.lng) * f;
       const distanceKm = Math.round(haversineKm(pos.lat, pos.lng, lat, lng) * 100) / 100;
-      if (distanceKm > 50) continue;
+      if (distanceKm > maxKm) continue;
       const bearing = (Math.atan2(b.lng - a.lng, b.lat - a.lat) * 180) / Math.PI;
       out.push({
         mode: r.name,
@@ -251,6 +252,29 @@ function snapToRail(trains: LiveTrain[], segs: RailSegment[]): LiveTrain[] {
   });
 }
 
+// ---- state > service > line filter tree ----
+interface LineSummary { state: string; mode: string; line: string; count: number }
+const STATE_ORDER = ['Victoria', 'New South Wales', 'Queensland', 'South Australia',
+  'Western Australia (estimated)', 'ACT', 'Heritage (scheduled)'];
+const SERVICE_ORDER = ['Metro', 'V/Line', 'Sydney Trains', 'NSW TrainLink', 'Sydney Metro',
+  'Queensland Rail', 'Adelaide Metro', 'Transperth', 'Canberra Light Rail',
+  'Victoria', 'New South Wales', 'Queensland', 'South Australia', 'Western Australia', 'Tasmania'];
+const STATE_FULL: Record<string, string> = {
+  VIC: 'Victoria', NSW: 'New South Wales', QLD: 'Queensland', SA: 'South Australia',
+  WA: 'Western Australia', TAS: 'Tasmania', ACT: 'ACT',
+};
+// Full selection key for an estimated train, matching its tree row.
+function estimatedKey(t: LiveTrain): string {
+  if (t.mode === 'Transperth (estimated)') {
+    return `Western Australia (estimated)|Transperth|${t.route}`;
+  }
+  const code = (t.route ?? '').replace(/ heritage$/, '');
+  return `Heritage (scheduled)|${STATE_FULL[code] ?? code}|${t.mode}`;
+}
+interface TreeLine { key: string; label: string; count: number }
+interface TreeService { name: string; lines: TreeLine[] }
+interface TreeState { name: string; services: TreeService[] }
+
 export default function LiveTrains({ me }: { me?: Profile | null }) {
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
   const [trains, setTrains] = useState<LiveTrain[]>([]);
@@ -258,6 +282,47 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
   const [loading, setLoading] = useState(false);
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const [filterMode, setFilterMode] = useState<'closest' | 'lines'>(() => {
+    try { return localStorage.getItem('trnspttr-live-mode') === 'lines' ? 'lines' : 'closest'; }
+    catch { return 'closest'; }
+  });
+  const [selectedLines, setSelectedLines] = useState<Set<string>>(() => {
+    try { return new Set(JSON.parse(localStorage.getItem('trnspttr-live-lines') || '[]') as string[]); }
+    catch { return new Set(); }
+  });
+  const [summary, setSummary] = useState<LineSummary[]>([]);
+  const [estimatedCounts, setEstimatedCounts] = useState<Record<string, number>>({});
+  const [heritageList, setHeritageList] = useState<{ name: string; state: string }[]>([]);
+  const [matchedTotal, setMatchedTotal] = useState<number | null>(null);
+  const [treeOpen, setTreeOpen] = useState(false);
+  const [expanded, setExpanded] = useState<Set<string>>(() => {
+    // Start with the branches containing ticked lines open.
+    const open = new Set<string>();
+    try {
+      for (const key of JSON.parse(localStorage.getItem('trnspttr-live-lines') || '[]') as string[]) {
+        const [state, service] = key.split('|');
+        open.add(state);
+        open.add(`${state}|${service}`);
+      }
+    } catch { /* ignore */ }
+    return open;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('trnspttr-live-mode', filterMode);
+      localStorage.setItem('trnspttr-live-lines', JSON.stringify([...selectedLines]));
+    } catch { /* ignore */ }
+  }, [filterMode, selectedLines]);
+
+  const toggleLines = useCallback((keys: string[], checked: boolean) => {
+    setSelectedLines((prev) => {
+      const next = new Set(prev);
+      for (const k of keys) { if (checked) next.add(k); else next.delete(k); }
+      return next;
+    });
+    if (checked) setFilterMode('lines');
+  }, []);
   const mapRef = useRef<L.Map | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
@@ -325,20 +390,56 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         const { data: sess } = await db().auth.getSession();
         if (sess.session) headers.authorization = `Bearer ${sess.session.access_token}`;
       }
-      const res = await fetch(`/api/trains?lat=${pos.lat}&lng=${pos.lng}${showAll ? '&all=1' : ''}`, { headers });
-      const data = (await res.json()) as { trains?: LiveTrain[]; error?: string; updatedAt?: string };
+      const filtering = filterMode === 'lines' && !showAll;
+      const params = new URLSearchParams({ lat: String(pos.lat), lng: String(pos.lng) });
+      if (showAll) params.set('all', '1');
+      else if (filtering) {
+        // Server matches on Mode|Line; WA/heritage ticks are filtered here.
+        const liveKeys = [...selectedLines]
+          .filter((k) => !k.startsWith('Western Australia') && !k.startsWith('Heritage'))
+          .map((k) => k.split('|').slice(1).join('|'));
+        params.set('lines', liveKeys.join(','));
+      }
+      const res = await fetch(`/api/trains?${params.toString()}`, { headers });
+      const data = (await res.json()) as {
+        trains?: LiveTrain[]; error?: string; updatedAt?: string;
+        summary?: LineSummary[]; matchedTotal?: number;
+      };
       if (!res.ok) throw new Error(data.error || 'Live train data is unavailable right now.');
       const live = data.trains ?? [];
-      let estimated: LiveTrain[] = [];
+      setSummary(data.summary ?? []);
+      setMatchedTotal(data.matchedTotal ?? null);
+      let estimatedAll: LiveTrain[] = [];
       try {
         const hRes = await fetch(`/heritage.json?v=${Date.now()}`);
         if (hRes.ok) {
           const hData = (await hRes.json()) as { railways: HeritageRailway[] };
-          estimated = [...estimatedHeritage(hData.railways, new Date(), pos), ...estimatedWA(new Date(), pos, showAll)];
+          setHeritageList(hData.railways.map((r) => ({ name: r.name, state: r.state })));
+          estimatedAll = [
+            ...estimatedHeritage(hData.railways, new Date(), pos, Number.POSITIVE_INFINITY),
+            ...estimatedWA(new Date(), pos, true),
+          ];
         }
       } catch { /* heritage estimates are optional */ }
-      // Heritage estimates (within 50 km) are additional to the 20 closest.
-      let shown = showAll ? [...live, ...estimated] : [...live.slice(0, 20), ...estimated];
+      const estCounts: Record<string, number> = {};
+      for (const t of estimatedAll) {
+        const k = estimatedKey(t);
+        estCounts[k] = (estCounts[k] ?? 0) + 1;
+      }
+      setEstimatedCounts(estCounts);
+      let shown: LiveTrain[];
+      if (showAll) {
+        shown = [...live, ...estimatedAll.filter(
+          (t) => t.mode === 'Transperth (estimated)' || t.distanceKm <= 50,
+        )];
+      } else if (filtering) {
+        shown = [...live, ...estimatedAll.filter((t) => selectedLines.has(estimatedKey(t)))]
+          .sort((a, b) => a.distanceKm - b.distanceKm)
+          .slice(0, 100);
+      } else {
+        // Closest 20 live, plus estimated WA/heritage within 50 km.
+        shown = [...live.slice(0, 20), ...estimatedAll.filter((t) => t.distanceKm <= 50)];
+      }
       if (!showAll) {
         try {
           const segs = await Promise.race([
@@ -415,7 +516,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
     } finally {
       setLoading(false);
     }
-  }, [pos, showAll]);
+  }, [pos, showAll, filterMode, selectedLines]);
 
   useEffect(() => {
     void load();
@@ -651,12 +752,86 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
     return () => cancelAnimationFrame(raf);
   }, [pos, trains]);
 
+  // Assemble the filter tree from the live summary plus WA/heritage.
+  const tree: TreeState[] = (() => {
+    const byState = new Map<string, Map<string, TreeLine[]>>();
+    const add = (state: string, service: string, line: TreeLine) => {
+      if (!byState.has(state)) byState.set(state, new Map());
+      const services = byState.get(state)!;
+      if (!services.has(service)) services.set(service, []);
+      services.get(service)!.push(line);
+    };
+    for (const s of summary) {
+      add(s.state, s.mode, { key: `${s.state}|${s.mode}|${s.line}`, label: s.line, count: s.count });
+    }
+    for (const line of WA_LINES) {
+      const key = `Western Australia (estimated)|Transperth|${line.name}`;
+      add('Western Australia (estimated)', 'Transperth',
+        { key, label: line.name, count: estimatedCounts[key] ?? 0 });
+    }
+    for (const r of heritageList) {
+      const service = STATE_FULL[r.state] ?? r.state;
+      const key = `Heritage (scheduled)|${service}|${r.name}`;
+      add('Heritage (scheduled)', service,
+        { key, label: r.name, count: estimatedCounts[key] ?? 0 });
+    }
+    const order = (list: string[], name: string) => {
+      const i = list.indexOf(name);
+      return i === -1 ? list.length : i;
+    };
+    return [...byState.entries()]
+      .sort((a, b) => order(STATE_ORDER, a[0]) - order(STATE_ORDER, b[0]) || a[0].localeCompare(b[0]))
+      .map(([name, services]) => ({
+        name,
+        services: [...services.entries()]
+          .sort((a, b) => order(SERVICE_ORDER, a[0]) - order(SERVICE_ORDER, b[0]) || a[0].localeCompare(b[0]))
+          .map(([serviceName, lines]) => ({
+            name: serviceName,
+            lines: lines.sort((a, b) =>
+              (a.label === 'Other' ? 1 : 0) - (b.label === 'Other' ? 1 : 0) ||
+              a.label.localeCompare(b.label)),
+          })),
+      }));
+  })();
+
+  const treeRow = (
+    label: string, count: number, depth: number, keys: string[],
+    expandKey: string | null,
+  ) => {
+    const ticked = keys.filter((k) => selectedLines.has(k)).length;
+    const isOpen = expandKey ? expanded.has(expandKey) : false;
+    return (
+      <div className="live-tree-row" style={{ paddingLeft: depth * 22 }} key={expandKey ?? keys[0]}>
+        {expandKey ? (
+          <button
+            type="button" className="live-tree-toggle"
+            aria-expanded={isOpen} aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${label}`}
+            onClick={() => setExpanded((prev) => {
+              const next = new Set(prev);
+              if (next.has(expandKey)) next.delete(expandKey); else next.add(expandKey);
+              return next;
+            })}
+          >{isOpen ? '▾' : '▸'}</button>
+        ) : <span className="live-tree-toggle" />}
+        <input
+          type="checkbox"
+          checked={keys.length > 0 && ticked === keys.length}
+          ref={(el) => { if (el) el.indeterminate = ticked > 0 && ticked < keys.length; }}
+          onChange={(e) => toggleLines(keys, e.target.checked)}
+          aria-label={`Show ${label}`}
+        />
+        <span className={depth === 0 ? 'live-tree-state' : undefined}>{label}</span>
+        <span className="live-tree-count">{count}</span>
+      </div>
+    );
+  };
+
   return (
     <section aria-label="Live trains near you">
       <div className="card">
         <h2>📡 Live trains near you</h2>
         <p className="muted small">
-          The 20 closest live trains to your GPS location — Metro & V/Line (VIC), Sydney Trains, TrainLink & Sydney Metro (NSW), Queensland Rail (QLD) Adelaide Metro trains & trams (SA) and Canberra Light Rail (ACT) — plus estimated Transperth (WA) trains and scheduled heritage trains within 50 km (estimated from timetables, since WA publishes no live feed), refreshed every
+          By default, the 20 closest live trains to your GPS location — Metro & V/Line (VIC), Sydney Trains, TrainLink & Sydney Metro (NSW), Queensland Rail (QLD), Adelaide Metro trains & trams (SA) and Canberra Light Rail (ACT) — plus estimated Transperth (WA) trains and scheduled heritage trains within 50 km (estimated from timetables, since WA publishes no live feed). Or tap “Choose lines” and tick the states, services and lines you care about, wherever they are. Refreshed every
           20 seconds. Heritage services can be cancelled for fire bans or extreme weather — check with the operator before heading out.
           Live data: Transport Victoria, Transport for NSW, Translink Queensland, Adelaide Metro and Transport Canberra open data.
         </p>
@@ -694,11 +869,67 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
             </span>
           )}
         </div>
+        <div className="row" style={{ marginTop: 10 }}>
+          <button
+            type="button"
+            className={`btn btn-small${filterMode === 'closest' && !showAll ? ' btn-primary' : ''}`}
+            onClick={() => { fittedRef.current = false; setFilterMode('closest'); }}
+          >📍 Closest 20</button>
+          <button
+            type="button"
+            className={`btn btn-small${filterMode === 'lines' && !showAll ? ' btn-primary' : ''}`}
+            onClick={() => { fittedRef.current = false; setFilterMode('lines'); setTreeOpen(true); }}
+          >✓ My lines{selectedLines.size ? ` (${selectedLines.size} ticked)` : ''}</button>
+          <button
+            type="button" className="btn btn-small" aria-expanded={treeOpen}
+            onClick={() => setTreeOpen((o) => !o)}
+          >{treeOpen ? '▾ Hide lines' : '▸ Choose lines'}</button>
+          {selectedLines.size > 0 && (
+            <button
+              type="button" className="btn btn-small btn-ghost"
+              onClick={() => { setSelectedLines(new Set()); setFilterMode('closest'); }}
+            >Clear ticks</button>
+          )}
+        </div>
+        {filterMode === 'lines' && !showAll && (
+          <p className="muted small" style={{ marginBottom: 0 }}>
+            {selectedLines.size === 0
+              ? 'No lines ticked yet — open “Choose lines” and tick a state, service or line.'
+              : `Showing ${trains.length} train${trains.length === 1 ? '' : 's'} on your ticked lines${matchedTotal != null && matchedTotal > 100 ? ` (closest 100 of ${matchedTotal} live matches)` : ''}. Your ticks are remembered on this device.`}
+          </p>
+        )}
+        {treeOpen && (
+          <div className="live-tree" aria-label="Choose states, services and lines">
+            {tree.length === 0 && <p className="muted small">Loading lines…</p>}
+            {tree.map((state) => {
+              const stateKeys = state.services.flatMap((s) => s.lines.map((l) => l.key));
+              const stateCount = state.services.reduce(
+                (a, s) => a + s.lines.reduce((x, l) => x + l.count, 0), 0);
+              return (
+                <div key={state.name}>
+                  {treeRow(state.name, stateCount, 0, stateKeys, state.name)}
+                  {expanded.has(state.name) && state.services.map((service) => {
+                    const serviceKeys = service.lines.map((l) => l.key);
+                    const serviceCount = service.lines.reduce((a, l) => a + l.count, 0);
+                    const serviceExpandKey = `${state.name}|${service.name}`;
+                    return (
+                      <div key={serviceExpandKey}>
+                        {treeRow(service.name, serviceCount, 1, serviceKeys, serviceExpandKey)}
+                        {expanded.has(serviceExpandKey) && service.lines.map((line) =>
+                          treeRow(line.label, line.count, 2, [line.key], null))}
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
       <div ref={containerRef} className="map" role="application" aria-label="Map of live trains near you" />
       <div className="card">
         {trains.length === 0 && !error && (
-          <p className="muted">{loading ? 'Finding trains near you…' : 'No live trains found nearby right now.'}</p>
+          <p className="muted">{loading ? 'Finding trains…' : filterMode === 'lines' ? 'No trains on your ticked lines right now.' : 'No live trains found nearby right now.'}</p>
         )}
         {trains.map((t, i) => (
           <div className="comment" key={`${t.mode}-${t.label}-${i}`}>

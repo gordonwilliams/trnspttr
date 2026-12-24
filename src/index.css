@@ -143,3 +143,10 @@ table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(
 
 .updates-list { margin: 6px 0 2px; padding-left: 18px; }
 .updates-list li { margin: 3px 0; }
+
+.live-tree { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; max-height: 55vh; overflow: auto; }
+.live-tree-row { display: flex; align-items: center; gap: 8px; padding-top: 5px; padding-bottom: 5px; }
+.live-tree-row input[type='checkbox'] { width: 19px; height: 19px; accent-color: var(--signal); flex: none; }
+.live-tree-toggle { width: 26px; flex: none; border: 0; background: none; color: var(--ink); font-size: 1rem; cursor: pointer; padding: 2px 0; text-align: center; }
+.live-tree-state { font-weight: 800; }
+.live-tree-count { margin-left: auto; color: var(--muted); font-size: .85rem; background: rgba(255,255,255,.07); border-radius: 999px; padding: 1px 9px; }
