@@ -18,6 +18,7 @@ interface LiveTrain {
   distanceKm: number;
   timestamp: number | null;
   atStation?: boolean;
+  dwellS?: number;
 }
 
 const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
@@ -263,6 +264,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
   const fittedRef = useRef(false);
   const trainMarkersRef = useRef(new Map<string, { marker: L.Marker; lat: number; lng: number }>());
   const railSegsRef = useRef<RailSegment[]>([]);
+  const dwellRef = useRef(new Map<string, { lat: number; lng: number; since: number }>());
   const prevPosRef = useRef(new Map<string, { lat: number; lng: number; at: number; speed: number | null }>(
     (() => { try { return JSON.parse(localStorage.getItem('trnspttr-prev-pos') || '[]'); } catch { return []; } })(),
   ));
@@ -355,6 +357,21 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       for (const t of shown) {
         if (t.estimated) continue;
         const key = `${t.mode}|${t.label}`;
+        // How long has this train sat at (near enough) the same reported
+        // spot at a station? Feeds often keep reporting the station
+        // coordinates for a while after departure, so the pin uses this
+        // to start creeping away once a normal dwell has passed.
+        if (t.atStation) {
+          const dwell = dwellRef.current.get(key);
+          if (!dwell || haversineKm(dwell.lat, dwell.lng, t.lat, t.lng) > 0.15) {
+            dwellRef.current.set(key, { lat: t.lat, lng: t.lng, since: Date.now() });
+            t.dwellS = 0;
+          } else {
+            t.dwellS = (Date.now() - dwell.since) / 1000;
+          }
+        } else {
+          dwellRef.current.delete(key);
+        }
         const at = Date.now(); // receipt time; feed timestamps often repeat
         const prev = prevPosRef.current.get(key);
         if (t.speedKmh == null && prev && at > prev.at) {
@@ -362,7 +379,9 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           const hours = (at - prev.at) / 3600000;
           if (distKm > 0.02 && hours > 0) {
             const calc = Math.min(200, Math.round(distKm / hours));
-            t.speedKmh = prev.speed != null ? Math.round((prev.speed + calc) / 2) : calc;
+            t.speedKmh = prev.speed != null && !(prev.speed < 5 && calc >= 10)
+              ? Math.round((prev.speed + calc) / 2)
+              : calc;
           } else if (prev.speed != null) {
             t.speedKmh = prev.speed;
           }
@@ -371,6 +390,10 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         // is measured over the full distance/time between real updates.
         if (!prev || haversineKm(prev.lat, prev.lng, t.lat, t.lng) > 0.02) {
           prevPosRef.current.set(key, { lat: t.lat, lng: t.lng, at, speed: t.speedKmh });
+        } else if (t.atStation) {
+          prev.at = at - 20000;
+          prev.lat = t.lat;
+          prev.lng = t.lng;
         } else if (t.speedKmh != null) {
           prev.speed = t.speedKmh;
         }
@@ -452,9 +475,23 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         (t.destination ? `<br/>to ${t.destination}` : '') +
         `<br/>${t.distanceKm.toFixed(2)} km away` +
         (t.speedKmh != null ? `<br/>${t.speedKmh} km/h ${compass(t.bearing)}` : '');
-      const speedMs = ((t.speedKmh ?? 35) * 1000) / 3600;
       const ageS = t.timestamp ? Math.min(20, Math.max(0, Date.now() / 1000 - t.timestamp)) : 0;
-      const driftM = t.estimated || t.atStation || (t.speedKmh != null && t.speedKmh < 5) ? 0 : speedMs * Math.min(ageS + 15, 25);
+      // A train reported at a station for longer than a normal dwell has
+      // almost certainly departed, even if the feed still reports the
+      // station coordinates. Creep away along the track, accelerating
+      // gently and capped, until the feed catches up.
+      const dwellS = t.dwellS ?? 0;
+      const departM = t.atStation && dwellS > 40
+        ? Math.min(1000, 4 * (dwellS - 40) + 0.08 * (dwellS - 40) * (dwellS - 40))
+        : 0;
+      const driftM = t.estimated
+        ? 0
+        : departM > 0
+          ? departM
+          : t.atStation || (t.speedKmh != null && t.speedKmh < 5)
+            ? 0
+            : (((t.speedKmh ?? 35) * 1000) / 3600) * Math.min(ageS + 15, 25);
+      const speedMs = Math.max(((t.speedKmh ?? 35) * 1000) / 3600, driftM / 20);
       const brg = ((t.bearing ?? 0) * Math.PI) / 180;
       const toLat = t.lat + (driftM * Math.cos(brg)) / 111320;
       const toLng = t.lng + (driftM * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
@@ -493,7 +530,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
     if (animations.length && animations.length <= 60) {
       const start = performance.now();
       const step = (nowMs: number) => {
-        const f = Math.min(1, (nowMs - start) / 25000);
+        const f = Math.min(1, (nowMs - start) / 18000);
         for (const a of animations) {
           a.entry.lat = a.fromLat + (a.toLat - a.fromLat) * f;
           a.entry.lng = a.fromLng + (a.toLng - a.fromLng) * f;
