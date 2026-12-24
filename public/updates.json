@@ -4,53 +4,54 @@
     {
       "date": "2026-12-24",
       "items": [
-        "\ud83d\ude89 Live trains now pause at stations instead of gliding through, and stop closer to the station rather than well before it",
-        "\ud83d\ude84 The live speed readout is steadier, keeping its baseline between refreshes"
+        "📡 Live tracker now shows the 20 closest trains (up from 10), by member request",
+        "🚉 Live trains now pause at stations instead of gliding through, and stop closer to the station rather than well before it",
+        "🚄 The live speed readout is steadier, keeping its baseline between refreshes"
       ]
     },
     {
       "date": "2026-12-23",
       "items": [
-        "\ud83d\uddfa\ufe0f Live train pins now glide smoothly between refreshes and snap onto the railway line, and the Live map no longer recentres on you when it refreshes",
-        "\ud83d\ude84 Live trains now show a calculated speed when the feed doesn't report one",
-        "\ud83d\udd06 Your screen now stays awake while you're watching the Live tab",
-        "\ud83c\udf84 The heritage tracker now knows which railways are closed on Christmas Day, so there are no phantom heritage trains",
-        "\ud83c\udde6\ud83c\uddfa Live tracker goes national \u2014 Queensland Rail, Adelaide Metro trains & trams and Canberra Light Rail join Victoria and NSW, with estimated Transperth (WA) trains from the timetable",
-        "\ud83d\ude82 Heritage estimates grow to 21 railways Australia-wide, adding Kuranda, Pemberton, Bennett Brook and Busselton Jetty, each in its own state timezone",
-        "\ud83d\ude82 New Heritage tab with heritage railway timetables Australia-wide \u2014 Puffing Billy, Thirlmere, Zig Zag, Kuranda and more",
-        "\ud83d\udcdd New Notes tab for your private free-form notes, saved to your account",
-        "\ud83e\udded Tab bar is now two rows so every tab fits on screen",
-        "\ud83d\ude86 Live tracker expanded to NSW \u2014 Sydney Trains, NSW TrainLink and Sydney Metro, with destinations",
-        "\ud83c\udf84 Christmas\u2013New Year Spotter Challenge card in the News tab \u2014 suburban, regional, heritage and a freight bonus, anywhere in Australia"
+        "🗺️ Live train pins now glide smoothly between refreshes and snap onto the railway line, and the Live map no longer recentres on you when it refreshes",
+        "🚄 Live trains now show a calculated speed when the feed doesn't report one",
+        "🔆 Your screen now stays awake while you're watching the Live tab",
+        "🎄 The heritage tracker now knows which railways are closed on Christmas Day, so there are no phantom heritage trains",
+        "🇦🇺 Live tracker goes national — Queensland Rail, Adelaide Metro trains & trams and Canberra Light Rail join Victoria and NSW, with estimated Transperth (WA) trains from the timetable",
+        "🚂 Heritage estimates grow to 21 railways Australia-wide, adding Kuranda, Pemberton, Bennett Brook and Busselton Jetty, each in its own state timezone",
+        "🚂 New Heritage tab with heritage railway timetables Australia-wide — Puffing Billy, Thirlmere, Zig Zag, Kuranda and more",
+        "📝 New Notes tab for your private free-form notes, saved to your account",
+        "🧭 Tab bar is now two rows so every tab fits on screen",
+        "🚆 Live tracker expanded to NSW — Sydney Trains, NSW TrainLink and Sydney Metro, with destinations",
+        "🎄 Christmas–New Year Spotter Challenge card in the News tab — suburban, regional, heritage and a freight bonus, anywhere in Australia"
       ]
     },
     {
       "date": "2026-12-22",
       "items": [
-        "\ud83d\udcf7 New in-app camera on the Upload tab \u2014 snap a train and the pin drops on your GPS spot",
-        "\ud83d\udccd Geotagged photos now drop the map pin where they were taken",
-        "\ud83d\uddfa\ufe0f Map pins now match the train type: Metro, V/Line, freight and heritage icons",
-        "\ud83d\ude82 Live tracker now shows scheduled heritage trains from 17 Australian railways within 50 km of you, on top of the 10 closest Metro/V/Line trains",
-        "\ud83d\udcf0 New News tab with heritage tour dates, freight info and this Recent app updates list",
+        "📷 New in-app camera on the Upload tab — snap a train and the pin drops on your GPS spot",
+        "📍 Geotagged photos now drop the map pin where they were taken",
+        "🗺️ Map pins now match the train type: Metro, V/Line, freight and heritage icons",
+        "🚂 Live tracker now shows scheduled heritage trains from 17 Australian railways within 50 km of you, on top of the 10 closest Metro/V/Line trains",
+        "📰 New News tab with heritage tour dates, freight info and this Recent app updates list",
         "Freight sightings: new category, feed filter and opt-in freight alerts, with a proper freight-train icon",
-        "\ud83d\udd14 In-app notifications for messages and likes, with optional phone alerts",
-        "\u2764\ufe0f Likes on sightings",
-        "\ud83d\udce1 Live tracker upgrades: 10 closest trains, destinations, direction arrows, friendly line names and train-type icons",
-        "\u2709\ufe0f Opt-in email notifications for new sightings (turn on in Profile)",
-        "\ud83d\udd17 Shareable sighting links",
-        "\ud83d\udcf1 Installable like an app \u2014 add it to your home screen",
-        "\ud83d\uddbc\ufe0f Spotter profile pictures now show on sighting photos",
-        "\ud83d\udc4b New members get an automatic welcome message"
+        "🔔 In-app notifications for messages and likes, with optional phone alerts",
+        "❤️ Likes on sightings",
+        "📡 Live tracker upgrades: 10 closest trains, destinations, direction arrows, friendly line names and train-type icons",
+        "✉️ Opt-in email notifications for new sightings (turn on in Profile)",
+        "🔗 Shareable sighting links",
+        "📱 Installable like an app — add it to your home screen",
+        "🖼️ Spotter profile pictures now show on sighting photos",
+        "👋 New members get an automatic welcome message"
       ]
     },
     {
       "date": "2026-12-21",
       "items": [
-        "\ud83d\ude80 TRNSPTTR launched",
-        "\ud83c\udfa5 Short video sightings (up to 60 seconds)",
-        "\u2709\ufe0f Opt-in direct messages between members",
-        "\ud83d\uddbc\ufe0f Profile pictures",
-        "\ud83d\udccd Typing a location name moves the map pin there"
+        "🚀 TRNSPTTR launched",
+        "🎥 Short video sightings (up to 60 seconds)",
+        "✉️ Opt-in direct messages between members",
+        "🖼️ Profile pictures",
+        "📍 Typing a location name moves the map pin there"
       ]
     }
   ]

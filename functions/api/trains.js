@@ -1,6 +1,6 @@
 // Cloudflare Pages Function: GET /api/trains?lat=-37.87&lng=145.16
 // Fetches Transport Victoria GTFS-Realtime vehicle positions (Metro + V/Line),
-// decodes the protobuf, and returns the 10 trains closest to the user.
+// decodes the protobuf, and returns the 20 trains closest to the user.
 // Requires the PTV_KEYID environment variable (free key from
 // https://opendata-signup.transport.vic.gov.au/). The key stays server-side.
 
@@ -236,7 +236,7 @@ export async function onRequestGet(context) {
             adminReason = `is_admin-${showAll}`;
           }
         }
-      } catch { /* fall back to closest 10 */ }
+      } catch { /* fall back to closest 20 */ }
     }
     if (!showAll) return json({ error: `Admin only (${adminReason}).` }, 403);
   }
@@ -292,7 +292,7 @@ export async function onRequestGet(context) {
   const trains = all
     .map((t) => ({ ...t, distanceKm: distanceKm(lat, lng, t.lat, t.lng) }))
     .sort((a, b) => a.distanceKm - b.distanceKm)
-    .slice(0, showAll ? undefined : 10)
+    .slice(0, showAll ? undefined : 20)
     .map((t) => {
       // NSW labels look like "14:56 Central Station to Leppington Station".
       let label = t.label || t.vehicleId || 'Train';

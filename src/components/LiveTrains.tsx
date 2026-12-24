@@ -30,7 +30,7 @@ function compass(bearing: number | null): string {
 
 // Heritage railways have no live GPS feeds; estimate positions from published
 // timetables (public/heritage.json, refreshed weekly) and show those within
-// 50 km of the member, additional to the 10 closest live trains.
+// 50 km of the member, additional to the 20 closest live trains.
 interface HeritageStation { name: string; lat: number; lng: number }
 interface HeritageJourney { from: number; to: number; dep: string; arr: string; days: string }
 interface HeritageRailway {
@@ -337,8 +337,8 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           estimated = [...estimatedHeritage(hData.railways, new Date(), pos), ...estimatedWA(new Date(), pos, showAll)];
         }
       } catch { /* heritage estimates are optional */ }
-      // Heritage estimates (within 50 km) are additional to the 10 closest.
-      let shown = showAll ? [...live, ...estimated] : [...live.slice(0, 10), ...estimated];
+      // Heritage estimates (within 50 km) are additional to the 20 closest.
+      let shown = showAll ? [...live, ...estimated] : [...live.slice(0, 20), ...estimated];
       if (!showAll) {
         try {
           const segs = await Promise.race([
@@ -656,7 +656,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       <div className="card">
         <h2>📡 Live trains near you</h2>
         <p className="muted small">
-          The 10 closest live trains to your GPS location — Metro & V/Line (VIC), Sydney Trains, TrainLink & Sydney Metro (NSW), Queensland Rail (QLD) Adelaide Metro trains & trams (SA) and Canberra Light Rail (ACT) — plus estimated Transperth (WA) trains and scheduled heritage trains within 50 km (estimated from timetables, since WA publishes no live feed), refreshed every
+          The 20 closest live trains to your GPS location — Metro & V/Line (VIC), Sydney Trains, TrainLink & Sydney Metro (NSW), Queensland Rail (QLD) Adelaide Metro trains & trams (SA) and Canberra Light Rail (ACT) — plus estimated Transperth (WA) trains and scheduled heritage trains within 50 km (estimated from timetables, since WA publishes no live feed), refreshed every
           20 seconds. Heritage services can be cancelled for fire bans or extreme weather — check with the operator before heading out.
           Live data: Transport Victoria, Transport for NSW, Translink Queensland, Adelaide Metro and Transport Canberra open data.
         </p>
