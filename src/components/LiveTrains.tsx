@@ -264,7 +264,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
   const fittedRef = useRef(false);
   const trainMarkersRef = useRef(new Map<string, { marker: L.Marker; lat: number; lng: number }>());
   const railSegsRef = useRef<RailSegment[]>([]);
-  const dwellRef = useRef(new Map<string, { lat: number; lng: number; since: number }>());
+  const dwellRef = useRef(new Map<string, { lat: number; lng: number; since: number | null }>());
   const prevPosRef = useRef(new Map<string, { lat: number; lng: number; at: number; speed: number | null }>(
     (() => { try { return JSON.parse(localStorage.getItem('trnspttr-prev-pos') || '[]'); } catch { return []; } })(),
   ));
@@ -363,10 +363,15 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         // to start creeping away once a normal dwell has passed.
         if (t.atStation) {
           const dwell = dwellRef.current.get(key);
-          if (!dwell || haversineKm(dwell.lat, dwell.lng, t.lat, t.lng) > 0.15) {
-            dwellRef.current.set(key, { lat: t.lat, lng: t.lng, since: Date.now() });
+          const movedKm = dwell ? haversineKm(dwell.lat, dwell.lng, t.lat, t.lng) : 1;
+          if (!dwell || movedKm > 0.025) {
+            // Still arriving/departing in the feed: not dwelling yet.
+            dwellRef.current.set(key, { lat: t.lat, lng: t.lng, since: null });
             t.dwellS = 0;
           } else {
+            if (dwell.since == null) dwell.since = Date.now() - 20000;
+            dwell.lat = t.lat;
+            dwell.lng = t.lng;
             t.dwellS = (Date.now() - dwell.since) / 1000;
           }
         } else {
@@ -481,8 +486,8 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       // station coordinates. Creep away along the track, accelerating
       // gently and capped, until the feed catches up.
       const dwellS = t.dwellS ?? 0;
-      const departM = t.atStation && dwellS > 40
-        ? Math.min(1000, 4 * (dwellS - 40) + 0.08 * (dwellS - 40) * (dwellS - 40))
+      const departM = t.atStation && dwellS > 55
+        ? Math.min(700, 2.5 * (dwellS - 55) + 0.05 * (dwellS - 55) * (dwellS - 55))
         : 0;
       const driftM = t.estimated
         ? 0
@@ -491,10 +496,21 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           : t.atStation || (t.speedKmh != null && t.speedKmh < 5)
             ? 0
             : (((t.speedKmh ?? 35) * 1000) / 3600) * Math.min(ageS + 15, 25);
-      const speedMs = Math.max(((t.speedKmh ?? 35) * 1000) / 3600, driftM / 20);
       const brg = ((t.bearing ?? 0) * Math.PI) / 180;
-      const toLat = t.lat + (driftM * Math.cos(brg)) / 111320;
-      const toLng = t.lng + (driftM * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
+      let cappedDriftM = driftM;
+      if (driftM > 0 && departM === 0 && !t.atStation && (t.speedKmh == null || t.speedKmh < 65)) {
+        const kx = 111320 * Math.cos((t.lat * Math.PI) / 180);
+        for (const [slat, slng] of stationsNear(pos?.lat ?? t.lat, pos?.lng ?? t.lng)) {
+          const dx = (slng - t.lng) * kx;
+          const dy = (slat - t.lat) * 111320;
+          const aheadM = dx * Math.sin(brg) + dy * Math.cos(brg);
+          const lateralM = Math.abs(dx * Math.cos(brg) - dy * Math.sin(brg));
+          if (aheadM > 20 && aheadM < cappedDriftM && lateralM < 70) cappedDriftM = aheadM;
+        }
+      }
+      const speedMs = Math.max(((t.speedKmh ?? 35) * 1000) / 3600, cappedDriftM / 20);
+      const toLat = t.lat + (cappedDriftM * Math.cos(brg)) / 111320;
+      const toLng = t.lng + (cappedDriftM * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
       const existing = trainMarkersRef.current.get(key);
       if (existing) {
         existing.marker.setIcon(icon).setPopupContent(popup);
@@ -503,10 +519,10 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         // extend the glide from the pin's current spot instead of stopping.
         let destLat = toLat;
         let destLng = toLng;
-        if (driftM > 0) {
+        if (cappedDriftM > 0) {
           const aheadM = ((existing.lat - t.lat) * Math.cos(brg) +
             (existing.lng - t.lng) * Math.sin(brg) * Math.cos((t.lat * Math.PI) / 180)) * 111320;
-          if (aheadM > driftM - speedMs * 20) {
+          if (cappedDriftM === driftM && aheadM > cappedDriftM - speedMs * 20) {
             destLat = existing.lat + (speedMs * 20 * Math.cos(brg)) / 111320;
             destLng = existing.lng + (speedMs * 20 * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
           }
