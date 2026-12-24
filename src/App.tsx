@@ -78,6 +78,8 @@ export default function App() {
   const [reportNotice, setReportNotice] = useState<string | null>(null);
   const [likeCounts, setLikeCounts] = useState<Record<string, number>>({});
   const [commentCounts, setCommentCounts] = useState<Record<string, number>>({});
+  const [latestComment, setLatestComment] = useState<Record<string, { at: string; userId: string }>>({});
+  const [commentReads, setCommentReads] = useState<Record<string, string>>({});
   const [myLikes, setMyLikes] = useState<Set<string>>(new Set());
 
   // ---- auth session
@@ -161,15 +163,22 @@ export default function App() {
       setProfileLoading(false);
       await refreshProfiles();
       await loadSightings();
-      const [{ data: likes }, { data: commentRows }] = await Promise.all([
+      const [{ data: likes }, { data: commentRows }, { data: readRows }] = await Promise.all([
         db().from('sighting_likes').select('sighting_id, user_id'),
-        db().from('comments').select('sighting_id'),
+        db().from('comments').select('sighting_id, user_id, created_at')
+          .order('created_at', { ascending: false }),
+        db().from('comment_reads').select('sighting_id, last_read_at'),
       ]);
       const cCounts: Record<string, number> = {};
+      const latest: Record<string, { at: string; userId: string }> = {};
       for (const c of commentRows ?? []) {
-        cCounts[c.sighting_id as string] = (cCounts[c.sighting_id as string] ?? 0) + 1;
+        const sid = c.sighting_id as string;
+        cCounts[sid] = (cCounts[sid] ?? 0) + 1;
+        if (!latest[sid]) latest[sid] = { at: c.created_at as string, userId: c.user_id as string };
       }
-      if (!cancelled) setCommentCounts(cCounts);
+      const reads: Record<string, string> = {};
+      for (const r of readRows ?? []) reads[r.sighting_id as string] = r.last_read_at as string;
+      if (!cancelled) { setCommentCounts(cCounts); setLatestComment(latest); setCommentReads(reads); }
       const counts: Record<string, number> = {};
       const mine = new Set<string>();
       for (const l of likes ?? []) {
@@ -188,6 +197,50 @@ export default function App() {
       window.history.replaceState(null, '', path);
     }
   }, [selectedId]);
+
+  // Live comment counts / unread state while browsing.
+  useEffect(() => {
+    if (!profile) return;
+    const channel = db()
+      .channel('comments-feed')
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'comments' },
+        (payload) => {
+          const c = payload.new as { sighting_id: string; user_id: string; created_at: string };
+          setLatestComment((prev) => ({ ...prev, [c.sighting_id]: { at: c.created_at, userId: c.user_id } }));
+          // Own comments already counted via the detail callback.
+          if (c.user_id !== profile.id) {
+            setCommentCounts((prev) => ({ ...prev, [c.sighting_id]: (prev[c.sighting_id] ?? 0) + 1 }));
+          }
+        },
+      )
+      .subscribe();
+    return () => { void db().removeChannel(channel); };
+  }, [profile]);
+
+  // Opening a sighting marks its comments read (and keeps them read
+  // while new ones arrive on screen).
+  useEffect(() => {
+    if (!profile || !selectedId) return;
+    const now = new Date().toISOString();
+    setCommentReads((prev) => (prev[selectedId] && prev[selectedId] >= now ? prev : { ...prev, [selectedId]: now }));
+    void db().from('comment_reads').upsert(
+      { user_id: profile.id, sighting_id: selectedId, last_read_at: now },
+      { onConflict: 'user_id,sighting_id' },
+    );
+  }, [profile, selectedId, latestComment]);
+
+  const unreadComments = useMemo(() => {
+    const map: Record<string, boolean> = {};
+    if (!profile) return map;
+    for (const [sid, latest] of Object.entries(latestComment)) {
+      if (latest.userId === profile.id) continue;
+      const readAt = commentReads[sid];
+      if (!readAt || latest.at > readAt) map[sid] = true;
+    }
+    return map;
+  }, [profile, latestComment, commentReads]);
 
   const selected = useMemo(
     () => sightings.find((s) => s.id === selectedId) ?? null,
@@ -339,7 +392,7 @@ export default function App() {
                   ? 'No sightings yet — be the first to drop a pin from the Upload tab.'
                   : `${sightings.length} sighting${sightings.length === 1 ? '' : 's'} on the map. Tap a pin for details. Green pins are approximate locations.`}
               </p>
-              <RecentList sightings={filtered.slice(0, 6)} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCounts={likeCounts} commentCounts={commentCounts} myLikes={myLikes} onLikeChange={handleLikeChange} />
+              <RecentList sightings={filtered.slice(0, 6)} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCounts={likeCounts} commentCounts={commentCounts} unreadComments={unreadComments} myLikes={myLikes} onLikeChange={handleLikeChange} />
             </section>
           )}
 
@@ -374,7 +427,7 @@ export default function App() {
               ) : (
                 <div className="feed">
                   {filtered.map((s) => (
-                    <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCount={likeCounts[s.id] ?? 0} commentCount={commentCounts[s.id] ?? 0} liked={myLikes.has(s.id)} onLikeChange={handleLikeChange} />
+                    <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCount={likeCounts[s.id] ?? 0} commentCount={commentCounts[s.id] ?? 0} unreadComments={!!unreadComments[s.id]} liked={myLikes.has(s.id)} onLikeChange={handleLikeChange} />
                   ))}
                 </div>
               )}
@@ -475,7 +528,7 @@ export default function App() {
 }
 
 function SightingCard({
-  sighting, profiles, onSelect, meId, likeCount, commentCount, liked, onLikeChange,
+  sighting, profiles, onSelect, meId, likeCount, commentCount, unreadComments, liked, onLikeChange,
 }: {
   sighting: Sighting;
   profiles: ProfileMap;
@@ -483,6 +536,7 @@ function SightingCard({
   meId: string;
   likeCount: number;
   commentCount: number;
+  unreadComments: boolean;
   liked: boolean;
   onLikeChange: (sightingId: string, liked: boolean) => void;
 }) {
@@ -514,8 +568,12 @@ function SightingCard({
         </p>
         <div style={{ marginTop: 8, display: 'flex', gap: 8, alignItems: 'center' }}>
           <LikeButton sightingId={sighting.id} meId={meId} count={likeCount} liked={liked} onChange={onLikeChange} />
-          <span className="comment-count" aria-label={`${commentCount} comment${commentCount === 1 ? '' : 's'}`}>
-            💬 {commentCount}
+          <span
+            className={`comment-count${unreadComments ? ' unread' : ''}`}
+            aria-label={`${commentCount} comment${commentCount === 1 ? '' : 's'}${unreadComments ? ', unread' : ''}`}
+            title={unreadComments ? 'Unread comments' : undefined}
+          >
+            💬 {commentCount}{unreadComments && <span className="unread-dot" aria-hidden="true"> ●</span>}
           </span>
         </div>
       </div>
@@ -524,7 +582,7 @@ function SightingCard({
 }
 
 function RecentList({
-  sightings, profiles, onSelect, meId, likeCounts, commentCounts, myLikes, onLikeChange,
+  sightings, profiles, onSelect, meId, likeCounts, commentCounts, unreadComments, myLikes, onLikeChange,
 }: {
   sightings: Sighting[];
   profiles: ProfileMap;
@@ -532,6 +590,7 @@ function RecentList({
   meId: string;
   likeCounts: Record<string, number>;
   commentCounts: Record<string, number>;
+  unreadComments: Record<string, boolean>;
   myLikes: Set<string>;
   onLikeChange: (sightingId: string, liked: boolean) => void;
 }) {
@@ -541,7 +600,7 @@ function RecentList({
       <h2 style={{ marginTop: 20 }}>Latest sightings</h2>
       <div className="feed">
         {sightings.map((s) => (
-          <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={onSelect} meId={meId} likeCount={likeCounts[s.id] ?? 0} commentCount={commentCounts[s.id] ?? 0} liked={myLikes.has(s.id)} onLikeChange={onLikeChange} />
+          <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={onSelect} meId={meId} likeCount={likeCounts[s.id] ?? 0} commentCount={commentCounts[s.id] ?? 0} unreadComments={!!unreadComments[s.id]} liked={myLikes.has(s.id)} onLikeChange={onLikeChange} />
         ))}
       </div>
     </>

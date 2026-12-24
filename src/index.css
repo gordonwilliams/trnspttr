@@ -113,6 +113,8 @@ table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(
 
 .like-btn { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: .95rem; cursor: pointer; }
 .like-btn.liked { border-color: #e5484d; background: rgba(229,72,77,.15); }
+.comment-count.unread { border-color: var(--signal); background: rgba(255,210,63,.16); font-weight: 700; }
+.comment-count .unread-dot { color: var(--signal); font-size: .7em; vertical-align: 2px; }
 .comment-count { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: .95rem; }
 .sighting-card { cursor: pointer; }
 

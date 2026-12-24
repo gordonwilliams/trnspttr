@@ -4,6 +4,7 @@
     {
       "date": "2026-12-24",
       "items": [
+        "💬 The comment count glows yellow with a dot when there are comments you haven't read",
         "🔔 You now get a notification when someone comments on your sighting",
         "💬 Sighting cards now show the number of comments next to the likes",
         "📡 Live tracker now shows the 20 closest trains (up from 10), by member request",
