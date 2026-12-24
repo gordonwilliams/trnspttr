@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
-import { db } from '../lib/supabase';
-import type { Profile } from '../lib/types';
 import 'leaflet/dist/leaflet.css';
 import { trainIconSvg } from '../lib/trainIcon';
 
@@ -151,7 +149,7 @@ const WA_LINES: { name: string; mins: number; stations: HeritageStation[] }[] = 
     { name: 'Ballajura', lat: -31.8458, lng: 115.9053 }, { name: 'Whiteman Park', lat: -31.8308, lng: 115.9397 },
     { name: 'Ellenbrook', lat: -31.7808, lng: 115.9639 } ] },
 ];
-function estimatedWA(now: Date, pos: { lat: number; lng: number }, showAll: boolean): LiveTrain[] {
+function estimatedWA(now: Date, pos: { lat: number; lng: number }, includeAll: boolean): LiveTrain[] {
   const parts = new Intl.DateTimeFormat('en-AU', {
     timeZone: 'Australia/Perth', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
   }).formatToParts(now);
@@ -172,7 +170,7 @@ function estimatedWA(now: Date, pos: { lat: number; lng: number }, showAll: bool
         const lat = a.lat + (b.lat - a.lat) * f;
         const lng = a.lng + (b.lng - a.lng) * f;
         const distanceKm = Math.round(haversineKm(pos.lat, pos.lng, lat, lng) * 100) / 100;
-        if (!showAll && distanceKm > 50) continue;
+        if (!includeAll && distanceKm > 50) continue;
         const bearing = (Math.atan2((b.lng - a.lng) * dir, (b.lat - a.lat) * dir) * 180) / Math.PI;
         out.push({
           mode: 'Transperth (estimated)', label: 'Transperth train (estimated)', route: line.name,
@@ -275,13 +273,12 @@ interface TreeLine { key: string; label: string; count: number }
 interface TreeService { name: string; lines: TreeLine[] }
 interface TreeState { name: string; services: TreeService[] }
 
-export default function LiveTrains({ me }: { me?: Profile | null }) {
+export default function LiveTrains() {
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
   const [trains, setTrains] = useState<LiveTrain[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
-  const [showAll, setShowAll] = useState(false);
   const [filterMode, setFilterMode] = useState<'closest' | 'lines'>(() => {
     try { return localStorage.getItem('trnspttr-live-mode') === 'lines' ? 'lines' : 'closest'; }
     catch { return 'closest'; }
@@ -385,22 +382,16 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
     if (!pos) return;
     setLoading(true);
     try {
-      const headers: Record<string, string> = {};
-      if (showAll) {
-        const { data: sess } = await db().auth.getSession();
-        if (sess.session) headers.authorization = `Bearer ${sess.session.access_token}`;
-      }
-      const filtering = filterMode === 'lines' && !showAll;
+      const filtering = filterMode === 'lines';
       const params = new URLSearchParams({ lat: String(pos.lat), lng: String(pos.lng) });
-      if (showAll) params.set('all', '1');
-      else if (filtering) {
+      if (filtering) {
         // Server matches on Mode|Line; WA/heritage ticks are filtered here.
         const liveKeys = [...selectedLines]
           .filter((k) => !k.startsWith('Western Australia') && !k.startsWith('Heritage'))
           .map((k) => k.split('|').slice(1).join('|'));
         params.set('lines', liveKeys.join(','));
       }
-      const res = await fetch(`/api/trains?${params.toString()}`, { headers });
+      const res = await fetch(`/api/trains?${params.toString()}`);
       const data = (await res.json()) as {
         trains?: LiveTrain[]; error?: string; updatedAt?: string;
         summary?: LineSummary[]; matchedTotal?: number;
@@ -428,11 +419,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       }
       setEstimatedCounts(estCounts);
       let shown: LiveTrain[];
-      if (showAll) {
-        shown = [...live, ...estimatedAll.filter(
-          (t) => t.mode === 'Transperth (estimated)' || t.distanceKm <= 50,
-        )];
-      } else if (filtering) {
+      if (filtering) {
         shown = [...live, ...estimatedAll.filter((t) => selectedLines.has(estimatedKey(t)))]
           .sort((a, b) => a.distanceKm - b.distanceKm)
           .slice(0, 100);
@@ -440,7 +427,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         // Closest 20 live, plus estimated WA/heritage within 50 km.
         shown = [...live.slice(0, 20), ...estimatedAll.filter((t) => t.distanceKm <= 50)];
       }
-      if (!showAll) {
+      {
         try {
           const segs = await Promise.race([
             railSegments(pos.lat, pos.lng),
@@ -516,7 +503,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
     } finally {
       setLoading(false);
     }
-  }, [pos, showAll, filterMode, selectedLines]);
+  }, [pos, filterMode, selectedLines]);
 
   useEffect(() => {
     void load();
@@ -742,7 +729,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         a.entry.marker.setLatLng([a.toLat, a.toLng]);
       }
     }
-    // Only frame the trains on first load (or when toggling admin all-states);
+    // Only frame the trains on first load (or when switching preset);
     // refreshes just move the pins so the map stays where the member left it.
     if (!fittedRef.current && bounds.length > 0) {
       fittedRef.current = true;
@@ -857,12 +844,6 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
           <button type="button" className="btn btn-small" onClick={() => void load()} disabled={loading || !pos}>
             {loading ? 'Loading…' : 'Refresh trains'}
           </button>
-          {me?.is_admin && (
-            <label className="muted small" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-              <input type="checkbox" checked={showAll} onChange={(e) => { fittedRef.current = false; setShowAll(e.target.checked); }} />
-              Admin: show all trains in all states ({trains.length} shown)
-            </label>
-          )}
           {updatedAt && (
             <span className="muted small">
               Updated {new Date(updatedAt).toLocaleTimeString('en-AU')}
@@ -872,12 +853,12 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         <div className="row" style={{ marginTop: 10 }}>
           <button
             type="button"
-            className={`btn btn-small${filterMode === 'closest' && !showAll ? ' btn-primary' : ''}`}
+            className={`btn btn-small${filterMode === 'closest' ? ' btn-primary' : ''}`}
             onClick={() => { fittedRef.current = false; setFilterMode('closest'); }}
           >📍 Closest 20</button>
           <button
             type="button"
-            className={`btn btn-small${filterMode === 'lines' && !showAll ? ' btn-primary' : ''}`}
+            className={`btn btn-small${filterMode === 'lines' ? ' btn-primary' : ''}`}
             onClick={() => { fittedRef.current = false; setFilterMode('lines'); setTreeOpen(true); }}
           >✓ My lines{selectedLines.size ? ` (${selectedLines.size} ticked)` : ''}</button>
           <button
@@ -891,7 +872,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
             >Clear ticks</button>
           )}
         </div>
-        {filterMode === 'lines' && !showAll && (
+        {filterMode === 'lines' && (
           <p className="muted small" style={{ marginBottom: 0 }}>
             {selectedLines.size === 0
               ? 'No lines ticked yet — open “Choose lines” and tick a state, service or line.'

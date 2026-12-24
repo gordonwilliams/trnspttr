@@ -244,43 +244,6 @@ export async function onRequestGet(context) {
     );
   }
 
-  // Admin-only testing mode: ?all=1 returns every train in every state.
-  let showAll = false;
-  let adminReason = 'no-token';
-  if (url.searchParams.get('all') === '1') {
-    const auth = context.request.headers.get('authorization') || '';
-    const token = auth.replace(/^Bearer\s+/i, '');
-    const supaUrl = 'https://nwchirihrxzedskiiitc.supabase.co';
-    const serviceKey = context.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!serviceKey) adminReason = 'no-service-key';
-    if (token && supaUrl && serviceKey) {
-      try {
-        const userRes = await fetch(`${supaUrl}/auth/v1/user`, {
-          headers: { apikey: 'sb_publishable_RIuKcmRkIbMKleVfNbbZUw_cYSJ6_w6', authorization: `Bearer ${token}` },
-        });
-        adminReason = `auth-${userRes.status}`;
-        const userId = userRes.ok ? (await userRes.json()).id : null;
-        if (userId) {
-          const rpcRes = await fetch(`${supaUrl}/rest/v1/rpc/is_admin`, {
-            method: 'POST',
-            headers: {
-              apikey: 'sb_publishable_RIuKcmRkIbMKleVfNbbZUw_cYSJ6_w6',
-              authorization: `Bearer ${token}`,
-              'content-type': 'application/json',
-            },
-            body: '{}',
-          });
-          adminReason = `is_admin-rpc-${rpcRes.status}`;
-          if (rpcRes.ok) {
-            showAll = Boolean(await rpcRes.json());
-            adminReason = `is_admin-${showAll}`;
-          }
-        }
-      } catch { /* fall back to closest 20 */ }
-    }
-    if (!showAll) return json({ error: `Admin only (${adminReason}).` }, 403);
-  }
-
   const all = [];
   const errors = [];
   const feeds = VIC_FEEDS.map((f) => ({ ...f, headers: { KeyID: key } }));
@@ -350,11 +313,11 @@ export async function onRequestGet(context) {
 
   const matched = all
     .map((t) => ({ ...t, distanceKm: distanceKm(lat, lng, t.lat, t.lng) }))
-    .filter((t) => showAll || !selectedLines || selectedLines.has(lineKey(t)))
+    .filter((t) => !selectedLines || selectedLines.has(lineKey(t)))
     .sort((a, b) => a.distanceKm - b.distanceKm);
   const matchedTotal = matched.length;
   const trains = matched
-    .slice(0, showAll ? undefined : selectedLines ? 100 : 20)
+    .slice(0, selectedLines ? 100 : 20)
     .map((t) => {
       // NSW labels look like "14:56 Central Station to Leppington Station".
       let label = t.label || t.vehicleId || 'Train';
@@ -384,7 +347,7 @@ export async function onRequestGet(context) {
 
   // Snap pins onto OpenStreetMap railway lines server-side (cached), so
   // they sit on the track. Client-side snapping proved unreliable.
-  if (!showAll) {
+  {
     try {
       const d = 0.09;
       const rlat = Math.round(lat * 10) / 10;
