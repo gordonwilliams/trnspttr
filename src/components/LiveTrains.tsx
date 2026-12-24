@@ -262,7 +262,10 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
   const fittedRef = useRef(false);
-  const trainMarkersRef = useRef(new Map<string, { marker: L.Marker; lat: number; lng: number }>());
+  const trainMarkersRef = useRef(new Map<string, {
+    marker: L.Marker; lat: number; lng: number;
+    stopUntil?: number; stopLat?: number; stopLng?: number;
+  }>());
   const railSegsRef = useRef<RailSegment[]>([]);
   const dwellRef = useRef(new Map<string, { lat: number; lng: number; since: number | null }>());
   const prevPosRef = useRef(new Map<string, { lat: number; lng: number; at: number; speed: number | null }>(
@@ -458,7 +461,10 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
     // Reuse train markers and glide them to their new reported position over
     // ~25s, so movement is visible between 20s refreshes instead of jumping.
     const seen = new Set<string>();
-    const animations: { entry: { marker: L.Marker; lat: number; lng: number }; fromLat: number; fromLng: number; toLat: number; toLng: number }[] = [];
+    const animations: {
+      entry: { marker: L.Marker; lat: number; lng: number; stopUntil?: number; stopLat?: number; stopLng?: number };
+      fromLat: number; fromLng: number; toLat: number; toLng: number;
+    }[] = [];
     const occurrences = new Map<string, number>();
     trains.forEach((t, i) => {
       const baseKey = `${t.mode}|${t.label}|${t.destination ?? ''}`;
@@ -511,15 +517,34 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
       const speedMs = Math.max(((t.speedKmh ?? 35) * 1000) / 3600, cappedDriftM / 20);
       const toLat = t.lat + (cappedDriftM * Math.cos(brg)) / 111320;
       const toLng = t.lng + (cappedDriftM * Math.sin(brg)) / (111320 * Math.cos((t.lat * Math.PI) / 180));
+      const cappedAtStation = cappedDriftM < driftM;
       const existing = trainMarkersRef.current.get(key);
       if (existing) {
         existing.marker.setIcon(icon).setPopupContent(popup);
+        // Minimum visible stop: arriving at a station cap holds the pin
+        // there for ~22s after the glide arrives, even if the next feed
+        // update already reports the train beyond the station. Released
+        // early if the feed jumps far ahead or departure creep begins.
+        if (cappedAtStation) {
+          existing.stopUntil = Date.now() + 18000 + 22000;
+          existing.stopLat = toLat;
+          existing.stopLng = toLng;
+        } else if (departM > 0) {
+          existing.stopUntil = undefined;
+        }
         // Keep travelling through refreshes: if the new target is behind
         // where the pin has already glided to (same reported position),
         // extend the glide from the pin's current spot instead of stopping.
         let destLat = toLat;
         let destLng = toLng;
-        if (cappedDriftM > 0) {
+        if (
+          !cappedAtStation && existing.stopUntil && Date.now() < existing.stopUntil &&
+          existing.stopLat != null && existing.stopLng != null &&
+          haversineKm(existing.stopLat, existing.stopLng, t.lat, t.lng) < 0.8
+        ) {
+          destLat = existing.stopLat;
+          destLng = existing.stopLng;
+        } else if (cappedDriftM > 0) {
           const aheadM = ((existing.lat - t.lat) * Math.cos(brg) +
             (existing.lng - t.lng) * Math.sin(brg) * Math.cos((t.lat * Math.PI) / 180)) * 111320;
           if (cappedDriftM === driftM && aheadM > cappedDriftM - speedMs * 20) {
@@ -533,7 +558,13 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         // so there's no static wait for the first refresh.
         const marker = L.marker([t.lat, t.lng], { icon, title: `${t.mode} ${t.label}` })
           .addTo(group).bindPopup(popup);
-        const entry = { marker, lat: t.lat, lng: t.lng };
+        const entry: { marker: L.Marker; lat: number; lng: number; stopUntil?: number; stopLat?: number; stopLng?: number } =
+          { marker, lat: t.lat, lng: t.lng };
+        if (cappedAtStation) {
+          entry.stopUntil = Date.now() + 18000 + 22000;
+          entry.stopLat = toLat;
+          entry.stopLng = toLng;
+        }
         trainMarkersRef.current.set(key, entry);
         animations.push({ entry, fromLat: t.lat, fromLng: t.lng, toLat, toLng });
       }
