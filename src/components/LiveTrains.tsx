@@ -186,64 +186,148 @@ function estimatedWA(now: Date, pos: { lat: number; lng: number }, includeAll: b
 }
 
 // Snap train pins onto the actual railway lines from OpenStreetMap, so they
-// sit on the track rather than beside it. Segments around the member are
-// fetched once from Overpass and cached; each train moves to the nearest
-// point on a rail segment (within 600 m) and takes the track's direction.
+// sit on the track rather than beside it. Bundled geometry + station points
+// cover every capital city and the main regional corridors; whichever
+// regions the shown trains are in get loaded (and cached), so interstate
+// trains selected in the filter tree snap and pause at stations exactly
+// like local ones.
 type RailSegment = [number, number, number, number]; // lat1,lng1,lat2,lng2
 const railCache = new Map<string, RailSegment[]>();
 const stationCache = new Map<string, [number, number][]>();
-export function stationsNear(lat: number, lng: number): [number, number][] {
-  const city = RAIL_CITIES.find(([, s, w, n, e]) => lat >= s && lat <= n && lng >= w && lng <= e);
-  return city ? stationCache.get(city[0]) ?? [] : [];
-}
-const RAIL_CITIES: [string, number, number, number, number][] = [
+const mergedCache = new Map<string, RailSegment[]>();
+// [name, south, west, north, east] — boxes match the bundled geometry files.
+const RAIL_REGIONS: [string, number, number, number, number][] = [
   ['melbourne', -38.6, 144.4, -37.4, 145.6], ['sydney', -34.2, 150.6, -33.4, 151.4],
   ['brisbane', -28.0, 152.7, -27.0, 153.4], ['perth', -32.7, 115.6, -31.4, 116.2],
   ['adelaide', -35.3, 138.4, -34.6, 138.8], ['canberra', -35.5, 149.0, -35.1, 149.3],
   ['goldcoast', -28.3, 153.3, -27.7, 153.6], ['newcastle', -33.1, 151.5, -32.7, 151.9],
   ['hobart', -43.0, 147.2, -42.7, 147.5], ['darwin', -12.6, 130.8, -12.3, 131.1],
+  ['wollongong', -34.90, 150.55, -34.10, 151.05],
+  ['bluemountains', -33.85, 150.05, -33.35, 150.65],
+  ['centralcoast', -33.55, 151.15, -32.85, 151.65],
+  ['southernhighlands', -35.35, 149.05, -34.25, 150.45],
+  ['hunter', -32.75, 150.85, -31.95, 151.85],
+  ['sunshinecoast', -27.15, 152.85, -26.15, 153.15],
+  ['ipswichwest', -27.75, 152.35, -27.45, 152.75],
+  ['geelong', -38.35, 144.20, -37.95, 144.65],
+  ['gippsland', -38.35, 145.45, -37.75, 147.75],
+  ['ballarat', -37.85, 142.85, -37.15, 144.45],
+  ['bendigo', -37.05, 143.45, -35.25, 144.85],
+  ['seymour', -37.45, 144.95, -35.95, 147.00],
+  ['warnambool', -38.45, 142.35, -38.05, 144.35],
+  ['bunbury', -33.45, 115.55, -32.45, 115.95],
 ];
-async function railSegments(lat: number, lng: number): Promise<RailSegment[]> {
-  const city = RAIL_CITIES.find(([, s, w, n, e]) => lat >= s && lat <= n && lng >= w && lng <= e);
-  if (!city) return [];
-  const hit = railCache.get(city[0]);
-  if (hit) return hit;
-  const res = await fetch(`/rail/${city[0]}.json`);
+function regionsAt(lat: number, lng: number): string[] {
+  return RAIL_REGIONS
+    .filter(([, s, w, n, e]) => lat >= s && lat <= n && lng >= w && lng <= e)
+    .map(([name]) => name);
+}
+export function stationsNear(lat: number, lng: number): [number, number][] {
+  const out: [number, number][] = [];
+  for (const name of regionsAt(lat, lng)) {
+    const stations = stationCache.get(name);
+    if (stations) out.push(...stations);
+  }
+  return out;
+}
+async function loadRegion(name: string): Promise<void> {
+  if (railCache.has(name)) return;
+  const res = await fetch(`/rail/${name}.json`);
   if (!res.ok) throw new Error('rail segments');
   const data = (await res.json()) as { segments: RailSegment[] };
-  railCache.set(city[0], data.segments);
+  railCache.set(name, data.segments);
   try {
-    const sRes = await fetch(`/rail/${city[0]}-stations.json`);
+    const sRes = await fetch(`/rail/${name}-stations.json`);
     if (sRes.ok) {
       const sData = (await sRes.json()) as { stations: [number, number][] };
-      stationCache.set(city[0], sData.stations);
+      stationCache.set(name, sData.stations);
     }
   } catch { /* stations optional */ }
-  return data.segments;
+}
+// Load geometry for every region the given points fall in, then return the
+// merged segments (cached per region set so the snap index is reused).
+async function railSegmentsFor(points: { lat: number; lng: number }[]): Promise<RailSegment[]> {
+  const needed = new Set<string>();
+  for (const pt of points) for (const name of regionsAt(pt.lat, pt.lng)) needed.add(name);
+  await Promise.allSettled([...needed].map((name) =>
+    Promise.race([
+      loadRegion(name),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 12000)),
+    ]),
+  ));
+  const loaded = [...needed].filter((name) => railCache.has(name)).sort();
+  const key = loaded.join(',');
+  let merged = mergedCache.get(key);
+  if (!merged) {
+    merged = loaded.flatMap((name) => railCache.get(name)!);
+    mergedCache.set(key, merged);
+  }
+  return merged;
+}
+// Spatial grid so snapping 100 pins every animation frame stays cheap
+// even with several cities' geometry loaded.
+interface RailIndex { grid: Map<string, number[]>; stamp: Int32Array; query: number }
+const railIndexCache = new WeakMap<RailSegment[], RailIndex>();
+function railIndex(segs: RailSegment[]): RailIndex {
+  let index = railIndexCache.get(segs);
+  if (index) return index;
+  const grid = new Map<string, number[]>();
+  const CELL = 0.02;
+  segs.forEach(([lat1, lng1, lat2, lng2], i) => {
+    const steps = Math.min(24, Math.max(1,
+      Math.ceil(Math.max(Math.abs(lat2 - lat1), Math.abs(lng2 - lng1)) / 0.01)));
+    let lastKey = '';
+    for (let s = 0; s <= steps; s++) {
+      const lat = lat1 + ((lat2 - lat1) * s) / steps;
+      const lng = lng1 + ((lng2 - lng1) * s) / steps;
+      const key = `${Math.floor(lat / CELL)},${Math.floor(lng / CELL)}`;
+      if (key === lastKey) continue;
+      lastKey = key;
+      const cell = grid.get(key);
+      if (cell) cell.push(i); else grid.set(key, [i]);
+    }
+  });
+  index = { grid, stamp: new Int32Array(segs.length), query: 0 };
+  railIndexCache.set(segs, index);
+  return index;
 }
 function snapToRail(trains: LiveTrain[], segs: RailSegment[]): LiveTrain[] {
   if (!segs.length) return trains;
+  const index = railIndex(segs);
+  const CELL = 0.02;
   return trains.map((t) => {
     let best: { lat: number; lng: number; dist: number; bearing: number } | null = null;
     const kx = 111320 * Math.cos((t.lat * Math.PI) / 180);
-    for (const [lat1, lng1, lat2, lng2] of segs) {
-      if (Math.abs(lat1 - t.lat) > 0.02 || Math.abs(lng1 - t.lng) > 0.02) continue;
-      const ax = (lng1 - t.lng) * kx, ay = (lat1 - t.lat) * 111320;
-      const bx = (lng2 - t.lng) * kx, by = (lat2 - t.lat) * 111320;
-      const dx = bx - ax, dy = by - ay;
-      const len2 = dx * dx + dy * dy;
-      if (!len2) continue;
-      const f = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2));
-      const px = ax + dx * f, py = ay + dy * f;
-      const dist = Math.hypot(px, py);
-      if (dist > 1500) continue;
-      let bearing = (Math.atan2(dx, dy) * 180) / Math.PI;
-      if (t.bearing != null) {
-        const diff = ((bearing - t.bearing + 540) % 360) - 180;
-        if (Math.abs(diff) > 90) bearing += 180;
-      }
-      if (!best || dist < best.dist) {
-        best = { lat: t.lat + py / 111320, lng: t.lng + px / kx, dist, bearing: ((Math.round(bearing) % 360) + 360) % 360 };
+    index.query += 1;
+    const q = index.query;
+    const ci = Math.floor(t.lat / CELL);
+    const cj = Math.floor(t.lng / CELL);
+    for (let di = -1; di <= 1; di++) {
+      for (let dj = -1; dj <= 1; dj++) {
+        const cell = index.grid.get(`${ci + di},${cj + dj}`);
+        if (!cell) continue;
+        for (const i of cell) {
+          if (index.stamp[i] === q) continue;
+          index.stamp[i] = q;
+          const [lat1, lng1, lat2, lng2] = segs[i];
+          const ax = (lng1 - t.lng) * kx, ay = (lat1 - t.lat) * 111320;
+          const bx = (lng2 - t.lng) * kx, by = (lat2 - t.lat) * 111320;
+          const dx = bx - ax, dy = by - ay;
+          const len2 = dx * dx + dy * dy;
+          if (!len2) continue;
+          const f = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2));
+          const px = ax + dx * f, py = ay + dy * f;
+          const dist = Math.hypot(px, py);
+          if (dist > 1500) continue;
+          let bearing = (Math.atan2(dx, dy) * 180) / Math.PI;
+          if (t.bearing != null) {
+            const diff = ((bearing - t.bearing + 540) % 360) - 180;
+            if (Math.abs(diff) > 90) bearing += 180;
+          }
+          if (!best || dist < best.dist) {
+            best = { lat: t.lat + py / 111320, lng: t.lng + px / kx, dist, bearing: ((Math.round(bearing) % 360) + 360) % 360 };
+          }
+        }
       }
     }
     return best ? { ...t, lat: best.lat, lng: best.lng, bearing: best.bearing } : t;
@@ -427,22 +511,19 @@ export default function LiveTrains() {
         // Closest 20 live, plus estimated WA/heritage within 50 km.
         shown = [...live.slice(0, 20), ...estimatedAll.filter((t) => t.distanceKm <= 50)];
       }
-      {
-        try {
-          const segs = await Promise.race([
-            railSegments(pos.lat, pos.lng),
-            new Promise<RailSegment[]>((_, reject) => setTimeout(() => reject(new Error('timeout')), 15000)),
-          ]);
-          railSegsRef.current = segs;
-          shown = snapToRail(shown, segs);
-          const stations = stationsNear(pos.lat, pos.lng);
-          if (stations.length) {
-            for (const t of shown) {
-              if (stations.some(([slat, slng]) => haversineKm(t.lat, t.lng, slat, slng) < 0.15)) t.atStation = true;
-            }
+      try {
+        // Geometry for wherever the shown trains are, not just near the
+        // member — interstate selections snap and pause like local ones.
+        const segs = await railSegmentsFor([pos, ...shown]);
+        railSegsRef.current = segs;
+        shown = snapToRail(shown, segs);
+        for (const t of shown) {
+          const stations = stationsNear(t.lat, t.lng);
+          if (stations.some(([slat, slng]) => haversineKm(t.lat, t.lng, slat, slng) < 0.15)) {
+            t.atStation = true;
           }
-        } catch { /* unsnapped pins are fine */ }
-      }
+        }
+      } catch { /* unsnapped pins are fine */ }
       // Calculate speed from movement between position updates when the
       // feed doesn't report it (e.g. Metro).
       for (const t of shown) {
@@ -594,7 +675,7 @@ export default function LiveTrains() {
       let cappedDriftM = driftM;
       if (driftM > 0 && departM === 0 && !t.atStation && (t.speedKmh == null || t.speedKmh < 85)) {
         const kx = 111320 * Math.cos((t.lat * Math.PI) / 180);
-        for (const [slat, slng] of stationsNear(pos?.lat ?? t.lat, pos?.lng ?? t.lng)) {
+        for (const [slat, slng] of stationsNear(t.lat, t.lng)) {
           const dx = (slng - t.lng) * kx;
           const dy = (slat - t.lat) * 111320;
           const aheadM = dx * Math.sin(brg) + dy * Math.cos(brg);
@@ -654,7 +735,7 @@ export default function LiveTrains() {
           if (len2 > 100 * 100) {
             let bestF = 1;
             let bestStation: [number, number] | null = null;
-            for (const [slat, slng] of stationsNear(pos?.lat ?? t.lat, pos?.lng ?? t.lng)) {
+            for (const [slat, slng] of stationsNear(t.lat, t.lng)) {
               const sx = (slng - existing.lng) * kx;
               const sy = (slat - existing.lat) * 111320;
               const f = (sx * vx + sy * vy) / len2;
