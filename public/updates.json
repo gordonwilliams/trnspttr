@@ -4,6 +4,7 @@
     {
       "date": "2026-12-24",
       "items": [
+        "🔔 You now get a notification when someone comments on your sighting",
         "💬 Sighting cards now show the number of comments next to the likes",
         "📡 Live tracker now shows the 20 closest trains (up from 10), by member request",
         "🚉 Live trains now pause at stations instead of gliding through, and stop closer to the station rather than well before it",
