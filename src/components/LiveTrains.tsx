@@ -526,12 +526,12 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         // update already reports the train beyond the station. Released
         // early if the feed jumps far ahead or departure creep begins.
         if (cappedAtStation) {
-          existing.stopUntil = Date.now() + 18000 + 22000;
+          existing.stopUntil = Date.now() + 18000 + 40000;
           existing.stopLat = toLat;
           existing.stopLng = toLng;
-        } else if (departM > 0) {
-          existing.stopUntil = undefined;
         }
+        // Departure creep does not clear the hold; the minimum stop
+        // below takes precedence until it expires.
         // Keep travelling through refreshes: if the new target is behind
         // where the pin has already glided to (same reported position),
         // extend the glide from the pin's current spot instead of stopping.
@@ -585,7 +585,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
             if (bestStation) {
               destLat = bestStation[0];
               destLng = bestStation[1];
-              existing.stopUntil = Date.now() + 18000 + 22000;
+              existing.stopUntil = Date.now() + 18000 + 40000;
               existing.stopLat = destLat;
               existing.stopLng = destLng;
             }
@@ -600,7 +600,7 @@ export default function LiveTrains({ me }: { me?: Profile | null }) {
         const entry: { marker: L.Marker; lat: number; lng: number; stopUntil?: number; stopLat?: number; stopLng?: number } =
           { marker, lat: t.lat, lng: t.lng };
         if (cappedAtStation) {
-          entry.stopUntil = Date.now() + 18000 + 22000;
+          entry.stopUntil = Date.now() + 18000 + 40000;
           entry.stopLat = toLat;
           entry.stopLng = toLng;
         }
