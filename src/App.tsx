@@ -71,7 +71,7 @@ export default function App() {
   const [editing, setEditing] = useState<Sighting | null>(null);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'passenger' | 'freight' | 'heritage' | 'other'>('all');
-  const [sort, setSort] = useState<'newest' | 'spotted'>('newest');
+  const [sort, setSort] = useState<'newest' | 'spotted' | 'mine'>('newest');
   const [legal, setLegal] = useState<LegalPage | null>(null);
   const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
   const [reportReason, setReportReason] = useState('');
@@ -249,9 +249,12 @@ export default function App() {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
+    const byOwner = sort === 'mine' && profile
+      ? sightings.filter((s) => s.user_id === profile.id)
+      : sightings;
     const byCategory = categoryFilter === 'all'
-      ? sightings
-      : sightings.filter((s) => (s.category ?? 'passenger') === categoryFilter);
+      ? byOwner
+      : byOwner.filter((s) => (s.category ?? 'passenger') === categoryFilter);
     const rows = q
       ? byCategory.filter((s) =>
           [s.title, s.description, s.loco, s.location_name, profileName(profiles, s.user_id)]
@@ -261,12 +264,19 @@ export default function App() {
         )
       : [...byCategory];
     rows.sort((a, b) =>
-      sort === 'newest'
-        ? b.created_at.localeCompare(a.created_at)
-        : b.spotted_at.localeCompare(a.spotted_at),
+      sort === 'spotted'
+        ? b.spotted_at.localeCompare(a.spotted_at)
+        : b.created_at.localeCompare(a.created_at),
     );
     return rows;
-  }, [sightings, search, sort, profiles, categoryFilter]);
+  }, [sightings, search, sort, profiles, categoryFilter, profile]);
+
+  // Map tab "Latest sightings" always shows everyone's newest, regardless
+  // of the Sightings tab filter.
+  const latestSightings = useMemo(
+    () => [...sightings].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 6),
+    [sightings],
+  );
 
   async function submitReport(e: FormEvent) {
     e.preventDefault();
@@ -392,7 +402,7 @@ export default function App() {
                   ? 'No sightings yet — be the first to drop a pin from the Upload tab.'
                   : `${sightings.length} sighting${sightings.length === 1 ? '' : 's'} on the map. Tap a pin for details. Green pins are approximate locations.`}
               </p>
-              <RecentList sightings={filtered.slice(0, 6)} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCounts={likeCounts} commentCounts={commentCounts} unreadComments={unreadComments} myLikes={myLikes} onLikeChange={handleLikeChange} />
+              <RecentList sightings={latestSightings} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCounts={likeCounts} commentCounts={commentCounts} unreadComments={unreadComments} myLikes={myLikes} onLikeChange={handleLikeChange} />
             </section>
           )}
 
@@ -418,11 +428,12 @@ export default function App() {
                 <div className="toggle-row" role="group" aria-label="Sort sightings">
                   <button type="button" className="btn btn-small" aria-pressed={sort === 'newest'} onClick={() => setSort('newest')}>Newest posted</button>
                   <button type="button" className="btn btn-small" aria-pressed={sort === 'spotted'} onClick={() => setSort('spotted')}>Recently spotted</button>
+                  <button type="button" className="btn btn-small" aria-pressed={sort === 'mine'} onClick={() => setSort('mine')}>My posts</button>
                 </div>
               </div>
               {filtered.length === 0 ? (
                 <div className="card empty"><span className="big">🛤️</span>
-                  {sightings.length === 0 ? 'No sightings yet. Post the first one!' : 'Nothing matches that search.'}
+                  {sightings.length === 0 ? 'No sightings yet. Post the first one!' : sort === 'mine' && !sightings.some((s) => s.user_id === profile.id) ? "You haven't posted any sightings yet — head to the Upload tab!" : 'Nothing matches that search.'}
                 </div>
               ) : (
                 <div className="feed">
