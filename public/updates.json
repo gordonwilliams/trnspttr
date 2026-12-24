@@ -1,6 +1,12 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "updates": [
+    {
+      "date": "2026-12-25",
+      "items": [
+        "🔍 Messages → Message a member is now searchable by name or @username"
+      ]
+    },
     {
       "date": "2026-12-24",
       "items": [

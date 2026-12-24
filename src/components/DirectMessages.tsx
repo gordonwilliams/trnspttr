@@ -18,6 +18,7 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
   const [body, setBody] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [memberSearch, setMemberSearch] = useState('');
   const listRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -79,6 +80,16 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
         .sort((a, b) => profileName(profiles, a.id).localeCompare(profileName(profiles, b.id))),
     [profiles, me.id, threadIds],
   );
+
+  const memberQuery = memberSearch.trim().toLowerCase();
+  const filteredMembers = memberQuery
+    ? messageable.filter((p) =>
+        `${p.display_name ?? ''} ${p.username}`.toLowerCase().includes(memberQuery),
+      )
+    : messageable;
+  // Keep the unsearched list short as membership grows; search finds anyone.
+  const visibleMembers = memberQuery ? filteredMembers : filteredMembers.slice(0, 20);
+  const hiddenMemberCount = filteredMembers.length - visibleMembers.length;
 
   const thread = useMemo(
     () =>
@@ -166,13 +177,26 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
               </>
             )}
             <h3>Message a member</h3>
+            {messageable.length > 0 && (
+              <input
+                type="search"
+                value={memberSearch}
+                onChange={(e) => setMemberSearch(e.target.value)}
+                placeholder="Search members by name or @username…"
+                aria-label="Search members"
+                style={{ width: '100%', marginBottom: 10 }}
+              />
+            )}
             {messageable.length === 0 ? (
               <p className="muted">
                 No members have enabled direct messages yet. When a friend joins and turns
                 them on in their Profile, they will appear here.
               </p>
+            ) : visibleMembers.length === 0 ? (
+              <p className="muted">No members match “{memberSearch.trim()}”.</p>
             ) : (
-              messageable.map((p) => (
+              <>
+              {visibleMembers.map((p) => (
                 <button
                   key={p.id}
                   type="button"
@@ -183,7 +207,13 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
                   <Avatar profile={p} /> <strong>{profileName(profiles, p.id)}</strong>
                   <span className="muted small"> @{p.username}</span>
                 </button>
-              ))
+              ))}
+              {hiddenMemberCount > 0 && (
+                <p className="muted small">
+                  …and {hiddenMemberCount} more member{hiddenMemberCount === 1 ? '' : 's'} — search above to find them.
+                </p>
+              )}
+              </>
             )}
           </>
         )
