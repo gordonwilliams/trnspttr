@@ -245,7 +245,7 @@ export default function GameCard({
             ref={iframeRef}
             className="game-frame"
             style={{ display: visible ? 'block' : 'none' }}
-            src="/games/coupling-up.html"
+            src="/games/coupling-up"
             title="Coupling Up — A Train Spotter's Evening"
             allow="fullscreen"
             allowFullScreen

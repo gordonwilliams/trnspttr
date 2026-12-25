@@ -1,6 +1,6 @@
 /* TRNSPTTR service worker: makes the site installable and keeps the
    app shell available offline. Live data always comes from the network. */
-const CACHE = 'trnspttr-v2';
+const CACHE = 'trnspttr-v3';
 const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -26,15 +26,24 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
-    // Network first for pages, fall back to the cached shell offline.
+    // Network first for pages, fall back to cache offline. Only the app
+    // shell routes may be cached as '/': the game iframe is also a
+    // navigation, and caching it as '/' would poison the offline shell.
+    // The game page is cached under its own URL so it can play offline.
     event.respondWith(
       fetch(request)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put('/', copy));
+          caches.open(CACHE).then((cache) => {
+            if (url.pathname === '/' || url.pathname.startsWith('/s/')) {
+              cache.put('/', copy);
+            } else if (url.pathname.startsWith('/games/')) {
+              cache.put(request, copy);
+            }
+          });
           return res;
         })
-        .catch(() => caches.match('/')),
+        .catch(() => caches.match(request).then((m) => m || caches.match('/'))),
     );
     return;
   }
