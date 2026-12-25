@@ -453,7 +453,7 @@ export default function App() {
           )}
 
           {tab === 'live' && <LiveTrains />}
-          {tab === 'news' && <News />}
+          {tab === 'news' && <News me={profile} profiles={profiles} />}
           {tab === 'heritage' && <Heritage />}
           {tab === 'notes' && <Notes me={profile} />}
 

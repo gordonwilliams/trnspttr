@@ -151,3 +151,14 @@ table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(
 .live-tree-toggle { width: 26px; flex: none; border: 0; background: none; color: var(--ink); font-size: 1rem; cursor: pointer; padding: 2px 0; text-align: center; }
 .live-tree-state { font-weight: 800; }
 .live-tree-count { margin-left: auto; color: var(--muted); font-size: .85rem; background: rgba(255,255,255,.07); border-radius: 999px; padding: 1px 9px; }
+
+/* Coupling Up game card + leaderboard (News tab) */
+.game-frame { width: 100%; height: min(84dvh, 920px); min-height: 540px; border: 2px solid var(--border); border-radius: 12px; background: #120c22; margin-top: 10px; }
+.game-frame:fullscreen { height: 100%; min-height: 0; border: 0; border-radius: 0; margin: 0; }
+.game-top { display: flex; align-items: center; gap: 10px; background: var(--navy-2); border: 1px solid var(--signal); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+.leaderboard { list-style: none; margin: 6px 0; padding: 0; }
+.leaderboard li { display: flex; align-items: center; gap: 10px; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+.leaderboard li:last-child { border-bottom: 0; }
+.leaderboard .place { width: 2em; flex: none; text-align: center; font-weight: 800; }
+.leaderboard .who { flex: 1; min-width: 0; }
+.leaderboard .score { font-weight: 900; color: var(--signal); white-space: nowrap; font-size: 1.1rem; }

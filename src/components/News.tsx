@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import FreightIcon from './FreightIcon';
+import GameCard from './GameCard';
+import type { Profile, ProfileMap } from '../lib/types';
 
 interface HeritageItem { date: string; title: string; detail: string; url?: string }
 interface FreightItem { title: string; detail: string; url?: string }
@@ -7,7 +9,7 @@ interface NewsData { updated: string; heritage: HeritageItem[]; freight: Freight
 interface UpdateDay { date: string; items: string[] }
 interface UpdatesData { updated: string; updates: UpdateDay[] }
 
-export default function News() {
+export default function News({ me, profiles }: { me: Profile; profiles: ProfileMap }) {
   const [data, setData] = useState<NewsData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [updates, setUpdates] = useState<UpdatesData | null>(null);
@@ -35,6 +37,8 @@ export default function News() {
         {!data && !error && <p className="muted">Loading news…</p>}
       </div>
 
+
+      <GameCard me={me} profiles={profiles} />
 
       {new Date() < new Date('2027-01-02T00:00:00+11:00') && (
         <div className="card">

@@ -32,6 +32,27 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
   const [note, setNote] = useState('');
   const [reports, setReports] = useState<Report[]>([]);
   const [avatarBusy, setAvatarBusy] = useState(false);
+  const [gameBest, setGameBest] = useState<{
+    best_score: number;
+    best_rank: string | null;
+    games_played: number;
+  } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    db()
+      .from('game_scores')
+      .select('best_score, best_rank, games_played')
+      .eq('game', 'coupling-up')
+      .eq('user_id', me.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (!cancelled && data) setGameBest(data as typeof gameBest);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [me.id]);
 
   async function loadAdmin() {
     if (!me.is_admin) return;
@@ -194,6 +215,14 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
         <p className="muted">
           @{me.username}{me.is_admin ? ' · Admin' : ''} · {mySightingCount} sighting{mySightingCount === 1 ? '' : 's'} posted
         </p>
+        {gameBest && (
+          <p style={{ margin: '4px 0 10px' }}>
+            <span className="pill pill-signal">
+              🎮 Coupling Up best: {gameBest.best_score}/250
+              {gameBest.best_rank ? ` · ${gameBest.best_rank}` : ''}
+            </span>
+          </p>
+        )}
         {error && <div className="error" role="alert">{error}</div>}
         {notice && <div className="notice" role="status">{notice}</div>}
         <div className="field">

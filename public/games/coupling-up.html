@@ -1,0 +1,1887 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Coupling Up — A Train Spotter's Evening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;color:#f4ead2;
+    background:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 2px,transparent 2px 4px),
+      linear-gradient(180deg,#17102e 0%,#241243 55%,#120c22 100%);
+    min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font-family:inherit;cursor:pointer;min-height:2.75rem}
+  button:focus-visible,[tabindex]:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+  #app{max-width:1180px;margin:0 auto;padding:8px 10px 14px}
+
+  /* ---------- status bar (classic adventure top strip) ---------- */
+  #statusbar{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    background:#0d0a1f;border:3px solid #f4ead2;box-shadow:0 0 0 3px #0d0a1f,0 6px 0 rgba(0,0,0,.45);
+    padding:5px 10px;font-family:"VT323",monospace;font-size:1.35rem;line-height:1;
+  }
+  #statusbar .score{color:#ffd23f;white-space:nowrap}
+  #statusbar .loc{flex:1;text-align:center;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #statusbar .clock{color:#8be9e2;white-space:nowrap}
+  .sysbtns{display:flex;gap:5px;flex-wrap:wrap}
+  .sysbtn{
+    background:#2b1b57;color:#f4ead2;border:2px solid #8f7bd8;padding:4px 9px;
+    font-family:"VT323",monospace;font-size:1.15rem;line-height:1;min-height:2.25rem;
+  }
+  .sysbtn:hover{background:#3d2780}
+  .sysbtn.on{background:#ffd23f;color:#241243;border-color:#fff3c4}
+
+  /* ---------- layout ---------- */
+  #stage{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+  @media (min-width:900px) and (orientation:landscape){
+    #stage{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+  }
+  #sceneWrap{
+    position:relative;border:4px solid #f4ead2;box-shadow:0 0 0 4px #0d0a1f,0 10px 0 rgba(0,0,0,.4);
+    background:#1a1033;aspect-ratio:16/9;overflow:hidden;user-select:none;
+  }
+  #scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+  .hotspot{position:absolute;background:transparent;border:0;padding:0;min-height:0;z-index:3}
+  .hotspot .tag{
+    position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);
+    background:#0d0a1f;color:#ffd23f;border:2px solid #ffd23f;padding:2px 7px;
+    font-family:"VT323",monospace;font-size:1.1rem;line-height:1.05;white-space:nowrap;
+    opacity:0;pointer-events:none;transition:opacity .12s;z-index:5;
+  }
+  .hotspot:hover .tag,.hotspot:focus-visible .tag{opacity:1}
+  .hotspot:hover{box-shadow:inset 0 0 0 2px rgba(255,210,63,.85)}
+  body.showspots .hotspot{box-shadow:inset 0 0 0 2px rgba(139,233,226,.75);background:rgba(139,233,226,.10)}
+  body.showspots .hotspot .tag{opacity:1;font-size:.95rem;background:rgba(13,10,31,.88)}
+  #exits{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .exitBtn{
+    flex:1 1 auto;background:#0d0a1f;color:#8be9e2;border:2px solid #8be9e2;
+    font-family:"VT323",monospace;font-size:1.25rem;line-height:1;padding:9px 10px;min-height:2.75rem;
+  }
+  .exitBtn:hover{background:#8be9e2;color:#0d0a1f}
+  .hotspot.edgeR .tag{left:auto;right:0;transform:translate(0,-100%)}
+  .hotspot.edgeL .tag{left:0;transform:translate(0,-100%)}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}
+  #sceneFade{position:absolute;inset:0;background:#0d0a1f;opacity:0;pointer-events:none;transition:opacity .18s;z-index:7}
+
+  /* ---------- side / bottom panel ---------- */
+  #panel{display:flex;flex-direction:column;gap:10px}
+  #narrator{
+    background:#fff8e6;color:#241243;border:4px solid #241243;box-shadow:6px 6px 0 rgba(0,0,0,.45);
+    padding:12px 14px;min-height:104px;font-size:.98rem;line-height:1.5;position:relative;
+  }
+  #narrator .who{
+    position:absolute;top:-14px;left:10px;background:#c22e5c;color:#fff8e6;border:3px solid #241243;
+    font-family:"VT323",monospace;font-size:1.15rem;line-height:1;padding:2px 9px;letter-spacing:.05em;
+  }
+  #narratorText{margin-top:4px}
+  #narratorText em{color:#8a1c44;font-style:italic}
+  .panelBox{background:#1d1240;border:3px solid #8f7bd8;padding:9px 10px;box-shadow:5px 5px 0 rgba(0,0,0,.4)}
+  .panelBox h2{
+    margin:0 0 8px;font-family:"VT323",monospace;font-weight:400;font-size:1.3rem;letter-spacing:.08em;
+    color:#8be9e2;text-transform:uppercase;
+  }
+  #verbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .verb{
+    background:#2b1b57;color:#f4ead2;border:3px solid #0d0a1f;box-shadow:inset 0 0 0 2px #8f7bd8;
+    font-family:"VT323",monospace;font-size:clamp(.95rem,2.2vw,1.15rem);letter-spacing:-.02em;line-height:1;padding:10px 1px;min-width:0;overflow:hidden;white-space:nowrap;
+  }
+  .verb:hover{background:#3d2780}
+  .verb.sel{background:#ffd23f;color:#241243;box-shadow:inset 0 0 0 2px #fff3c4}
+  #verbHint{font-size:.8rem;color:#cbbcf5;margin-top:7px;line-height:1.45;min-height:2.2em}
+  #inv{display:flex;flex-wrap:wrap;gap:6px}
+  .item{
+    background:#120c2b;color:#f4ead2;border:2px solid #5a449e;padding:7px 10px;
+    font-size:.85rem;font-weight:600;line-height:1.15;text-align:left;
+  }
+  .item small{display:block;font-weight:400;color:#a892e0;font-size:.7rem;margin-top:2px}
+  .item:hover{border-color:#ffd23f}
+  .item.sel{background:#ffd23f;color:#241243;border-color:#fff3c4}
+  .item.sel small{color:#6b5410}
+  #invEmpty{color:#a892e0;font-size:.85rem}
+  #hearts{font-size:.85rem;color:#cbbcf5;line-height:1.5}
+  #hearts b{color:#ff7aa8;letter-spacing:.15em}
+
+  /* ---------- overlays / modals ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+    background:rgba(9,5,24,.78);padding:14px;
+    padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .overlay.open{display:flex}
+  .card{
+    background:#fff8e6;color:#241243;border:5px solid #241243;box-shadow:10px 10px 0 rgba(0,0,0,.55);
+    max-width:640px;width:100%;max-height:92dvh;overflow:auto;padding:22px 22px 18px;position:relative;
+  }
+  .card h1{font-family:"VT323",monospace;font-weight:400;font-size:3rem;line-height:.95;margin:0 0 4px;color:#8a1c44}
+  .card h2{font-family:"VT323",monospace;font-weight:400;font-size:2rem;line-height:1;margin:0 0 10px;color:#8a1c44}
+  .card h3{font-family:"VT323",monospace;font-weight:400;font-size:1.5rem;margin:16px 0 6px;color:#2b1b57}
+  .card p{line-height:1.55;margin:8px 0;font-size:.97rem}
+  .card .sub{font-family:"VT323",monospace;font-size:1.4rem;color:#2b1b57;letter-spacing:.04em}
+  .card ul{margin:6px 0;padding-left:20px;line-height:1.55;font-size:.95rem}
+  .bigbtn{
+    display:inline-block;background:#c22e5c;color:#fff8e6;border:4px solid #241243;box-shadow:5px 5px 0 #241243;
+    font-family:"VT323",monospace;font-size:1.7rem;line-height:1;padding:12px 22px;margin:10px 8px 4px 0;
+  }
+  .bigbtn:hover{background:#a81f4b}
+  .bigbtn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #241243}
+  .ghostbtn{
+    display:inline-block;background:#fff8e6;color:#241243;border:3px solid #241243;
+    font-family:"VT323",monospace;font-size:1.35rem;line-height:1;padding:10px 16px;margin:10px 8px 4px 0;
+  }
+  .ghostbtn:hover{background:#ffe9a8}
+  .choice{
+    display:block;width:100%;text-align:left;background:#fff;color:#241243;border:3px solid #241243;
+    padding:11px 13px;margin:8px 0;font-size:.95rem;line-height:1.4;box-shadow:4px 4px 0 rgba(36,18,67,.35);
+  }
+  .choice:hover{background:#ffe9a8}
+  #dlgWho{font-family:"VT323",monospace;font-size:1.6rem;color:#8a1c44;line-height:1}
+  #dlgText{font-size:1.05rem;line-height:1.6;min-height:3.2em;margin:8px 0 4px}
+  textarea{width:100%;min-height:84px;font-family:inherit;font-size:.8rem;padding:9px;border:3px solid #241243;background:#fff;color:#241243}
+  .check{list-style:none;padding:0;margin:6px 0}
+  .check li{padding:4px 0 4px 30px;position:relative;line-height:1.45;font-size:.95rem}
+  .check li::before{content:"○";position:absolute;left:4px;color:#8a1c44;font-weight:700}
+  .check li.done{color:#5c5470}
+  .check li.done::before{content:"✓";color:#1c7a4d}
+  #photoFrame{border:10px solid #fff;outline:3px solid #241243;box-shadow:6px 6px 0 rgba(0,0,0,.4);margin:12px auto;max-width:460px;transform:rotate(-1.5deg);background:#fff}
+  #photoFrame img{display:block;width:100%;image-rendering:pixelated}
+  #photoCap{text-align:center;font-family:"VT323",monospace;font-size:1.25rem;padding:6px 4px 2px;color:#241243}
+  .scoreRows{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0}
+  .scoreRows td{padding:5px 4px;border-bottom:2px dotted #b9a8e8}
+  .scoreRows td:last-child{text-align:right;font-weight:700}
+  .scoreRows tr.total td{border-bottom:0;border-top:3px solid #241243;font-size:1.1rem}
+  .tiny{font-size:.82rem;color:#5c5470;line-height:1.5}
+  @media (max-width:560px){
+    #app{padding:6px 6px 12px}
+    #statusbar{font-size:1.15rem;padding:5px 7px}
+    #statusbar .loc{order:3;flex-basis:100%;text-align:left}
+    .sysbtn{font-size:1rem;padding:4px 7px;min-height:2.25rem}
+    .card{padding:16px 15px 12px}
+    .card h1{font-size:2.3rem}
+    .card p{font-size:.9rem;line-height:1.45;margin:6px 0}
+    .card ul{font-size:.88rem;line-height:1.45}
+    .card h3{margin:10px 0 4px}
+    #narrator{min-height:92px;font-size:.93rem}
+    .verb{font-size:1.2rem;padding:11px 1px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="statusbar" aria-label="Game status">
+    <span class="score">Score: <span id="scoreVal">0</span> of 250</span>
+    <span class="loc" id="locVal">Much Coupling Station</span>
+    <span class="clock" id="clockVal">7:05 pm</span>
+    <span class="sysbtns">
+      <button class="sysbtn" id="btnNotebook" type="button">Notebook</button>
+      <button class="sysbtn" id="btnHint" type="button">Hint</button>
+      <button class="sysbtn" id="btnSpots" type="button" aria-pressed="false">Hotspots</button>
+      <button class="sysbtn" id="btnSound" type="button" aria-pressed="true">Sound on</button>
+      <button class="sysbtn" id="btnSave" type="button">Save</button>
+      <button class="sysbtn" id="btnRestart" type="button">Restart</button>
+    </span>
+  </div>
+
+  <div id="stage">
+    <div id="sceneCol">
+      <div id="sceneWrap">
+        <canvas id="scene" width="480" height="270" aria-label="Game scene"></canvas>
+        <div id="hotspots"></div>
+        <div id="sceneFade"></div>
+        <div id="flash"></div>
+      </div>
+      <div id="exits" aria-label="Exits"></div>
+    </div>
+
+    <div id="panel">
+      <div id="narrator" aria-live="polite">
+        <span class="who" id="narratorWho">NARRATOR</span>
+        <div id="narratorText">…</div>
+      </div>
+
+      <div class="panelBox">
+        <h2>What will Barry do?</h2>
+        <div id="verbs" role="group" aria-label="Verbs"></div>
+        <div id="verbHint"></div>
+      </div>
+
+      <div class="panelBox">
+        <h2>Anorak pockets</h2>
+        <div id="inv"></div>
+        <div id="hearts" style="margin-top:9px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Intro -->
+<div class="overlay open" id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="card">
+    <div class="sub">MUCH COUPLING · ONE FINE EVENING · 1989-ISH</div>
+    <h1 id="introTitle">Coupling Up</h1>
+    <p class="sub">A Train Spotter's Evening</p>
+    <p>Meet <b>Barry Buffer</b>, 41: polyester anorak, camera round his neck, notebook in hand, and a heart that has been shunted into sidings more times than he cares to admit.</p>
+    <p>Tonight a rare visiting heritage locomotive — <b>No. 99, <i>The Midnight Duchess</i></b> — is rumoured to pass through Much Coupling before Barry's last train home at <b>10:15 pm</b>. Nobody will say exactly when. His camera has no film and flat batteries. And the fellow spotter on Platform 1 has a smile that could derail a freight train.</p>
+    <p><b>Your mission:</b> get the photograph, fill the notebook, mind the station cat — and perhaps, if Barry plays his cards right, finally couple up.</p>
+    <h3>How to play</h3>
+    <ul>
+      <li>Pick a verb — <b>Walk, Look, Talk, Take, Use</b> — then tap something in the scene.</li>
+      <li>Tap an item in Barry's pockets to use it on something (or someone).</li>
+      <li>Use the labelled arrows to move between places. Stuck? The <b>Hint</b> button and Barry's <b>Notebook</b> know things.</li>
+      <li>No dead ends, no dying of embarrassment (though Barry will try). Score out of 250.</li>
+    </ul>
+    <button class="bigbtn" id="btnStart" type="button">Mind the gap — start!</button>
+    <p class="tiny">An affectionate parody of classic point-and-click comedy adventures. All characters are adults; all innuendo is strictly about buffers.</p>
+  </div>
+</div>
+
+<!-- Dialogue -->
+<div class="overlay" id="dlgOverlay" role="dialog" aria-modal="true">
+  <div class="card">
+    <div id="dlgWho">…</div>
+    <div id="dlgText">…</div>
+    <div id="dlgChoices"></div>
+    <button class="bigbtn" id="dlgNext" type="button">▸</button>
+  </div>
+</div>
+
+<!-- Notebook -->
+<div class="overlay" id="noteOverlay" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2>Barry's Notebook</h2>
+    <div id="noteBody"></div>
+    <button class="bigbtn" data-close="noteOverlay" type="button">Back to spotting</button>
+  </div>
+</div>
+
+<!-- Save / load -->
+<div class="overlay" id="saveOverlay" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2>Save your evening</h2>
+    <p>Copy this save code somewhere safe. Paste a code here later and press <b>Load</b> to pick up exactly where Barry left off.</p>
+    <textarea id="saveText" aria-label="Save code"></textarea>
+    <div>
+      <button class="bigbtn" id="btnCopySave" type="button">Copy code</button>
+      <button class="ghostbtn" id="btnLoadSave" type="button">Load code</button>
+      <button class="ghostbtn" data-close="saveOverlay" type="button">Close</button>
+    </div>
+    <p class="tiny" id="saveMsg"></p>
+  </div>
+</div>
+
+<!-- Confirm -->
+<div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p id="confirmText"></p>
+    <button class="bigbtn" id="confirmYes" type="button">Yes</button>
+    <button class="ghostbtn" id="confirmNo" type="button">Not yet</button>
+  </div>
+</div>
+
+<!-- Ending -->
+<div class="overlay" id="endOverlay" role="dialog" aria-modal="true">
+  <div class="card" id="endCard"></div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   COUPLING UP — an original point-and-click comedy adventure.
+   Barry Buffer, the Midnight Duchess, and one fine evening.
+   ============================================================ */
+const $=id=>document.getElementById(id);
+const canvas=$("scene"),ctx=canvas.getContext("2d");
+ctx.imageSmoothingEnabled=false;
+const W=480,H=270;
+
+/* ---------------- state ---------------- */
+let S;
+function freshState(){
+  return {
+    scene:"hall", score:0, clock:19*60+5, verb:"look", item:null,
+    inv:["notebook","camera","wallet"], flags:{}, logged:[], romance:0,
+    money:10, barryX:120, barryY:228, targetX:null, pending:null, facing:1,
+    started:false, over:false, sound:true, spots:false, photo:null
+  };
+}
+S=freshState();
+const has=id=>S.inv.includes(id);
+const F=id=>!!S.flags[id];
+function setFlag(id,v=true){S.flags[id]=v;}
+function addItem(id){ if(!has(id)) S.inv.push(id); renderInv(); }
+function removeItem(id){ S.inv=S.inv.filter(i=>i!==id); if(S.item===id)S.item=null; renderInv(); }
+function award(id,pts,mins){
+  if(S.flags["pts_"+id]) return false;
+  S.flags["pts_"+id]=true; S.score+=pts;
+  if(mins) advance(mins);
+  blip(880,.09); setTimeout(()=>blip(1320,.12),90);
+  renderStatus(); return true;
+}
+function advance(mins){
+  S.clock=Math.min(S.clock+mins,21*60+40); renderStatus();
+}
+function clockStr(){
+  let h=Math.floor(S.clock/60),m=S.clock%60;
+  const ap=h>=12?"pm":"am"; h=h%12||12;
+  return h+":"+(m<10?"0":"")+m+" "+ap;
+}
+const LOCATIONS={
+  hall:"Booking Hall", cafe:"Station Café", platform:"Platform 1",
+  signal:"Signal Box", pub:"The Shunter's Arms", bridge:"Footbridge", siding:"Heritage Siding"
+};
+function renderStatus(){
+  $("scoreVal").textContent=S.score;
+  $("locVal").textContent=LOCATIONS[S.scene];
+  $("clockVal").textContent=clockStr();
+  const hearts="♥".repeat(S.romance)+"♡".repeat(Math.max(0,3-S.romance));
+  $("hearts").innerHTML = S.romance>0
+    ? "Val-o-meter: <b>"+hearts+"</b> — Barry's heart is doing the clickety-clack."
+    : "Val-o-meter: <b>"+hearts+"</b> — currently uncoupled.";
+}
+
+/* ---------------- narrator ---------------- */
+function say(text,who){
+  $("narratorWho").textContent=who||"NARRATOR";
+  $("narratorText").innerHTML=text;
+}
+const snark={
+  look:["Barry looks. Barry has been looking at trains since 1974. He is very good at it.",
+        "A fine specimen. Barry makes a mental note, then a real one, then underlines it twice."],
+  talk:["Barry opens his mouth. Somewhere, a signal turns red out of sympathy.",
+        "It does not reply. Barry respects that. Some of his best friends are rolling stock."],
+  take:["Barry considers taking it, then remembers the stationmaster has eyes like a hawk and a moustache like a warning.",
+        "That won't fit in the anorak. And Barry's anorak has carried a thermos, two notebooks and a small folding stool."],
+  use:["Barry fiddles with it hopefully. Nothing couples, shunts or otherwise obliges.",
+        "He gives it a wiggle. The wiggle achieves nothing, but it was a lovely wiggle."],
+  walk:["Barry ambles over, anorak rustling like a crisp packet in a library."]
+};
+let snarkIx={};
+function generic(verb){
+  const arr=snark[verb]||snark.look;
+  snarkIx[verb]=((snarkIx[verb]||0)+1)%arr.length;
+  say(arr[snarkIx[verb]]);
+}
+
+/* ---------------- audio (tiny synth, no files) ---------------- */
+let AC=null,musicTimer=null,musicStep=0;
+function audioInit(){
+  if(AC||!S.sound) return;
+  try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ AC=null; }
+  if(AC) startMusic();
+}
+function tone(freq,dur,type,vol,when){
+  if(!AC||!S.sound) return;
+  const t=AC.currentTime+(when||0);
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||"square"; o.frequency.value=freq;
+  g.gain.setValueAtTime(vol||.05,t);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+.02);
+}
+function blip(f,d){ tone(f||660,d||.07,"square",.035); }
+function whistle(){
+  if(!AC||!S.sound) return;
+  [622,740].forEach(f=>{
+    const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+    o.type="triangle"; o.frequency.setValueAtTime(f,t);
+    o.frequency.linearRampToValueAtTime(f*1.06,t+.5);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(.09,t+.08);
+    g.gain.exponentialRampToValueAtTime(.0001,t+1.1);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+1.15);
+  });
+}
+const BASS=[131,0,196,0,147,0,196,0,165,0,196,0,147,0,123,0];
+const LEAD=[523,0,659,784,0,659,587,0,523,0,587,659,0,0,440,0];
+function startMusic(){
+  if(musicTimer) return;
+  musicTimer=setInterval(()=>{
+    if(!S.sound||!AC||document.hidden) return;
+    const i=musicStep%16;
+    if(BASS[i]) tone(BASS[i],.22,"triangle",.045);
+    if(LEAD[i]&&musicStep%32<16) tone(LEAD[i],.18,"square",.016);
+    musicStep++;
+  },240);
+}
+
+/* ---------------- items ---------------- */
+const ITEMS={
+  notebook:{name:"Notebook",sub:"well-thumbed",desc:"Barry's notebook: locomotive numbers, a spotter's guide, and a page headed 'People To Talk To (Brave)' with one name on it, crossed out, then written again smaller."},
+  camera:{name:"Camera",sub:"35mm, hopeful",desc:"A trusty 35mm camera. "},
+  wallet:{name:"Wallet",sub:"",desc:""},
+  coin:{name:"50p Coin",sub:"shiny",desc:"A shiny fifty-pence piece. In 1989-ish, this is practically a fortune. Or one platform ticket."},
+  ticket:{name:"Platform Ticket",sub:"Much Coupling",desc:"One platform ticket. Barry holds it like a passport to a better life. Which, in fairness, it is."},
+  sandwich:{name:"Cheese Sandwich",sub:"doorstep-cut",desc:"A cheese sandwich cut thick enough to stop a slow freight train. Dot does not mess about."},
+  milk:{name:"Saucer of Milk",sub:"for a certain cat",desc:"A saucer of milk, carried with the concentration of a man defusing something."},
+  film:{name:"Film Canister",sub:"36 exposures",desc:"A roll of 36-exposure film. Thirty-six chances at glory. Barry will need approximately one."},
+  batteries:{name:"Batteries",sub:"AA, ex-signal-lamp",desc:"Two AA batteries, liberated from the signal box stores. They hum with potential. Or Barry is humming. One of the two."},
+  tea:{name:"Cup of Tea",sub:"two sugars",desc:"A takeaway tea, two sugars. Barry bought it 'for a friend'. The friend does not know yet. This is called strategy."},
+  whistle:{name:"Brass Whistle",sub:"Grubb's, surely",desc:"A brass guard's whistle, engraved 'E. GRUBB'. It smells faintly of pub carpet and authority."},
+  cloth:{name:"Lens Cloth",sub:"pub-quiz prize",desc:"A proper microfibre lens cloth, won fair and square. Barry has never been prouder, and he once spotted a Class 37 in the wild."},
+  key:{name:"Brass Key",sub:"footbridge gate",desc:"The footbridge gate key. Heavy, brass, and warm from Mr Grubb's reluctant hand."},
+  tripod:{name:"Tripod",sub:"Val's, on loan",desc:"Val's tripod, lent with the words 'Don't drop it, Barry.' He would sooner drop his own heart. Which, to be fair, he does regularly."}
+};
+function cameraDesc(){
+  let bits=[];
+  bits.push(F("filmLoaded")?"Film: loaded.":"Film: none. A camera with no film is just a hat with ambitions.");
+  bits.push(F("battLoaded")?"Batteries: in.":"Batteries: flat as a pancake at a steamroller convention.");
+  bits.push(F("lensClean")?"Lens: gleaming.":"Lens: smeared with what might be jam. Or history.");
+  return "A trusty 35mm camera.<br>"+bits.join("<br>");
+}
+function itemDesc(id){
+  if(id==="camera") return cameraDesc();
+  if(id==="wallet") return "Barry's wallet. £"+S.money.toFixed(2)+" and a loyalty card for a café that closed in 1986. He keeps it for sentimental reasons. And the free bun he never claimed.";
+  return ITEMS[id].desc;
+}
+function renderInv(){
+  const box=$("inv"); box.innerHTML="";
+  if(!S.inv.length){ box.innerHTML='<span id="invEmpty">Empty but for lint and optimism.</span>'; return; }
+  S.inv.forEach(id=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="item"+(S.item===id?" sel":"");
+    b.innerHTML=ITEMS[id].name+(ITEMS[id].sub?"<small>"+ITEMS[id].sub+"</small>":"");
+    b.setAttribute("aria-pressed",S.item===id?"true":"false");
+    b.onclick=()=>{
+      audioInit();
+      if(S.item&&S.item!==id){ combineItems(S.item,id); return; }
+      if(S.verb==="look"){ say(itemDesc(id),"BARRY EXAMINES"); blip(520); return; }
+      S.item=(S.item===id?null:id);
+      if(S.item){ S.verb="use"; renderVerbs(); say("Barry takes out the <b>"+ITEMS[id].name+"</b>. Now tap what — or who — to use it on.","BARRY"); }
+      renderInv(); updateVerbHint();
+    };
+    box.appendChild(b);
+  });
+}
+
+function combineItems(a,b){
+  if(b==="camera"&&a==="film"&&!F("filmLoaded")){
+    setFlag("filmLoaded"); removeItem("film"); S.item=null; award("loadfilm",10,4);
+    say("Barry loads the film in the shade of his own anorak, tongue between teeth, like a bomb-disposal expert in a cagoule. <b>Film loaded!</b> Thirty-six exposures of destiny.","NARRATOR");
+  }else if(b==="camera"&&a==="batteries"&&!F("battLoaded")){
+    setFlag("battLoaded"); removeItem("batteries"); S.item=null; award("loadbatt",10,4);
+    say("Batteries in. The camera's little light blinks green. Barry blinks back. They understand each other. <b>Camera powered!</b>","NARRATOR");
+  }else if(b==="camera"&&a==="cloth"&&!F("lensClean")){
+    setFlag("lensClean"); S.item=null; award("clean",5,3);
+    say("Barry polishes the lens in small, reverent circles. The jam of history departs. The glass gleams like a signal at green. <b>Lens clean!</b>","NARRATOR");
+  }else if(a==="notebook"){ S.item=null; openNotebook(); }
+  else{
+    say("Barry tries combining the "+ITEMS[a].name.toLowerCase()+" with the "+ITEMS[b].name.toLowerCase()+". The anorak pockets decline to perform alchemy. Tap a target in the scene instead — or tap the "+ITEMS[a].name+" again to put it away.","NARRATOR");
+  }
+  renderInv(); updateVerbHint(); renderStatus();
+}
+
+/* ---------------- verbs ---------------- */
+const VERBS=[["walk","Walk"],["look","Look"],["talk","Talk"],["take","Take"],["use","Use"]];
+const VERB_HINTS={
+  walk:"Walk: tap a spot and Barry will amble over. Use the arrows at the edges to change places.",
+  look:"Look: tap anything to examine it. Tap a pocket item to examine that instead. Looking is free; Barry has built a life on it.",
+  talk:"Talk: tap a person. Barry has rehearsed several opening lines. Most involve buffers.",
+  take:"Take: tap something pocketable. If it is nailed down, Barry will find out the hard way.",
+  use:"Use: tap something to use it — or pick an item from Barry's pockets first, then tap its target."
+};
+function renderVerbs(){
+  const box=$("verbs"); box.innerHTML="";
+  VERBS.forEach(([id,label])=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="verb"+(S.verb===id?" sel":"");
+    b.textContent=label; b.setAttribute("aria-pressed",S.verb===id?"true":"false");
+    b.onclick=()=>{ audioInit(); S.verb=id; if(id!=="use")S.item=null; renderVerbs(); renderInv(); updateVerbHint(); blip(700,.05); };
+    box.appendChild(b);
+  });
+}
+function updateVerbHint(){
+  $("verbHint").textContent = S.item
+    ? "Using: "+ITEMS[S.item].name+" — now tap its target in the scene. Tap the item again to put it away."
+    : VERB_HINTS[S.verb];
+}
+/* ---------------- dialogue engine ---------------- */
+let dlgQueue=[],dlgChoices=null,dlgDone=null;
+function talk(lines,choices,done){
+  dlgQueue=lines.slice(); dlgChoices=choices||null; dlgDone=done||null;
+  $("dlgOverlay").classList.add("open");
+  nextLine();
+}
+function nextLine(){
+  const ch=$("dlgChoices"); ch.innerHTML="";
+  if(dlgQueue.length){
+    const [who,text]=dlgQueue.shift();
+    $("dlgWho").textContent=who;
+    $("dlgText").innerHTML=text;
+    $("dlgNext").style.display="inline-block";
+    $("dlgNext").textContent=dlgQueue.length||dlgChoices?"▸ Next":"▸ That's that";
+    blip(600,.04);
+    return;
+  }
+  if(dlgChoices){
+    $("dlgWho").textContent="BARRY SAYS…";
+    $("dlgText").innerHTML="Choose wisely. Or at least, choose like Barry.";
+    $("dlgNext").style.display="none";
+    const cs=dlgChoices; dlgChoices=null;
+    cs.forEach(c=>{
+      const b=document.createElement("button");
+      b.type="button"; b.className="choice"; b.innerHTML=c.text;
+      b.onclick=()=>{ blip(760,.05); c.fn(); };
+      ch.appendChild(b);
+    });
+    return;
+  }
+  $("dlgOverlay").classList.remove("open");
+  const d=dlgDone; dlgDone=null;
+  if(d) d();
+}
+$("dlgNext").onclick=()=>nextLine();
+function closeDlg(){ dlgQueue=[];dlgChoices=null;$("dlgOverlay").classList.remove("open"); const d=dlgDone;dlgDone=null; if(d)d(); }
+
+/* ---------------- overlays ---------------- */
+document.querySelectorAll("[data-close]").forEach(b=>{
+  b.onclick=()=>$(b.getAttribute("data-close")).classList.remove("open");
+});
+let confirmFn=null;
+function askConfirm(title,text,yesLabel,fn){
+  $("confirmTitle").textContent=title;
+  $("confirmText").innerHTML=text;
+  $("confirmYes").textContent=yesLabel||"Yes";
+  confirmFn=fn;
+  $("confirmOverlay").classList.add("open");
+}
+$("confirmYes").onclick=()=>{ $("confirmOverlay").classList.remove("open"); const f=confirmFn;confirmFn=null; if(f)f(); };
+$("confirmNo").onclick=()=>{ $("confirmOverlay").classList.remove("open"); confirmFn=null; say("Barry decides against it. A rare outbreak of caution. The anorak approves."); };
+
+/* ---------------- notebook & hints ---------------- */
+function objectives(){
+  return [
+    ["Read the timetable",F("sawTimetable")],
+    ["Get onto Platform 1",F("enteredPlatform")],
+    ["Find film for the camera",F("filmLoaded")||has("film")],
+    ["Find working batteries",F("battLoaded")||has("batteries")],
+    ["Load the camera (film + batteries)",F("filmLoaded")&&F("battLoaded")],
+    ["Learn the Duchess's secret arrival time",F("knowsTime")],
+    ["Clean the lens (optional, better photo)",F("lensClean")],
+    ["Borrow a tripod (optional, steadier photo)",has("tripod")],
+    ["Unlock the footbridge (best vantage)",F("bridgeOpen")],
+    ["Photograph The Midnight Duchess",!!S.photo]
+  ];
+}
+const TRAIN_NAMES={dmu:"Class 150 Sprinter DMU — 'the everyday hero'",freight:"Class 66 freight — 2,000 tonnes of gravel and gravitas",shunter:"Class 08 shunter 'Mabel' — small, mighty, smells of diesel and victory",duchess:"No. 99 'The Midnight Duchess' — THE one"};
+function openNotebook(){
+  const objs=objectives().map(([t,d])=>'<li class="'+(d?"done":"")+'">'+t+"</li>").join("");
+  const logged=S.logged.length
+    ? S.logged.map(id=>'<li class="done">'+TRAIN_NAMES[id]+"</li>").join("")
+    : '<li>Nothing yet. The page stares back. Judging.</li>';
+  $("noteBody").innerHTML=
+    "<h3>Tonight's mission</h3><ul class='check'>"+objs+"</ul>"+
+    "<h3>Trains logged ("+S.logged.length+" of 4)</h3><ul class='check'>"+logged+"</ul>"+
+    "<h3>Spotter's guide (Barry's own notes)</h3><ul>"+
+    "<li><b>0-6-0</b> means no leading wheels, <b>six coupled driving wheels</b>, no trailing wheels.</li>"+
+    "<li>A <b>red signal</b> means <b>stop</b>. Even Barry knows this. Especially Barry.</li>"+
+    "<li>A <b>tender</b> is the vehicle behind a steam loco carrying its <b>coal and water</b>.</li>"+
+    "<li>Standard gauge is <b>4 ft 8½ in</b>. Barry has it tattooed nowhere, but thinks about it often.</li>"+
+    "<li><b>Buffers</b> are the sprung discs that absorb the impact when vehicles couple. Nice buffers, indeed.</li>"+
+    "<li>A signalman pulls levers to set <b>points and signals</b> — the railway's way of changing its mind safely.</li>"+
+    "</ul>"+
+    (S.romance? "<h3>Val</h3><p>Hearts: "+"♥".repeat(S.romance)+"♡".repeat(3-S.romance)+". Barry has drawn a small signal gantry around this entry. It is, technically, a doodle of love.</p>":"");
+  $("noteOverlay").classList.add("open");
+}
+function hintText(){
+  if(!F("sawTimetable")) return "Start with the <b>timetable board</b> in the booking hall — <b>Look</b> at it. Barry's whole evening hangs on it.";
+  if(!has("ticket")&&!F("enteredPlatform")){
+    if(!has("coin")&&!F("coinTaken")) return "You need a platform ticket, and the machine wants a coin. <b>Look</b> under the booking-hall <b>bench</b> — people drop things there. Barry knows. Barry has dropped things there.";
+    return "Feed the <b>50p</b> to the <b>ticket machine</b> in the booking hall: pick the coin from Barry's pockets, then tap the machine.";
+  }
+  if(!F("enteredPlatform")) return "Ticket in hand — head for the <b>Platform</b> arrow. Mr Grubb may grumble. Grumbling is his love language.";
+  if(!F("filmLoaded")&&!has("film")){
+    if(!has("milk")&&!F("catMoved")) return "The station cat is sitting on something Barry needs. Cats can be negotiated with. <b>Dot in the café</b> might spare a saucer of milk — especially for a paying customer.";
+    if(has("milk")) return "Use the <b>saucer of milk</b> on the <b>station cat</b> on Platform 1. Diplomacy, Barry-style.";
+    return "The cat has moved. <b>Take</b> what it was sitting on, on the platform bench.";
+  }
+  if(!F("battLoaded")&&!has("batteries")){
+    if(!has("sandwich")) return "Batteries: try <b>Sid in the signal box</b>. But first — buy a <b>sandwich from Dot's café</b>. A hungry signalman is a locked door with a flat cap.";
+    return "Take that <b>sandwich</b> to <b>Sid the signalman</b> (from Platform 1). Use it on him. Watch a grown man melt.";
+  }
+  if(!F("filmLoaded")||!F("battLoaded")) return "Load the camera: pick the <b>film</b> (or <b>batteries</b>) from Barry's pockets, then tap the <b>Camera</b> in his pockets. Pockets <i>can</i> tap pockets. Barry checked.";
+  if(!F("knowsTime")) return "Camera ready. Now the secret arrival time: <b>talk to Val</b> on Platform 1. She'll test Barry first — the answers are in his <b>Notebook</b> (top bar). Be sincere. She can smell showing off.";
+  if(!F("lensClean")&&!has("cloth")) return "Optional polish: win the <b>pub quiz</b> at The Shunter's Arms for a lens cloth. The answers are in the Notebook and on the pub poster. Or skip it — the photo will just be a bit jammy.";
+  if(has("cloth")&&!F("lensClean")) return "Pick the <b>lens cloth</b> from Barry's pockets, then tap the <b>Camera</b> to clean the lens.";
+  if(!F("bridgeOpen")){
+    if(!has("whistle")&&!F("whistleReturned")) return "The footbridge gate is locked. Mr Grubb has the key, but he's lost his whistle. <b>Look under the pub table</b> — the landlord mentioned something glinting.";
+    if(has("whistle")) return "Return the <b>brass whistle</b> to <b>Mr Grubb</b> in the booking hall. Gratitude, Grubb-style, comes in brass.";
+    return "You have the key — use it on the <b>footbridge gate</b> on Platform 1. Best seat in Much Coupling.";
+  }
+  if(!has("tripod")) return "Nearly there. <b>Val</b> might lend her tripod if Barry asks nicely — talk to her on Platform 1. Or head to the footbridge and wing it, wobble and all.";
+  return "Everything's ready. Go to the <b>footbridge</b>, tap the <b>view of the siding</b>, and wait for 9:47 pm. Deep breath, Barry. This is your moment.";
+}
+$("btnNotebook").onclick=()=>{ audioInit(); openNotebook(); };
+$("btnHint").onclick=()=>{ audioInit(); say(hintText(),"HINT — THE SIGNALMAN IN THE SKY"); blip(980,.08); };
+$("btnSpots").onclick=()=>{
+  S.spots=!S.spots;
+  document.body.classList.toggle("showspots",S.spots);
+  $("btnSpots").classList.toggle("on",S.spots);
+  $("btnSpots").setAttribute("aria-pressed",S.spots?"true":"false");
+};
+$("btnSound").onclick=()=>{
+  S.sound=!S.sound;
+  $("btnSound").textContent=S.sound?"Sound on":"Sound off";
+  $("btnSound").setAttribute("aria-pressed",S.sound?"true":"false");
+  if(S.sound){ audioInit(); if(AC&&AC.state==="suspended")AC.resume(); blip(880,.08); }
+};
+
+/* ---------------- save / load / restart ---------------- */
+function saveCode(){
+  const data={scene:S.scene,score:S.score,clock:S.clock,inv:S.inv,flags:S.flags,logged:S.logged,romance:S.romance,money:S.money,barryX:S.barryX};
+  return btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+$("btnSave").onclick=()=>{
+  $("saveText").value=saveCode();
+  $("saveMsg").textContent="Score "+S.score+" · "+LOCATIONS[S.scene]+" · "+clockStr()+".";
+  $("saveOverlay").classList.add("open");
+};
+$("btnCopySave").onclick=()=>{
+  const t=$("saveText"); t.select();
+  let done=false;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(()=>{ $("saveMsg").textContent="Copied. Barry has written it in the notebook too. Twice."; },()=>{});
+    done=true;
+  }
+  if(!done){ try{document.execCommand("copy");$("saveMsg").textContent="Copied.";}catch(e){$("saveMsg").textContent="Select the code and copy it manually — Barry believes in you.";} }
+};
+$("btnLoadSave").onclick=()=>{
+  try{
+    const data=JSON.parse(decodeURIComponent(escape(atob($("saveText").value.trim()))));
+    const keepSound=S.sound,keepSpots=S.spots;
+    S=Object.assign(freshState(),data);
+    S.started=true; S.sound=keepSound; S.spots=keepSpots; S.verb="look"; S.item=null; S.targetX=null; S.pending=null;
+    $("saveOverlay").classList.remove("open");
+    renderStatus(); renderVerbs(); renderInv(); updateVerbHint(); refreshScene();
+    say("Barry blinks, and the evening rewinds itself around him. <b>"+LOCATIONS[S.scene]+"</b>, "+clockStr()+", score "+S.score+". Onwards.","NARRATOR");
+  }catch(e){
+    $("saveMsg").textContent="That code doesn't look right — check for missing characters at either end.";
+  }
+};
+$("btnRestart").onclick=()=>{
+  askConfirm("Restart the evening?","Barry will go back to 7:05 pm, pockets reset, cat re-seated, Duchess un-photographed. Current progress will be lost (unless you've copied a save code).","Restart",()=>{
+    const keepSound=S.sound;
+    S=freshState(); S.started=true; S.sound=keepSound;
+    renderStatus(); renderVerbs(); renderInv(); updateVerbHint(); refreshScene();
+    say("7:05 pm. Much Coupling station. Barry Buffer, anorak zipped to the chin, destiny unzipped. <b>Look at the timetable</b> to begin.","NARRATOR");
+  });
+};
+
+/* ---------------- movement & scenes ---------------- */
+const EXITS={
+  hall:[{to:"cafe",label:"← Café",pos:"left:8px;top:44%"},{to:"pub",label:"↓ The Shunter's Arms",pos:"left:8px;bottom:8px"},{to:"platform",label:"Platform 1 →",pos:"right:8px;top:44%"}],
+  cafe:[{to:"hall",label:"Booking Hall →",pos:"right:8px;top:44%"}],
+  pub:[{to:"hall",label:"← Back to the station",pos:"left:8px;bottom:8px"}],
+  platform:[{to:"hall",label:"← Booking Hall",pos:"left:8px;top:44%"},{to:"signal",label:"Signal Box →",pos:"right:8px;bottom:8px"},{to:"bridge",label:"↑ Footbridge",pos:"right:8px;top:8px"},{to:"siding",label:"Heritage Siding →",pos:"right:8px;top:44%"}],
+  signal:[{to:"platform",label:"← Platform 1",pos:"left:8px;bottom:8px"}],
+  bridge:[{to:"platform",label:"↓ Platform 1",pos:"left:8px;bottom:8px"}],
+  siding:[{to:"platform",label:"← Platform 1",pos:"left:8px;bottom:8px"}]
+};
+function go(to){
+  if(S.over) return;
+  if(to==="platform"&&S.scene==="hall"&&!F("enteredPlatform")){
+    if(!has("ticket")){
+      talk([["MR GRUBB","And where do you think you're going, Mr Buffer?"],
+            ["BARRY","Platform 1, Mr Grubb. For… platform purposes."],
+            ["MR GRUBB","Not without a platform ticket, you're not. Machine's over there. Mind it doesn't eat your coin — or do, I could use the laugh."]]);
+      return;
+    }
+    setFlag("enteredPlatform"); award("platform",5,10);
+    say("Barry presents his platform ticket with the flourish of a man producing a winning raffle stub. Mr Grubb punches it, and — miracle of miracles — almost smiles. <b>Platform 1!</b>","NARRATOR");
+  }
+  if(to==="bridge"&&!F("bridgeOpen")){
+    if(has("key")){
+      say("The footbridge gate is locked. Barry has a key, a gate, and a dream. <b>Use the brass key on the gate</b> — it's the hotspot by the stairs.","NARRATOR");
+    }else{
+      talk([["BARRY","Locked. Of course it's locked. The best view in Much Coupling, and it's behind a gate."],
+            ["NARRATOR","The footbridge would be the perfect vantage for the Duchess. If only Barry could get up there. Someone must have a key. Someone moustachioed."]]);
+    }
+    return;
+  }
+  if(to==="siding"&&!F("sidingOpen")){
+    say("The heritage siding gate is chained shut. Beyond it: shunters, sheds, and destiny. Barry rattles the chain hopefully. The chain rattles back, unimpressed. Perhaps the signalman controls access…","NARRATOR");
+    return;
+  }
+  const fade=$("sceneFade"); fade.style.opacity="1";
+  setTimeout(()=>{
+    S.scene=to; S.targetX=null; S.pending=null;
+    S.barryX = (to==="hall")?300:110;
+    if(to==="bridge"&&!F("sawFreight")){ setFlag("sawFreight"); }
+    refreshScene(); renderStatus();
+    fade.style.opacity="0";
+    blip(440,.06);
+    sceneIntro(to);
+  },190);
+}
+function sceneIntro(to){
+  if(F("intro_"+to)) return;
+  setFlag("intro_"+to);
+  const intros={
+    cafe:"The station café: steam, formica, and Dot's legendary doorstep sandwiches. Barry's stomach files a formal request.",
+    pub:"The Shunter's Arms. Low beams, warm light, and a quiz poster curling at the edges. Barry has never felt more at home, or more likely to be asked a question.",
+    platform:"Platform 1 at dusk. A Sprinter DMU idles, the station cat holds court on the bench — and there's Val, camera in hand, looking like the cover of <i>Modern Railways</i>. Barry's heart does something un-signalled.",
+    signal:"The signal box glows like a lantern. Inside, Sid the signalman pulls levers with the air of a man conducting an orchestra only he can hear.",
+    bridge:"The footbridge! The whole railway laid out below like a model village. A freight train rumbles underneath. Barry could weep. Barry might.",
+    siding:"The heritage siding: oil, creosote, and old iron. Mabel the shunter dozes by the shed. Barry breathes in. This is his cathedral."
+  };
+  if(intros[to]) say(intros[to],"NARRATOR");
+}
+function refreshScene(){
+  renderHotspots(); renderExits();
+}
+function renderExits(){
+  const box=$("exits"); box.innerHTML="";
+  (EXITS[S.scene]||[]).forEach(e=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="exitBtn"; b.textContent=e.label;
+    b.onclick=()=>{ audioInit(); go(e.to); };
+    box.appendChild(b);
+  });
+}
+function renderHotspots(){
+  const box=$("hotspots"); box.innerHTML="";
+  getHotspots().forEach(hs=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="hotspot"+(hs.x+hs.w>W-60?" edgeR":hs.x<60?" edgeL":"");
+    b.style.left=(hs.x/W*100)+"%"; b.style.top=(hs.y/H*100)+"%";
+    b.style.width=(hs.w/W*100)+"%"; b.style.height=(hs.h/H*100)+"%";
+    b.setAttribute("aria-label",hs.label);
+    b.innerHTML='<span class="tag">'+hs.label+"</span>";
+    b.onclick=()=>{ audioInit(); activate(hs); };
+    box.appendChild(b);
+  });
+}
+function activate(hs){
+  if(S.over) return;
+  const walkTo=hs.walk!=null?hs.walk:hs.x+hs.w/2;
+  const verb=S.verb,item=S.item;
+  if(Math.abs(walkTo-S.barryX)>26){
+    S.targetX=Math.max(24,Math.min(W-24,walkTo));
+    S.facing=S.targetX>S.barryX?1:-1;
+    S.pending=()=>doAction(hs,verb,item);
+  }else{
+    doAction(hs,verb,item);
+  }
+}
+function doAction(hs,verb,item){
+  if(verb==="walk"&&!item){ say("Barry arrives. Anorak: rustled. Dignity: intact. Mostly.","NARRATOR"); return; }
+  handle(hs.id,verb,item);
+  if(item&&S.item===item){ /* keep item selected unless consumed */ }
+  renderStatus(); renderInv(); updateVerbHint();
+}
+/* ---------------- hotspots ---------------- */
+function getHotspots(){
+  const hs=[];
+  const add=(id,x,y,w,h,label,walk)=>hs.push({id,x,y,w,h,label,walk});
+  if(S.scene==="hall"){
+    add("poster",18,58,56,72,"Heritage gala poster",70);
+    add("bench",52,166,112,44,"Bench",108);
+    if(F("coinSeen")&&!F("coinTaken")) add("coin",96,202,34,18,"Something shiny",110);
+    add("grubb",168,88,116,92,"Mr Grubb, stationmaster",226);
+    add("timetable",302,52,88,82,"Timetable board",344);
+    add("machine",406,102,50,98,"Ticket machine",428);
+    add("clock",238,26,34,34,"Station clock",255);
+  }
+  if(S.scene==="cafe"){
+    add("menu",36,42,116,74,"Café menu",94);
+    add("display",150,138,96,58,"Sandwich display",196);
+    add("table",48,182,96,44,"Formica table",96);
+    add("dot",262,84,168,100,"Dot, café proprietor",330);
+  }
+  if(S.scene==="platform"){
+    add("view",348,26,124,58,F("knowsTime")?"Wait for the 9:47 Duchess":"View down the line",400);
+    add("dmu",322,102,158,96,"Class 150 Sprinter",392);
+    add("sign",150,40,132,30,"Much Coupling sign",214);
+    add("bench",52,176,112,42,"Platform bench",106);
+    if(!F("catMoved")) add("cat",100,152,50,34,"Station cat",104);
+    if(F("catMoved")&&!F("filmTaken")) add("film",112,180,34,20,"Film canister",120);
+    add("signalposter",196,96,46,62,"Signal poster",214);
+    add("val",292,146,40,86,"Val, fellow spotter",272);
+    add("gate",434,58,44,150,"Footbridge gate",420);
+  }
+  if(S.scene==="signal"){
+    add("gantry",362,48,76,140,"Signal gantry",392);
+    add("points",30,196,130,44,"Points & rodding",92);
+    add("sid",158,64,164,124,"Sid, signalman",240);
+  }
+  if(S.scene==="pub"){
+    add("quizposter",32,46,84,78,"Quiz poster",74);
+    add("dartboard",196,54,54,54,"Dartboard",222);
+    add("quizmachine",128,118,58,84,"Quiz machine",154);
+    add("table",56,182,118,42,"Pub table",110);
+    if(F("whistleSeen")&&!F("whistleTaken")) add("whistle",100,216,40,18,"Something glinting",118);
+    add("landlord",272,88,172,98,"Landlord",348);
+  }
+  if(S.scene==="bridge"){
+    add("view",140,70,210,104,F("knowsTime")?"Wait for the 9:47 Duchess":"View of the siding",240);
+    if(!S.logged.includes("freight")) add("freight",56,186,368,52,"Freight train below",240);
+    add("railing",176,222,150,16,"Bridge railing",240);
+  }
+  if(S.scene==="siding"){
+    add("view",150,24,180,58,F("knowsTime")?"Wait for the 9:47 Duchess":"View down the line",240);
+    add("shed",30,78,136,116,"Engine shed",96);
+    add("buffers",176,186,64,42,"Buffers",206);
+    add("shunter",252,104,172,96,"Mabel the shunter",330);
+    add("watertower",404,40,56,140,"Water tower",420);
+  }
+  add("barry",S.barryX-11,164,22,40,"Barry (that's you)",S.barryX);
+  return hs;
+}
+
+/* ---------------- helpers for actions ---------------- */
+function cameraReady(){ return F("filmLoaded")&&F("battLoaded"); }
+function logTrain(id,pts,line){
+  if(S.logged.includes(id)){ say("Already in the notebook, underlined twice. Barry reads it back to himself, quietly thrilled.","BARRY"); return; }
+  S.logged.push(id); award("log_"+id,pts,5);
+  say(line+"<br><b>Logged in the notebook ("+S.logged.length+" of 4).</b>","BARRY");
+  refreshScene();
+}
+function romanceUp(id,line){
+  if(award(id,5,3)){ S.romance=Math.min(3,S.romance+1); renderStatus(); }
+  say(line,"NARRATOR");
+}
+
+/* ---------------- main action handler ---------------- */
+function handle(id,verb,item){
+  const key=S.scene+":"+id;
+
+  /* --- using an item on Barry himself: load / clean / consume --- */
+  if(id==="barry"&&item){
+    if(item==="film"&&!F("filmLoaded")){
+      setFlag("filmLoaded"); removeItem("film"); award("loadfilm",10,4);
+      say("Barry loads the film in the shade of his own anorak, tongue between teeth, like a bomb-disposal expert in a cagoule. <b>Film loaded!</b> Thirty-six exposures of destiny.","NARRATOR"); return;
+    }
+    if(item==="batteries"&&!F("battLoaded")){
+      setFlag("battLoaded"); removeItem("batteries"); award("loadbatt",10,4);
+      say("Batteries in. The camera's little light blinks green. Barry blinks back. They understand each other. <b>Camera powered!</b>","NARRATOR"); return;
+    }
+    if(item==="cloth"&&!F("lensClean")){
+      setFlag("lensClean"); award("clean",5,3);
+      say("Barry polishes the lens in small, reverent circles. The jam of history departs. The glass gleams like a signal at green. <b>Lens clean!</b>","NARRATOR"); return;
+    }
+    if(item==="tea"){ removeItem("tea"); say("Barry drinks the tea himself. It was meant for Val, but a man has needs, and one of them is two sugars. Dot will sell him another. Probably.","NARRATOR"); return; }
+    if(item==="sandwich"){ removeItem("sandwich"); say("Barry eats the sandwich. All of it. Doorstep and all. Somewhere, a signalman remains hungry, and Dot's till prepares for a return visit.","NARRATOR"); return; }
+    if(item==="notebook"){ openNotebook(); return; }
+    if(item==="camera"){ say("Barry attempts a selfie. The anorak fills the frame. The anorak always fills the frame. He lowers the camera, dignity dented but recoverable.","NARRATOR"); return; }
+    say("Barry applies the "+ITEMS[item].name.toLowerCase()+" to himself. Nothing improves, but his confidence remains unshunted.","NARRATOR"); return;
+  }
+  if(id==="barry"){
+    if(verb==="look") say("Barry Buffer, 41. Anorak: polyester. Notebook: ready. Heart: available for coupling, subject to terms and conditions.","NARRATOR");
+    else if(verb==="talk") say("'You've got this, Barry,' Barry tells Barry. 'Nice buffers.' Barry feels better already.","BARRY");
+    else generic(verb);
+    return;
+  }
+
+  /* --- item-on-target combinations --- */
+  if(item){
+    if(item==="coin"&&key==="hall:machine"){
+      removeItem("coin"); addItem("ticket"); setFlag("ticketBought"); award("ticket",10,8);
+      say("Clunk. Whirr. <i>Thunk.</i> The machine surrenders a <b>platform ticket</b> like it was nothing. Barry holds it aloft. A pigeon applauds, or possibly just leaves.","NARRATOR"); return;
+    }
+    if(item==="milk"&&key==="platform:cat"){
+      removeItem("milk"); setFlag("catMoved"); award("cat",10,6); refreshScene();
+      say("Barry sets down the saucer. The station cat regards him, regards the milk, and makes an executive decision. As it saunters off, tail high, Barry sees what it was sitting on: a <b>film canister</b>, warm from cat. <b>Take it!</b>","NARRATOR"); return;
+    }
+    if(item==="sandwich"&&key==="platform:cat"){
+      say("The cat sniffs the sandwich, then looks at Barry as if to say: <i>milk, darling. We had an arrangement in my head.</i> Barry keeps the sandwich. Sid needs it more.","NARRATOR"); return;
+    }
+    if(item==="sandwich"&&key==="signal:sid"){ giveSandwichToSid(); return; }
+    if(item==="sandwich"&&key==="platform:val"){
+      say("Barry offers Val the sandwich. She smiles. 'Sweet. But someone in this station needs that more than me — and he pulls levers for a living.' Barry files this under: <i>she noticed the gesture</i>.","NARRATOR"); return;
+    }
+    if(item==="tea"&&key==="platform:val"){
+      removeItem("tea");
+      romanceUp("romance_tea","'Two sugars? You remembered from… I never told you.' Barry shrugs with the casual air of a man who guessed and will take this secret to the grave. Val wraps both hands round the cup. 'Thanks, Barry.' <b>♥</b>");
+      return;
+    }
+    if(item==="whistle"&&key==="hall:grubb"){ returnWhistle(); return; }
+    if(item==="ticket"&&key==="hall:grubb"){
+      say("Mr Grubb inspects the ticket as if it might be a forgery, a poem, or both. 'Hmph. Valid.' From Grubb, this is practically a sonnet.","NARRATOR"); return;
+    }
+    if(item==="key"&&key==="platform:gate"){
+      setFlag("bridgeOpen"); refreshScene();
+      say("The key turns with a deep, satisfying <i>clunk</i> — the sound of a gate giving up its secrets. <b>The footbridge is open!</b> Barry ascends like a man approaching an altar. A railway altar. With railings.","NARRATOR");
+      setTimeout(()=>go("bridge"),900); return;
+    }
+    if(item==="wallet"&&key==="cafe:dot"){ talkDot(); return; }
+    if(item==="notebook"&&key==="platform:dmu"){ logTrain("dmu",10,"Barry notes the Sprinter's number with a flourish. 'Class 150. The everyday hero. Never late, never glamorous, never once asked for an autograph. I respect that.'"); return; }
+    if(item==="notebook"&&key==="bridge:freight"){ logTrain("freight",10,"Barry logs the Class 66 as it rumbles beneath him, gravel wagons stretching into the dusk. His pencil fairly dances."); return; }
+    if(item==="notebook"&&key==="siding:shunter"){ logTrain("shunter",10,"'Mabel,' Barry writes, then, after a moment, adds a small heart and immediately scribbles it out. Professionalism, Barry."); return; }
+    if(item==="notebook"&&key==="platform:val"){
+      say("Barry shows Val the notebook. She turns the pages slowly. 'Your handwriting improves when you're excited,' she says. 'I can tell exactly which locos you love.' Barry goes the colour of a buffer beam.","NARRATOR"); return;
+    }
+    if(item==="camera"&&(id==="view")){ attemptFinale(); return; }
+    if(item==="camera"&&key==="platform:val"){
+      say("'May I?' Barry asks, camera half-raised. Val laughs and strikes a pose with her own camera like a duellist. 'Only if I get one of you too.' Barry's shutter finger trembles. He saves the film. Some moments you keep in the notebook of the heart. Also he needs the film.","NARRATOR"); return;
+    }
+    if(item==="camera"&&(key==="platform:dmu"||key==="bridge:freight"||key==="siding:shunter")){
+      say("Barry raises the camera, then lowers it. 'Save it for the Duchess,' he mutters. 'No offence,' he adds to the train. The train, graciously, takes none.","NARRATOR"); return;
+    }
+    say("Barry tries the "+ITEMS[item].name.toLowerCase()+" on that. The universe declines, politely but firmly. Perhaps the <b>Hint</b> button knows a better coupling.","NARRATOR");
+    return;
+  }
+
+  /* --- plain verbs --- */
+  switch(key){
+    case "hall:timetable":
+      if(verb==="look"){
+        if(award("timetable",5,5)) setFlag("sawTimetable");
+        setFlag("sawTimetable");
+        say("The timetable, in faded type: last train home <b>10:15 pm</b>. And chalked beneath, in a hand that brooks no argument: <i>'Heritage special tonight — No. 99. Enquire within. No, we won't say when.'</i> Barry's pulse does the clickety-clack.","BARRY READS");
+      } else if(verb==="talk") say("'When is she coming?' Barry asks the timetable. The timetable, a professional, says nothing.","BARRY");
+      else generic(verb);
+      return;
+    case "hall:poster":
+      if(verb==="look") say("A heritage gala poster: <i>'THE MIDNIGHT DUCHESS — one night only at Much Coupling!'</i> The locomotive in the picture gleams like a rumour. Barry has loved her from afar for years. Tonight, perhaps, from slightly nearer.","NARRATOR");
+      else generic(verb);
+      return;
+    case "hall:bench":
+      if(verb==="look"){
+        if(!F("coinTaken")&&!F("coinSeen")){
+          setFlag("coinSeen"); award("coinfind",5,3); refreshScene();
+          say("Barry peers under the bench — a spotter's instinct, honed by decades of dropped pencils. Something glints in the dust: a <b>50p coin</b>! Finders keepers, losers weepers, ticket machines accepters.","NARRATOR");
+        } else say("A bench. Generations of bottoms have polished it to a shine Barry can only admire.","NARRATOR");
+      } else if(verb==="take") say("The bench is bolted down. Barry checks. Barry always checks.","NARRATOR");
+      else generic(verb);
+      return;
+    case "hall:coin":
+      if(verb==="take"||verb==="use"){
+        setFlag("coinTaken"); addItem("coin"); refreshScene();
+        say("Barry pockets the <b>50p</b>. It clinks against his notebook like a tiny bell of destiny. The ticket machine awaits.","NARRATOR");
+      } else if(verb==="look") say("A shiny 50p, dropped by some careless traveller, destined for Barry's platform ticket. The circle of life, but smaller and rounder.","NARRATOR");
+      else generic(verb);
+      return;
+    case "hall:machine":
+      if(verb==="look") say("The ticket machine: <i>'PLATFORM TICKETS — 50p. Exact change. No refunds. No mercy.'</i> Barry needs a coin. The bench looked promising…","NARRATOR");
+      else if(verb==="talk") say("'One platform ticket, please,' Barry says to the machine. The machine hums. Barry hums back. Diplomacy has limits.","BARRY");
+      else if(verb==="use") say(has("coin")?"Barry has a coin. The machine wants the coin. Pick the <b>50p</b> from his pockets, then tap the machine. Romance, but make it commerce.":"The machine wants 50p. Barry's wallet holds notes, and the machine holds grudges. He needs a coin — perhaps dropped somewhere nearby…","NARRATOR");
+      else generic(verb);
+      return;
+    case "hall:clock":
+      say("The station clock says "+clockStr()+". It has said many things over the years, all of them correct, none of them comforting.","NARRATOR"); return;
+    case "hall:grubb":
+      if(verb==="talk"||verb==="use") talkGrubb();
+      else if(verb==="look") say("Mr Grubb, stationmaster: uniform immaculate, moustache magnificent, expression that of a man who has seen Barry before and formed views.","NARRATOR");
+      else generic(verb);
+      return;
+
+    case "cafe:menu":
+      if(verb==="look") say("Dot's menu: <b>Cheese sandwich £3</b> (doorstep-cut), <b>tea £1.50</b> (two sugars, no arguments), saucer of milk — <i>'for the cat, free to customers'</i>. Barry reads it like literature.","BARRY READS");
+      else generic(verb);
+      return;
+    case "cafe:display":
+      if(verb==="look") say("Sandwiches stacked like a small, edible retaining wall. Barry's stomach applauds.","NARRATOR");
+      else if(verb==="take"||verb==="use") talkDot();
+      else generic(verb);
+      return;
+    case "cafe:table":
+      if(verb==="look") say("A formica table, wiped to a shine. Someone has carved 'D + S 4EVA' into the edge. Barry hopes D and S made it. Barry hopes a lot of things.","NARRATOR");
+      else if(verb==="use") say("Barry sits for exactly four seconds, remembers he has a destiny, and stands up again. The chair respects the hustle.","NARRATOR");
+      else generic(verb);
+      return;
+    case "cafe:dot":
+      if(verb==="talk"||verb==="use") talkDot();
+      else if(verb==="look") say("Dot: proprietor, sandwich architect, and the only person in Much Coupling who can silence Mr Grubb with a raised eyebrow.","NARRATOR");
+      else generic(verb);
+      return;
+
+    case "platform:sign":
+      say("MUCH COUPLING. Barry has always felt the village was named by someone with a sense of humour and a railway timetable. He feels seen.","NARRATOR"); return;
+    case "platform:dmu":
+      if(verb==="look") say("A Class 150 Sprinter, idling with the patience of a saint. Barry could log it in his notebook — pick the <b>Notebook</b> from his pockets and tap the train. Every spotter knows: if it isn't written down, it didn't happen.","NARRATOR");
+      else if(verb==="talk") say("'Evening,' says Barry. The Sprinter sighs through its brakes. Barry chooses to take this as camaraderie.","BARRY");
+      else generic(verb);
+      return;
+    case "platform:bench":
+      if(verb==="look") say(F("catMoved")?"The bench, lately vacated by royalty. A warm spot remains where the cat sat, and Barry's prize beside it.":"The platform bench, currently occupied by the station cat, who is sitting on something with the air of a dragon on a hoard. A small, round, film-canister-shaped hoard.","NARRATOR");
+      else generic(verb);
+      return;
+    case "platform:cat":
+      if(verb==="look") say("The station cat: ginger, imperious, and sitting squarely on a <b>film canister</b>. Barry needs that film. The cat needs… something. Cats always need something. Perhaps Dot's café can help.","NARRATOR");
+      else if(verb==="talk") talk([["BARRY","Evening. Lovely buffers weather we're having. Any chance of that film canister?"],["STATION CAT","Mrrp."],["NARRATOR","Negotiations have stalled. The cat drives a hard bargain. A saucer-shaped bargain, perhaps."]]);
+      else if(verb==="take") say("Barry reaches for the cat. The cat produces one (1) claw, in the manner of a stationmaster producing a rulebook. Barry withdraws. Diplomacy it is.","NARRATOR");
+      else generic(verb);
+      return;
+    case "platform:film":
+      if(verb==="take"||verb==="use"){
+        setFlag("filmTaken"); addItem("film"); award("film",10,4); refreshScene();
+        say("Barry takes the <b>film canister</b>. Still warm. He does not think about that. <b>Film acquired!</b> Now he needs batteries — and someone around here must have spares.","NARRATOR");
+      } else if(verb==="look") say("A 36-exposure film canister, lately a cat cushion. Barry's destiny, in a little plastic pot.","NARRATOR");
+      else generic(verb);
+      return;
+    case "platform:signalposter":
+      if(verb==="look") say("A safety poster: <i>'RED MEANS STOP.'</i> Beneath, someone has added in pencil: <i>'…unless you're Barry, in which case it means stop twice.'</i> Barry pretends not to see this.","BARRY READS");
+      else generic(verb);
+      return;
+    case "platform:val":
+      if(verb==="talk"||verb==="use") talkVal();
+      else if(verb==="look") say("Val: fellow spotter, camera like a duelling pistol, notebook thicker than Barry's, anorak a daring shade of teal. She knows things about tonight. Barry knows things about Val, mostly that his heart does the clickety-clack.","NARRATOR");
+      else if(verb==="take") say("Barry would never. Val is not a locomotive number to be collected; she's a person, and a formidable one. He'll have to use words. Terrifying.","NARRATOR");
+      else generic(verb);
+      return;
+    case "platform:gate":
+      if(verb==="look") say(F("bridgeOpen")?"The footbridge gate stands open. Beyond: the best view in Much Coupling.":"The footbridge gate, locked fast. Through the bars: the whole railway, spread out like a promise. Barry needs the key. Keys live with stationmasters, and stationmasters lose whistles…","NARRATOR");
+      else if(verb==="use") say(F("bridgeOpen")?"It's open. Use the <b>Footbridge</b> arrow, Barry, before destiny changes its mind.":has("key")?"Barry has the key! Pick the <b>Brass Key</b> from his pockets, then tap the gate.":"Barry rattles the gate. The gate rattles back. Somewhere, a key exists. Perhaps Mr Grubb can be persuaded — if Barry can do him a favour first.","NARRATOR");
+      else generic(verb);
+      return;
+    case "platform:view": case "bridge:view": case "siding:view":
+      if(verb==="look"){
+        say(F("knowsTime")
+          ? "Down the line, the rails converge into dusk. At <b>9:47 pm</b> the Duchess will come through here like a rumour made of steam. "+(cameraReady()?"Barry's camera is ready. Tap the view again with <b>Use</b> — or use the camera on it — when he's ready to wait for her.":"But Barry's camera isn't ready yet. Film and batteries first, glory second.")
+          : "The line stretches away into the evening, rails shining. Somewhere out there, a Duchess is coming. Barry just doesn't know when. Someone here does, though…","NARRATOR");
+      }
+      else if(verb==="use"||verb==="talk"||verb==="take") attemptFinale();
+      else generic(verb);
+      return;
+
+    case "signal:sid":
+      if(verb==="talk"||verb==="use") talkSid();
+      else if(verb==="look") say("Sid the signalman, flat cap, kind eyes, and the posture of a man who has pulled ten thousand levers and loved every one. He looks… hungry, somehow. Even his cap looks hungry.","NARRATOR");
+      else generic(verb);
+      return;
+    case "signal:gantry":
+      if(verb==="look") say("The signal gantry: arms, lights, and authority. Red means stop. Green means go. Amber means Barry should probably hurry up, in every area of his life.","NARRATOR");
+      else generic(verb);
+      return;
+    case "signal:points":
+      if(verb==="look") say("Points and rodding, gleaming with oil. The railway changing its mind, safely, one lever at a time. Barry wishes his love life had points. And a signalman.","NARRATOR");
+      else generic(verb);
+      return;
+
+    case "pub:quizposter":
+      if(verb==="look"){
+        setFlag("quizPosterSeen");
+        say("The quiz poster: <i>'TONIGHT — THE SHUNTER'S ARMS RAILWAY QUIZ. Prize: a proper lens cloth. Remember: standard gauge is 4 ft 8½ in, and no, Dave, you can't phone a signalman.'</i>","BARRY READS");
+      } else generic(verb);
+      return;
+    case "pub:dartboard":
+      if(verb==="look") say("The dartboard has seen things. Mostly darts. One dart is still in the wall beside it, labelled in chalk: 'Dave'.","NARRATOR");
+      else if(verb==="use") say("Barry throws an imaginary dart. Bullseye. He accepts the imaginary trophy with grace.","NARRATOR");
+      else generic(verb);
+      return;
+    case "pub:quizmachine":
+      if(verb==="look") say("The quiz machine blinks expectantly. Three questions stand between Barry and a lens cloth. The landlord runs it — <b>talk to him</b> to enter.","NARRATOR");
+      else if(verb==="use"||verb==="talk") talkLandlord();
+      else generic(verb);
+      return;
+    case "pub:table":
+      if(verb==="look"){
+        if(!F("whistleTaken")&&!F("whistleSeen")){
+          setFlag("whistleSeen"); refreshScene();
+          say("Barry peers under the pub table — spotter's instinct again. Something brass glints in the shadows by the table leg. <b>Something glinting!</b> Take a closer look…","NARRATOR");
+        } else say("A pub table, ringed with the ghosts of a thousand pints. Barry's kind of archaeology.","NARRATOR");
+      } else generic(verb);
+      return;
+    case "pub:whistle":
+      if(verb==="take"||verb==="use"){
+        setFlag("whistleTaken"); addItem("whistle"); award("whistle",5,4); refreshScene();
+        say("Barry retrieves a <b>brass whistle</b>, engraved 'E. GRUBB'. Well well well. The stationmaster's lost whistle, in the pub, under a table. Barry will return it. Barry is a gentleman. Barry also wants that footbridge key.","NARRATOR");
+      } else if(verb==="look") say("Brass. Whistle-shaped. Engraved. This is either treasure or evidence.","NARRATOR");
+      else generic(verb);
+      return;
+    case "pub:landlord":
+      if(verb==="talk"||verb==="use") talkLandlord();
+      else if(verb==="look") say("The landlord: bow tie, forearms like coupling rods, and the calm of a man who has heard every railway story ever told and believed the best half.","NARRATOR");
+      else generic(verb);
+      return;
+
+    case "bridge:freight":
+      if(verb==="look") say("A Class 66 freight rumbles beneath the bridge, gravel wagons without end. Barry could log it — <b>Notebook</b> from his pockets, tap the train. Quick, before it becomes a memory and a rumble.","NARRATOR");
+      else if(verb==="talk") say("Barry shouts a greeting into the slipstream. The freight does not reply, but it does so at 2,000 tonnes, which is its own kind of poetry.","NARRATOR");
+      else generic(verb);
+      return;
+    case "bridge:railing":
+      if(verb==="look") say("Barry leans on the railing and surveys his kingdom: tracks, siding, dusk, destiny. If the Duchess comes through now, he's ready. Well. Nearly. Check the camera, Barry.","NARRATOR");
+      else generic(verb);
+      return;
+
+    case "siding:shunter":
+      if(verb==="look") say("Mabel, Class 08 shunter: small, mighty, and smelling of diesel and victory. Barry could log her — <b>Notebook</b>, tap Mabel. She'd like that. Probably.","NARRATOR");
+      else if(verb==="talk") say("'Evening, Mabel,' says Barry. Mabel ticks as she cools. Barry takes this as a warm welcome.","BARRY");
+      else generic(verb);
+      return;
+    case "siding:shed":
+      if(verb==="look") say("The engine shed, doors ajar, darkness inside smelling of oil and old steam. Barry peers in. Something peers back. It's a broom. Barry recovers magnificently.","NARRATOR");
+      else generic(verb);
+      return;
+    case "siding:buffers":
+      if(verb==="look") say("A set of buffer stops: sprung discs, polished by a thousand gentle arrivals. 'Nice buffers,' Barry murmurs, to no one, with feeling.","BARRY");
+      else if(verb==="use") say("Barry gives a buffer a companionable pat. It springs back, forgiving. If only all of life's impacts were so well cushioned.","NARRATOR");
+      else generic(verb);
+      return;
+    case "siding:watertower":
+      if(verb==="look") say("The water tower, where steam locos once drank deep before the long road home. Barry raises an imaginary glass to it.","NARRATOR");
+      else generic(verb);
+      return;
+  }
+  generic(verb);
+}
+/* ---------------- NPC conversations ---------------- */
+function menu(lines,choices){ talk(lines,choices); }
+
+function talkGrubb(){
+  const choices=()=>{
+    const c=[
+      {text:"“Mr Grubb, when does the Duchess come through?”",fn:()=>menu(
+        [["MR GRUBB","Officially? 'Sometime tonight.' Unofficially? Ask the young lady on Platform 1. She knows more than the timetable. She knows more than me, and I'll deny saying it."],
+         ["BARRY","Val. Right. Yes. I was just about to… talk to Val. Casually."]],choices())},
+      {text:"“How do I get a platform ticket?”",fn:()=>menu(
+        [["MR GRUBB","Machine. Fifty pee. Exact change. And before you ask — no, I can't change a tenner, and yes, people drop coins under that bench more often than you'd think."]],choices())},
+      {text:"“Magnificent moustache, Mr Grubb.”",fn:()=>menu(
+        F("grubbFlattered")
+        ? [["MR GRUBB","Flattery twice in one evening, Mr Buffer? You'll wear it out. …It is magnificent, though."]]
+        : (setFlag("grubbFlattered"),[["MR GRUBB","…It is, isn't it. Thirty years I've cultivated this. The wife says it has its own postcode."],
+           ["MR GRUBB","Tell you what, since you've an eye for quality — I've lost my whistle. Brass, engraved. Last seen… somewhere a stationmaster shouldn't be seen. Find it, and I'll owe you. And I pay my debts, Mr Buffer. In keys, if need be."]]),choices())}
+    ];
+    if(has("whistle")) c.push({text:"“I believe this whistle is yours, Mr Grubb.”",fn:()=>{ closeDlg(); returnWhistle(); }});
+    if(F("bridgeOpen")) c.push({text:"“The footbridge view is tremendous.”",fn:()=>menu(
+      [["MR GRUBB","Best seat in Much Coupling. Don't drop anything on a train, Mr Buffer. Especially yourself."]],choices())});
+    c.push({text:"“I'll be on my way, Mr Grubb.”",fn:()=>menu(
+      [["MR GRUBB","Mind the gap, Mr Buffer. And the cat. The cat minds no one."]])});
+    return c;
+  };
+  menu([["MR GRUBB","Mr Buffer. Anorak zipped, notebook out. It must be a special occasion."],
+        ["BARRY","Evening, Mr Grubb. Lovely night for it."]],choices());
+}
+function returnWhistle(){
+  if(!has("whistle")) return;
+  removeItem("whistle"); addItem("key"); setFlag("whistleReturned"); award("key",10,6);
+  talk([["BARRY","Mr Grubb. I found this under a table in The Shunter's Arms. Purely by chance. I was… inspecting the table."],
+        ["MR GRUBB","My whistle! …The pub, you say. A stationmaster's whistle, in a pub. We shall never speak of this again."],
+        ["MR GRUBB","A debt's a debt. Here — the <b>footbridge gate key</b>. Best vantage in Much Coupling. Mind you bring it back, and mind you get that photograph."],
+        ["BARRY","Mr Grubb, I could kiss you."],
+        ["MR GRUBB","You could not, Mr Buffer. Platform 1 is that way."]]);
+}
+
+function talkDot(){
+  const choices=()=>{
+    const c=[];
+    c.push({text:"Buy a cheese sandwich (£3)",fn:()=>{
+      if(has("sandwich")){ menu([["DOT","You've got one already, love. Even you can't eat two of my doorsteps. Well. Once. We don't talk about that Christmas."]],choices()); return; }
+      if(S.money>=3) S.money-=3;
+      addItem("sandwich"); setFlag("boughtSandwich"); award("sandwich",5,4);
+      menu([["DOT","One doorstep, coming up. Mind you don't drop it on the tracks — last time, we had to stop a freight train."],
+            ["BARRY","A sandwich that can stop a freight train. Dot, you're an artist."],
+            ["DOT","Flattery gets you extra pickle, Barry Buffer."]],choices());
+    }});
+    c.push({text:"Buy a cup of tea (£1.50, two sugars)",fn:()=>{
+      if(has("tea")){ menu([["DOT","One tea at a time, love. You're not running a buffet car."]],choices()); return; }
+      if(S.money>=1.5) S.money-=1.5;
+      addItem("tea");
+      menu([["DOT","Two sugars, as always. Who's it for, then?"],
+            ["BARRY","A… friend. Possibly. If the evening goes well."],
+            ["DOT","Platform 1, teal anorak, camera like a duelling pistol? Barry, I've seen you look at her. You look at her like she's a Class 37 in original livery."],
+            ["BARRY","Dot!"],
+            ["DOT","Go on. Take the tea. And Barry — be yourself. She's seen the anorak. She's still here."]],choices());
+    }});
+    c.push({text:"“Could I have a saucer of milk? For the cat.”",fn:()=>{
+      if(has("milk")){ menu([["DOT","You've got a saucer already, love. One cat, one saucer. House rules."]],choices()); return; }
+      if(F("catMoved")){ menu([["DOT","That cat's had its milk and your film, by the look of you. Everyone's happy."]],choices()); return; }
+      if(!F("boughtSandwich")&&!has("sandwich")&&!has("tea")){
+        menu([["DOT","Milk's free to customers, love. Buy a sandwich or a tea first, then we'll talk about your cat diplomacy."]],choices()); return;
+      }
+      addItem("milk"); award("milk",5,3);
+      menu([["DOT","One saucer, for Her Majesty on the bench. She's sitting on something of yours, I take it?"],
+            ["BARRY","A film canister. She's using it as a throne."],
+            ["DOT","Milk'll shift her. Works on stationmasters too, in tea form."]],choices());
+    }});
+    c.push({text:"“What do you know about tonight's special?”",fn:()=>menu(
+      [["DOT","The Duchess? Everyone's pretending not to know when she's due, and Val on Platform 1 actually knows. Sid in the signal box knows too, but he's too hungry to gossip. Missed his tea, poor lamb."],
+       ["BARRY","Hungry signalman. Noted. In the notebook. Under 'leverage'."]],choices())});
+    c.push({text:"“Dot, you're looking radiant.”",fn:()=>menu(
+      [["DOT","Barry Buffer, save the smooth talk for Platform 1. And straighten that anorak. You look like a crisp packet with dreams."],
+       ["BARRY","…Dreams are good, though?"],
+       ["DOT","Dreams are lovely, love. Now go and have one."]],choices())});
+    c.push({text:"“Thanks, Dot. Destiny calls.”",fn:()=>menu(
+      [["DOT","Mind the cat, mind the gap, and mind you tell me everything tomorrow."]])});
+    return c;
+  };
+  menu([["DOT","Evening, Barry. The usual? Or is tonight… special?"],
+        ["BARRY","Dot, tonight everything is special."]],choices());
+}
+
+function talkSid(){
+  const choices=()=>{
+    const c=[
+      {text:"“When's the Duchess due, Sid?”",fn:()=>menu(
+        [["SID","Ah, now. That's railway information, that is. And my stomach's making so much noise I can barely hear the levers. Missed my tea, Barry. A signalman without his tea is just a man in a box."]],choices())},
+      {text:"“You wouldn't have spare batteries, would you?”",fn:()=>menu(
+        F("battGiven")
+        ? [["SID","You've had my spares, Barry. Look after them. They've seen things. Mostly the inside of a signal lamp."]]
+        : [["SID","Batteries? Stores cupboard's full of 'em. AA, for the lamps. But my stomach, Barry… my stomach is running on empty and spite. If only someone had a sandwich. A doorstep one. From Dot's."]],choices())}
+    ];
+    if(has("sandwich")) c.push({text:"“Sid. I have a sandwich. A doorstep one. From Dot's.”",fn:()=>{ closeDlg(); giveSandwichToSid(); }});
+    c.push({text:"“How's the railway tonight?”",fn:()=>menu(
+      [["SID","Running like a dream, Barry. Points oiled, signals sweet. I've opened the heritage siding for you, by the way — well, I will, once someone feeds the signalman. Rules are rules. My rules. I just made them."]],choices())});
+    c.push({text:"“I'll leave you to your levers.”",fn:()=>menu(
+      [["SID","Mind how you go, Barry. And if you see a sandwich… tell it I miss it."]])});
+    return c;
+  };
+  menu([["SID","Evening, Barry. Come to watch a master at work?"],
+        ["BARRY","Always, Sid. Always."]],choices());
+}
+function giveSandwichToSid(){
+  if(!has("sandwich")) return;
+  removeItem("sandwich"); setFlag("sidFed"); setFlag("sidingOpen"); setFlag("battGiven");
+  award("sid",10,6); addItem("batteries"); award("batteries",10,2);
+  talk([["BARRY","Sid. Cheese. Doorstep. Dot's finest. For you."],
+        ["SID","Barry Buffer, you beautiful man. …Oh, that's the stuff. That's signalman fuel, that is."],
+        ["SID","Right. Debts paid: <b>two AA batteries</b> from stores, and I've <b>opened the heritage siding gate</b> for you. Mabel's down there, and the Duchess will pass the siding tonight."],
+        ["BARRY","Sid, you're a prince among signalmen."],
+        ["SID","And you're a feeder of princes. Now go — load that camera. Film in the shade of the anorak, mind."]]);
+}
+
+function talkVal(){
+  const choices=()=>{
+    const c=[];
+    if(!F("knowsTime")){
+      c.push({text:"“Evening. Barry Buffer. Anorak enthusiast.”",fn:()=>menu(
+        [["VAL","Val. Teal anorak, better notebook. You're here for the Duchess, I take it?"],
+         ["BARRY","Is it that obvious?"],
+         ["VAL","Barry, you're vibrating at a frequency only spotters and bees can hear. I know when she's due, by the way. But I don't give railway secrets to just anyone. Prove you're a proper spotter — three questions."]],choices())});
+      c.push({text:"“Test me, then. Three questions.”",fn:()=>valQuiz()});
+    }else{
+      c.push({text:"“9:47. I still can't believe you told me.”",fn:()=>menu(
+        [["VAL","You earned it, Barry. Proper spotters look after each other. Now — camera ready? Lens clean? Nerves… Barry, your hands are shaking."],
+         ["BARRY","That's not nerves. That's anticipation. There's a difference. Probably."]],choices())});
+    }
+    c.push({text:"“That's a serious notebook you've got there.”",fn:()=>{
+      if(F("romance_notebook")){ menu([["VAL","Still serious. Still thicker than yours. But you're catching up, Barry."]],choices()); return; }
+      closeDlg();
+      romanceUp("romance_notebook","Val blinks. Most men compliment the anorak. Barry complimented the <i>notebook</i>. 'Twenty years of numbers in here,' she says, softer. 'You're the first person who's ever asked about it properly.' <b>♥</b>");
+    }});
+    c.push({text:"“What's your favourite locomotive? Really?”",fn:()=>{
+      menu([["VAL","Really? Most people ask and then tell me theirs for forty minutes."],
+            ["BARRY","I'm asking. Properly."]],
+        [{text:"Listen. Actually listen.",fn:()=>{
+            if(F("romance_listen")){ menu([["VAL","I told you — the Duchess. Always the Duchess. Now stop making me feel things on a platform."]],choices()); return; }
+            closeDlg();
+            romanceUp("romance_listen","'The Duchess,' Val says. 'No. 99. My grandad fired her in '62. Tonight she's coming through my station, Barry. Mine.' Barry listens to the whole story — the grandad, the footplate, the smell of hot oil — and doesn't interrupt once. Val looks at him like a signal changing to green. <b>♥</b>");
+          }},
+         {text:"“Mine's a Class 37, actually—”",fn:()=>menu(
+            [["VAL","There it is. Forty minutes, starting now, apparently."],
+             ["BARRY","…Sorry. Habit. Ask me again sometime? No — I'll ask you. Properly."]],choices())}]);
+    }});
+    if(F("knowsTime")&&!has("tripod")){
+      c.push({text:"“Could I borrow your tripod? For the shot?”",fn:()=>{
+        addItem("tripod"); award("tripod",5,4); closeDlg();
+        say("Val unslings the tripod and hands it over like a relay baton. 'Don't drop it, Barry. And don't wobble. Steady hands, steady heart.' Barry's heart, unhelpfully, does the opposite. <b>Tripod borrowed!</b>","VAL");
+      }});
+    }
+    if(has("tea")) c.push({text:"Offer Val the tea (two sugars)",fn:()=>{
+      removeItem("tea"); closeDlg();
+      romanceUp("romance_tea","'Two sugars? You remembered from… I never told you.' Barry shrugs with the casual air of a man who guessed and will take this secret to the grave. Val wraps both hands round the cup. 'Thanks, Barry.' <b>♥</b>");
+    }});
+    c.push({text:"“I should… prepare. Camera things.”",fn:()=>menu(
+      [["VAL","Go on, then, Barry Buffer. Make her proud. Make <i>me</i> proud. …Forget I said that last bit."]])});
+    return c;
+  };
+  menu([["VAL","Evening, Barry."],
+        ["BARRY","Evening, Val. Lovely… buffers weather."],
+        ["VAL","Smooth."]],choices());
+}
+function valQuiz(){
+  let score=0;
+  const q3=()=>menu([["VAL","Last one. What's a tender, Barry? And no, not 'a feeling'."]],
+    [{text:"“The vehicle behind the loco, carrying coal and water.”",fn:()=>{score++;finish();}},
+     {text:"“A small boat that follows big ships.”",fn:finish},
+     {text:"“How I feel about heritage railways.”",fn:finish}]);
+  const q2=()=>menu([["VAL","Second. A red signal means…?”"]],
+    [{text:"“Stop. Even Barry knows this. Especially Barry.”",fn:()=>{score++;q3();}},
+     {text:"“Go, but apologetically.”",fn:q3},
+     {text:"“The railway is blushing.”",fn:q3}]);
+  const q1=()=>menu([["VAL","Right. Question one: what does 0-6-0 mean?”"]],
+    [{text:"“No leading wheels, six coupled driving wheels, no trailing wheels.”",fn:()=>{score++;q2();}},
+     {text:"“Six coaches and a very confident guard.”",fn:q2},
+     {text:"“It's the score of my last quiz. Nil-six-nil.”",fn:q2}]);
+  function finish(){
+    if(score===3){
+      setFlag("knowsTime"); award("valquiz",20,10); closeDlg();
+      talk([["VAL","Three for three. Well well well, Barry Buffer. A proper spotter after all."],
+            ["VAL","She's due through at <b>9:47 pm</b>. Down the main line, past the siding. The footbridge is the shot, if you can get up there. Platform's fine. The siding's too close — you'll get a lovely photo of her nose."],
+            ["BARRY","9:47. Footbridge. Val, I could— thank you. Properly thank you."],
+            ["VAL","Get the photo, Barry. Then we'll talk about thanks."]]);
+    }else{
+      closeDlg();
+      talk([["VAL","Hmm. "+score+" out of 3. Not quite, Barry."],
+            ["VAL","The answers are all in that notebook of yours — check the spotter's guide pages. Then come back and try again. I'll be here. I'm always here. It's a whole thing."]]);
+    }
+  }
+  q1();
+}
+
+function talkLandlord(){
+  const choices=()=>{
+    const c=[];
+    if(!F("clothWon")) c.push({text:"“Enter me in the railway quiz.”",fn:()=>pubQuiz()});
+    c.push({text:"“Seen anything of Mr Grubb's whistle?”",fn:()=>{
+      if(F("whistleTaken")||F("whistleReturned")){ menu([["LANDLORD","Found it, did you? Grubb in my pub, losing his whistle under a table. The man's a legend and a liability."]],choices()); return; }
+      setFlag("whistleSeen"); refreshScene();
+      menu([["LANDLORD","Grubb's whistle? He was in here Tuesday, 'inspecting' the bitter. Something brass glinted under that table after he left. Have a look — mind the carpet, it's older than both of us."]],choices());
+    }});
+    c.push({text:"“What do you know about the Duchess?”",fn:()=>menu(
+      [["LANDLORD","Only that half of Much Coupling's pretending not to care, and Val on Platform 1 knows the actual time. And that you'll want a clean lens, Barry. That jam's been there since the gala."]],choices())});
+    c.push({text:"“Just passing through.”",fn:()=>menu(
+      [["LANDLORD","Mind the beam, Barry. Everyone minds the beam eventually. Usually with their forehead."]])});
+    return c;
+  };
+  menu([["LANDLORD","Evening, Barry. Quiz night, if you're feeling brave. Prize is a proper lens cloth — and judging by that lens, you need it."]],choices());
+}
+function pubQuiz(){
+  let score=0;
+  const q3=()=>menu([["LANDLORD","Final question. Buffers, Barry. What are they for?”"]],
+    [{text:"“Sprung discs that absorb the impact when vehicles couple.”",fn:()=>{score++;finish();}},
+     {text:"“Polishing. For special occasions.”",fn:finish},
+     {text:"“Complimenting. 'Nice buffers.'”",fn:finish}]);
+  const q2=()=>menu([["LANDLORD","Second. A signalman pulls his levers to…?”"]],
+    [{text:"“Set the points and signals — changing the railway's mind, safely.”",fn:()=>{score++;q3();}},
+     {text:"“Impress people in signal boxes.”",fn:q3},
+     {text:"“Make the clickety-clack louder.”",fn:q3}]);
+  const q1=()=>menu([["LANDLORD","Question one. Standard gauge, Barry. How wide?”"]],
+    [{text:"“Four foot eight and a half inches.”",fn:()=>{score++;q2();}},
+     {text:"“About a Barry and a half.”",fn:q2},
+     {text:"“Wide enough for destiny.”",fn:q2}]);
+  function finish(){
+    if(score===3){
+      setFlag("clothWon"); addItem("cloth"); award("pubquiz",15,8); closeDlg();
+      talk([["LANDLORD","Three for three! The Shunter's Arms railway quiz champion: Barry Buffer!"],
+            ["NARRATOR","A ripple of applause. Dave, in the corner, applauds with one hand and his dignity with the other."],
+            ["LANDLORD","Your prize: one <b>proper lens cloth</b>. Clean that lens, Barry. Tonight's the night."]]);
+    }else{
+      closeDlg();
+      talk([["LANDLORD","Ooh, "+score+" out of 3. So close, Barry."],
+            ["LANDLORD","Clues: the quiz poster, your notebook, and a lifetime of being you. Try again when you're ready — the cloth isn't going anywhere."]]);
+    }
+  }
+  q1();
+}
+
+/* ---------------- finale ---------------- */
+let finaleAnim=null;
+function attemptFinale(){
+  if(S.over) return;
+  if(!F("knowsTime")){
+    say("Barry gazes down the line. Nothing. Somewhere out there a Duchess is coming, but without knowing <b>when</b>, he'd be waiting all night — and his last train home is 10:15. Someone here knows the time. <b>Val</b>, perhaps, if Barry can prove himself.","NARRATOR");
+    return;
+  }
+  if(!cameraReady()){
+    const missing=[];
+    if(!F("filmLoaded")) missing.push(has("film")?"load the film (pick it from his pockets, tap the Camera)":"find film");
+    if(!F("battLoaded")) missing.push(has("batteries")?"fit the batteries (pick them from his pockets, tap the Camera)":"find batteries");
+    say("9:47 is coming, but Barry's camera isn't ready: he still needs to <b>"+missing.join("</b> and <b>")+"</b>. The Duchess waits for no anorak.","NARRATOR");
+    return;
+  }
+  const vantage=S.scene;
+  const vText={
+    bridge:"From the footbridge, the whole line is Barry's. This is <i>the</i> shot.",
+    platform:"From the platform, it's a good honest shot — though the footbridge would be better, if Barry can get up there.",
+    siding:"From the siding, Barry is <i>very</i> close. He'll get a magnificent photograph of the Duchess's nose."
+  }[vantage];
+  const extras=[];
+  if(!F("lensClean")) extras.push("the lens is still smeared");
+  if(!has("tripod")) extras.push("no tripod — steady hands required");
+  askConfirm("Wait for the 9:47 Duchess?",
+    vText+(extras.length?"<br><br>Barry notes: "+extras.join(", ")+". He could fix that first — or seize the moment.":"<br><br>Camera loaded, lens clean, tripod steady. Barry is as ready as a man in polyester can be.")+
+    "<br><br>Taking the photograph ends the evening (in triumph, one hopes).",
+    "Wait for her",()=>startFinale(vantage));
+}
+function startFinale(vantage){
+  S.over=true; S.clock=21*60+47; renderStatus();
+  say("9:47 pm. A whistle, far off. Then steam on the evening air, and a headlamp like a rising moon. <b>She's coming.</b> Barry raises the camera. Steady, Barry. Steady…","NARRATOR");
+  whistle();
+  finaleAnim={t0:performance.now(),vantage,captured:false,photoPts:0};
+}
+function finishFinale(){
+  const vantage=finaleAnim.vantage;
+  let pts=25;
+  if(vantage==="bridge") pts+=15; else if(vantage==="platform") pts+=5;
+  if(has("tripod")) pts+=5;
+  if(F("lensClean")) pts+=5;
+  S.photo={vantage,pts,img:finaleAnim.img||null};
+  if(!S.logged.includes("duchess")) S.logged.push("duchess");
+  const before=S.score;
+  S.score+=pts; S.clock=22*60+2; renderStatus();
+  const quality=pts>=50?"PERFECT — magazine-cover material":pts>=40?"Superb — sharp, steaming, glorious":pts>=30?"Lovely — a keeper, wobble and all":"Charming — mostly nose, entirely heart";
+  const rank=S.score>=235?"Legend of the Lineside":S.score>=200?"Master Spotter, First Class":S.score>=160?"Proper Spotter (Val-approved)":S.score>=110?"Anorak Enthusiast":"Buffer-Adjacent Beginner";
+  const romanceLine=S.romance>=2
+    ? "And then, on the footbridge steps, Val appears — flask in hand, grinning like a green signal. 'You got her, Barry.' She looks at the camera, then at him. 'Coffee tomorrow? There's a café. I know the proprietor. She owes me a favour and you a bun.' Barry, for once in his life, says exactly the right thing: 'Yes. And Val — nice notebook.'"
+    : S.romance===1
+    ? "Down on Platform 1, Val raises her camera in salute. 'Not bad, Barry Buffer. Not bad at all.' Barry salutes back with his notebook and nearly drops it. Nearly. Growth."
+    : "Down on Platform 1, Val gives Barry a nod — spotter to spotter. It's not romance. But it's respect, and Barry will take respect. Respect doesn't need batteries.";
+  $("endCard").innerHTML=
+    "<div class='sub'>9:47 PM · MUCH COUPLING</div>"+
+    "<h2>The Midnight Duchess</h2>"+
+    "<p><i>Click.</i> Steam, lamplight, and No. 99 sweeping through Much Coupling like she owned the evening — because she did. Barry lowers the camera slowly, like a man setting down something sacred.</p>"+
+    (S.photo.img?"<div id='photoFrame'><img src='"+S.photo.img+"' alt='Barry\\'s photograph of The Midnight Duchess'><div id='photoCap'>No. 99, The Midnight Duchess — "+quality+"</div></div>":"<p><b>Photograph: "+quality+".</b></p>")+
+    "<p>"+romanceLine+"</p>"+
+    "<p>Barry catches the 10:15 home with the film safe in his pocket and the notebook heavier by four trains. The anorak rustles contentedly. Some evenings, everything couples up.</p>"+
+    "<table class='scoreRows'>"+
+    "<tr><td>Adventure points</td><td>"+before+"</td></tr>"+
+    "<tr><td>The photograph ("+quality.split(" — ")[0].toLowerCase()+")</td><td>"+pts+" / 50</td></tr>"+
+    "<tr><td>Trains logged</td><td>"+S.logged.length+" / 4</td></tr>"+
+    "<tr><td>Val-o-meter</td><td>"+"♥".repeat(S.romance)+"♡".repeat(3-S.romance)+"</td></tr>"+
+    "<tr class='total'><td>Final score</td><td>"+S.score+" / 250</td></tr>"+
+    "</table>"+
+    "<p class='sub'>Rank: "+rank+"</p>"+
+    "<p class='sub' id='trnspttrScoreMsg'></p>"+
+    "<button class='bigbtn' id='btnAgain' type='button'>Play the evening again</button>"+
+    "<button class='ghostbtn' id='btnAdmire' type='button'>Admire the station a while</button>";
+  $("endOverlay").classList.add("open");
+  if(window.__trnspttrReportScore) window.__trnspttrReportScore(S.score, rank);
+  $("btnAgain").onclick=()=>{
+    const keepSound=S.sound;
+    S=freshState(); S.started=true; S.sound=keepSound; finaleAnim=null;
+    $("endOverlay").classList.remove("open");
+    renderStatus(); renderVerbs(); renderInv(); updateVerbHint(); refreshScene();
+    say("7:05 pm. Much Coupling station. Barry Buffer, anorak zipped to the chin, destiny unzipped. <b>Look at the timetable</b> to begin.","NARRATOR");
+  };
+  $("btnAdmire").onclick=()=>{ $("endOverlay").classList.remove("open"); say("Barry stands a while in the lamplight, film in pocket, heart full. The cat approves. The cat always approves, eventually, on its own terms.","NARRATOR"); };
+  finaleAnim=null;
+}
+/* ---------------- pixel-art rendering ---------------- */
+function r(x,y,w,h,c){ ctx.fillStyle=c; ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h)); }
+function circ(x,y,rad,c){ ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2); ctx.fill(); }
+function sign(x,y,w,h,bg,fg,text,size){
+  r(x,y,w,h,bg); ctx.strokeStyle=fg; ctx.lineWidth=2; ctx.strokeRect(x+1,y+1,w-2,h-2);
+  ctx.fillStyle=fg; ctx.font="bold "+(size||10)+"px 'IBM Plex Mono',monospace";
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText(text,x+w/2,y+h/2+1); ctx.textAlign="left";
+}
+function stars(t,n,ymax){
+  for(let i=0;i<n;i++){
+    const x=(i*97+53)%W, y=(i*57+23)%(ymax||110);
+    if(Math.sin(t*2+i*1.7)>-0.2) r(x,y,2,2,"#fff3c4");
+  }
+}
+function sky(t){
+  const bands=["#1b1040","#2b1658","#47206e","#74306e","#b34a5e","#e07a4a"];
+  bands.forEach((c,i)=>r(0,i*26,W,26,c));
+  stars(t,42,120);
+  circ(438,34,13,"#f7ead0"); circ(432,30,11,"#2b1658");
+  // distant hills
+  ctx.fillStyle="#241243";
+  ctx.beginPath(); ctx.moveTo(0,150);
+  for(let x=0;x<=W;x+=40) ctx.lineTo(x,128+Math.sin(x*.021)*14);
+  ctx.lineTo(W,170); ctx.lineTo(0,170); ctx.fill();
+}
+function lamp(x,y,t){
+  r(x-2,y,4,64,"#14102a"); r(x-7,y-12,14,14,"#14102a");
+  const flick=Math.sin(t*13+x)>.92?.55:1;
+  ctx.globalAlpha=.28*flick; circ(x,y-5,22,"#ffd23f"); ctx.globalAlpha=1;
+  r(x-4,y-9,8,8,"#ffe9a8");
+}
+function track(y,scale){
+  const s=scale||1;
+  r(0,y+16*s,W,4*s,"#3a3350");
+  for(let x=4;x<W;x+=18*s) r(x,y+12*s,10*s,5*s,"#4a3220");
+  r(0,y+10*s,W,3*s,"#9aa3b8"); r(0,y+19*s,W,3*s,"#7c849c");
+}
+function drawPerson(x,feet,o){
+  o=o||{};
+  const coat=o.coat||"#c9b458",skin=o.skin||"#f2c094",hair=o.hair||"#5a3a1e";
+  const walk=o.walking?Math.sin(o.phase)*5:0;
+  const top=feet-54;
+  // legs
+  r(x-7+walk*.6,feet-18,6,18,o.trousers||"#3a3f5c");
+  r(x+2-walk*.6,feet-18,6,18,o.trousers||"#3a3f5c");
+  r(x-8+walk*.6,feet-3,8,3,"#241a12"); r(x+1-walk*.6,feet-3,8,3,"#241a12");
+  // coat body
+  r(x-10,top+16,20,26,coat);
+  r(x-10,top+38,20,4,o.coatDark||"#a8933f");
+  r(x-1,top+16,2,26,"rgba(0,0,0,.25)");
+  if(o.apron){ r(x-7,top+22,14,20,"#fff8e6"); r(x-7,top+22,14,3,"#c22e5c"); }
+  if(o.uniform){ r(x-10,top+16,20,5,"#1d2a52"); r(x-3,top+24,2,2,"#ffd23f"); r(x+2,top+24,2,2,"#ffd23f"); }
+  // arms
+  const swing=o.walking?Math.sin(o.phase)*4:0;
+  r(x-14,top+18+swing*.4,5,20,coat); r(x+9,top+18-swing*.4,5,20,coat);
+  r(x-14,top+37+swing*.4,5,5,skin); r(x+9,top+37-swing*.4,5,5,skin);
+  // head
+  r(x-7,top,14,15,skin);
+  r(x-7,top,14,5,hair);
+  if(o.bun) circ(x,top-2,5,hair);
+  if(o.longHair){ r(x-9,top,4,20,hair); r(x+5,top,4,20,hair); }
+  if(o.cap){ r(x-8,top-3,16,6,o.cap); r(x-8,top+2,18,3,o.cap); }
+  if(o.flatCap){ r(x-8,top-2,16,5,"#4a4038"); r(x+2,top+2,10,3,"#4a4038"); }
+  // face
+  const f=o.facing||1;
+  r(x+ (f>0?2:-5),top+7,2,3,"#241243");
+  if(o.moustache) r(x-6,top+11,12,3,"#e8e2d4");
+  else r(x-2,top+12,5,2,"#a85a44");
+  if(o.camera){ r(x-6,top+24,12,9,"#241243"); circ(x,top+28,3,"#8be9e2"); r(x-8,top+16,2,9,"#241243"); r(x+6,top+16,2,9,"#241243"); }
+  if(o.notebook){ r(x+8,top+30,9,12,"#fff8e6"); r(x+8,top+30,9,3,"#c22e5c"); }
+  if(o.bowtie){ r(x-5,top+16,4,4,"#c22e5c"); r(x+1,top+16,4,4,"#c22e5c"); }
+}
+function drawCat(x,y,t){
+  const tail=Math.sin(t*3)*3;
+  r(x,y,34,14,"#e07a2a"); circ(x+34,y+4,8,"#e07a2a");
+  r(x+28,y-6,5,7,"#e07a2a"); r(x+37,y-6,5,7,"#e07a2a");
+  r(x+30,y-4,2,3,"#c22e5c"); r(x+38,y-4,2,3,"#c22e5c");
+  r(x+36,y+3,2,2,"#241243");
+  r(x-8,y-4+tail,10,4,"#e07a2a");
+  r(x+4,y+2,4,10,"#b85a1a"); r(x+16,y+2,4,10,"#b85a1a");
+  r(x+2,y+13,6,4,"#fff3e0"); r(x+24,y+13,6,4,"#fff3e0");
+}
+function drawDMU(x,y,t){
+  const bob=Math.sin(t*9)>.7?1:0; y+=bob;
+  r(x,y,158,62,"#2e6e8e"); r(x,y,158,10,"#f4ead2"); r(x,y+44,158,8,"#ffd23f");
+  r(x,y+52,158,10,"#1d2a52");
+  for(let i=0;i<5;i++){ r(x+12+i*30,y+16,20,18,"#ffe9a8"); r(x+12+i*30,y+16,20,3,"#8be9e2"); }
+  r(x+138,y+14,16,34,"#245a76"); r(x+141,y+18,10,14,"#ffe9a8");
+  circ(x+28,y+66,9,"#14102a"); circ(x+62,y+66,9,"#14102a"); circ(x+118,y+66,9,"#14102a");
+  sign(x+38,y+36,64,13,"#1d2a52","#f4ead2","MUCH COUPLING",7);
+}
+function drawFreight(x,y){
+  r(x,y,86,40,"#7a2e2e"); r(x,y,86,8,"#5c1f1f");
+  r(x+58,y-16,26,18,"#5c1f1f"); r(x+62,y-13,16,11,"#ffe9a8");
+  sign(x+8,y+14,44,13,"#3a1414","#ffd23f","FREIGHT",8);
+  for(let i=0;i<3;i++){
+    const wx=x+94+i*92;
+    r(wx,y+4,84,34,"#4a4038"); r(wx,y+4,84,7,"#6b5a48");
+    for(let g=0;g<7;g++) circ(wx+10+g*11,y+3,6,"#8a8f9c");
+  }
+  for(let i=0;i<12;i++) circ(x+16+i*30,y+44,7,"#14102a");
+}
+function drawShunter(x,y){
+  r(x,y+18,150,40,"#2e7a4d"); r(x,y+18,150,7,"#ffd23f");
+  r(x+96,y-14,44,34,"#256b41"); r(x+102,y-9,32,18,"#ffe9a8");
+  r(x+8,y+2,20,18,"#1d2a52"); r(x+34,y+8,34,12,"#256b41");
+  sign(x+18,y+32,52,14,"#123d26","#f4ead2","MABEL",9);
+  circ(x+28,y+62,10,"#14102a"); circ(x+72,y+62,10,"#14102a"); circ(x+118,y+62,10,"#14102a");
+  r(x-6,y+44,8,14,"#8a8f9c"); circ(x-8,y+50,6,"#5c5470");
+}
+function drawDuchess(x,y,s,t){
+  s=s||1;
+  const u=v=>v*s;
+  // tender
+  r(x,y+u(16),u(74),u(42),"#1d4d33"); r(x,y+u(16),u(74),u(7),"#c9a227");
+  for(let i=0;i<6;i++) circ(x+u(10+i*11),y+u(14),u(7),"#14102a");
+  sign(x+u(12),y+u(30),u(50),u(14),"#123d26","#ffd23f","DUCHESS",Math.max(7,u(9)));
+  // boiler + cab
+  r(x+u(78),y+u(8),u(96),u(34),"#256b41");
+  r(x+u(78),y+u(8),u(96),u(6),"#c9a227");
+  r(x+u(78),y+u(24),u(96),u(4),"#c9a227");
+  r(x+u(168),y-u(6),u(40),u(48),"#1d4d33"); r(x+u(174),y-u(1),u(26),u(20),"#ffe9a8");
+  r(x+u(164),y-u(12),u(48),u(7),"#14102a");
+  // chimney + dome + smokebox
+  r(x+u(196),y-u(22),u(12),u(18),"#14102a"); r(x+u(193),y-u(26),u(18),u(6),"#14102a");
+  circ(x+u(150),y+u(6),u(9),"#c9a227"); circ(x+u(118),y+u(7),u(7),"#8a8f9c");
+  circ(x+u(206),y+u(25),u(17),"#1a1a2a"); circ(x+u(206),y+u(25),u(4),"#ffd23f");
+  r(x+u(214),y+u(40),u(12),u(16),"#8a1c44"); // buffer beam
+  circ(x+u(226),y+u(44),u(5),"#c0c6d4"); circ(x+u(226),y+u(53),u(5),"#c0c6d4");
+  // wheels + rods
+  [96,128,160].forEach(wx=>{ circ(x+u(wx),y+u(56),u(15),"#7a1f2e"); circ(x+u(wx),y+u(56),u(4),"#c0c6d4"); });
+  circ(x+u(196),y+u(60),u(9),"#7a1f2e"); circ(x+u(24),y+u(58),u(10),"#14102a"); circ(x+u(56),y+u(58),u(10),"#14102a");
+  r(x+u(92),y+u(53),u(76),u(4),"#c0c6d4");
+  // steam
+  for(let i=0;i<7;i++){
+    const ph=(t*.7+i/7)%1;
+    ctx.globalAlpha=.55*(1-ph);
+    circ(x+u(202)-ph*u(70),y-u(30)-ph*u(46),u(7+ph*20),"#fff8e6");
+    ctx.globalAlpha=1;
+  }
+  // headlamp glow
+  ctx.globalAlpha=.3; circ(x+u(232),y+u(25),u(26),"#ffd23f"); ctx.globalAlpha=1;
+  r(x+u(222),y+u(18),u(8),u(12),"#ffe9a8");
+}
+
+function sceneHall(t){
+  r(0,0,W,H,"#3d2b57");
+  for(let x=0;x<W;x+=32) r(x,0,2,196,"rgba(0,0,0,.18)");
+  r(0,196,W,74,"#5c4033");
+  for(let x=0;x<W;x+=42) r(x,196,3,74,"rgba(0,0,0,.25)");
+  r(0,190,W,8,"#2b1b57");
+  // arched windows with dusk
+  [92,398].forEach(x=>{ r(x,34,44,86,"#e07a4a"); r(x,34,44,30,"#74306e"); r(x+20,34,4,86,"#2b1b57"); r(x,74,44,4,"#2b1b57"); ctx.strokeStyle="#f4ead2";ctx.lineWidth=3;ctx.strokeRect(x,34,44,86); });
+  // poster
+  r(18,58,56,72,"#fff3c4"); r(22,62,48,34,"#256b41"); circ(46,79,12,"#ffd23f");
+  ctx.fillStyle="#8a1c44";ctx.font="bold 8px monospace";ctx.textAlign="center";
+  ctx.fillText("HERITAGE",46,108); ctx.fillText("GALA!",46,118); ctx.textAlign="left";
+  // clock
+  circ(255,56,16,"#fff8e6"); ctx.strokeStyle="#241243";ctx.lineWidth=3;ctx.beginPath();ctx.arc(255,56,16,0,7);ctx.stroke();
+  const ang=(S.clock%720)/720*Math.PI*2-Math.PI/2;
+  ctx.strokeStyle="#241243";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(255,56);ctx.lineTo(255+Math.cos(ang)*9,56+Math.sin(ang)*9);ctx.stroke();
+  ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(255,56);ctx.lineTo(255+Math.cos(ang*12)*13,56+Math.sin(ang*12)*13);ctx.stroke();
+  // bench
+  r(52,182,112,10,"#7a4a26"); r(52,166,112,8,"#8a5a30"); r(56,166,6,26,"#3a2a1a"); r(154,166,6,26,"#3a2a1a"); r(58,192,8,22,"#3a2a1a"); r(150,192,8,22,"#3a2a1a");
+  if(F("coinSeen")&&!F("coinTaken")){ circ(112,210,7,"#ffd23f"); circ(112,210,4,"#e0a81c"); }
+  // Grubb + counter
+  drawPerson(226,168,{coat:"#2b3a6e",coatDark:"#1d2a52",hair:"#e8e2d4",cap:"#1d2a52",moustache:true,uniform:true});
+  r(168,150,116,52,"#6b3a26"); r(164,144,124,10,"#8a5a30");
+  sign(188,162,76,16,"#2b1b57","#ffd23f","TICKETS",9);
+  // timetable
+  r(302,52,88,82,"#14102a"); r(306,56,80,74,"#fff8e6");
+  ctx.fillStyle="#8a1c44";ctx.font="bold 9px monospace";ctx.textAlign="center";ctx.fillText("DEPARTURES",346,68);
+  ctx.fillStyle="#241243";ctx.font="8px monospace";
+  ["7:42 Milltown","8:15 Coast City","9:03 Milltown","10:15 LAST"].forEach((s,i)=>ctx.fillText(s,346,82+i*11));
+  ctx.fillStyle="#c22e5c";ctx.font="bold 8px monospace";ctx.fillText("HERITAGE SPECIAL",346,127);ctx.textAlign="left";
+  // ticket machine
+  r(406,102,50,98,"#8a1c44"); r(412,112,38,26,"#8be9e2"); r(412,146,38,8,"#5c1028");
+  circ(431,168,8,"#ffd23f"); r(418,184,26,10,"#14102a");
+  sign(408,88,46,14,"#241243","#ffd23f","50p",10);
+  sign(150,14,180,22,"#1d2a52","#f4ead2","MUCH COUPLING",12);
+}
+function sceneCafe(t){
+  r(0,0,W,H,"#4a2b3d");
+  for(let y=0;y<190;y+=24) r(0,y,W,2,"rgba(255,255,255,.06)");
+  r(0,198,W,72,"#3a2a33");
+  for(let x=0;x<W;x+=36)for(let y=198;y<H;y+=18) if(((x+y)/18)%2<1) r(x,y,36,18,"rgba(255,248,230,.07)");
+  // window
+  r(392,30,70,84,"#e07a4a"); r(392,30,70,34,"#74306e"); r(424,30,4,84,"#2b1b57");
+  ctx.strokeStyle="#f4ead2";ctx.lineWidth=3;ctx.strokeRect(392,30,70,84);
+  // menu
+  r(36,42,116,74,"#1d3a2a"); ctx.strokeStyle="#c9a227";ctx.lineWidth=3;ctx.strokeRect(36,42,116,74);
+  ctx.fillStyle="#ffd23f";ctx.font="bold 11px monospace";ctx.textAlign="center";ctx.fillText("DOT'S MENU",94,60);
+  ctx.fillStyle="#fff8e6";ctx.font="9px monospace";
+  ctx.fillText("SANDWICH  £3",94,78); ctx.fillText("TEA  £1.50",94,92); ctx.fillText("MILK (CAT) FREE*",94,106);
+  ctx.textAlign="left";
+  // display case
+  r(150,150,96,48,"#8be9e2"); ctx.globalAlpha=.35;r(150,150,96,48,"#dffaff");ctx.globalAlpha=1;
+  for(let i=0;i<3;i++){ r(160+i*28,162,22,12,"#f4ead2"); r(160+i*28,167,22,3,"#e0a81c"); r(160+i*28,180,22,12,"#f4ead2"); r(160+i*28,185,22,3,"#c22e5c"); }
+  r(146,196,104,8,"#6b3a26");
+  // table
+  r(48,190,96,8,"#f4ead2"); r(88,198,8,30,"#8a8f9c");
+  circ(72,186,7,"#fff"); r(104,180,14,10,"#c22e5c");
+  // Dot + counter
+  drawPerson(348,168,{coat:"#c22e5c",coatDark:"#8a1c44",hair:"#3a2415",bun:true,apron:true});
+  r(262,150,168,52,"#6b3a26"); r(258,144,176,10,"#a86a3a");
+  // teapot + steam
+  circ(292,136,11,"#8a8f9c"); r(302,130,10,5,"#8a8f9c");
+  for(let i=0;i<3;i++){ const ph=(t*.5+i/3)%1; ctx.globalAlpha=.5*(1-ph); circ(292+Math.sin(ph*6)*3,120-ph*22,4+ph*5,"#fff"); ctx.globalAlpha=1; }
+  sign(300,162,96,18,"#2b1b57","#ffd23f","STATION CAFÉ",10);
+  // bunting
+  for(let i=0;i<12;i++){ const x=14+i*40,y=12+Math.sin(i)*5; ctx.fillStyle=["#c22e5c","#ffd23f","#2e9e8e"][i%3]; ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+16,y);ctx.lineTo(x+8,y+14);ctx.fill(); }
+}
+function scenePlatform(t){
+  sky(t);
+  // station building
+  r(140,74,150,122,"#7d4545"); r(132,62,166,16,"#2b1b57");
+  for(let x=140;x<290;x+=18) r(x,74,2,122,"rgba(0,0,0,.2)");
+  r(158,96,34,44,"#ffe9a8"); r(172,96,3,44,"#2b1b57");
+  r(248,104,32,92,"#2b1b57"); circ(274,150,3,"#ffd23f");
+  sign(150,40,132,28,"#1d2a52","#f4ead2","MUCH COUPLING",12);
+  // signal poster
+  r(196,96,46,62,"#fff8e6"); circ(219,116,13,"#c22e2e"); circ(219,116,6,"#8a1c1c");
+  ctx.fillStyle="#241243";ctx.font="bold 8px monospace";ctx.textAlign="center";ctx.fillText("RED = STOP",219,146);ctx.textAlign="left";
+  // DMU behind
+  drawDMU(322,104,t);
+  // platform surface + track foreground
+  r(0,196,W,74,"#6b6284"); r(0,196,W,6,"#f4ead2");
+  for(let x=0;x<W;x+=24) r(x,196,12,6,"#241243");
+  r(0,240,W,30,"#3a3350"); track(238,.8);
+  // bench + cat / film
+  r(52,192,112,9,"#7a4a26"); r(52,178,112,7,"#8a5a30"); r(58,201,8,20,"#3a2a1a"); r(150,201,8,20,"#3a2a1a");
+  if(!F("catMoved")) drawCat(102,164,t);
+  else if(!F("filmTaken")){ r(116,180,22,16,"#241243"); r(116,180,22,5,"#c22e5c"); circ(127,190,4,"#8be9e2"); }
+  else drawCat(20,214,t);
+  // Val
+  drawPerson(312,234,{coat:"#1f8a8a",coatDark:"#146666",hair:"#a83a1e",longHair:true,camera:true,notebook:true,facing:-1});
+  // footbridge stairs + gate (right edge)
+  for(let i=0;i<6;i++) r(448-i*2,196-i*18,32,8,"#3a3350");
+  r(434,58,44,140,"rgba(20,16,42,.55)");
+  for(let x=438;x<476;x+=9) r(x,58,4,140,F("bridgeOpen")?"#2e9e8e":"#8a8f9c");
+  r(434,58,44,8,"#14102a"); r(434,122,44,6,"#14102a");
+  if(!F("bridgeOpen")){ r(448,128,16,18,"#c9a227"); circ(456,134,4,"#5c4a10"); }
+  sign(428,34,52,18,"#1d2a52","#8be9e2","BRIDGE",9);
+  lamp(36,140,t); lamp(300,132,t);
+}
+function sceneSignal(t){
+  sky(t);
+  r(0,196,W,74,"#2e4a33");
+  for(let i=0;i<40;i++) r((i*61)%W,204+(i*37)%56,3,7,"#3d6b47");
+  track(214,1);
+  // signal box
+  r(158,120,164,84,"#7a4a26"); r(150,104,180,18,"#2b1b57");
+  r(166,66,148,44,"#ffe9a8");
+  for(let x=166;x<314;x+=24) r(x,66,4,44,"#3a2a1a");
+  r(166,86,148,4,"#3a2a1a");
+  ctx.strokeStyle="#3a2a1a";ctx.lineWidth=4;ctx.strokeRect(166,66,148,44);
+  // Sid inside window
+  drawPerson(240,134,{coat:"#4a5a7a",coatDark:"#33415c",hair:"#8a8f9c",flatCap:true});
+  // lever frame silhouette
+  for(let i=0;i<5;i++){ ctx.strokeStyle=["#c22e2e","#241243","#2e7a4d","#ffd23f","#241243"][i]; ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(182+i*13,150);ctx.lineTo(188+i*13,124);ctx.stroke(); circ(188+i*13,122,4,["#c22e2e","#241243","#2e7a4d","#ffd23f","#241243"][i]); }
+  r(166,150,148,6,"#3a2a1a");
+  sign(196,168,88,18,"#1d2a52","#f4ead2","SIGNAL BOX",10);
+  r(292,132,22,72,"#4a3220"); circ(309,168,3,"#ffd23f");
+  // gantry
+  r(396,70,8,132,"#3a3350"); r(362,62,76,10,"#3a3350");
+  r(368,72,26,12,"#f4ead2"); r(368,72,9,12,"#c22e2e");
+  circ(380,96,7,"#14102a"); circ(380,96,4,Math.sin(t*2)>0?"#ff4a4a":"#7a1f1f");
+  circ(416,96,7,"#14102a"); circ(416,96,4,"#3ddc84");
+  r(406,72,26,12,"#f4ead2"); r(423,72,9,12,"#2e7a4d");
+  // points rodding
+  for(let i=0;i<4;i++) r(30,206+i*9,130,4,"#8a8f9c");
+  r(44,196,10,44,"#5c5470"); circ(49,192,7,"#c22e2e");
+  lamp(120,142,t);
+}
+function scenePub(t){
+  r(0,0,W,H,"#3d2a1e");
+  for(let x=0;x<W;x+=46) r(x,0,10,196,"#2e1f16");
+  r(0,198,W,72,"#5c1f2e");
+  for(let x=0;x<W;x+=30) r(x,198,3,72,"rgba(255,210,63,.14)");
+  r(0,0,W,20,"#241610");
+  // quiz poster
+  r(32,46,84,78,"#fff3c4"); r(38,52,72,30,"#8a1c44");
+  ctx.fillStyle="#ffd23f";ctx.font="bold 11px monospace";ctx.textAlign="center";ctx.fillText("QUIZ",74,66);ctx.fillText("NIGHT!",74,79);
+  ctx.fillStyle="#241243";ctx.font="8px monospace";
+  ctx.fillText("RAILWAY QUIZ",74,96); ctx.fillText("PRIZE: LENS",74,107); ctx.fillText("CLOTH!",74,117); ctx.textAlign="left";
+  // dartboard
+  circ(223,81,26,"#14102a"); circ(223,81,19,"#f4ead2"); circ(223,81,12,"#c22e2e"); circ(223,81,5,"#2e7a4d");
+  // quiz machine
+  r(128,118,58,84,"#1d2a52"); r(136,128,42,34,"#8be9e2");
+  ctx.fillStyle="#241243";ctx.font="bold 12px monospace";ctx.textAlign="center";ctx.fillText("?",157,150);ctx.textAlign="left";
+  [0,1,2].forEach(i=>circ(144+i*14,176,5,["#c22e5c","#ffd23f","#2e9e8e"][i]));
+  r(140,190,34,6,"#ffd23f");
+  // table + whistle
+  r(56,192,118,9,"#7a4a26"); r(66,201,9,26,"#4a3220"); r(156,201,9,26,"#4a3220");
+  circ(92,186,7,"#e0a81c"); r(98,180,5,10,"#e0a81c");
+  circ(140,188,6,"#e0a81c");
+  if(F("whistleSeen")&&!F("whistleTaken")){
+    const glint=Math.sin(t*5)>0?"#fff3c4":"#ffd23f";
+    r(106,224,24,7,"#c9a227"); circ(104,227,6,"#c9a227"); r(118,218,4,7,glint);
+  }
+  // landlord + bar
+  drawPerson(356,168,{coat:"#f4ead2",coatDark:"#cbbfa0",hair:"#2a1a10",bowtie:true});
+  r(272,150,172,54,"#5c3a20"); r(266,142,184,12,"#8a5a30");
+  for(let i=0;i<6;i++){ const x=286+i*26; r(x,104,10,26,["#2e7a4d","#8a1c44","#c9a227","#2e6e8e","#7a2e2e","#4a7a2e"][i]); r(x+3,96,4,9,"#c9a227"); }
+  r(272,130,172,5,"#3a2415");
+  sign(306,166,100,18,"#2b1b57","#ffd23f","SHUNTER'S ARMS",9);
+  // fire glow left
+  ctx.globalAlpha=.18+Math.sin(t*7)*.04; circ(24,222,44,"#ff8a3d"); ctx.globalAlpha=1;
+}
+function sceneBridge(t){
+  sky(t);
+  // valley + tracks below
+  r(0,168,W,102,"#2e4a33");
+  r(0,196,W,44,"#3a3350");
+  track(198,1); track(222,.85);
+  if(!S.logged.includes("freight")) drawFreight(70,168);
+  // siding shed silhouette + signal
+  r(376,128,76,44,"#241243"); r(370,118,88,12,"#17102e");
+  r(52,120,6,52,"#14102a"); circ(55,116,6,"#14102a"); circ(55,116,3,"#3ddc84");
+  lamp(120,150,t);
+  // bridge deck (Barry stands here)
+  r(0,232,W,38,"#4a4038");
+  for(let x=0;x<W;x+=34) r(x,232,3,38,"rgba(0,0,0,.3)");
+  sign(176,96,128,20,"rgba(13,10,31,.85)","#8be9e2","THE VIEW",11);
+}
+function bridgeRailing(){
+  r(0,214,W,7,"#2e6e5e");
+  for(let x=8;x<W;x+=26) r(x,214,5,26,"#2e6e5e");
+  r(0,236,W,5,"#256b52");
+}
+function sceneSiding(t){
+  sky(t);
+  r(0,196,W,74,"#3a3a33");
+  track(206,1); track(234,.8);
+  // shed
+  r(30,92,136,108,"#4a3a4d"); r(22,78,152,18,"#241243");
+  r(56,116,84,84,"#17102e"); r(94,116,4,84,"#3a3350");
+  ctx.globalAlpha=.5; circ(98,150,20,"#ffd23f"); ctx.globalAlpha=1;
+  sign(48,98,100,16,"#1d2a52","#f4ead2","ENGINE SHED",9);
+  // buffers
+  r(182,196,52,10,"#5c5470"); r(188,206,8,22,"#3a3350"); r(220,206,8,22,"#3a3350");
+  circ(192,192,11,"#8a8f9c"); circ(224,192,11,"#8a8f9c");
+  circ(192,192,5,"#c0c6d4"); circ(224,192,5,"#c0c6d4");
+  // shunter
+  drawShunter(252,116);
+  // water tower
+  r(412,52,42,44,"#5c4033"); r(406,42,54,12,"#2b1b57");
+  r(418,96,6,104,"#3a3350"); r(444,96,6,104,"#3a3350");
+  r(424,96,5,34,"#8a8f9c");
+  lamp(180,142,t);
+  // weeds
+  for(let i=0;i<26;i++) r((i*71)%W,214+(i*29)%44,3,8,"#3d6b47");
+}
+const SCENE_DRAW={hall:sceneHall,cafe:sceneCafe,platform:scenePlatform,signal:sceneSignal,pub:scenePub,bridge:sceneBridge,siding:sceneSiding};
+const BARRY_FEET={hall:238,cafe:238,platform:238,signal:238,pub:238,bridge:234,siding:238};
+
+let walkPhase=0,lastTs=0;
+function frame(ts){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(ts-lastTs)/1000||0); lastTs=ts;
+  const t=ts/1000;
+  // walking
+  let walking=false;
+  if(S.targetX!=null&&S.started&&!S.over){
+    const dx=S.targetX-S.barryX;
+    if(Math.abs(dx)<3){ S.barryX=S.targetX; S.targetX=null; const p=S.pending; S.pending=null; if(p)p(); refreshScene(); }
+    else{ S.barryX+=Math.sign(dx)*Math.min(Math.abs(dx),340*dt); walking=true; walkPhase+=dt*13; }
+  }
+  ctx.clearRect(0,0,W,H);
+  SCENE_DRAW[S.scene](t);
+  // finale train
+  if(finaleAnim){
+    const prog=(ts-finaleAnim.t0)/5600;
+    const v=finaleAnim.vantage;
+    const y=v==="bridge"?176:v==="siding"?128:132;
+    const s=v==="bridge"?.78:v==="siding"?1.12:.95;
+    const x=-300+prog*(W+560);
+    drawDuchess(x,y,s,t);
+    if(prog>.5&&!finaleAnim.captured){
+      finaleAnim.captured=true;
+      finaleAnim.img=canvas.toDataURL("image/png");
+      const fl=$("flash"); fl.style.transition="none"; fl.style.opacity=".95";
+      requestAnimationFrame(()=>{ fl.style.transition="opacity .7s"; fl.style.opacity="0"; });
+      tone(1400,.06,"square",.05); whistle();
+      say("<i>Click!</i> Got her. Steam, lamplight, glory. Barry's hands are shaking, but the photograph — the photograph is <b>his</b>.","NARRATOR");
+    }
+    if(prog>=1){ const f=finaleAnim; finaleAnim=null; finaleAnim=f; finishFinale(); }
+  }
+  drawPerson(S.barryX,BARRY_FEET[S.scene],{
+    coat:"#c9b458",coatDark:"#a8933f",hair:"#5a3a1e",camera:true,notebook:true,
+    walking,phase:walkPhase,facing:S.facing
+  });
+  if(S.scene==="bridge") bridgeRailing();
+}
+
+/* ---------------- init ---------------- */
+$("btnStart").onclick=()=>{
+  $("introOverlay").classList.remove("open");
+  S.started=true; audioInit();
+  if(AC&&AC.state==="suspended") AC.resume();
+  say("7:05 pm. Much Coupling station. Barry Buffer, anorak zipped to the chin, destiny unzipped. Somewhere tonight: <b>The Midnight Duchess</b>. First, Barry — <b>Look at the timetable</b>. Pick the <b>Look</b> verb, then tap the board.","NARRATOR");
+  blip(880,.1);
+};
+renderStatus(); renderVerbs(); renderInv(); updateVerbHint(); refreshScene();
+say("Barry is warming up his anorak…","NARRATOR");
+requestAnimationFrame(frame);
+</script>
+<script>
+/* TRNSPTTR integration: embedded in TRNSPTTR (same origin), the final score
+   is posted to the parent app, which saves it against the signed-in member
+   and replies with a confirmation to show on the ending card. */
+(function(){
+  var embedded = window.parent !== window;
+  window.__trnspttrReportScore = function(score, rank){
+    var el = document.getElementById('trnspttrScoreMsg');
+    if(!embedded){
+      if(el) el.textContent = 'Play Coupling Up from the News tab in TRNSPTTR to record your score on the leaderboard.';
+      return;
+    }
+    if(el) el.textContent = 'Saving your score to TRNSPTTR\u2026';
+    window.parent.postMessage(
+      {type:'trnspttr:coupling-up-score', score:score, rank:rank},
+      window.location.origin
+    );
+  };
+  window.addEventListener('message', function(ev){
+    if(ev.origin !== window.location.origin) return;
+    var d = ev.data || {};
+    if(d.type !== 'trnspttr:coupling-up-score-saved') return;
+    var el = document.getElementById('trnspttrScoreMsg');
+    if(el && d.message) el.textContent = d.message;
+  });
+})();
+</script>
+</body>
+</html>
