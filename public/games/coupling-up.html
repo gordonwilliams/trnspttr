@@ -238,7 +238,14 @@
       <li>Tap an item in Barry's pockets to use it on something (or someone).</li>
       <li>Use the labelled arrows to move between places. Stuck? The <b>Hint</b> button and Barry's <b>Notebook</b> know things.</li>
       <li>No dead ends, no dying of embarrassment (though Barry will try). Score out of 250.</li>
+      <li>Playing in TRNSPTTR? Your evening <b>autosaves to your account</b> — stop any time and resume where Barry left off, even on another device.</li>
     </ul>
+    <div id="resumeBox" style="display:none">
+      <p class="sub">💾 Saved evening found</p>
+      <p id="resumeText"></p>
+      <button class="bigbtn" id="btnResume" type="button">Resume Barry's evening</button>
+      <button class="ghostbtn" id="btnFresh" type="button">Start a new evening</button>
+    </div>
     <button class="bigbtn" id="btnStart" type="button">Mind the gap — start!</button>
     <p class="tiny">An affectionate parody of classic point-and-click comedy adventures. All characters are adults; all innuendo is strictly about buffers.</p>
   </div>
@@ -267,7 +274,7 @@
 <div class="overlay" id="saveOverlay" role="dialog" aria-modal="true">
   <div class="card">
     <h2>Save your evening</h2>
-    <p>Copy this save code somewhere safe. Paste a code here later and press <b>Load</b> to pick up exactly where Barry left off.</p>
+    <p>In TRNSPTTR your evening <b>autosaves to your account</b> as you play — just come back to the News tab and resume. Save codes still work anywhere: copy this code somewhere safe, paste it here later and press <b>Load</b>.</p>
     <textarea id="saveText" aria-label="Save code"></textarea>
     <div>
       <button class="bigbtn" id="btnCopySave" type="button">Copy code</button>
@@ -663,17 +670,133 @@ $("btnLoadSave").onclick=()=>{
     $("saveOverlay").classList.remove("open");
     renderStatus(); renderVerbs(); renderInv(); updateVerbHint(); refreshScene();
     say("Barry blinks, and the evening rewinds itself around him. <b>"+LOCATIONS[S.scene]+"</b>, "+clockStr()+", score "+S.score+". Onwards.","NARRATOR");
+    lastAutosaveJson=""; autosaveNow(true);
   }catch(e){
     $("saveMsg").textContent="That code doesn't look right — check for missing characters at either end.";
   }
 };
 $("btnRestart").onclick=()=>{
-  askConfirm("Restart the evening?","Barry will go back to 7:05 pm, pockets reset, cat re-seated, Duchess un-photographed. Current progress will be lost (unless you've copied a save code).","Restart",()=>{
+  askConfirm("Restart the evening?","Barry will go back to 7:05 pm, pockets reset, cat re-seated, Duchess un-photographed. Current progress — including your autosaved evening — will be replaced (unless you've copied a save code).","Restart",()=>{
     const keepSound=S.sound;
     S=freshState(); S.started=true; S.sound=keepSound;
     renderStatus(); renderVerbs(); renderInv(); updateVerbHint(); refreshScene();
     say("7:05 pm. Much Coupling station. Barry Buffer, anorak zipped to the chin, destiny unzipped. <b>Look at the timetable</b> to begin.","NARRATOR");
+    lastAutosaveJson=""; autosaveNow(true);
   });
+};
+
+/* ---------------- autosave / resume (TRNSPTTR account) ----------------
+   The parent TRNSPTTR app stores this snapshot against the signed-in
+   member and hands it back on the next visit. Standalone, the bridge
+   below is a no-op and save codes remain the way to resume. */
+let pendingResume=null;
+let lastAutosaveJson="";
+function snapshotState(){
+  return {v:1,scene:S.scene,score:S.score,clock:S.clock,inv:S.inv.slice(),
+    flags:Object.assign({},S.flags),logged:S.logged.slice(),romance:S.romance,
+    money:S.money,barryX:Math.round(S.barryX),facing:S.facing,verb:S.verb,
+    item:S.item,sound:S.sound,spots:S.spots};
+}
+function validSnapshot(d){
+  return !!d&&typeof d==="object"&&!!LOCATIONS[d.scene]&&
+    typeof d.score==="number"&&Array.isArray(d.inv)&&
+    !!d.flags&&typeof d.flags==="object"&&Array.isArray(d.logged);
+}
+function autosaveNow(force){
+  if(!S.started||S.over||!window.__trnspttrAutosave) return;
+  const snap=snapshotState(),json=JSON.stringify(snap);
+  if(!force&&json===lastAutosaveJson) return;
+  lastAutosaveJson=json;
+  window.__trnspttrAutosave(snap);
+}
+setInterval(()=>autosaveNow(false),1000);
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden") autosaveNow(true);
+});
+window.addEventListener("pagehide",()=>autosaveNow(true));
+function restoreSnapshot(d){
+  const clean={
+    scene:d.scene,
+    score:Math.max(0,Math.min(250,Math.round(d.score)||0)),
+    clock:typeof d.clock==="number"?Math.max(19*60,Math.min(22*60+2,Math.round(d.clock))):19*60+5,
+    inv:d.inv.filter(x=>typeof x==="string"&&x.length<=40).slice(0,30),
+    flags:{},
+    logged:d.logged.filter(x=>typeof x==="string"&&x.length<=40).slice(0,30),
+    romance:Math.max(0,Math.min(3,Math.round(d.romance)||0)),
+    money:typeof d.money==="number"?Math.max(0,Math.round(d.money)):10,
+    barryX:typeof d.barryX==="number"?Math.max(20,Math.min(460,d.barryX)):120,
+    facing:d.facing===-1?-1:1,
+    verb:["walk","look","talk","take","use"].includes(d.verb)?d.verb:"look",
+    item:typeof d.item==="string"?d.item:null,
+    sound:typeof d.sound==="boolean"?d.sound:S.sound,
+    spots:typeof d.spots==="boolean"?d.spots:S.spots
+  };
+  Object.keys(d.flags).slice(0,200).forEach(k=>{
+    const v=d.flags[k];
+    if(typeof v==="boolean"||typeof v==="number"||typeof v==="string")
+      clean.flags[k.slice(0,60)]=v;
+  });
+  if(clean.item&&!clean.inv.includes(clean.item)) clean.item=null;
+  S=Object.assign(freshState(),clean);
+  S.started=true; S.over=false; S.targetX=null; S.pending=null;
+  document.body.classList.toggle("showspots",S.spots);
+  $("btnSpots").classList.toggle("on",S.spots);
+  $("btnSpots").setAttribute("aria-pressed",S.spots?"true":"false");
+  $("btnSound").textContent=S.sound?"Sound on":"Sound off";
+  $("btnSound").setAttribute("aria-pressed",S.sound?"true":"false");
+  renderStatus(); renderVerbs(); renderInv(); updateVerbHint(); refreshScene();
+}
+function startEvening(){
+  $("introOverlay").classList.remove("open");
+  S.started=true; audioInit();
+  if(AC&&AC.state==="suspended")AC.resume();
+  say("7:05 pm. Much Coupling station. Barry Buffer, anorak zipped to the chin, destiny unzipped. Somewhere tonight: <b>The Midnight Duchess</b>. First, Barry — <b>Look at the timetable</b>. Pick the <b>Look</b> verb, then tap the board.","NARRATOR");
+  blip(880,.1);
+  autosaveNow(true);
+}
+window.__couplingUpReceiveSave=function(save){
+  if(S.started) return;
+  if(!save||!validSnapshot(save.state)){
+    pendingResume=null;
+    $("resumeBox").style.display="none";
+    $("btnStart").style.display="";
+    return;
+  }
+  pendingResume=save.state;
+  const d=save.state;
+  let clock="";
+  if(typeof d.clock==="number"){
+    let h=Math.floor(d.clock/60); const m=d.clock%60;
+    const ap=h>=12?"pm":"am"; h=h%12||12;
+    clock=", "+h+":"+(m<10?"0":"")+m+" "+ap;
+  }
+  let when="";
+  if(save.updated_at){
+    const dt=new Date(save.updated_at);
+    if(!Number.isNaN(dt.getTime()))
+      when=" · saved "+dt.toLocaleString("en-AU",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+  }
+  $("resumeText").textContent="Barry is at "+LOCATIONS[d.scene]+clock+
+    " with a score of "+Math.round(d.score)+" / 250"+when+
+    ". Pick up exactly where he left off, or start a fresh evening (the saved one will be replaced).";
+  $("resumeBox").style.display="";
+  $("btnStart").style.display="none";
+};
+$("btnResume").onclick=()=>{
+  if(!pendingResume){ startEvening(); return; }
+  const d=pendingResume; pendingResume=null;
+  $("introOverlay").classList.remove("open");
+  restoreSnapshot(d);
+  audioInit(); if(AC&&AC.state==="suspended")AC.resume();
+  say("Welcome back. <b>"+LOCATIONS[S.scene]+"</b>, "+clockStr()+", score "+S.score+". Barry has been holding that pose the whole time. Onwards.","NARRATOR");
+  blip(880,.1);
+  lastAutosaveJson=""; autosaveNow(true);
+};
+$("btnFresh").onclick=()=>{
+  pendingResume=null;
+  if(window.__trnspttrClearSave)window.__trnspttrClearSave();
+  lastAutosaveJson="";
+  startEvening();
 };
 
 /* ---------------- movement & scenes ---------------- */
@@ -1443,6 +1566,7 @@ function finishFinale(){
     $("endOverlay").classList.remove("open");
     renderStatus(); renderVerbs(); renderInv(); updateVerbHint(); refreshScene();
     say("7:05 pm. Much Coupling station. Barry Buffer, anorak zipped to the chin, destiny unzipped. <b>Look at the timetable</b> to begin.","NARRATOR");
+    lastAutosaveJson=""; autosaveNow(true);
   };
   $("btnAdmire").onclick=()=>{ $("endOverlay").classList.remove("open"); say("Barry stands a while in the lamplight, film in pocket, heart full. The cat approves. The cat always approves, eventually, on its own terms.","NARRATOR"); };
   finaleAnim=null;
@@ -1845,23 +1969,21 @@ function frame(ts){
 }
 
 /* ---------------- init ---------------- */
-$("btnStart").onclick=()=>{
-  $("introOverlay").classList.remove("open");
-  S.started=true; audioInit();
-  if(AC&&AC.state==="suspended") AC.resume();
-  say("7:05 pm. Much Coupling station. Barry Buffer, anorak zipped to the chin, destiny unzipped. Somewhere tonight: <b>The Midnight Duchess</b>. First, Barry — <b>Look at the timetable</b>. Pick the <b>Look</b> verb, then tap the board.","NARRATOR");
-  blip(880,.1);
-};
+$("btnStart").onclick=startEvening;
 renderStatus(); renderVerbs(); renderInv(); updateVerbHint(); refreshScene();
 say("Barry is warming up his anorak…","NARRATOR");
 requestAnimationFrame(frame);
 </script>
 <script>
-/* TRNSPTTR integration: embedded in TRNSPTTR (same origin), the final score
-   is posted to the parent app, which saves it against the signed-in member
-   and replies with a confirmation to show on the ending card. */
+/* TRNSPTTR integration: embedded in TRNSPTTR (same origin), the parent app
+   saves the final score against the signed-in member, autosaves the
+   evening in progress to their account, and hands any saved evening back
+   on the next visit so Barry can resume where he left off. */
 (function(){
   var embedded = window.parent !== window;
+  function post(msg){
+    if(embedded) window.parent.postMessage(msg, window.location.origin);
+  }
   window.__trnspttrReportScore = function(score, rank){
     var el = document.getElementById('trnspttrScoreMsg');
     if(!embedded){
@@ -1869,18 +1991,25 @@ requestAnimationFrame(frame);
       return;
     }
     if(el) el.textContent = 'Saving your score to TRNSPTTR\u2026';
-    window.parent.postMessage(
-      {type:'trnspttr:coupling-up-score', score:score, rank:rank},
-      window.location.origin
-    );
+    post({type:'trnspttr:coupling-up-score', score:score, rank:rank});
+  };
+  window.__trnspttrAutosave = function(state){
+    post({type:'trnspttr:coupling-up-autosave', state:state});
+  };
+  window.__trnspttrClearSave = function(){
+    post({type:'trnspttr:coupling-up-clear-save'});
   };
   window.addEventListener('message', function(ev){
     if(ev.origin !== window.location.origin) return;
     var d = ev.data || {};
-    if(d.type !== 'trnspttr:coupling-up-score-saved') return;
-    var el = document.getElementById('trnspttrScoreMsg');
-    if(el && d.message) el.textContent = d.message;
+    if(d.type === 'trnspttr:coupling-up-score-saved'){
+      var el = document.getElementById('trnspttrScoreMsg');
+      if(el && d.message) el.textContent = d.message;
+    } else if(d.type === 'trnspttr:coupling-up-save-state'){
+      if(window.__couplingUpReceiveSave) window.__couplingUpReceiveSave(d.save || null);
+    }
   });
+  post({type:'trnspttr:coupling-up-ready'});
 })();
 </script>
 </body>
