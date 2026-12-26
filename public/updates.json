@@ -2,6 +2,12 @@
   "updated": "2026-12-26",
   "updates": [
     {
+      "date": "2026-12-26",
+      "items": [
+        "📧 Sign-up confirmation emails fixed — no more “email rate limit exceeded”, and the Log in screen now has a Resend confirmation email button if yours goes missing"
+      ]
+    },
+    {
       "date": "2026-12-25",
       "items": [
         "💾 Coupling Up now autosaves to your account as you play — stop mid-evening and resume where Barry left off, even on another device",

@@ -1,6 +1,25 @@
 import { useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
 
+/** Turn raw Supabase Auth errors into something a new member can act on. */
+function friendlyError(err: unknown): string {
+  const message = err instanceof Error ? err.message : '';
+  const lower = message.toLowerCase();
+  if (lower.includes('rate limit')) {
+    return 'Confirmation emails are temporarily rate-limited. Wait a few minutes and try again — or if you already signed up, check your inbox (and spam folder) for the confirmation email, then log in.';
+  }
+  if (lower.includes('already registered') || lower.includes('already exists')) {
+    return 'That email already has an account. Try logging in — if you never confirmed your email, use “Resend confirmation email” on the Log in tab.';
+  }
+  if (lower.includes('not confirmed')) {
+    return 'Your email address is not confirmed yet. Check your inbox (and spam folder) for the confirmation email, or resend it below.';
+  }
+  if (lower.includes('invalid login credentials')) {
+    return 'That email and password do not match an account. Check both and try again.';
+  }
+  return message || 'Something went wrong. Please try again.';
+}
+
 export default function Auth() {
   const [mode, setMode] = useState<'login' | 'signup'>('login');
   const [email, setEmail] = useState('');
@@ -37,6 +56,7 @@ export default function Auth() {
           email,
           password,
           options: {
+            emailRedirectTo: `${window.location.origin}/`,
             data: {
               invite_code: inviteCode.trim().toUpperCase(),
               username: cleanUsername,
@@ -51,7 +71,32 @@ export default function Auth() {
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+      setError(friendlyError(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function resendConfirmation() {
+    if (!email.trim()) {
+      setError('Enter your email address above first, then tap resend.');
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const { error: err } = await db().auth.resend({
+        type: 'signup',
+        email: email.trim(),
+        options: { emailRedirectTo: `${window.location.origin}/` },
+      });
+      if (err) throw err;
+      setNotice(
+        'If that email has an unconfirmed account, a fresh confirmation email is on its way. Check your inbox and spam folder, then log in.',
+      );
+    } catch (err) {
+      setError(friendlyError(err));
     } finally {
       setBusy(false);
     }
@@ -102,6 +147,17 @@ export default function Auth() {
         <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
           {busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create account'}
         </button>
+        {mode === 'login' && (
+          <button
+            type="button"
+            className="btn btn-ghost btn-block"
+            style={{ marginTop: 8 }}
+            disabled={busy}
+            onClick={() => void resendConfirmation()}
+          >
+            Resend confirmation email
+          </button>
+        )}
       </form>
     </section>
   );
