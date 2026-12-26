@@ -719,7 +719,6 @@ export default function LiveTrains() {
         html: `<div class="live-train-icon" aria-hidden="true">
           ${t.bearing != null ? `<span class="live-train-arrow" style="transform: translate(-50%,-50%) rotate(${t.bearing}deg)${colour ? `;color:${colour}` : ''}">▲</span>` : ''}
           <span style="display:block;${t.bearing != null && t.bearing > 180 ? 'transform: scaleX(-1);' : ''}">${trainIconSvg(t.mode)}</span>
-          ${colour ? `<span class="live-train-linebar" style="background:${colour}"></span>` : ''}
           <span class="live-train-num"${colour ? ` style="background:${colour};color:${lineTextColour(colour)}"` : ''}>${i + 1}</span>
         </div>`,
         iconSize: [64, 56],
