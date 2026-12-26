@@ -5,6 +5,9 @@ import { db } from '../lib/supabase';
 function friendlyError(err: unknown): string {
   const message = err instanceof Error ? err.message : '';
   const lower = message.toLowerCase();
+  if (lower.includes('error sending') || lower.includes('sending confirmation')) {
+    return 'We could not send your confirmation email just now. Please wait a few minutes and try signing up again — your invite code stays valid. If it keeps failing, let the member who invited you know.';
+  }
   if (lower.includes('rate limit')) {
     return 'Confirmation emails are temporarily rate-limited. Wait a few minutes and try again — or if you already signed up, check your inbox (and spam folder) for the confirmation email, then log in.';
   }
