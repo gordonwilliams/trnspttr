@@ -4,6 +4,7 @@
     {
       "date": "2026-12-26",
       "items": [
+        "✉️ Messages tab tidied — welcome-only threads no longer clutter Your conversations; members appear there once the chat goes beyond the welcome",
         "📧 Sign-up confirmation emails fixed — no more “email rate limit exceeded”, and the Log in screen now has a Resend confirmation email button if yours goes missing"
       ]
     },

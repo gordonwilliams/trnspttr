@@ -73,6 +73,25 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
     return [...seen.entries()].sort((a, b) => b[1].localeCompare(a[1])).map(([id]) => id);
   }, [messages, me.id]);
 
+  // Hide welcome-only threads from the sender's list: as admin, Gordon's
+  // automatic welcome DM would otherwise list every member as a
+  // "conversation". A thread appears once the member replies or Gordon
+  // sends anything beyond the welcome. Recipients still see the welcome
+  // thread so they can reply to it.
+  const visibleThreadIds = useMemo(
+    () =>
+      threadIds.filter((id) =>
+        messages.some(
+          (m) =>
+            ((m.sender_id === me.id && m.recipient_id === id) ||
+              (m.sender_id === id && m.recipient_id === me.id)) &&
+            !(m.sender_id === me.id && m.body.startsWith('Welcome to TRNSPTTR,')),
+        ),
+      ),
+    [threadIds, messages, me.id],
+  );
+  const hiddenWelcomeCount = threadIds.length - visibleThreadIds.length;
+
   const messageable = useMemo(
     () =>
       Object.values(profiles)
@@ -153,10 +172,10 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
           <p className="muted">Loading messages…</p>
         ) : (
           <>
-            {threadIds.length > 0 && (
+            {visibleThreadIds.length > 0 && (
               <>
                 <h3>Your conversations</h3>
-                {threadIds.map((id) => {
+                {visibleThreadIds.map((id) => {
                   const last = [...messages]
                     .reverse()
                     .find((m) => m.sender_id === id || m.recipient_id === id);
@@ -175,6 +194,13 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
                   );
                 })}
               </>
+            )}
+            {hiddenWelcomeCount > 0 && (
+              <p className="muted small">
+                {hiddenWelcomeCount} welcome-only conversation{hiddenWelcomeCount === 1 ? '' : 's'}{' '}
+                hidden — members appear under Your conversations once they reply, or once you
+                message them again. You can still reach anyone via Message a member below.
+              </p>
             )}
             <h3>Message a member</h3>
             {messageable.length > 0 && (
