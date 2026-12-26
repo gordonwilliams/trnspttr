@@ -68,6 +68,12 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--signal); ou
 .detail-photo { width: 100%; max-height: 60vh; object-fit: contain; background: #06131f; border-radius: var(--radius); }
 .comment, .chat-msg { padding: 10px 0; border-bottom: 1px solid var(--border); }
 .comment:last-child, .chat-msg:last-child { border-bottom: none; }
+.chat-channels { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.chat-channel-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.chat-channel-group-label { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); width: 52px; flex: none; }
+.chat-chip { position: relative; border: 1px solid var(--border); background: rgba(255,255,255,.05); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: .85rem; cursor: pointer; }
+.chat-chip-active { background: var(--signal); border-color: var(--signal); color: #12212f; font-weight: 700; }
+.chat-chip .unread-dot { position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #e31837; border: 2px solid var(--card, #1b2a3a); }
 .chat-list { max-height: 56vh; overflow-y: auto; padding-right: 4px; }
 .chat-form { display: flex; gap: 8px; margin-top: 12px; }
 .chat-form input { flex: 1; margin-top: 0; }

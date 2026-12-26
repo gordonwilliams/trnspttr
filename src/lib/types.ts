@@ -44,6 +44,7 @@ export interface ChatMessage {
   id: string;
   user_id: string;
   body: string;
+  channel: string;
   created_at: string;
 }
 
