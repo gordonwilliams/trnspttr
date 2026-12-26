@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { trainIconSvg } from '../lib/trainIcon';
+import { lineColour, lineTextColour } from '../lib/lineColours';
 
 interface LiveTrain {
   mode: string;
@@ -641,17 +642,20 @@ export default function LiveTrains() {
       occurrences.set(baseKey, occ + 1);
       const key = `${baseKey}|${occ}`;
       seen.add(key);
+      const colour = lineColour(t.mode, t.route);
       const icon = L.divIcon({
         className: 'trn-pin-wrap',
         html: `<div class="live-train-icon" aria-hidden="true">
-          ${t.bearing != null ? `<span class="live-train-arrow" style="transform: translate(-50%,-50%) rotate(${t.bearing}deg)">▲</span>` : ''}
+          ${t.bearing != null ? `<span class="live-train-arrow" style="transform: translate(-50%,-50%) rotate(${t.bearing}deg)${colour ? `;color:${colour}` : ''}">▲</span>` : ''}
           <span style="display:block;${t.bearing != null && t.bearing > 180 ? 'transform: scaleX(-1);' : ''}">${trainIconSvg(t.mode)}</span>
-          <span class="live-train-num">${i + 1}</span>
+          ${colour ? `<span class="live-train-linebar" style="background:${colour}"></span>` : ''}
+          <span class="live-train-num"${colour ? ` style="background:${colour};color:${lineTextColour(colour)}"` : ''}>${i + 1}</span>
         </div>`,
         iconSize: [64, 56],
         iconAnchor: [28, 22],
       });
       const popup = `<strong>${i + 1}. ${t.mode} ${t.label}</strong>` +
+        (t.route ? `<br/>${colour ? `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${colour};border:1px solid #fff;vertical-align:-1px"></span> ` : ''}${t.route} line` : '') +
         (t.destination ? `<br/>to ${t.destination}` : '') +
         `<br/>${t.distanceKm.toFixed(2)} km away` +
         (t.speedKmh != null ? `<br/>${t.speedKmh} km/h ${compass(t.bearing)}` : '');
@@ -864,7 +868,7 @@ export default function LiveTrains() {
 
   const treeRow = (
     label: string, count: number, depth: number, keys: string[],
-    expandKey: string | null,
+    expandKey: string | null, colour?: string | null,
   ) => {
     const ticked = keys.filter((k) => selectedLines.has(k)).length;
     const isOpen = expandKey ? expanded.has(expandKey) : false;
@@ -888,6 +892,7 @@ export default function LiveTrains() {
           onChange={(e) => toggleLines(keys, e.target.checked)}
           aria-label={`Show ${label}`}
         />
+        {colour && <span className="line-dot" style={{ background: colour }} aria-hidden="true" />}
         <span className={depth === 0 ? 'live-tree-state' : undefined}>{label}</span>
         <span className="live-tree-count">{count}</span>
       </div>
@@ -978,7 +983,9 @@ export default function LiveTrains() {
                       <div key={serviceExpandKey}>
                         {treeRow(service.name, serviceCount, 1, serviceKeys, serviceExpandKey)}
                         {expanded.has(serviceExpandKey) && service.lines.map((line) =>
-                          treeRow(line.label, line.count, 2, [line.key], null))}
+                          treeRow(line.label, line.count, 2, [line.key], null,
+                            lineColour(service.name, line.label) ??
+                            (state.name === 'Heritage (scheduled)' ? '#1d7a3a' : null)))}
                       </div>
                     );
                   })}
@@ -1005,7 +1012,24 @@ export default function LiveTrains() {
             <div className="muted small">
               {t.destination && <><strong>to {t.destination}</strong> · </>}
               {t.estimated && <>estimated from timetable · </>}
-              {t.route && <>{t.route} line · </>}
+              {t.route && (
+                <>
+                  {lineColour(t.mode, t.route) ? (
+                    <span
+                      className="line-chip"
+                      style={{
+                        background: lineColour(t.mode, t.route) ?? undefined,
+                        color: lineTextColour(lineColour(t.mode, t.route) ?? '#ffc72c'),
+                      }}
+                    >
+                      {t.route} line
+                    </span>
+                  ) : (
+                    <>{t.route} line</>
+                  )}{' '}
+                  ·{' '}
+                </>
+              )}
               {t.speedKmh != null
                 ? t.speedKmh === 0
                   ? 'Stopped'

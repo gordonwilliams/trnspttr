@@ -129,6 +129,9 @@ table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(
 .live-train-num { position: absolute; top: -6px; right: -2px; background: var(--signal); color: #12212f; border: 2px solid #fff; border-radius: 999px; min-width: 20px; height: 20px; font-size: .72rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
 
 .live-train-arrow { position: absolute; left: 28px; top: 22px; z-index: 2; color: var(--signal); font-size: 15px; line-height: 1; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+.live-train-linebar { display: block; height: 5px; border-radius: 999px; border: 1px solid rgba(255,255,255,.85); margin: -3px 4px 0; }
+.line-chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-weight: 700; font-size: .78rem; vertical-align: 1px; }
+.line-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(255,255,255,.7); flex: none; }
 
 .map-train-icon { width: 54px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(255,199,44,.92); border: 2px solid var(--navy); border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.45); }
 .map-train-icon--approx { background: rgba(47,191,113,.92); }
