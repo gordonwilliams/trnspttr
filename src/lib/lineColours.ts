@@ -34,16 +34,16 @@ const NSW: Record<string, string> = {
 };
 
 const SA: Record<string, string> = {
-  Seaford: '#005eb8', Flinders: '#005eb8',
+  Seaford: '#fe5000', Flinders: '#fe5000',
   Gawler: '#c23b33', 'Gawler Central': '#c23b33',
-  Belair: '#009444',
-  'Outer Harbor': '#f26522', Grange: '#f26522', 'Port Dock': '#f26522',
-  'Glenelg tram': '#7b2d8b', 'Botanic tram': '#e6007e',
+  Belair: '#509e2f',
+  'Outer Harbor': '#007dc3', Grange: '#007dc3', 'Port Dock': '#007dc3',
+  'Glenelg tram': '#db0032', 'Botanic tram': '#ffa300',
 };
 
 const WA: Record<string, string> = {
   'Yanchep Line': '#949300', 'Mandurah Line': '#cb6015', 'Fremantle Line': '#002f6c',
-  'Midland Line': '#910048', 'Armadale Line': '#f2a900', 'Airport Line': '#44c2b2',
+  'Midland Line': '#910048', 'Armadale Line': '#f2a900', 'Airport Line': '#008c95', 'Thornlie-Cockburn Line': '#ab72c2',
   'Ellenbrook Line': '#d32737',
 };
 
@@ -52,12 +52,12 @@ const WA: Record<string, string> = {
 function qldColour(route: string): string | null {
   const ends = route.split('/').map((s) => s.trim());
   const has = (...names: string[]) => ends.some((e) => names.includes(e));
-  if (has('Airport', 'Gold Coast', 'Varsity Lakes')) return '#f2a900';
-  if (has('Ferny Grove', 'Beenleigh')) return '#d22630';
-  if (has('Caboolture', 'Nambour', 'Gympie North', 'Ipswich', 'Rosewood')) return '#009444';
-  if (has('Redcliffe Peninsula', 'Springfield')) return '#7b2d8b';
-  if (has('Shorncliffe', 'Cleveland')) return '#005eb8';
-  if (has('Doomben')) return '#e6007e';
+  if (has('Airport', 'Gold Coast', 'Varsity Lakes')) return '#ffc425';
+  if (has('Ferny Grove', 'Beenleigh')) return '#d53e45';
+  if (has('Caboolture', 'Nambour', 'Gympie North', 'Ipswich', 'Rosewood')) return '#27855a';
+  if (has('Redcliffe Peninsula', 'Springfield')) return '#6cc6e9';
+  if (has('Shorncliffe', 'Cleveland')) return '#4778b2';
+  if (has('Doomben')) return '#9b60a6';
   return null;
 }
 
@@ -69,7 +69,7 @@ export function lineColour(mode: string, route: string | null): string | null {
     case 'Metro':
       return VIC_METRO[route] ?? null;
     case 'V/Line':
-      return '#5b2d8e';
+      return '#8f1a95';
     case 'Sydney Trains':
     case 'NSW TrainLink':
     case 'Sydney Metro':

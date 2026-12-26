@@ -194,6 +194,24 @@ function estimatedWA(now: Date, pos: { lat: number; lng: number }, includeAll: b
 // like local ones.
 type RailSegment = [number, number, number, number]; // lat1,lng1,lat2,lng2
 const railCache = new Map<string, RailSegment[]>();
+// Coloured route lines per region: colour -> offset segments, built from
+// OpenStreetMap route relations by scripts/build-route-colours.py.
+type RouteColours = Record<string, RailSegment[]>;
+const routeCache = new Map<string, RouteColours>();
+async function loadRoutes(name: string): Promise<RouteColours> {
+  const cached = routeCache.get(name);
+  if (cached) return cached;
+  try {
+    const res = await fetch(`/rail/${name}-routes.json`);
+    if (!res.ok) throw new Error('routes');
+    const data = (await res.json()) as { colours: RouteColours };
+    routeCache.set(name, data.colours);
+    return data.colours;
+  } catch {
+    routeCache.set(name, {});
+    return {};
+  }
+}
 const stationCache = new Map<string, [number, number][]>();
 const mergedCache = new Map<string, RailSegment[]>();
 // [name, south, west, north, east] — boxes match the bundled geometry files.
@@ -377,6 +395,10 @@ export default function LiveTrains() {
   const [heritageList, setHeritageList] = useState<{ name: string; state: string }[]>([]);
   const [matchedTotal, setMatchedTotal] = useState<number | null>(null);
   const [treeOpen, setTreeOpen] = useState(false);
+  const [showRoutes, setShowRoutes] = useState(() => {
+    try { return localStorage.getItem('trnspttr-live-routes') !== 'off'; }
+    catch { return true; }
+  });
   const [expanded, setExpanded] = useState<Set<string>>(() => {
     // Start with the branches containing ticked lines open.
     const open = new Set<string>();
@@ -408,6 +430,8 @@ export default function LiveTrains() {
   const mapRef = useRef<L.Map | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
+  const routesRef = useRef<L.LayerGroup | null>(null);
+  const routeKeyRef = useRef('');
   const fittedRef = useRef(false);
   const trainMarkersRef = useRef(new Map<string, {
     marker: L.Marker; lat: number; lng: number;
@@ -602,6 +626,7 @@ export default function LiveTrains() {
       attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors',
     }).addTo(map);
+    routesRef.current = L.layerGroup().addTo(map);
     markersRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
     const t = window.setTimeout(() => map.invalidateSize(), 150);
@@ -612,6 +637,52 @@ export default function LiveTrains() {
       markersRef.current = null;
     };
   }, []);
+
+  // Draw full coloured route lines under the train pins for whichever
+  // regions the shown trains (and the member) are in.
+  useEffect(() => {
+    try { localStorage.setItem('trnspttr-live-routes', showRoutes ? 'on' : 'off'); } catch { /* ignore */ }
+    const group = routesRef.current;
+    if (!group) return;
+    if (!showRoutes) {
+      group.clearLayers();
+      routeKeyRef.current = '';
+      return;
+    }
+    const needed = new Set<string>();
+    if (pos) for (const name of regionsAt(pos.lat, pos.lng)) needed.add(name);
+    for (const t of trains) for (const name of regionsAt(t.lat, t.lng)) needed.add(name);
+    const key = [...needed].sort().join(',');
+    if (!key || key === routeKeyRef.current) return;
+    let cancelled = false;
+    void (async () => {
+      const loaded = await Promise.all([...needed].map(loadRoutes));
+      if (cancelled || !routesRef.current) return;
+      routeKeyRef.current = key;
+      const layer = routesRef.current;
+      layer.clearLayers();
+      const merged = new Map<string, RailSegment[]>();
+      for (const colours of loaded) {
+        for (const [colour, segs] of Object.entries(colours)) {
+          merged.set(colour, [...(merged.get(colour) ?? []), ...segs]);
+        }
+      }
+      const toLines = (segs: RailSegment[]) =>
+        segs.map(([lat1, lng1, lat2, lng2]) => [[lat1, lng1], [lat2, lng2]] as L.LatLngExpression[]);
+      // White casing first so colours stay readable over map detail.
+      for (const segs of merged.values()) {
+        L.polyline(toLines(segs), {
+          color: '#ffffff', weight: 6, opacity: 0.55, interactive: false,
+        }).addTo(layer);
+      }
+      for (const [colour, segs] of merged) {
+        L.polyline(toLines(segs), {
+          color: colour, weight: 3.5, opacity: 0.9, interactive: false,
+        }).addTo(layer);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [trains, pos, showRoutes]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -951,6 +1022,12 @@ export default function LiveTrains() {
             type="button" className="btn btn-small" aria-expanded={treeOpen}
             onClick={() => setTreeOpen((o) => !o)}
           >{treeOpen ? '▾ Hide lines' : '▸ Choose lines'}</button>
+          <button
+            type="button"
+            className={`btn btn-small${showRoutes ? ' btn-primary' : ''}`}
+            aria-pressed={showRoutes}
+            onClick={() => setShowRoutes((s) => !s)}
+          >🎨 Route colours</button>
           {selectedLines.size > 0 && (
             <button
               type="button" className="btn btn-small btn-ghost"
