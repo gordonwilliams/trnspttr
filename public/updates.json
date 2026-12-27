@@ -1,6 +1,12 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "updates": [
+    {
+      "date": "2026-12-28",
+      "items": [
+        "🎬 Bigger videos welcome — clips up to 60 seconds (input up to 150 MB) are now compressed on your phone to at most 25 MB before uploading, so a big phone video no longer eats the storage"
+      ]
+    },
     {
       "date": "2026-12-27",
       "items": [

@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
 import { compressImage } from '../lib/image';
+import {
+  compressVideo,
+  MAX_INPUT_BYTES,
+  MAX_UPLOAD_BYTES,
+  MAX_VIDEO_SECONDS,
+} from '../lib/video';
 import { readPhotoGps } from '../lib/exif';
 import type { Profile, Sighting } from '../lib/types';
 import MapView from './MapView';
@@ -35,6 +41,8 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
   const [previewFailed, setPreviewFailed] = useState(false);
   const [thumbUrl, setThumbUrl] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [videoStatus, setVideoStatus] = useState<string | null>(null);
+  const [videoProgress, setVideoProgress] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [geoStatus, setGeoStatus] = useState<string | null>(null);
   const lastGeocodedRef = useRef(editing?.location_name ?? '');
@@ -93,6 +101,8 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
   function chooseFile(file: File | null) {
     setPreviewFailed(false);
     setError(null);
+    setVideoStatus(null);
+    setVideoProgress(null);
     setPhoto(file);
     setThumbUrl(null);
     if (file && (file.type.startsWith('image/') || !file.type)) {
@@ -191,18 +201,54 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
       let mediaType: 'photo' | 'video' = editing?.media_type ?? 'photo';
       if (photo) {
         if (photo.type.startsWith('video/')) {
-          if (photo.size > 50 * 1024 * 1024) {
-            throw new Error('That video is over 50 MB. Please choose a shorter clip.');
+          if (photo.size > MAX_INPUT_BYTES) {
+            throw new Error(
+              'That video is over 150 MB. Please choose a shorter clip (up to 60 seconds).',
+            );
           }
           const duration = await videoDuration(photo);
-          if (duration > 60) {
+          if (Number.isFinite(duration) && duration > MAX_VIDEO_SECONDS) {
             throw new Error('Videos must be 60 seconds or shorter.');
           }
-          const ext = photo.type === 'video/webm' ? 'webm' : photo.type === 'video/quicktime' ? 'mov' : 'mp4';
+          let uploadBlob: Blob = photo;
+          let contentType = photo.type;
+          let ext =
+            photo.type === 'video/webm' ? 'webm'
+            : photo.type === 'video/quicktime' ? 'mov'
+            : 'mp4';
+          if (photo.size > MAX_UPLOAD_BYTES) {
+            // Re-encode on the phone so no single clip lands over 25 MB.
+            // This plays the clip through in real time, so say so.
+            setVideoProgress(0);
+            setVideoStatus(
+              'Compressing your video on your phone to at most 25 MB — ' +
+                'this takes about as long as the clip. Keep the app open… 0%',
+            );
+            uploadBlob = await compressVideo(photo, (p) => {
+              const pct = Math.round(p * 100);
+              setVideoProgress(p);
+              setVideoStatus(
+                'Compressing your video on your phone to at most 25 MB — ' +
+                  `this takes about as long as the clip. Keep the app open… ${pct}%`,
+              );
+            });
+            if (uploadBlob.size > MAX_UPLOAD_BYTES) {
+              throw new Error(
+                'That video is still over 25 MB after compression. ' +
+                  'Please trim it shorter and try again.',
+              );
+            }
+            contentType = uploadBlob.type || 'video/mp4';
+            ext = contentType.includes('webm') ? 'webm' : 'mp4';
+            setVideoProgress(null);
+            setVideoStatus(
+              `Compressed to ${formatFileSize(uploadBlob.size)} — uploading…`,
+            );
+          }
           photoPath = `${me.id}/${crypto.randomUUID()}.${ext}`;
           const { error: upErr } = await supabase.storage
             .from('sighting-photos')
-            .upload(photoPath, photo, { contentType: photo.type, upsert: false });
+            .upload(photoPath, uploadBlob, { contentType, upsert: false });
           if (upErr) throw upErr;
           mediaType = 'video';
         } else {
@@ -264,6 +310,8 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
       setError(err instanceof Error ? err.message : (err as { message?: string })?.message ?? 'Could not save that sighting. Please try again.');
     } finally {
       setBusy(false);
+      setVideoStatus(null);
+      setVideoProgress(null);
     }
   }
 
@@ -276,7 +324,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
           <label htmlFor="sighting-photo">
             Train photo or short video{editing ? ' (leave blank to keep the current media)' : ''}
           </label>
-          <span className="hint">Photos are compressed and GPS/EXIF stripped. Videos: up to 60 seconds and 50 MB.</span>
+          <span className="hint">Photos are compressed and GPS/EXIF stripped. Videos up to 60 seconds; large clips are compressed on your phone to at most 25 MB before upload (input up to 150 MB).</span>
           <input
             id="sighting-photo"
             type="file"
@@ -303,7 +351,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
         </div>
         {photo && (
           <p className="muted small" role="status">
-            Selected: {photo.name} ({Math.max(1, Math.round(photo.size / 1024))} KB)
+            Selected: {photo.name} ({formatFileSize(photo.size)})
             {previewFailed
               ? ' — this browser cannot preview that format. If posting fails, choose a JPG or PNG copy of the photo.'
               : ' — add a title and map pin, then tap Post sighting to upload it.'}
@@ -389,6 +437,19 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
           </button>
         </div>
 
+        {videoStatus && (
+          <div role="status">
+            <p className="muted small">{videoStatus}</p>
+            {videoProgress !== null && (
+              <progress
+                className="video-progress"
+                max={1}
+                value={videoProgress}
+                aria-label="Video compression progress"
+              />
+            )}
+          </div>
+        )}
         <div className="row">
           <button type="submit" className="btn btn-primary" disabled={busy}>
             {busy ? 'Saving…' : editing ? 'Save changes' : 'Post sighting'}
@@ -410,6 +471,12 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
       )}
     </section>
   );
+}
+
+function formatFileSize(bytes: number): string {
+  const mb = bytes / (1024 * 1024);
+  if (mb < 1) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB`;
 }
 
 function videoDuration(file: File): Promise<number> {
