@@ -1,4 +1,5 @@
 import GameCard from './GameCard';
+import PuffingBillyCard from './PuffingBillyCard';
 import type { Profile, ProfileMap } from '../lib/types';
 
 export default function Games({ me, profiles }: { me: Profile; profiles: ProfileMap }) {
@@ -11,6 +12,8 @@ export default function Games({ me, profiles }: { me: Profile; profiles: Profile
           saved games live on your account.
         </p>
       </div>
+
+      <PuffingBillyCard me={me} profiles={profiles} />
 
       <GameCard me={me} profiles={profiles} />
 
