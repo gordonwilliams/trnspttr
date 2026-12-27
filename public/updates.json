@@ -12,6 +12,7 @@
     {
       "date": "2026-12-27",
       "items": [
+        "🔭 Sightings tab has a new binoculars icon, so it's easy to tell apart from Heritage",
         "🎮 New Games tab — Coupling Up has moved out of News into its own home, with room for more games to come",
         "💬 Chat revamped with channels — General, Announcements, a channel for every state and territory, plus Heritage, Freight, ID & photo help, Trip reports & meetups and The Buffet Car, with unread dots"
       ]
@@ -81,16 +82,6 @@
         "📱 Installable like an app — add it to your home screen",
         "🖼️ Spotter profile pictures now show on sighting photos",
         "👋 New members get an automatic welcome message"
-      ]
-    },
-    {
-      "date": "2026-12-21",
-      "items": [
-        "🚀 TRNSPTTR launched",
-        "🎥 Short video sightings (up to 60 seconds)",
-        "✉️ Opt-in direct messages between members",
-        "🖼️ Profile pictures",
-        "📍 Typing a location name moves the map pin there"
       ]
     }
   ]
