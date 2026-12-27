@@ -303,7 +303,7 @@ export default function GameCard({
 
   return (
     <div className="card">
-      <h3>🎮 Games — Coupling Up</h3>
+      <h3>🎮 Coupling Up</h3>
       <p className="muted small" style={{ margin: '4px 0' }}>
         <strong>Coupling Up: A Train Spotter&rsquo;s Evening.</strong> Guide Barry Buffer
         through Much Coupling station — fill the notebook, mind the station cat, and
