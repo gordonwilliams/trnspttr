@@ -235,6 +235,18 @@ const RAIL_REGIONS: [string, number, number, number, number][] = [
   ['seymour', -37.45, 144.95, -35.95, 147.00],
   ['warnambool', -38.45, 142.35, -38.05, 144.35],
   ['bunbury', -33.45, 115.55, -32.45, 115.95],
+  // Long-distance corridors (2026-12-28): NSW North Coast Maitland–Brisbane
+  // and Queensland North Coast Gympie–Cairns, split so a phone only
+  // downloads the stretch being shown.
+  ['northcoast1', -32.85, 151.30, -31.30, 152.95],
+  ['northcoast2', -31.45, 152.55, -29.95, 153.25],
+  ['northcoast3', -30.10, 152.75, -28.55, 153.15],
+  ['northcoast4', -28.65, 152.85, -27.45, 153.15],
+  ['qldnorth1', -26.35, 152.15, -24.35, 153.00],
+  ['qldnorth2', -24.95, 150.25, -22.75, 152.55],
+  ['qldnorth3', -23.55, 148.35, -20.95, 150.75],
+  ['qldnorth4', -20.65, 146.55, -18.75, 148.75],
+  ['qldnorth5', -19.45, 145.65, -16.75, 146.95],
 ];
 function regionsAt(lat: number, lng: number): string[] {
   return RAIL_REGIONS
