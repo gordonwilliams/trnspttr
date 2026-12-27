@@ -24,9 +24,25 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "public", "trip-headsigns.js
 
 
 def main() -> int:
-    tmp = "/tmp/trnspttr-gtfs.zip"
+    # GTFS.zip is >170 MB and /tmp is a small tmpfs, so cache under $HOME.
+    cache_dir = os.path.expanduser("~/.cache/trnspttr")
+    os.makedirs(cache_dir, exist_ok=True)
+    tmp = os.path.join(cache_dir, "gtfs.zip")
     print("Downloading GTFS Schedule…")
-    urllib.request.urlretrieve(URL, tmp)
+    # The open-data portal returns 403 for urllib's default user agent.
+    req = urllib.request.Request(
+        URL,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+            ),
+            "Accept": "application/zip,application/octet-stream,*/*",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp, open(tmp, "wb") as f:
+        while chunk := resp.read(1024 * 1024):
+            f.write(chunk)
     mapping = {}
     with zipfile.ZipFile(tmp) as outer:
         for folder in ("1", "2"):  # 1 = V/Line, 2 = Metro
