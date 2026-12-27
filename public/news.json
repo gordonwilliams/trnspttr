@@ -30,9 +30,9 @@
       "url": "https://puffingbillyrailway.org.au/"
     },
     {
-      "date": "Reopens Boxing Day",
-      "title": "NSW Rail Museum, Thirlmere (NSW)",
-      "detail": "Loop Line heritage rides Thirlmere\u2013Buxton (40-min round trip). Steam returns March 2027: departures 10:45am, 12:15pm & 2:00pm Saturdays, Sundays and school holidays. Summer railmotor rides run 26 Dec\u201328 Feb. Museum closed Christmas Day; check the museum site for current dates and bookings.",
+      "date": "26 Dec 2026 \u2013 28 Feb 2027",
+      "detail": "Closed 23\u201325 December 2026, reopened Boxing Day. Heritage rides Thirlmere\u2013Buxton (40-min round trip) aboard a historic 1920s railmotor \u2014 not steam \u2014 on weekends and school holidays through 28 February 2027. Steam returns March 2027. Confirm departure times and bookings with the museum before travelling.",
+      "title": "Thirlmere \u2014 NSW Rail Museum summer railmotor (NSW)",
       "url": "https://nswrailmuseum.com.au/steam-train-rides"
     },
     {
@@ -55,118 +55,148 @@
     },
     {
       "date": "Daily \u2014 4 rides",
-      "title": "Zig Zag Railway, Clarence (NSW)",
       "detail": "Heritage steam/diesel rides down the Great Lithgow Zig Zag from Clarence to Top Points (45 min) or Bottom Points (90 min), four rides daily, seven days a week. Online booking essential.",
+      "title": "Zig Zag Railway, Clarence (NSW)",
       "url": "https://zigzagrailway.com.au/"
     },
     {
       "date": "Regular running days",
-      "title": "Richmond Vale Railway Museum, Kurri Kurri (NSW)",
       "detail": "Heritage train rides on the Richmond Vale line near Kurri Kurri in the Hunter, usually Sundays \u2014 check the museum for running days and times.",
+      "title": "Richmond Vale Railway Museum, Kurri Kurri (NSW)",
       "url": "https://www.richmondvalerailwaymuseum.org/"
     },
     {
       "date": "Monthly rides",
-      "title": "Lachlan Valley Railway, Cowra (NSW)",
       "detail": "Heritage rides from Cowra, usually monthly, plus special tours around NSW. Check their site for the next running day.",
+      "title": "Lachlan Valley Railway, Cowra (NSW)",
       "url": "https://www.lvr.com.au/"
     },
     {
       "date": "Selected dates",
-      "title": "East Coast Heritage Rail \u2014 Cockatoo Run (NSW)",
       "detail": "Vintage train from Sydney along the Illawarra coast and up to Robertson on selected dates. Check their site for the next Cockatoo Run.",
+      "title": "East Coast Heritage Rail \u2014 Cockatoo Run (NSW)",
       "url": "https://eastcoastheritagerail.com.au/"
     },
     {
-      "title": "Walhalla Goldfields Railway (VIC)",
+      "date": "Daily (except Christmas Day)",
+      "detail": "Restored 1949 heritage train converted to solar power, running 3 km between Byron Beach (Shirley Street, town) and North Beach Station (Bayshore Drive), 10 minutes each way. Daily departures from North Beach 10:00am\u20135:00pm and Byron Beach 10:15am\u20135:15pm; services can be suspended for maintenance, so check before travelling.",
+      "title": "Byron Bay Solar Train (NSW)",
+      "url": "https://byronbaytrain.com.au/"
+    },
+    {
+      "date": "Open days & tours",
+      "detail": "Heritage NSW rail motors based at Paterson in the Hunter. Depot open days usually on the third Sunday of the month (not December), often with a rail motor return trip to Dungog, plus mainline day tours through the year. Check their tours page for dates.",
+      "title": "The Rail Motor Society, Paterson (NSW)",
+      "url": "https://trms.org.au/home/"
+    },
+    {
+      "date": "Monthly open days",
+      "detail": "Narrow-gauge industrial railway rides at Albion Park Rail, usually on the second Sunday of the month, 10am\u20132pm, plus special events. Check the museum for the next open day.",
+      "title": "Illawarra Light Railway Museum, Albion Park Rail (NSW)",
+      "url": "https://ilrms.com.au/event/holiday-express/"
+    },
+    {
+      "date": "Selected dates",
+      "detail": "Heritage steam and diesel day trips from Sydney to places like Kiama, Maitland/Dungog and Goulburn on selected dates. Steam trips pause over the hotter summer months and return around March 2027; check their trips page for dates and bookings.",
+      "title": "The Picnic Train (NSW)",
+      "url": "https://www.picnictrain.com.au/trips"
+    },
+    {
+      "date": "Selected dates",
+      "detail": "Mainline heritage trips behind locomotives such as 3801 to destinations across NSW on selected dates through the year, separate from the Thirlmere Loop Line rides. Dates often sell out \u2014 check Transport Heritage NSW for the next tour.",
+      "title": "Transport Heritage NSW \u2014 mainline steam tours (NSW)",
+      "url": "https://www.thnsw.com.au/post/locomotive-3801-returns-to-passenger-service"
+    },
+    {
       "date": "Wed, Sat & Sun",
       "detail": "Heritage train through the Thomson River gorge between Thomson and Walhalla, usually Wednesdays, Saturdays and Sundays.",
+      "title": "Walhalla Goldfields Railway (VIC)",
       "url": "https://www.walhallarail.com.au/"
     },
     {
-      "title": "Mornington Tourist Railway (VIC)",
       "date": "Sundays",
       "detail": "Heritage trains between Moorooduc and Mornington on Sundays.",
+      "title": "Mornington Tourist Railway (VIC)",
       "url": "https://morningtonrailway.org.au/"
     },
     {
-      "title": "Bellarine Railway (VIC)",
       "date": "Sundays",
       "detail": "Heritage trains between Queenscliff and Drysdale on Sundays.",
+      "title": "Bellarine Railway (VIC)",
       "url": "https://bellarinerailway.com.au/"
     },
     {
-      "title": "Yarra Valley Railway (VIC)",
       "date": "Sundays",
       "detail": "Heritage railmotor trips from Healesville to Tunnel Hill on Sundays.",
+      "title": "Yarra Valley Railway (VIC)",
       "url": "https://www.yarravalleyrailway.org.au/"
     },
     {
-      "title": "Mary Valley Rattler, Gympie (QLD)",
       "date": "Wed, Sat & Sun",
       "detail": "Heritage steam train from Gympie to Amamoor through the Mary Valley, usually Wednesdays, Saturdays and Sundays.",
+      "title": "Mary Valley Rattler, Gympie (QLD)",
       "url": "https://www.maryvalleyrattler.com.au/"
     },
     {
-      "title": "Queensland Pioneer Steam Railway, Swanbank (QLD)",
       "date": "Sundays",
       "detail": "Heritage steam rides at Swanbank near Ipswich on Sundays.",
+      "title": "Queensland Pioneer Steam Railway, Swanbank (QLD)",
       "url": "https://www.qpsr.org/"
     },
     {
-      "title": "Kuranda Scenic Railway (QLD)",
       "date": "Daily (except Christmas Day)",
       "detail": "Cairns to Kuranda through the rainforest: departures 8:45am and 9:30am, returning 2:45pm and 3:30pm. Bookings recommended.",
+      "title": "Kuranda Scenic Railway (QLD)",
       "url": "https://www.ksr.com.au/"
     },
     {
-      "title": "SteamRanger Heritage Railway (SA)",
       "date": "Sundays",
       "detail": "Heritage trains between Mount Barker and Victor Harbor on Sundays, including the Cockle Train along the coast.",
+      "title": "SteamRanger Heritage Railway (SA)",
       "url": "https://steamrangerheritagerailway.org/"
     },
     {
-      "title": "Pichi Richi Railway, Quorn (SA)",
       "date": "Weekends",
       "detail": "Heritage steam through Pichi Richi Pass between Quorn and Port Augusta on weekends.",
+      "title": "Pichi Richi Railway, Quorn (SA)",
       "url": "https://www.pichirichirailway.org.au/"
     },
     {
-      "title": "Hotham Valley Tourist Railway, Dwellingup (WA)",
       "date": "Sundays",
       "detail": "Heritage train through the jarrah forest from Dwellingup on Sundays.",
+      "title": "Hotham Valley Tourist Railway, Dwellingup (WA)",
       "url": "https://www.hothamvalleyrailway.com.au/"
     },
     {
-      "title": "Pemberton Tramway (WA)",
       "date": "Mon, Tue, Thu, Fri & Sat",
       "detail": "Tram rides from Pemberton to The Cascades at 10:30am and 2:00pm (plus 12:15pm Saturdays). Closed Wednesdays, Sundays and Christmas/Boxing/New Year's Day.",
+      "title": "Pemberton Tramway (WA)",
       "url": "https://pemtram.com.au/"
     },
     {
-      "title": "Bennett Brook Railway, Whiteman Park (WA)",
       "date": "Weekends",
       "detail": "Narrow-gauge heritage rides in Whiteman Park, Perth, weekends 11am\u20134pm.",
+      "title": "Bennett Brook Railway, Whiteman Park (WA)",
       "url": "https://www.bbr.org.au/"
     },
     {
-      "title": "Busselton Jetty Train (WA)",
       "date": "Daily (except Christmas Day)",
       "detail": "Train along the 1.8 km Busselton Jetty to the Underwater Observatory, several trips daily.",
+      "title": "Busselton Jetty Train (WA)",
       "url": "https://www.busseltonjetty.com.au/"
     },
     {
-      "title": "West Coast Wilderness Railway (TAS)",
       "date": "Daily (except Christmas Day)",
       "detail": "Rack-and-pinion heritage railway between Queenstown and Strahan through Tasmanian rainforest, daily departures.",
+      "title": "West Coast Wilderness Railway (TAS)",
       "url": "https://www.wcwr.com.au/"
     },
     {
-      "title": "Don River Railway (TAS)",
       "date": "Weekends",
       "detail": "Heritage rides from Don to Coles Beach near Devonport on weekends.",
+      "title": "Don River Railway (TAS)",
       "url": "https://donriverrailway.com.au/"
     }
   ],
-  "updated": "2026-12-23"
+  "updated": "2026-12-28"
 }
