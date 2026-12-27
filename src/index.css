@@ -88,6 +88,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--signal); ou
   padding: 9px 2px 11px; font-size: 0.78rem; font-weight: 700;
   display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px; }
 .bottomnav button .ico { font-size: 1.25rem; line-height: 1; }
+.bottomnav button .ico svg { display: block; }
 .bottomnav button[aria-current='page'] { color: var(--signal); }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(3,10,18,.72); z-index: 1100;
   display: flex; align-items: flex-end; justify-content: center; padding: 14px; }

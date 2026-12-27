@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { db, isConfigured } from './lib/supabase';
 import {
@@ -315,9 +315,19 @@ export default function App() {
     }));
   }, []);
 
-  const tabs: { id: Tab; label: string; icon: string }[] = [
+  const binoculars = (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <path d="M7 4v3M17 4v3M5.5 4h3M15.5 4h3" />
+      <path d="M6 7h4l.7 6.2a3.4 3.4 0 1 1-5.4 0L6 7Z" />
+      <path d="M14 7h4l.7 6.2a3.4 3.4 0 1 1-5.4 0L14 7Z" />
+      <path d="M10.2 9.5h3.6" />
+      <circle cx="8" cy="16.6" r="1.15" fill="currentColor" stroke="none" />
+      <circle cx="16" cy="16.6" r="1.15" fill="currentColor" stroke="none" />
+    </svg>
+  );
+  const tabs: { id: Tab; label: string; icon: ReactNode }[] = [
     { id: 'map', label: 'Map', icon: '🗺️' },
-    { id: 'feed', label: 'Sightings', icon: '🚂' },
+    { id: 'feed', label: 'Sightings', icon: binoculars },
     { id: 'upload', label: 'Upload', icon: '📸' },
     { id: 'live', label: 'Live', icon: '📡' },
     { id: 'news', label: 'News', icon: '📰' },
