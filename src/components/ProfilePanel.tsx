@@ -350,16 +350,17 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
       {me.is_admin && (
         <>
           <AdminReports profiles={profiles} />
-          {(pendingMembers.length > 0 || rejectedMembers.length > 0) && (
-            <div className="card">
-              <h2>⏳ Admin — member approvals{pendingMembers.length > 0 && (
+          <div className="card">
+              <h2>⏳ Admin — member approvals
                 <span className="pill pill-signal" style={{ marginLeft: 8 }}>{pendingMembers.length} waiting</span>
-              )}</h2>
+              </h2>
               <p className="muted small">
                 People who joined without an invite code. They can look around but cannot
                 post until you approve them. Approving sends their welcome DM and an approval email.
               </p>
-              {pendingMembers.length === 0 && <p className="muted small">Nobody waiting. 🎉</p>}
+              {pendingMembers.length === 0 && (
+                <p className="muted small">No one waiting — new applications will appear here. 🎉</p>
+              )}
               {pendingMembers.map((m) => (
                 <div key={m.id} className="comment" style={{ marginBottom: 10 }}>
                   <div className="msg-head">
@@ -405,8 +406,7 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
                   ))}
                 </>
               )}
-            </div>
-          )}
+          </div>
 
           <div className="card">
             <h2>🏅 Admin — account types</h2>
