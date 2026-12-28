@@ -194,3 +194,9 @@ table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(
   padding: 10px 22px; font-weight: 800; font-size: 1rem; white-space: nowrap; }
 .railcam-player { aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #000; }
 .railcam-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* Railcam map markers (Map + Live): navy camera badge, tap = watch that cam */
+.railcam-marker { width: 34px; height: 34px; border-radius: 50%; background: rgba(10,31,51,.94);
+  border: 2px solid var(--signal); display: flex; align-items: center; justify-content: center;
+  font-size: 17px; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.5); cursor: pointer; }
+.railcam-card--focused { border-color: var(--signal); box-shadow: 0 0 0 2px rgba(255,199,44,.45); }

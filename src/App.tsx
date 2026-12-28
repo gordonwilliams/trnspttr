@@ -66,6 +66,12 @@ export default function App() {
   const [sightings, setSightings] = useState<Sighting[]>([]);
   const [dataError, setDataError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('map');
+  const [railcamFocus, setRailcamFocus] = useState<string | null>(null);
+  const openRailcam = (channelId: string) => {
+    setRailcamFocus(channelId);
+    setSelectedId(null);
+    setTab('railcams');
+  };
   const [selectedId, setSelectedId] = useState<string | null>(() => {
     const match = window.location.pathname.match(/^\/s\/([0-9a-f-]{36})$/i);
     return match ? match[1] : null;
@@ -410,7 +416,7 @@ export default function App() {
         <>
           {tab === 'map' && (
             <section aria-label="Sightings map">
-              <MapView sightings={sightings} onSelect={(s) => setSelectedId(s.id)} />
+              <MapView sightings={sightings} onSelect={(s) => setSelectedId(s.id)} onWatchRailcam={openRailcam} />
               <p className="muted small">
                 {sightings.length === 0
                   ? 'No sightings yet — be the first to drop a pin from the Upload tab.'
@@ -466,7 +472,7 @@ export default function App() {
             />
           )}
 
-          {tab === 'live' && <LiveTrains />}
+          {tab === 'live' && <LiveTrains onWatchRailcam={openRailcam} />}
           {tab === 'news' && <News />}
           {tab === 'games' && <Games me={profile} profiles={profiles} />}
           {tab === 'heritage' && <Heritage />}
@@ -489,7 +495,7 @@ export default function App() {
             />
           )}
 
-          {tab === 'railcams' && <Railcams />}
+          {tab === 'railcams' && <Railcams focusChannelId={railcamFocus} />}
 
           {tab === 'profile' && (
             <ProfilePanel
@@ -516,7 +522,7 @@ export default function App() {
                 key={t.id}
                 type="button"
                 aria-current={!selected && !editing && tab === t.id ? 'page' : undefined}
-                onClick={() => { setTab(t.id); setSelectedId(null); setEditing(null); }}
+                onClick={() => { setTab(t.id); setSelectedId(null); setEditing(null); if (t.id !== 'railcams') setRailcamFocus(null); }}
               >
                 <span className="ico" aria-hidden="true">{t.icon}</span>
                 {t.label}

@@ -3,6 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { trainIconSvg } from '../lib/trainIcon';
 import { lineColour, lineTextColour } from '../lib/lineColours';
+import { addRailcamMarkers } from '../lib/railcams';
 
 interface LiveTrain {
   mode: string;
@@ -551,7 +552,7 @@ interface TreeLine { key: string; label: string; count: number }
 interface TreeService { name: string; lines: TreeLine[] }
 interface TreeState { name: string; services: TreeService[] }
 
-export default function LiveTrains() {
+export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (channelId: string) => void }) {
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
   const [trains, setTrains] = useState<LiveTrain[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -828,6 +829,9 @@ export default function LiveTrains() {
     routesRef.current = L.layerGroup().addTo(map);
     freightRef.current = L.layerGroup().addTo(map);
     markersRef.current = L.layerGroup().addTo(map);
+    // 📹 railcam markers: always shown, never counted as trains; tap
+    // jumps straight to that cam playing in the Railcams tab.
+    if (onWatchRailcam) addRailcamMarkers(map, onWatchRailcam);
     mapRef.current = map;
     const t = window.setTimeout(() => map.invalidateSize(), 150);
     return () => {

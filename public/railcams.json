@@ -1,1 +1,35 @@
-{"cams":[{"audio":true,"channelId":"UCDfzWJUphLWin6P9D4cUv0A","channelUrl":"https://www.youtube.com/@stevenhoefel","lines":"Sandringham, Cranbourne, Frankston and Pakenham lines junction","location":"South Yarra, Melbourne","name":"South Yarra Station","notes":"24/7 view over the platforms where the Sandringham line diverges from the Cranbourne, Frankston and Pakenham lines, with lineside audio — horns and all.","state":"VIC","streamer":"Steven Hoefel","videoId":"7Lu9rWg7ngI"},{"audio":false,"channelId":"UCBLYEpaunYAgGekSv6YTN-A","channelUrl":"https://www.youtube.com/channel/UCBLYEpaunYAgGekSv6YTN-A","lines":"V/Line Regional Rail Link, Sunbury Metro and the Sydney standard gauge","location":"Sunshine Station, Melbourne","name":"Sunshine Railcam","notes":"24/7 view from the north end of Sunshine station: V/Line trains to Geelong, Ballarat and Bendigo, Metro trains to Sunbury, and interstate standard-gauge trains toward Sydney. Video only, no audio.","state":"VIC","streamer":"Sunshine Railcam","videoId":"H7FU3qlp15s"}],"updated":"2026-12-28"}
+{
+  "cams": [
+    {
+      "audio": true,
+      "channelId": "UCDfzWJUphLWin6P9D4cUv0A",
+      "channelUrl": "https://www.youtube.com/@stevenhoefel",
+      "lines": "Sandringham, Cranbourne, Frankston and Pakenham lines junction",
+      "location": "South Yarra, Melbourne",
+      "name": "South Yarra Station",
+      "notes": "24/7 view over the platforms where the Sandringham line diverges from the Cranbourne, Frankston and Pakenham lines, with lineside audio — horns and all.",
+      "state": "VIC",
+      "streamer": "Steven Hoefel",
+      "videoId": "7Lu9rWg7ngI",
+      "lat": -37.8378743,
+      "lng": 144.9924037,
+      "coordNote": "South Yarra station (OpenStreetMap)"
+    },
+    {
+      "audio": false,
+      "channelId": "UCBLYEpaunYAgGekSv6YTN-A",
+      "channelUrl": "https://www.youtube.com/channel/UCBLYEpaunYAgGekSv6YTN-A",
+      "lines": "V/Line Regional Rail Link, Sunbury Metro and the Sydney standard gauge",
+      "location": "Sunshine Station, Melbourne",
+      "name": "Sunshine Railcam",
+      "notes": "24/7 view from the north end of Sunshine station: V/Line trains to Geelong, Ballarat and Bendigo, Metro trains to Sunbury, and interstate standard-gauge trains toward Sydney. Video only, no audio.",
+      "state": "VIC",
+      "streamer": "Sunshine Railcam",
+      "videoId": "H7FU3qlp15s",
+      "lat": -37.78692,
+      "lng": 144.82978,
+      "coordNote": "camera viewpoint, north end of Sunshine station"
+    }
+  ],
+  "updated": "2026-12-28"
+}

@@ -3,6 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Sighting } from '../lib/types';
 import { sightingIconMode, trainIconSvg } from '../lib/trainIcon';
+import { addRailcamMarkers } from '../lib/railcams';
 
 interface Props {
   sightings: Sighting[];
@@ -14,6 +15,8 @@ interface Props {
     onPick: (lat: number, lng: number) => void;
   };
   className?: string;
+  /** Show 📹 railcam markers (Map tab); tap jumps to that cam playing. */
+  onWatchRailcam?: (channelId: string) => void;
 }
 
 const SYDNEY: [number, number] = [-33.8688, 151.2093];
@@ -28,7 +31,7 @@ function pinIcon(approx: boolean, sighting?: Sighting): L.DivIcon {
   });
 }
 
-export default function MapView({ sightings, onSelect, picker, className }: Props) {
+export default function MapView({ sightings, onSelect, picker, className, onWatchRailcam }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
@@ -36,6 +39,9 @@ export default function MapView({ sightings, onSelect, picker, className }: Prop
   // Keep latest callbacks without re-creating the map.
   const onSelectRef = useRef(onSelect);
   const onPickRef = useRef(picker?.onPick);
+  const onWatchRailcamRef = useRef(onWatchRailcam);
+  useEffect(() => { onWatchRailcamRef.current = onWatchRailcam; }, [onWatchRailcam]);
+  const showRailcams = Boolean(onWatchRailcam) && !picker;
   useEffect(() => { onSelectRef.current = onSelect; }, [onSelect]);
   useEffect(() => { onPickRef.current = picker?.onPick; }, [picker?.onPick]);
   const isPicker = Boolean(picker);
@@ -49,6 +55,9 @@ export default function MapView({ sightings, onSelect, picker, className }: Prop
         '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors',
     }).addTo(map);
     markersRef.current = L.layerGroup().addTo(map);
+    if (showRailcams) {
+      addRailcamMarkers(map, (id) => onWatchRailcamRef.current?.(id));
+    }
     mapRef.current = map;
     if (isPicker) {
       map.on('click', (e: L.LeafletMouseEvent) => {

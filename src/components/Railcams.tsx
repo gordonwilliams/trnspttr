@@ -1,25 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { loadRailcams, type Railcam, type RailcamsData } from '../lib/railcams';
 
-interface Railcam {
-  name: string;
-  location: string;
-  state: string;
-  lines: string;
-  streamer: string;
-  channelId: string;
-  channelUrl: string;
-  videoId: string;
-  audio: boolean;
-  notes: string;
-}
+function CamCard({ cam, focused }: { cam: Railcam; focused: boolean }) {
+  const [playing, setPlaying] = useState(focused);
+  const cardRef = useRef<HTMLElement | null>(null);
 
-interface RailcamsData {
-  updated: string;
-  cams: Railcam[];
-}
-
-function CamCard({ cam }: { cam: Railcam }) {
-  const [playing, setPlaying] = useState(false);
+  // Arriving from a 📹 map marker: start playing and bring the card into view.
+  useEffect(() => {
+    if (!focused) return;
+    setPlaying(true);
+    const t = window.setTimeout(
+      () => cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+      150,
+    );
+    return () => window.clearTimeout(t);
+  }, [focused]);
   const [thumbOk, setThumbOk] = useState(true);
   const liveUrl = `https://www.youtube.com/channel/${cam.channelId}/live`;
   // Channel-based live embed: resolves to whatever the channel is streaming
@@ -29,7 +24,7 @@ function CamCard({ cam }: { cam: Railcam }) {
     '&autoplay=1&mute=1&playsinline=1&rel=0';
 
   return (
-    <article className="card railcam-card">
+    <article ref={cardRef} className={`card railcam-card${focused ? ' railcam-card--focused' : ''}`}>
       <h3>
         📹 {cam.name} <span className="pill pill-green">● Live</span>
       </h3>
@@ -91,13 +86,12 @@ function CamCard({ cam }: { cam: Railcam }) {
   );
 }
 
-export default function Railcams() {
+export default function Railcams({ focusChannelId }: { focusChannelId?: string | null }) {
   const [data, setData] = useState<RailcamsData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch(`/railcams.json?v=${Date.now()}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('unavailable'))))
+    loadRailcams()
       .then(setData)
       .catch(() => setError('Railcams are unavailable right now.'));
   }, []);
@@ -117,7 +111,7 @@ export default function Railcams() {
       </div>
 
       {data?.cams.map((cam) => (
-        <CamCard key={cam.channelId} cam={cam} />
+        <CamCard key={cam.channelId} cam={cam} focused={cam.channelId === focusChannelId} />
       ))}
 
       <div className="card">
