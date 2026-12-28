@@ -36,6 +36,12 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
   const [memberSearch, setMemberSearch] = useState('');
   const [typeOverrides, setTypeOverrides] = useState<Record<string, AccountType>>({});
   const [typeBusy, setTypeBusy] = useState<string | null>(null);
+  const memberQuery = memberSearch.trim().toLowerCase();
+  const matchingMembers = memberQuery
+    ? Object.values(profiles)
+        .filter((m) => `${m.display_name ?? ''} ${m.username}`.toLowerCase().includes(memberQuery))
+        .sort((a, b) => profileName(profiles, a.id).localeCompare(profileName(profiles, b.id)))
+    : [];
   const [gameBest, setGameBest] = useState<{
     best_score: number;
     best_rank: string | null;
@@ -329,9 +335,16 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
               aria-label="Search members for account type"
               style={{ width: '100%', marginBottom: 10 }}
             />
-            {Object.values(profiles)
-              .filter((m) => `${m.display_name ?? ''} ${m.username}`.toLowerCase().includes(memberSearch.trim().toLowerCase()))
-              .sort((a, b) => profileName(profiles, a.id).localeCompare(profileName(profiles, b.id)))
+            {!memberQuery && (
+              <p className="muted small">Search above to find a member — only matches are shown.</p>
+            )}
+            {memberQuery && matchingMembers.length === 0 && (
+              <p className="muted small">No members match “{memberSearch.trim()}”.</p>
+            )}
+            {memberQuery && matchingMembers.length > 0 && (
+              <p className="muted small">{matchingMembers.length} matching member{matchingMembers.length === 1 ? '' : 's'}:</p>
+            )}
+            {matchingMembers
               .map((m) => {
                 const current = typeOverrides[m.id] ?? effectiveAccountType(m);
                 return (
