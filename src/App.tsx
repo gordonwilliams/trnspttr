@@ -337,8 +337,8 @@ export default function App() {
     { id: 'notes', label: 'Notes', icon: '📝' },
     { id: 'chat', label: 'Chat', icon: '💬' },
     { id: 'messages', label: 'Messages', icon: '✉️' },
-    { id: 'profile', label: 'Profile', icon: '👤' },
     { id: 'railcams', label: 'Railcams', icon: '📹' },
+    { id: 'profile', label: 'Profile', icon: '👤' },
   ];
 
   return (
