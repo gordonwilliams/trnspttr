@@ -29,6 +29,21 @@
       "lat": -37.78692,
       "lng": 144.82978,
       "coordNote": "camera viewpoint, north end of Sunshine station"
+    },
+    {
+      "audio": false,
+      "channelId": "UCwVl4_BwKI7SXN4tztuR7Fg",
+      "channelUrl": "https://www.youtube.com/@townsvilleport",
+      "lines": "Port of Townsville rail siding off the North Coast line",
+      "location": "Port of Townsville, Queensland",
+      "name": "Port of Townsville",
+      "notes": "Official port camera over the truck marshalling area, with freight wagons on the port rail siding along the right of frame. Parked rakes and occasional shunting rather than passing trains.",
+      "state": "QLD",
+      "streamer": "Port of Townsville",
+      "videoId": "EabbsMllaIc",
+      "lat": -19.2593,
+      "lng": 146.8345,
+      "coordNote": "Port of Townsville truck marshalling area (approx.)"
     }
   ],
   "updated": "2026-12-28"
