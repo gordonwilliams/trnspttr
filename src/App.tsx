@@ -64,6 +64,7 @@ export default function App() {
   const [profileLoading, setProfileLoading] = useState(false);
   const [profiles, setProfiles] = useState<ProfileMap>({});
   const [sightings, setSightings] = useState<Sighting[]>([]);
+  const [sightingsLoaded, setSightingsLoaded] = useState(false);
   const [dataError, setDataError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('map');
   const [railcamFocus, setRailcamFocus] = useState<string | null>(null);
@@ -104,6 +105,7 @@ export default function App() {
       if (!next) {
         setProfile(null);
         setSightings([]);
+        setSightingsLoaded(false);
         setSelectedId(null);
         setTab('map');
       }
@@ -141,6 +143,7 @@ export default function App() {
       .limit(500);
     if (error) {
       setDataError(error.message);
+      setSightingsLoaded(true); // let the map fit railcams at least
       return;
     }
     const rows = (data ?? []) as Sighting[];
@@ -152,6 +155,7 @@ export default function App() {
       for (const r of rows) r.photoUrl = byPath.get(r.photo_path) ?? undefined;
     }
     setSightings(rows);
+    setSightingsLoaded(true);
     setDataError(null);
   }, []);
 
@@ -416,7 +420,7 @@ export default function App() {
         <>
           {tab === 'map' && (
             <section aria-label="Sightings map">
-              <MapView sightings={sightings} onSelect={(s) => setSelectedId(s.id)} onWatchRailcam={openRailcam} />
+              <MapView sightings={sightings} sightingsLoaded={sightingsLoaded} onSelect={(s) => setSelectedId(s.id)} onWatchRailcam={openRailcam} />
               <p className="muted small">
                 {sightings.length === 0
                   ? 'No sightings yet — be the first to drop a pin from the Upload tab.'

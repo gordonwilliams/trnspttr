@@ -3,7 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Sighting } from '../lib/types';
 import { sightingIconMode, trainIconSvg } from '../lib/trainIcon';
-import { addRailcamMarkers } from '../lib/railcams';
+import { addRailcamMarkers, loadRailcams } from '../lib/railcams';
 
 interface Props {
   sightings: Sighting[];
@@ -17,6 +17,11 @@ interface Props {
   className?: string;
   /** Show 📹 railcam markers (Map tab); tap jumps to that cam playing. */
   onWatchRailcam?: (channelId: string) => void;
+  /**
+   * Map tab only: true once the sightings fetch has finished (even if it
+   * returned none), so the opening auto-fit knows it has every pin.
+   */
+  sightingsLoaded?: boolean;
 }
 
 const SYDNEY: [number, number] = [-33.8688, 151.2093];
@@ -31,7 +36,7 @@ function pinIcon(approx: boolean, sighting?: Sighting): L.DivIcon {
   });
 }
 
-export default function MapView({ sightings, onSelect, picker, className, onWatchRailcam }: Props) {
+export default function MapView({ sightings, onSelect, picker, className, onWatchRailcam, sightingsLoaded }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
@@ -46,6 +51,50 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
   useEffect(() => { onPickRef.current = picker?.onPick; }, [picker?.onPick]);
   const isPicker = Boolean(picker);
 
+  // Opening auto-fit (Map tab, Gordon's direction 2026-12-28): when the
+  // Sightings Map opens, zoom out to show every sighting pin AND every
+  // 📹 railcam marker. MapView remounts each time the tab is entered, so
+  // fitting once per mount = fitting on open; after that the member's
+  // pan/zoom is never fought (no refit on realtime sighting updates).
+  const fittedRef = useRef(false);
+  // null = railcams.json not resolved yet; [] = loaded/failed, no points.
+  const railcamPointsRef = useRef<[number, number][] | null>(null);
+  const sightingsRef = useRef(sightings);
+  useEffect(() => { sightingsRef.current = sightings; }, [sightings]);
+  const sightingsLoadedRef = useRef(sightingsLoaded);
+  useEffect(() => { sightingsLoadedRef.current = sightingsLoaded; }, [sightingsLoaded]);
+
+  const maybeFitAll = () => {
+    const map = mapRef.current;
+    if (!map || !showRailcams || fittedRef.current) return;
+    if (railcamPointsRef.current === null) return; // cams not loaded yet
+    if (!sightingsLoadedRef.current) return; // sightings fetch not finished
+    const points: [number, number][] = [];
+    for (const s of sightingsRef.current) {
+      if (Number.isFinite(s.latitude) && Number.isFinite(s.longitude)) {
+        points.push([s.latitude, s.longitude]);
+      }
+    }
+    points.push(...railcamPointsRef.current);
+    fittedRef.current = true;
+    if (points.length === 0) return; // keep the default view
+    map.invalidateSize();
+    if (points.length === 1) {
+      map.setView(points[0], 12, { animate: false });
+      return;
+    }
+    map.fitBounds(L.latLngBounds(points), {
+      // Extra bottom padding keeps the southernmost pins clear of the
+      // tab bar; maxZoom stops a tight cluster zooming in absurdly.
+      paddingTopLeft: [36, 36],
+      paddingBottomRight: [36, 56],
+      maxZoom: 13,
+      animate: false,
+    });
+  };
+  const maybeFitAllRef = useRef(maybeFitAll);
+  maybeFitAllRef.current = maybeFitAll;
+
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
     const map = L.map(containerRef.current).setView(SYDNEY, 10);
@@ -57,6 +106,16 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
     markersRef.current = L.layerGroup().addTo(map);
     if (showRailcams) {
       addRailcamMarkers(map, (id) => onWatchRailcamRef.current?.(id));
+      loadRailcams()
+        .then((data) => {
+          railcamPointsRef.current = data.cams
+            .filter((c) => typeof c.lat === 'number' && typeof c.lng === 'number')
+            .map((c) => [c.lat as number, c.lng as number]);
+        })
+        .catch(() => {
+          railcamPointsRef.current = []; // fit sightings only
+        })
+        .finally(() => maybeFitAllRef.current());
     }
     mapRef.current = map;
     if (isPicker) {
@@ -92,10 +151,15 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
       marker.addTo(group);
       bounds.push([s.latitude, s.longitude]);
     }
-    if (!isPicker && bounds.length > 0) {
+    if (showRailcams) {
+      // Map tab: opening auto-fit over sightings + railcams, once only.
+      maybeFitAllRef.current();
+    } else if (!isPicker && bounds.length > 0) {
+      // Sighting-detail mini map: frame the single sighting, as before.
       map.fitBounds(L.latLngBounds(bounds).pad(0.15), { maxZoom: 13 });
     }
-  }, [sightings, isPicker]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sightings, isPicker, sightingsLoaded]);
 
   // Picker pin
   useEffect(() => {
