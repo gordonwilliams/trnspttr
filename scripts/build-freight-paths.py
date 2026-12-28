@@ -144,6 +144,7 @@ def main():
                   if {p['from'], p['to']} & {'Tottenham', 'ANZAC Siding',
                                              'SCT - Laverton Loop'}
                   and 'Keswick' in (p['from'], p['to']))
+    print('NOTE: now run scripts/build-freight-line.py to embed the corridor polyline')
     print(f'{len(paths)} paths ({through} Melbourne<->Keswick through), '
           f'{os.path.getsize(dest)//1024} KB -> {dest}')
     for p in paths:

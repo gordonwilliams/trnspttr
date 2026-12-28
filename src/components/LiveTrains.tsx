@@ -204,6 +204,45 @@ interface FreightData {
   source: string;
   points: Record<string, [number, number]>;
   paths: FreightPath[];
+  // Actual rail line (Tottenham→Keswick polyline from OpenStreetMap
+  // geometry, scripts/build-freight-line.py) and each timing point's
+  // arc-length km along it. Pins interpolate ALONG the line, not in a
+  // straight line between distant timing points.
+  line?: [number, number][];
+  pointKm?: Record<string, number>;
+  lineKm?: number;
+}
+// Cumulative km along the corridor line, cached per data object.
+const freightCumCache = new WeakMap<FreightData, number[]>();
+function freightPositionAtKm(
+  data: FreightData, km: number,
+): { lat: number; lng: number; bearing: number } | null {
+  const line = data.line;
+  if (!line || line.length < 2) return null;
+  let cum = freightCumCache.get(data);
+  if (!cum) {
+    cum = [0];
+    for (let i = 1; i < line.length; i++) {
+      cum.push(cum[i - 1] + haversineKm(line[i - 1][0], line[i - 1][1], line[i][0], line[i][1]));
+    }
+    freightCumCache.set(data, cum);
+  }
+  const target = Math.max(0, Math.min(cum[cum.length - 1], km));
+  let lo = 0;
+  let hi = cum.length - 1;
+  while (lo < hi - 1) {
+    const mid = (lo + hi) >> 1;
+    if (cum[mid] <= target) lo = mid; else hi = mid;
+  }
+  const segKm = cum[lo + 1] - cum[lo];
+  const f = segKm > 0 ? (target - cum[lo]) / segKm : 0;
+  const a = line[lo];
+  const b = line[lo + 1];
+  return {
+    lat: a[0] + (b[0] - a[0]) * f,
+    lng: a[1] + (b[1] - a[1]) * f,
+    bearing: (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI,
+  };
 }
 function vicNow(now: Date): { day: number; mins: number } {
   const parts = new Intl.DateTimeFormat('en-AU', {
@@ -240,11 +279,23 @@ function estimatedFreight(
       const b = data.points[bName];
       if (!a || !b) continue;
       const frac = bMins > aMins ? (t - aMins) / (bMins - aMins) : 0;
-      const lat = a[0] + (b[0] - a[0]) * frac;
-      const lng = a[1] + (b[1] - a[1]) * frac;
-      const bearing = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+      // Interpolate along the actual rail line by arc length; straight
+      // lines between timing points (Gheringhap→Maroona is 160 km) cut
+      // across country kilometres from the track.
+      const aKm = data.pointKm?.[aName];
+      const bKm = data.pointKm?.[bName];
+      const onLine = aKm != null && bKm != null
+        ? freightPositionAtKm(data, aKm + (bKm - aKm) * frac)
+        : null;
+      const lat = onLine ? onLine.lat : a[0] + (b[0] - a[0]) * frac;
+      const lng = onLine ? onLine.lng : a[1] + (b[1] - a[1]) * frac;
+      const bearing = onLine
+        ? onLine.bearing + (bKm != null && aKm != null && bKm < aKm ? 180 : 0)
+        : (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
       const speedKmh = bMins > aMins
-        ? Math.round(haversineKm(a[0], a[1], b[0], b[1]) / ((bMins - aMins) / 60))
+        ? Math.round((aKm != null && bKm != null
+          ? Math.abs(bKm - aKm)
+          : haversineKm(a[0], a[1], b[0], b[1])) / ((bMins - aMins) / 60))
         : null;
       out.push({
         mode: 'Freight (estimated)',
@@ -339,9 +390,12 @@ const RAIL_REGIONS: [string, number, number, number, number][] = [
   ['qldnorth3', -23.55, 148.35, -20.95, 150.75],
   ['qldnorth4', -20.65, 146.55, -18.75, 148.75],
   ['qldnorth5', -19.45, 145.65, -16.75, 146.95],
-  // Melbourne–Adelaide freight corridor (2026-12-28).
+  // Melbourne–Adelaide freight corridor (2026-12-28). gheringhap fills
+  // the Gheringhap–Maroona gap and savic reaches south to Bordertown;
+  // the original boxes left freight pins there with nothing to snap to.
   ['westvic', -37.55, 141.05, -36.15, 143.05],
-  ['savic', -35.65, 138.55, -34.85, 141.05],
+  ['gheringhap', -38.20, 142.70, -37.30, 144.35],
+  ['savic', -36.55, 138.55, -34.85, 141.05],
 ];
 function regionsAt(lat: number, lng: number): string[] {
   return RAIL_REGIONS
@@ -502,6 +556,7 @@ export default function LiveTrains() {
   const [estimatedCounts, setEstimatedCounts] = useState<Record<string, number>>({});
   const [heritageList, setHeritageList] = useState<{ name: string; state: string }[]>([]);
   const [freightUpcoming, setFreightUpcoming] = useState<string[]>([]);
+  const [freightLine, setFreightLine] = useState<[number, number][]>([]);
   const [matchedTotal, setMatchedTotal] = useState<number | null>(null);
   const [treeOpen, setTreeOpen] = useState(false);
   const [showRoutes, setShowRoutes] = useState(() => {
@@ -540,6 +595,7 @@ export default function LiveTrains() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
   const routesRef = useRef<L.LayerGroup | null>(null);
+  const freightRef = useRef<L.LayerGroup | null>(null);
   const routeKeyRef = useRef('');
   const fittedRef = useRef(false);
   const trainMarkersRef = useRef(new Map<string, {
@@ -633,6 +689,7 @@ export default function LiveTrains() {
             const fData = (await fRes.json()) as FreightData;
             estimatedAll = [...estimatedAll, ...estimatedFreight(fData, new Date(), pos)];
             setFreightUpcoming(upcomingFreight(fData, new Date()));
+            if (fData.line) setFreightLine(fData.line);
           }
         }
       } catch { /* heritage estimates are optional */ }
@@ -656,7 +713,11 @@ export default function LiveTrains() {
         // member — interstate selections snap and pause like local ones.
         const segs = await railSegmentsFor([pos, ...shown]);
         railSegsRef.current = segs;
-        shown = snapToRail(shown, segs);
+        // Freight pins already sit on the corridor polyline; snapping
+        // could pull them onto a parallel broad-gauge line instead.
+        const snapped = snapToRail(shown.filter((t) => !t.freight), segs);
+        let si = 0;
+        shown = shown.map((t) => (t.freight ? t : snapped[si++]));
         for (const t of shown) {
           const stations = stationsNear(t.lat, t.lng);
           if (stations.some(([slat, slng]) => haversineKm(t.lat, t.lng, slat, slng) < 0.15)) {
@@ -742,6 +803,7 @@ export default function LiveTrains() {
         '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors',
     }).addTo(map);
     routesRef.current = L.layerGroup().addTo(map);
+    freightRef.current = L.layerGroup().addTo(map);
     markersRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
     const t = window.setTimeout(() => map.invalidateSize(), 150);
@@ -799,6 +861,22 @@ export default function LiveTrains() {
     return () => { cancelled = true; };
   }, [trains, pos, showRoutes]);
 
+
+  // Draw the Melbourne–Adelaide freight corridor (dashed grey) whenever
+  // it is ticked, so members can see the path the estimate pins follow.
+  useEffect(() => {
+    const group = freightRef.current;
+    if (!group) return;
+    group.clearLayers();
+    if (filterMode !== 'lines' || !selectedLines.has(FREIGHT_KEY) || freightLine.length < 2) return;
+    L.polyline(freightLine as L.LatLngExpression[], {
+      color: '#ffffff', weight: 6, opacity: 0.45, interactive: false,
+    }).addTo(group);
+    L.polyline(freightLine as L.LatLngExpression[], {
+      color: '#6b7280', weight: 3.5, opacity: 0.95, dashArray: '8 6', interactive: false,
+    }).addTo(group);
+  }, [filterMode, selectedLines, freightLine, trains]);
+
   useEffect(() => {
     const map = mapRef.current;
     const group = markersRef.current;
@@ -819,7 +897,7 @@ export default function LiveTrains() {
     const seen = new Set<string>();
     const animations: {
       entry: { marker: L.Marker; lat: number; lng: number; stopUntil?: number; stopLat?: number; stopLng?: number };
-      fromLat: number; fromLng: number; toLat: number; toLng: number;
+      fromLat: number; fromLng: number; toLat: number; toLng: number; freight?: boolean;
     }[] = [];
     const occurrences = new Map<string, number>();
     trains.forEach((t, i) => {
@@ -950,7 +1028,7 @@ export default function LiveTrains() {
             }
           }
         }
-        animations.push({ entry: existing, fromLat: existing.lat, fromLng: existing.lng, toLat: destLat, toLng: destLng });
+        animations.push({ entry: existing, fromLat: existing.lat, fromLng: existing.lng, toLat: destLat, toLng: destLng, freight: t.freight });
       } else {
         // New pin: start at the reported position and glide immediately,
         // so there's no static wait for the first refresh.
@@ -964,7 +1042,7 @@ export default function LiveTrains() {
           entry.stopLng = toLng;
         }
         trainMarkersRef.current.set(key, entry);
-        animations.push({ entry, fromLat: t.lat, fromLng: t.lng, toLat, toLng });
+        animations.push({ entry, fromLat: t.lat, fromLng: t.lng, toLat, toLng, freight: t.freight });
       }
       bounds.push([t.lat, t.lng]);
     });
@@ -981,7 +1059,7 @@ export default function LiveTrains() {
           a.entry.lng = a.fromLng + (a.toLng - a.fromLng) * f;
           // Keep gliding pins on the track through curves, not cutting
           // across roads on a straight line.
-          if (railSegsRef.current.length) {
+          if (!a.freight && railSegsRef.current.length) {
             const snapped = snapToRail(
               [{ mode: '', label: '', route: null, destination: null, lat: a.entry.lat, lng: a.entry.lng, bearing: null, speedKmh: null, distanceKm: 0, timestamp: null }],
               railSegsRef.current,
@@ -1191,17 +1269,17 @@ export default function LiveTrains() {
           </div>
         )}
       </div>
+      {filterMode === 'lines' && selectedLines.has(FREIGHT_KEY) && freightUpcoming.length > 0 && (
+        <div className="card">
+          <strong>🚂 Upcoming Melbourne–Adelaide freight paths today</strong>
+          {freightUpcoming.map((u) => (
+            <div className="muted small" key={u}>{u}</div>
+          ))}
+          <div className="muted small">Booked paths from the ARTC Master Train Plan — freight may run early, late or not at all. Grey dashed line on the map is the corridor; pins follow the actual railway.</div>
+        </div>
+      )}
       <div ref={containerRef} className="map" role="application" aria-label="Map of live trains near you" />
       <div className="card">
-        {filterMode === 'lines' && selectedLines.has(FREIGHT_KEY) && freightUpcoming.length > 0 && (
-          <div className="comment">
-            <strong>🚂 Upcoming Melbourne–Adelaide freight paths today</strong>
-            {freightUpcoming.map((u) => (
-              <div className="muted small" key={u}>{u}</div>
-            ))}
-            <div className="muted small">Booked paths from the ARTC Master Train Plan — freight may run early, late or not at all.</div>
-          </div>
-        )}
         {trains.length === 0 && !error && (
           <p className="muted">{loading ? 'Finding trains…' : filterMode === 'lines' ? 'No trains on your ticked lines right now.' : 'No live trains found nearby right now.'}</p>
         )}

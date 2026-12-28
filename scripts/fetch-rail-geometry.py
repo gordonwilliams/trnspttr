@@ -34,7 +34,12 @@ LONG_DISTANCE = {
  # Melbourne–Adelaide freight corridor (2026-12-28): Ararat–Dimboola–
  # Serviceton and Wolseley–Murray Bridge–Adelaide Hills.
  'westvic': (-37.55, 141.05, -36.15, 143.05),
- 'savic': (-35.65, 138.55, -34.85, 141.05),
+ # Gheringhap–Maroona gap + south-east SA (2026-12-28): the original
+ # westvic/savic boxes missed Gheringhap→Maroona and Wolseley→Tailem Bend,
+ # so freight pins there had no geometry to snap to. savic box widened
+ # south to cover Keith/Bordertown.
+ 'gheringhap': (-38.20, 142.70, -37.30, 144.35),
+ 'savic': (-36.55, 138.55, -34.85, 141.05),
 }
 OUT='/home/hatch/workspace/trnspttr-public/public/rail'
 def _proj(lat,lng,lat0):

@@ -80,7 +80,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--signal); ou
 .msg-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .msg-head .when { color: var(--muted); font-size: 0.78rem; }
 .bottomnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
-  background: rgba(10,31,51,.97); border-top: 2px solid var(--signal);
+  background: var(--navy); border-top: 2px solid var(--signal);
   display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); }
 .bottomnav-inner { display: grid; grid-template-columns: repeat(6, 1fr); width: 100%; max-width: 720px; margin: 0 auto; }
 .bottomnav button { flex: 1; background: none; border: none; color: var(--muted);
