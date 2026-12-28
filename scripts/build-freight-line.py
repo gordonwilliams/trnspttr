@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Melbourne–Adelaide freight corridor polyline.
+"""Build a freight corridor polyline (Melbourne–Adelaide / Sydney–Melbourne).
 
 Freight pins used to interpolate in a straight line between distant
 timing points (e.g. Gheringhap→Maroona), which cut across country and
@@ -11,18 +11,28 @@ arc-length (km) along the line. The app then interpolates along the
 polyline by time fraction and draws it dashed when the corridor is
 ticked.
 
-Run after scripts/build-freight-paths.py and after refreshing geometry
-(scripts/fetch-rail-geometry.py gheringhap savic westvic ...):
-  python3 scripts/build-freight-line.py
+Run after the corridor's build script and after refreshing geometry:
+  python3 scripts/build-freight-line.py [melbourne-adelaide|sydney-melbourne]
 """
 import heapq
 import json
 import math
 import os
+import sys
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
-REGIONS = ['melbourne', 'geelong', 'gheringhap', 'ballarat', 'westvic',
-           'savic', 'adelaide']
+CORRIDORS = {
+    'melbourne-adelaide': (
+        'freight-melbourne-adelaide.json',
+        ['melbourne', 'geelong', 'gheringhap', 'ballarat', 'westvic',
+         'savic', 'adelaide']),
+    'sydney-melbourne': (
+        'freight-sydney-melbourne.json',
+        ['melbourne', 'seymour', 'riverina1', 'riverina2',
+         'southernhighlands', 'macarthur', 'sydney']),
+}
+CORRIDOR = sys.argv[1] if len(sys.argv) > 1 else 'melbourne-adelaide'
+DATA_FILE, REGIONS = CORRIDORS[CORRIDOR]
 
 
 def hav_km(a, b):
@@ -67,6 +77,38 @@ def build_graph(segs, extra_points):
         snapped[name] = (round(plat, 5), round(plng, 5))
         splits.setdefault(i, []).append((f, snapped[name]))
         print(f'{name}: projected {dist:.0f} m onto track')
+    # Merge endpoints within ~25 m: geometry fetched per region rounds
+    # shared OSM nodes slightly differently, which otherwise disconnects
+    # the graph at region seams (e.g. Melbourne/Seymour, 1 m apart).
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    nodes = set()
+    for a, b, c, d in segs:
+        nodes.add((a, b)); nodes.add((c, d))
+    grid = {}
+    for n in nodes:
+        grid.setdefault((int(n[0] / 0.0003), int(n[1] / 0.0003)), []).append(n)
+    for n in nodes:
+        ci, cj = int(n[0] / 0.0003), int(n[1] / 0.0003)
+        for di in (-1, 0, 1):
+            for dj in (-1, 0, 1):
+                for m in grid.get((ci + di, cj + dj), []):
+                    if m > n and hav_km(n, m) < 0.025:
+                        parent[find(m)] = find(n)
+    canon = {n: find(n) for n in nodes}
+    snapped = {k: canon.get(v, v) for k, v in snapped.items()}
+    splits = {i: [(f, canon.get(pt, pt)) for f, pt in v]
+              for i, v in splits.items()}
+    segs = [(canon[(a, b)][0], canon[(a, b)][1],
+             canon[(c, d)][0], canon[(c, d)][1]) for a, b, c, d in segs]
+
     adj = {}
 
     def add(p, q):
@@ -139,7 +181,7 @@ def simplify(pts, tol_m=20.0):
 
 
 def main():
-    freight_path = os.path.join(ROOT, 'public', 'freight-melbourne-adelaide.json')
+    freight_path = os.path.join(ROOT, 'public', DATA_FILE)
     with open(freight_path) as f:
         data = json.load(f)
     points = data['points']  # insertion order = corridor order

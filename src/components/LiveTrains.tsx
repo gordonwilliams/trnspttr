@@ -191,10 +191,16 @@ function estimatedWA(now: Date, pos: { lat: number; lng: number }, includeAll: b
 
 // Freight paths from the ARTC Master Train Plan (public working
 // timetable): booked paths, not live GPS. Opt-in via Choose lines only,
-// never in Closest 20. Data: public/freight-melbourne-adelaide.json,
-// built by scripts/build-freight-paths.py. Stop times are minutes since
-// midnight Victorian time on the path's start day (may exceed 1440).
-export const FREIGHT_KEY = 'Freight (timetable estimate)|ARTC paths|Melbourne–Adelaide';
+// never in Closest 20. Data: public/freight-<corridor>.json, built by
+// scripts/build-freight-paths.py (Melbourne–Adelaide) and
+// scripts/build-freight-sydney-melbourne.py. Stop times are minutes
+// since midnight local time on the path's start day (may exceed 1440).
+export const FREIGHT_CORRIDORS = [
+  { label: 'Melbourne–Adelaide', file: '/freight-melbourne-adelaide.json' },
+  { label: 'Sydney–Melbourne', file: '/freight-sydney-melbourne.json' },
+];
+export const freightKey = (label: string) =>
+  `Freight (timetable estimate)|ARTC paths|${label}`;
 interface FreightPath {
   no: string; day: number; operator: string; commodity: string;
   lengthM: number | null; from: string; to: string;
@@ -261,6 +267,7 @@ function fmtMins(mins: number): string {
 }
 function estimatedFreight(
   data: FreightData, now: Date, pos: { lat: number; lng: number },
+  corridor: string,
 ): LiveTrain[] {
   const { day, mins } = vicNow(now);
   const out: LiveTrain[] = [];
@@ -300,7 +307,7 @@ function estimatedFreight(
       out.push({
         mode: 'Freight (estimated)',
         label: path.no,
-        route: 'Melbourne–Adelaide',
+        route: corridor,
         destination: path.to,
         estimated: true,
         freight: true,
@@ -396,6 +403,12 @@ const RAIL_REGIONS: [string, number, number, number, number][] = [
   ['westvic', -37.55, 141.05, -36.15, 143.05],
   ['gheringhap', -38.20, 142.70, -37.30, 144.35],
   ['savic', -36.55, 138.55, -34.85, 141.05],
+  // Sydney–Melbourne freight corridor (2026-12-28): Albury–Wagga–Junee,
+  // Junee–Cootamundra–Harden–Yass–Goulburn, Mittagong–Macarthur–Glenfield.
+  // seymour covers Tottenham–Albury, southernhighlands Goulburn–Mittagong.
+  ['riverina1', -36.25, 146.80, -34.75, 147.95],
+  ['riverina2', -35.15, 147.45, -34.35, 149.85],
+  ['macarthur', -34.55, 150.30, -33.85, 151.00],
 ];
 function regionsAt(lat: number, lng: number): string[] {
   return RAIL_REGIONS
@@ -527,7 +540,7 @@ const STATE_FULL: Record<string, string> = {
 };
 // Full selection key for an estimated train, matching its tree row.
 function estimatedKey(t: LiveTrain): string {
-  if (t.freight) return FREIGHT_KEY;
+  if (t.freight) return freightKey(t.route ?? '');
   if (t.mode === 'Transperth (estimated)') {
     return `Western Australia (estimated)|Transperth|${t.route}`;
   }
@@ -555,8 +568,10 @@ export default function LiveTrains() {
   const [summary, setSummary] = useState<LineSummary[]>([]);
   const [estimatedCounts, setEstimatedCounts] = useState<Record<string, number>>({});
   const [heritageList, setHeritageList] = useState<{ name: string; state: string }[]>([]);
-  const [freightUpcoming, setFreightUpcoming] = useState<string[]>([]);
-  const [freightLine, setFreightLine] = useState<[number, number][]>([]);
+  const [freightUpcoming, setFreightUpcoming] =
+    useState<Record<string, string[]>>({});
+  const [freightLines, setFreightLines] =
+    useState<Record<string, [number, number][]>>({});
   const [matchedTotal, setMatchedTotal] = useState<number | null>(null);
   const [treeOpen, setTreeOpen] = useState(false);
   const [showRoutes, setShowRoutes] = useState(() => {
@@ -684,13 +699,21 @@ export default function LiveTrains() {
             ...estimatedHeritage(hData.railways, new Date(), pos, Number.POSITIVE_INFINITY),
             ...estimatedWA(new Date(), pos, true),
           ];
-          const fRes = await fetch(`/freight-melbourne-adelaide.json?v=${Date.now()}`);
-          if (fRes.ok) {
-            const fData = (await fRes.json()) as FreightData;
-            estimatedAll = [...estimatedAll, ...estimatedFreight(fData, new Date(), pos)];
-            setFreightUpcoming(upcomingFreight(fData, new Date()));
-            if (fData.line) setFreightLine(fData.line);
-          }
+          const upcoming: Record<string, string[]> = {};
+          const lines: Record<string, [number, number][]> = {};
+          await Promise.all(FREIGHT_CORRIDORS.map(async (c) => {
+            try {
+              const fRes = await fetch(`${c.file}?v=${Date.now()}`);
+              if (!fRes.ok) return;
+              const fData = (await fRes.json()) as FreightData;
+              estimatedAll = [...estimatedAll,
+                ...estimatedFreight(fData, new Date(), pos, c.label)];
+              upcoming[c.label] = upcomingFreight(fData, new Date());
+              if (fData.line) lines[c.label] = fData.line;
+            } catch { /* one corridor failing must not lose the other */ }
+          }));
+          setFreightUpcoming(upcoming);
+          setFreightLines(lines);
         }
       } catch { /* heritage estimates are optional */ }
       const estCounts: Record<string, number> = {};
@@ -862,20 +885,24 @@ export default function LiveTrains() {
   }, [trains, pos, showRoutes]);
 
 
-  // Draw the Melbourne–Adelaide freight corridor (dashed grey) whenever
-  // it is ticked, so members can see the path the estimate pins follow.
+  // Draw each ticked freight corridor (dashed grey) so members can see
+  // the path the estimate pins follow.
   useEffect(() => {
     const group = freightRef.current;
     if (!group) return;
     group.clearLayers();
-    if (filterMode !== 'lines' || !selectedLines.has(FREIGHT_KEY) || freightLine.length < 2) return;
-    L.polyline(freightLine as L.LatLngExpression[], {
-      color: '#ffffff', weight: 6, opacity: 0.45, interactive: false,
-    }).addTo(group);
-    L.polyline(freightLine as L.LatLngExpression[], {
-      color: '#6b7280', weight: 3.5, opacity: 0.95, dashArray: '8 6', interactive: false,
-    }).addTo(group);
-  }, [filterMode, selectedLines, freightLine, trains]);
+    if (filterMode !== 'lines') return;
+    for (const c of FREIGHT_CORRIDORS) {
+      const line = freightLines[c.label];
+      if (!selectedLines.has(freightKey(c.label)) || !line || line.length < 2) continue;
+      L.polyline(line as L.LatLngExpression[], {
+        color: '#ffffff', weight: 6, opacity: 0.45, interactive: false,
+      }).addTo(group);
+      L.polyline(line as L.LatLngExpression[], {
+        color: '#6b7280', weight: 3.5, opacity: 0.95, dashArray: '8 6', interactive: false,
+      }).addTo(group);
+    }
+  }, [filterMode, selectedLines, freightLines, trains]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -1105,8 +1132,11 @@ export default function LiveTrains() {
       add('Western Australia (estimated)', 'Transperth',
         { key, label: line.name, count: estimatedCounts[key] ?? 0 });
     }
-    add('Freight (timetable estimate)', 'ARTC paths',
-      { key: FREIGHT_KEY, label: 'Melbourne–Adelaide', count: estimatedCounts[FREIGHT_KEY] ?? 0 });
+    for (const c of FREIGHT_CORRIDORS) {
+      const key = freightKey(c.label);
+      add('Freight (timetable estimate)', 'ARTC paths',
+        { key, label: c.label, count: estimatedCounts[key] ?? 0 });
+    }
     for (const r of heritageList) {
       const service = STATE_FULL[r.state] ?? r.state;
       const key = `Heritage (scheduled)|${service}|${r.name}`;
@@ -1170,7 +1200,7 @@ export default function LiveTrains() {
       <div className="card">
         <h2>📡 Live trains near you</h2>
         <p className="muted small">
-          By default, the 20 closest live trains to your GPS location — Metro & V/Line (VIC), Sydney Trains, TrainLink & Sydney Metro (NSW), Queensland Rail (QLD), Adelaide Metro trains & trams (SA) and Canberra Light Rail (ACT) — plus estimated Transperth (WA) trains and scheduled heritage trains within 50 km (estimated from timetables, since WA publishes no live feed). Or tap “Choose lines” and tick the states, services and lines you care about, wherever they are — including Melbourne–Adelaide freight paths estimated from the ARTC Master Train Plan working timetable (booked paths only; freight may run early, late or not at all). Refreshed every
+          By default, the 20 closest live trains to your GPS location — Metro & V/Line (VIC), Sydney Trains, TrainLink & Sydney Metro (NSW), Queensland Rail (QLD), Adelaide Metro trains & trams (SA) and Canberra Light Rail (ACT) — plus estimated Transperth (WA) trains and scheduled heritage trains within 50 km (estimated from timetables, since WA publishes no live feed). Or tap “Choose lines” and tick the states, services and lines you care about, wherever they are — including Melbourne–Adelaide and Sydney–Melbourne freight paths estimated from the ARTC Master Train Plan working timetable (booked paths only; freight may run early, late or not at all). Refreshed every
           20 seconds. Heritage services can be cancelled for fire bans or extreme weather — check with the operator before heading out.
           Live data: Transport Victoria, Transport for NSW, Translink Queensland, Adelaide Metro and Transport Canberra open data.
         </p>
@@ -1269,15 +1299,18 @@ export default function LiveTrains() {
           </div>
         )}
       </div>
-      {filterMode === 'lines' && selectedLines.has(FREIGHT_KEY) && freightUpcoming.length > 0 && (
-        <div className="card">
-          <strong>🚂 Upcoming Melbourne–Adelaide freight paths today</strong>
-          {freightUpcoming.map((u) => (
-            <div className="muted small" key={u}>{u}</div>
-          ))}
-          <div className="muted small">Booked paths from the ARTC Master Train Plan — freight may run early, late or not at all. Grey dashed line on the map is the corridor; pins follow the actual railway.</div>
-        </div>
-      )}
+      {filterMode === 'lines' && FREIGHT_CORRIDORS
+        .filter((c) => selectedLines.has(freightKey(c.label))
+          && (freightUpcoming[c.label]?.length ?? 0) > 0)
+        .map((c) => (
+          <div className="card" key={c.label}>
+            <strong>🚂 Upcoming {c.label} freight paths today</strong>
+            {freightUpcoming[c.label].map((u) => (
+              <div className="muted small" key={u}>{u}</div>
+            ))}
+            <div className="muted small">Booked paths from the ARTC Master Train Plan — freight may run early, late or not at all. Grey dashed line on the map is the corridor; pins follow the actual railway.</div>
+          </div>
+        ))}
       <div ref={containerRef} className="map" role="application" aria-label="Map of live trains near you" />
       <div className="card">
         {trains.length === 0 && !error && (

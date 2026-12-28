@@ -1,0 +1,940 @@
+{
+ "section": "400",
+ "effective": "2026-11-15",
+ "trains": [
+  {
+   "no": "9325",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "00:04",
+    "Yass Jct": "01:23",
+    "Harden": "02:25",
+    "Cootamundra": "03:07"
+   }
+  },
+  {
+   "no": "1WM7",
+   "day": "MON",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Goulburn": "05:34",
+    "Yass Jct": "07:00",
+    "Harden": "08:08",
+    "Cootamundra": "08:53",
+    "Junee": "09:54",
+    "Wagga Wagga": "10:25",
+    "Culcairn": "11:27",
+    "Albury": "13:23"
+   }
+  },
+  {
+   "no": "2CM3",
+   "day": "MON",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 1500,
+   "times": {
+    "Junee": "20:25",
+    "Wagga Wagga": "22:02",
+    "Culcairn": "22:53",
+    "Albury": "00:28"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "14:07",
+    "Yass Jct": "15:26",
+    "Harden": "16:57",
+    "Cootamundra": "17:40"
+   }
+  },
+  {
+   "no": "1BM9",
+   "day": "MON",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Goulburn": "17:45",
+    "Yass Jct": "19:09",
+    "Harden": "20:18",
+    "Cootamundra": "21:00",
+    "Junee": "21:46",
+    "Wagga Wagga": "22:43",
+    "Culcairn": "00:50",
+    "Albury": "01:21"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "19:56",
+    "Yass Jct": "21:14",
+    "Harden": "22:16"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "23:57",
+    "Yass Jct": "01:16",
+    "Harden": "02:18",
+    "Cootamundra": "03:00"
+   }
+  },
+  {
+   "no": "2WM7",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Goulburn": "04:47",
+    "Yass Jct": "06:13",
+    "Harden": "08:07",
+    "Cootamundra": "08:53",
+    "Junee": "09:43",
+    "Wagga Wagga": "11:15",
+    "Culcairn": "12:44",
+    "Albury": "13:26"
+   }
+  },
+  {
+   "no": "1311",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Goulburn": "06:04",
+    "Yass Jct": "07:30",
+    "Harden": "08:38",
+    "Cootamundra": "09:23",
+    "Junee": "10:19"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "14:07",
+    "Yass Jct": "15:26",
+    "Harden": "16:57",
+    "Cootamundra": "17:40"
+   }
+  },
+  {
+   "no": "3NY3",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Goulburn": "15:58",
+    "Yass Jct": "18:04",
+    "Harden": "19:13"
+   }
+  },
+  {
+   "no": "2BM4",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Goulburn": "16:22",
+    "Yass Jct": "17:45",
+    "Harden": "18:53",
+    "Cootamundra": "19:35",
+    "Junee": "20:30",
+    "Wagga Wagga": "20:57",
+    "Culcairn": "21:46",
+    "Albury": "22:18"
+   }
+  },
+  {
+   "no": "3CM3",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 1500,
+   "times": {
+    "Junee": "20:05",
+    "Wagga Wagga": "21:43",
+    "Culcairn": "22:34",
+    "Albury": "01:26"
+   }
+  },
+  {
+   "no": "2BM9",
+   "day": "TUE",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Goulburn": "17:48",
+    "Yass Jct": "19:12",
+    "Harden": "20:21",
+    "Cootamundra": "21:03",
+    "Junee": "21:49",
+    "Wagga Wagga": "22:45",
+    "Culcairn": "01:03",
+    "Albury": "01:46"
+   }
+  },
+  {
+   "no": "3SM2",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Goulburn": "19:16",
+    "Yass Jct": "20:32",
+    "Harden": "21:31",
+    "Cootamundra": "22:08",
+    "Junee": "22:56",
+    "Wagga Wagga": "23:22",
+    "Culcairn": "01:28",
+    "Albury": "02:02"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "19:55",
+    "Yass Jct": "21:13",
+    "Harden": "22:15"
+   }
+  },
+  {
+   "no": "9329",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "21:09",
+    "Yass Jct": "22:35",
+    "Harden": "23:43",
+    "Cootamundra": "00:30"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "23:57",
+    "Yass Jct": "01:16",
+    "Harden": "02:18",
+    "Cootamundra": "03:00"
+   }
+  },
+  {
+   "no": "3SP1",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Goulburn": "00:36",
+    "Yass Jct": "02:00",
+    "Harden": "03:08"
+   }
+  },
+  {
+   "no": "3SM1",
+   "day": "WED",
+   "operator": "AUR",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Goulburn": "02:11",
+    "Yass Jct": "03:35",
+    "Harden": "04:43",
+    "Cootamundra": "05:25",
+    "Junee": "06:22",
+    "Wagga Wagga": "06:49",
+    "Culcairn": "08:15",
+    "Albury": "08:48"
+   }
+  },
+  {
+   "no": "3WM7",
+   "day": "WED",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Goulburn": "05:44",
+    "Yass Jct": "07:10",
+    "Harden": "08:18",
+    "Cootamundra": "09:03",
+    "Junee": "09:59",
+    "Wagga Wagga": "10:30",
+    "Culcairn": "11:32",
+    "Albury": "13:23"
+   }
+  },
+  {
+   "no": "1311",
+   "day": "WED",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Goulburn": "06:04",
+    "Yass Jct": "07:30",
+    "Harden": "08:38",
+    "Cootamundra": "09:23",
+    "Junee": "10:19"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "13:02",
+    "Yass Jct": "14:21",
+    "Harden": "15:23",
+    "Cootamundra": "16:05"
+   }
+  },
+  {
+   "no": "3BM4",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Goulburn": "16:26",
+    "Yass Jct": "17:51",
+    "Harden": "19:00",
+    "Cootamundra": "19:43",
+    "Junee": "20:40",
+    "Wagga Wagga": "21:07",
+    "Culcairn": "22:13",
+    "Albury": "01:18"
+   }
+  },
+  {
+   "no": "4CM3",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 1440,
+   "times": {
+    "Junee": "20:57",
+    "Wagga Wagga": "22:05",
+    "Culcairn": "00:52",
+    "Albury": "01:57"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "19:56",
+    "Yass Jct": "21:14",
+    "Harden": "22:16"
+   }
+  },
+  {
+   "no": "4SM2",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Goulburn": "20:30",
+    "Yass Jct": "21:46",
+    "Harden": "22:45",
+    "Cootamundra": "23:22",
+    "Junee": "00:10",
+    "Wagga Wagga": "01:46",
+    "Culcairn": "02:34",
+    "Albury": "03:08"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "23:57",
+    "Yass Jct": "01:16",
+    "Harden": "02:18",
+    "Cootamundra": "03:00"
+   }
+  },
+  {
+   "no": "4WM7",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Goulburn": "04:49",
+    "Yass Jct": "06:15",
+    "Harden": "07:48",
+    "Cootamundra": "08:34",
+    "Junee": "09:35",
+    "Wagga Wagga": "11:08",
+    "Culcairn": "12:35",
+    "Albury": "13:17"
+   }
+  },
+  {
+   "no": "1311",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Goulburn": "06:04",
+    "Yass Jct": "07:30",
+    "Harden": "08:38",
+    "Cootamundra": "09:23",
+    "Junee": "10:19"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "14:07",
+    "Yass Jct": "15:26",
+    "Harden": "16:57",
+    "Cootamundra": "17:40"
+   }
+  },
+  {
+   "no": "4BM9",
+   "day": "THU",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Goulburn": "15:51",
+    "Yass Jct": "17:15",
+    "Harden": "18:24",
+    "Cootamundra": "19:06",
+    "Junee": "19:52",
+    "Wagga Wagga": "20:23",
+    "Culcairn": "21:31",
+    "Albury": "22:04"
+   }
+  },
+  {
+   "no": "4BM4",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Goulburn": "16:24",
+    "Yass Jct": "17:48",
+    "Harden": "18:56",
+    "Cootamundra": "19:38",
+    "Junee": "20:35",
+    "Wagga Wagga": "21:02",
+    "Culcairn": "21:53",
+    "Albury": "22:26"
+   }
+  },
+  {
+   "no": "5CM3",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 1440,
+   "times": {
+    "Junee": "20:10",
+    "Wagga Wagga": "21:18",
+    "Culcairn": "22:34",
+    "Albury": "00:29"
+   }
+  },
+  {
+   "no": "5NY3",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Goulburn": "18:01",
+    "Yass Jct": "19:27",
+    "Harden": "20:35"
+   }
+  },
+  {
+   "no": "5SM2",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Goulburn": "19:38",
+    "Yass Jct": "21:37",
+    "Harden": "23:36",
+    "Cootamundra": "00:14",
+    "Junee": "01:07",
+    "Wagga Wagga": "01:51",
+    "Culcairn": "02:39",
+    "Albury": "03:13"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "19:56",
+    "Yass Jct": "21:14",
+    "Harden": "22:16"
+   }
+  },
+  {
+   "no": "9329",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "21:09",
+    "Yass Jct": "22:35",
+    "Harden": "23:43",
+    "Cootamundra": "00:30"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "23:57",
+    "Yass Jct": "01:16",
+    "Harden": "02:18",
+    "Cootamundra": "03:00"
+   }
+  },
+  {
+   "no": "6SP1",
+   "day": "FRI",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Goulburn": "03:11",
+    "Yass Jct": "04:35",
+    "Harden": "05:43"
+   }
+  },
+  {
+   "no": "5WM7",
+   "day": "FRI",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Goulburn": "05:46",
+    "Yass Jct": "07:12",
+    "Harden": "08:20",
+    "Cootamundra": "09:05",
+    "Junee": "10:06",
+    "Wagga Wagga": "10:37",
+    "Culcairn": "11:39",
+    "Albury": "13:23"
+   }
+  },
+  {
+   "no": "1311",
+   "day": "FRI",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Goulburn": "06:04",
+    "Yass Jct": "07:30",
+    "Harden": "08:38",
+    "Cootamundra": "09:23",
+    "Junee": "10:19"
+   }
+  },
+  {
+   "no": "6SM1",
+   "day": "FRI",
+   "operator": "AUR",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Goulburn": "11:44",
+    "Yass Jct": "13:08",
+    "Harden": "14:16",
+    "Cootamundra": "14:58",
+    "Junee": "15:53",
+    "Wagga Wagga": "16:20",
+    "Culcairn": "17:11",
+    "Albury": "17:47"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "14:07",
+    "Yass Jct": "15:26",
+    "Harden": "16:57",
+    "Cootamundra": "17:40"
+   }
+  },
+  {
+   "no": "6NY3",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Goulburn": "15:58",
+    "Yass Jct": "17:25",
+    "Harden": "18:33"
+   }
+  },
+  {
+   "no": "5BM4",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Goulburn": "16:24",
+    "Yass Jct": "17:48",
+    "Harden": "18:56",
+    "Cootamundra": "19:38",
+    "Junee": "20:32",
+    "Wagga Wagga": "20:59",
+    "Culcairn": "21:50",
+    "Albury": "22:23"
+   }
+  },
+  {
+   "no": "6CM3",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 1440,
+   "times": {
+    "Junee": "20:20",
+    "Wagga Wagga": "21:43",
+    "Culcairn": "22:34",
+    "Albury": "01:23"
+   }
+  },
+  {
+   "no": "5BM9",
+   "day": "FRI",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Goulburn": "17:40",
+    "Yass Jct": "19:04",
+    "Harden": "20:12",
+    "Cootamundra": "20:54",
+    "Junee": "21:40",
+    "Wagga Wagga": "22:22",
+    "Culcairn": "01:10",
+    "Albury": "01:43"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "19:56",
+    "Yass Jct": "21:14",
+    "Harden": "22:16"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "23:57",
+    "Yass Jct": "01:16",
+    "Harden": "02:18",
+    "Cootamundra": "03:00"
+   }
+  },
+  {
+   "no": "1311",
+   "day": "SAT",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Goulburn": "06:04",
+    "Yass Jct": "07:30",
+    "Harden": "08:38",
+    "Cootamundra": "09:23",
+    "Junee": "10:19"
+   }
+  },
+  {
+   "no": "7SP1",
+   "day": "SAT",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Goulburn": "07:52",
+    "Yass Jct": "09:16",
+    "Harden": "10:24"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "14:21",
+    "Yass Jct": "15:40",
+    "Harden": "16:42",
+    "Cootamundra": "17:24"
+   }
+  },
+  {
+   "no": "6BM4",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1440,
+   "times": {
+    "Goulburn": "19:54",
+    "Yass Jct": "21:18",
+    "Harden": "22:26",
+    "Cootamundra": "23:08",
+    "Junee": "00:00",
+    "Wagga Wagga": "01:24",
+    "Culcairn": "02:15",
+    "Albury": "03:17"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "20:39",
+    "Yass Jct": "21:57",
+    "Harden": "22:59"
+   }
+  },
+  {
+   "no": "6BM9",
+   "day": "SAT",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Goulburn": "22:22",
+    "Yass Jct": "23:46",
+    "Harden": "01:21",
+    "Cootamundra": "02:04",
+    "Junee": "02:48",
+    "Wagga Wagga": "03:19",
+    "Culcairn": "04:28",
+    "Albury": "05:01"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "00:04",
+    "Yass Jct": "01:23",
+    "Harden": "02:25",
+    "Cootamundra": "03:07"
+   }
+  },
+  {
+   "no": "7SM2",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Goulburn": "02:59",
+    "Yass Jct": "04:23",
+    "Harden": "05:31",
+    "Cootamundra": "06:13",
+    "Junee": "07:07",
+    "Wagga Wagga": "07:34",
+    "Culcairn": "08:25",
+    "Albury": "09:32"
+   }
+  },
+  {
+   "no": "7WM7",
+   "day": "SUN",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Goulburn": "04:39",
+    "Yass Jct": "06:05",
+    "Harden": "07:33",
+    "Cootamundra": "08:18",
+    "Junee": "09:08",
+    "Wagga Wagga": "10:40",
+    "Culcairn": "11:42",
+    "Albury": "13:24"
+   }
+  },
+  {
+   "no": "1311",
+   "day": "SUN",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Goulburn": "05:24",
+    "Yass Jct": "06:50",
+    "Harden": "07:58",
+    "Cootamundra": "08:43",
+    "Junee": "09:33"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "13:17",
+    "Yass Jct": "14:36",
+    "Harden": "15:38",
+    "Cootamundra": "16:20"
+   }
+  },
+  {
+   "no": "1SM1",
+   "day": "SUN",
+   "operator": "AUR",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Goulburn": "16:56",
+    "Yass Jct": "18:20",
+    "Harden": "19:28",
+    "Cootamundra": "20:10",
+    "Junee": "21:07",
+    "Wagga Wagga": "21:34",
+    "Culcairn": "22:25",
+    "Albury": "23:51"
+   }
+  },
+  {
+   "no": "7BM4",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Goulburn": "17:35",
+    "Yass Jct": "18:59",
+    "Harden": "20:07",
+    "Cootamundra": "20:49",
+    "Junee": "21:41",
+    "Wagga Wagga": "22:08",
+    "Culcairn": "23:50",
+    "Albury": "01:25"
+   }
+  },
+  {
+   "no": "9329",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "19:17",
+    "Yass Jct": "20:43",
+    "Harden": "21:51",
+    "Cootamundra": "22:38"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Goulburn": "20:39",
+    "Yass Jct": "21:57",
+    "Harden": "22:59"
+   }
+  }
+ ]
+}

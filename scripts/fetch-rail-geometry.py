@@ -40,6 +40,14 @@ LONG_DISTANCE = {
  # south to cover Keith/Bordertown.
  'gheringhap': (-38.20, 142.70, -37.30, 144.35),
  'savic': (-36.55, 138.55, -34.85, 141.05),
+ # Sydney–Melbourne freight corridor (2026-12-28): Albury–Wagga–Junee and
+ # Junee–Cootamundra–Harden–Yass–Goulburn. seymour covers Tottenham–Albury,
+ # southernhighlands Goulburn–Macarthur, sydney the freight terminals.
+ 'riverina1': (-36.25, 146.80, -34.75, 147.95),
+ 'riverina2': (-35.15, 147.45, -34.35, 149.85),
+ # Mittagong-Picton-Macarthur-Glenfield: southernhighlands east edge and
+ # sydney south edge left this stretch with no geometry.
+ 'macarthur': (-34.55, 150.30, -33.85, 151.00),
 }
 OUT='/home/hatch/workspace/trnspttr-public/public/rail'
 def _proj(lat,lng,lat0):

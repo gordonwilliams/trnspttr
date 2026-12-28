@@ -1,0 +1,465 @@
+{
+ "section": "600",
+ "effective": "2026-11-15",
+ "trains": [
+  {
+   "no": "7BM4",
+   "day": "MON",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Albury": "01:25",
+    "SCT Barnawartha": "01:45",
+    "Wangaratta": "02:16",
+    "Benalla": "02:48",
+    "Seymour": "03:52",
+    "Somerton Loop": "04:47",
+    "Tottenham": "05:07"
+   }
+  },
+  {
+   "no": "1WM7",
+   "day": "MON",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Albury": "13:23",
+    "SCT Barnawartha": "13:44",
+    "Wangaratta": "14:18",
+    "Benalla": "14:55",
+    "Seymour": "16:37",
+    "Somerton Loop": "17:35",
+    "Tottenham": "17:56"
+   }
+  },
+  {
+   "no": "2CM3",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 1500,
+   "times": {
+    "Albury": "00:28",
+    "SCT Barnawartha": "00:48",
+    "Wangaratta": "01:19",
+    "Benalla": "01:51",
+    "Seymour": "02:55",
+    "Somerton Loop": "04:24",
+    "Tottenham": "04:44"
+   }
+  },
+  {
+   "no": "1BM9",
+   "day": "TUE",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Albury": "01:21",
+    "SCT Barnawartha": "02:45",
+    "Wangaratta": "03:20",
+    "Benalla": "03:53",
+    "Seymour": "04:57",
+    "Somerton Loop": "05:51"
+   }
+  },
+  {
+   "no": "2WM7",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Albury": "13:26",
+    "SCT Barnawartha": "13:47",
+    "Wangaratta": "14:21",
+    "Benalla": "14:58",
+    "Seymour": "16:39",
+    "Somerton Loop": "17:37",
+    "Tottenham": "17:58"
+   }
+  },
+  {
+   "no": "2BM4",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Albury": "22:18",
+    "SCT Barnawartha": "22:38",
+    "Wangaratta": "23:09",
+    "Benalla": "23:41",
+    "Seymour": "00:45",
+    "Somerton Loop": "01:40",
+    "Tottenham": "02:42"
+   }
+  },
+  {
+   "no": "3CM3",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 1500,
+   "times": {
+    "Albury": "01:26",
+    "SCT Barnawartha": "01:46",
+    "Wangaratta": "02:17",
+    "Benalla": "02:49",
+    "Seymour": "03:53",
+    "Somerton Loop": "04:48",
+    "Tottenham": "05:08"
+   }
+  },
+  {
+   "no": "2BM9",
+   "day": "WED",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Albury": "01:46",
+    "SCT Barnawartha": "03:10",
+    "Wangaratta": "03:45",
+    "Benalla": "04:18",
+    "Seymour": "05:22",
+    "Somerton Loop": "06:16"
+   }
+  },
+  {
+   "no": "3SM2",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Albury": "02:02",
+    "SCT Barnawartha": "02:19",
+    "Wangaratta": "02:51",
+    "Benalla": "03:17",
+    "Seymour": "04:25",
+    "Somerton Loop": "05:16",
+    "Tottenham": "05:52"
+   }
+  },
+  {
+   "no": "3SM1",
+   "day": "WED",
+   "operator": "AUR",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Albury": "08:48",
+    "SCT Barnawartha": "09:08",
+    "Wangaratta": "09:39",
+    "Benalla": "10:11",
+    "Seymour": "11:15",
+    "Somerton Loop": "12:10",
+    "Tottenham": "12:50"
+   }
+  },
+  {
+   "no": "3WM7",
+   "day": "WED",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Albury": "13:23",
+    "SCT Barnawartha": "13:44",
+    "Wangaratta": "14:18",
+    "Benalla": "14:55",
+    "Seymour": "16:17",
+    "Somerton Loop": "17:15",
+    "Tottenham": "17:36"
+   }
+  },
+  {
+   "no": "3BM4",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Albury": "01:18",
+    "SCT Barnawartha": "01:38",
+    "Wangaratta": "02:09",
+    "Benalla": "02:41",
+    "Seymour": "03:45",
+    "Somerton Loop": "04:40",
+    "Tottenham": "05:00"
+   }
+  },
+  {
+   "no": "4CM3",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 1500,
+   "times": {
+    "Albury": "01:57",
+    "SCT Barnawartha": "02:17",
+    "Wangaratta": "02:48",
+    "Benalla": "03:20",
+    "Seymour": "04:24",
+    "Somerton Loop": "05:19",
+    "Tottenham": "05:39"
+   }
+  },
+  {
+   "no": "4SM2",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Albury": "03:08",
+    "SCT Barnawartha": "03:25",
+    "Wangaratta": "03:57",
+    "Benalla": "04:23",
+    "Seymour": "05:31",
+    "Somerton Loop": "06:22",
+    "Tottenham": "06:42"
+   }
+  },
+  {
+   "no": "4WM7",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Albury": "13:17",
+    "SCT Barnawartha": "13:38",
+    "Wangaratta": "14:12",
+    "Benalla": "14:49",
+    "Seymour": "16:19",
+    "Somerton Loop": "17:17",
+    "Tottenham": "17:38"
+   }
+  },
+  {
+   "no": "4BM9",
+   "day": "THU",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Albury": "22:04",
+    "SCT Barnawartha": "00:22",
+    "Wangaratta": "00:57",
+    "Benalla": "01:29",
+    "Seymour": "02:32",
+    "Somerton Loop": "03:25"
+   }
+  },
+  {
+   "no": "4BM4",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Albury": "22:26",
+    "SCT Barnawartha": "22:46",
+    "Wangaratta": "23:17",
+    "Benalla": "23:49",
+    "Seymour": "00:53",
+    "Somerton Loop": "03:06",
+    "Tottenham": "03:27"
+   }
+  },
+  {
+   "no": "5CM3",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 1500,
+   "times": {
+    "Albury": "00:29",
+    "SCT Barnawartha": "00:47",
+    "Wangaratta": "01:17",
+    "Benalla": "01:48",
+    "Seymour": "02:53",
+    "Somerton Loop": "04:40",
+    "Tottenham": "05:00"
+   }
+  },
+  {
+   "no": "5SM2",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Albury": "03:13",
+    "SCT Barnawartha": "03:30",
+    "Wangaratta": "04:02",
+    "Benalla": "04:28",
+    "Seymour": "05:36",
+    "Somerton Loop": "06:27",
+    "Tottenham": "06:47"
+   }
+  },
+  {
+   "no": "5WM7",
+   "day": "FRI",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Albury": "13:23",
+    "SCT Barnawartha": "13:44",
+    "Wangaratta": "14:18",
+    "Benalla": "14:55",
+    "Seymour": "16:37",
+    "Somerton Loop": "17:35",
+    "Tottenham": "17:56"
+   }
+  },
+  {
+   "no": "6SM1",
+   "day": "FRI",
+   "operator": "AUR",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Albury": "17:47",
+    "SCT Barnawartha": "18:07",
+    "Wangaratta": "18:38",
+    "Benalla": "19:10",
+    "Seymour": "21:14",
+    "Somerton Loop": "22:25",
+    "Tottenham": "22:45"
+   }
+  },
+  {
+   "no": "5BM4",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Albury": "22:23",
+    "SCT Barnawartha": "22:43",
+    "Wangaratta": "23:14",
+    "Benalla": "23:46",
+    "Seymour": "00:50",
+    "Somerton Loop": "02:47",
+    "Tottenham": "03:08"
+   }
+  },
+  {
+   "no": "6CM3",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 1500,
+   "times": {
+    "Albury": "01:23",
+    "SCT Barnawartha": "01:42",
+    "Wangaratta": "02:12",
+    "Benalla": "02:42",
+    "Seymour": "03:47",
+    "Somerton Loop": "04:42",
+    "Tottenham": "05:02"
+   }
+  },
+  {
+   "no": "5BM9",
+   "day": "SAT",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Albury": "01:43",
+    "SCT Barnawartha": "04:45",
+    "Wangaratta": "05:20",
+    "Benalla": "05:52",
+    "Seymour": "06:55",
+    "Somerton Loop": "08:05"
+   }
+  },
+  {
+   "no": "6BM4",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1440,
+   "times": {
+    "Albury": "03:17",
+    "SCT Barnawartha": "03:37",
+    "Wangaratta": "04:08",
+    "Benalla": "04:40",
+    "Seymour": "05:44",
+    "Somerton Loop": "07:46",
+    "Tottenham": "08:07"
+   }
+  },
+  {
+   "no": "6BM9",
+   "day": "SUN",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Albury": "05:01",
+    "SCT Barnawartha": "07:51",
+    "Wangaratta": "08:26",
+    "Benalla": "08:58",
+    "Seymour": "10:02",
+    "Somerton Loop": "10:57"
+   }
+  },
+  {
+   "no": "7SM2",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Albury": "09:32",
+    "SCT Barnawartha": "09:52",
+    "Wangaratta": "10:23",
+    "Benalla": "10:55",
+    "Seymour": "11:59",
+    "Somerton Loop": "13:17",
+    "Tottenham": "13:37"
+   }
+  },
+  {
+   "no": "7WM7",
+   "day": "SUN",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Albury": "13:24",
+    "SCT Barnawartha": "13:45",
+    "Wangaratta": "14:19",
+    "Benalla": "14:56",
+    "Seymour": "16:13",
+    "Somerton Loop": "17:11",
+    "Tottenham": "17:32"
+   }
+  },
+  {
+   "no": "1SM1",
+   "day": "SUN",
+   "operator": "AUR",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Albury": "23:51",
+    "SCT Barnawartha": "00:11",
+    "Wangaratta": "00:42",
+    "Benalla": "01:14",
+    "Seymour": "02:18",
+    "Somerton Loop": "03:35",
+    "Tottenham": "03:55"
+   }
+  }
+ ]
+}

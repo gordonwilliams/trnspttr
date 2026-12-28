@@ -1,0 +1,1780 @@
+{
+ "section": "200",
+ "effective": "2026-11-15",
+ "trains": [
+  {
+   "no": "1221",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Macarthur": "01:02",
+    "Picton": "01:39",
+    "Mittagong": "03:00",
+    "Moss Vale": "03:28",
+    "Goulburn": "05:04"
+   }
+  },
+  {
+   "no": "1233",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 500,
+   "times": {
+    "Macarthur": "01:47",
+    "Picton": "02:10",
+    "Mittagong": "03:15"
+   }
+  },
+  {
+   "no": "1WM7",
+   "day": "MON",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Glenfield Loop": "02:42",
+    "Picton": "03:20",
+    "Mittagong": "04:16",
+    "Moss Vale": "04:28",
+    "Goulburn": "05:34"
+   }
+  },
+  {
+   "no": "1223",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 651,
+   "times": {
+    "Macarthur": "03:48",
+    "Picton": "04:19",
+    "Mittagong": "05:42",
+    "Moss Vale": "06:19",
+    "Goulburn": "10:04"
+   }
+  },
+  {
+   "no": "2291",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "05:20",
+    "Mittagong": "06:10",
+    "Moss Vale": "06:40"
+   }
+  },
+  {
+   "no": "1235",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 500,
+   "times": {
+    "Macarthur": "05:03",
+    "Picton": "05:28",
+    "Mittagong": "06:24"
+   }
+  },
+  {
+   "no": "1225",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "10:19",
+    "Picton": "11:07",
+    "Mittagong": "12:05",
+    "Moss Vale": "12:19"
+   }
+  },
+  {
+   "no": "1263",
+   "day": "MON",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "11:17",
+    "Picton": "11:53",
+    "Mittagong": "12:43",
+    "Moss Vale": "12:53"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "13:10",
+    "Goulburn": "14:07"
+   }
+  },
+  {
+   "no": "1BM9",
+   "day": "MON",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Glenfield Loop": "13:42",
+    "Picton": "15:30",
+    "Mittagong": "16:28",
+    "Moss Vale": "16:46",
+    "Goulburn": "17:45"
+   }
+  },
+  {
+   "no": "2293",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "16:30",
+    "Mittagong": "17:20",
+    "Moss Vale": "17:30"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "18:59",
+    "Goulburn": "19:56"
+   }
+  },
+  {
+   "no": "1227",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "19:10",
+    "Picton": "19:56",
+    "Mittagong": "20:54",
+    "Moss Vale": "21:08"
+   }
+  },
+  {
+   "no": "1265",
+   "day": "MON",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "20:17",
+    "Picton": "20:52",
+    "Mittagong": "21:42",
+    "Moss Vale": "21:52"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "23:00",
+    "Goulburn": "23:57"
+   }
+  },
+  {
+   "no": "2251",
+   "day": "MON",
+   "operator": "QRN",
+   "commodity": "Minerals",
+   "lengthM": 385,
+   "times": {
+    "Picton": "23:14",
+    "Mittagong": "00:10",
+    "Moss Vale": "00:22",
+    "Goulburn": "01:29"
+   }
+  },
+  {
+   "no": "1261",
+   "day": "MON",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "23:50",
+    "Picton": "00:25",
+    "Mittagong": "01:15",
+    "Moss Vale": "01:31"
+   }
+  },
+  {
+   "no": "1221",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Macarthur": "00:51",
+    "Picton": "01:22",
+    "Mittagong": "02:40",
+    "Moss Vale": "03:08",
+    "Goulburn": "04:40"
+   }
+  },
+  {
+   "no": "1233",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 500,
+   "times": {
+    "Macarthur": "01:47",
+    "Picton": "02:10",
+    "Mittagong": "03:06"
+   }
+  },
+  {
+   "no": "2WM7",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Glenfield Loop": "01:50",
+    "Picton": "02:27",
+    "Mittagong": "03:23",
+    "Moss Vale": "03:40",
+    "Goulburn": "04:47"
+   }
+  },
+  {
+   "no": "1229",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "02:22",
+    "Picton": "03:11",
+    "Mittagong": "04:09",
+    "Moss Vale": "04:27"
+   }
+  },
+  {
+   "no": "1311",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Glenfield Loop": "03:01",
+    "Picton": "03:50",
+    "Mittagong": "04:46",
+    "Moss Vale": "04:58",
+    "Goulburn": "06:04"
+   }
+  },
+  {
+   "no": "1223",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 651,
+   "times": {
+    "Macarthur": "03:48",
+    "Picton": "04:19",
+    "Mittagong": "05:42",
+    "Moss Vale": "06:19",
+    "Goulburn": "10:04"
+   }
+  },
+  {
+   "no": "2291",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "05:20",
+    "Mittagong": "06:10",
+    "Moss Vale": "06:40"
+   }
+  },
+  {
+   "no": "1235",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 500,
+   "times": {
+    "Macarthur": "05:03",
+    "Picton": "05:28",
+    "Mittagong": "06:24"
+   }
+  },
+  {
+   "no": "1225",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "10:19",
+    "Picton": "11:07",
+    "Mittagong": "12:05",
+    "Moss Vale": "12:19"
+   }
+  },
+  {
+   "no": "1263",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "11:17",
+    "Picton": "11:53",
+    "Mittagong": "12:43",
+    "Moss Vale": "12:53"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "13:10",
+    "Goulburn": "14:07"
+   }
+  },
+  {
+   "no": "3NY3",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Glenfield Loop": "13:06",
+    "Picton": "13:44",
+    "Mittagong": "14:40",
+    "Moss Vale": "14:52",
+    "Goulburn": "15:58"
+   }
+  },
+  {
+   "no": "2BM4",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Glenfield Loop": "13:39",
+    "Picton": "14:15",
+    "Mittagong": "15:13",
+    "Moss Vale": "15:27",
+    "Goulburn": "16:22"
+   }
+  },
+  {
+   "no": "2BM9",
+   "day": "TUE",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Glenfield Loop": "13:20",
+    "Picton": "15:39",
+    "Mittagong": "16:37",
+    "Moss Vale": "16:51",
+    "Goulburn": "17:48"
+   }
+  },
+  {
+   "no": "2293",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "16:30",
+    "Mittagong": "17:20",
+    "Moss Vale": "17:30"
+   }
+  },
+  {
+   "no": "3SM2",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Glenfield Loop": "16:40",
+    "Picton": "17:18",
+    "Mittagong": "18:00",
+    "Moss Vale": "18:21",
+    "Goulburn": "19:16"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "18:58",
+    "Goulburn": "19:55"
+   }
+  },
+  {
+   "no": "9329",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "20:01",
+    "Goulburn": "21:09"
+   }
+  },
+  {
+   "no": "1227",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "19:10",
+    "Picton": "19:56",
+    "Mittagong": "20:54",
+    "Moss Vale": "21:08"
+   }
+  },
+  {
+   "no": "1265",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "20:17",
+    "Picton": "20:52",
+    "Mittagong": "21:42",
+    "Moss Vale": "21:52"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "23:00",
+    "Goulburn": "23:57"
+   }
+  },
+  {
+   "no": "3SP1",
+   "day": "TUE",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Picton": "22:27",
+    "Mittagong": "23:25",
+    "Moss Vale": "23:39",
+    "Goulburn": "00:36"
+   }
+  },
+  {
+   "no": "2251",
+   "day": "TUE",
+   "operator": "QRN",
+   "commodity": "Minerals",
+   "lengthM": 385,
+   "times": {
+    "Picton": "23:14",
+    "Mittagong": "00:10",
+    "Moss Vale": "00:22",
+    "Goulburn": "01:29"
+   }
+  },
+  {
+   "no": "3SM1",
+   "day": "TUE",
+   "operator": "AUR",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Picton": "00:02",
+    "Mittagong": "01:00",
+    "Moss Vale": "01:14",
+    "Goulburn": "02:11"
+   }
+  },
+  {
+   "no": "1261",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "23:50",
+    "Picton": "00:25",
+    "Mittagong": "01:15",
+    "Moss Vale": "01:31"
+   }
+  },
+  {
+   "no": "1221",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Macarthur": "00:51",
+    "Picton": "01:22",
+    "Mittagong": "02:40",
+    "Moss Vale": "03:08",
+    "Goulburn": "04:40"
+   }
+  },
+  {
+   "no": "1233",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 500,
+   "times": {
+    "Macarthur": "01:47",
+    "Picton": "02:10",
+    "Mittagong": "03:06"
+   }
+  },
+  {
+   "no": "1229",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "02:22",
+    "Picton": "03:11",
+    "Mittagong": "04:09",
+    "Moss Vale": "04:27"
+   }
+  },
+  {
+   "no": "3WM7",
+   "day": "WED",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Glenfield Loop": "02:50",
+    "Picton": "03:27",
+    "Mittagong": "04:23",
+    "Moss Vale": "04:37",
+    "Goulburn": "05:44"
+   }
+  },
+  {
+   "no": "1311",
+   "day": "WED",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Glenfield Loop": "03:01",
+    "Picton": "03:50",
+    "Mittagong": "04:46",
+    "Moss Vale": "04:58",
+    "Goulburn": "06:04"
+   }
+  },
+  {
+   "no": "1223",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 651,
+   "times": {
+    "Macarthur": "03:48",
+    "Picton": "04:19",
+    "Mittagong": "05:42",
+    "Moss Vale": "06:19",
+    "Goulburn": "10:04"
+   }
+  },
+  {
+   "no": "2291",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "05:20",
+    "Mittagong": "06:10",
+    "Moss Vale": "06:40"
+   }
+  },
+  {
+   "no": "1235",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 500,
+   "times": {
+    "Macarthur": "05:03",
+    "Picton": "05:28",
+    "Mittagong": "06:24"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "12:05",
+    "Goulburn": "13:02"
+   }
+  },
+  {
+   "no": "1225",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "10:19",
+    "Picton": "11:07",
+    "Mittagong": "12:05",
+    "Moss Vale": "12:19"
+   }
+  },
+  {
+   "no": "1263",
+   "day": "WED",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "11:17",
+    "Picton": "11:53",
+    "Mittagong": "12:43",
+    "Moss Vale": "12:53"
+   }
+  },
+  {
+   "no": "3BM4",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Glenfield Loop": "13:29",
+    "Picton": "14:05",
+    "Mittagong": "15:14",
+    "Moss Vale": "15:29",
+    "Goulburn": "16:26"
+   }
+  },
+  {
+   "no": "2293",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "16:30",
+    "Mittagong": "17:20",
+    "Moss Vale": "17:30"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "18:59",
+    "Goulburn": "19:56"
+   }
+  },
+  {
+   "no": "4SM2",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Glenfield Loop": "18:05",
+    "Picton": "18:43",
+    "Mittagong": "19:25",
+    "Moss Vale": "19:36",
+    "Goulburn": "20:30"
+   }
+  },
+  {
+   "no": "1227",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "19:10",
+    "Picton": "19:56",
+    "Mittagong": "20:54",
+    "Moss Vale": "21:08"
+   }
+  },
+  {
+   "no": "1265",
+   "day": "WED",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "20:17",
+    "Picton": "20:52",
+    "Mittagong": "21:42",
+    "Moss Vale": "21:52"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "23:00",
+    "Goulburn": "23:57"
+   }
+  },
+  {
+   "no": "2251",
+   "day": "WED",
+   "operator": "QRN",
+   "commodity": "Minerals",
+   "lengthM": 385,
+   "times": {
+    "Picton": "23:14",
+    "Mittagong": "00:10",
+    "Moss Vale": "00:22",
+    "Goulburn": "01:29"
+   }
+  },
+  {
+   "no": "1261",
+   "day": "WED",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "23:50",
+    "Picton": "00:25",
+    "Mittagong": "01:15",
+    "Moss Vale": "01:31"
+   }
+  },
+  {
+   "no": "1221",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Macarthur": "00:51",
+    "Picton": "01:22",
+    "Mittagong": "02:40",
+    "Moss Vale": "03:08",
+    "Goulburn": "04:40"
+   }
+  },
+  {
+   "no": "1233",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 500,
+   "times": {
+    "Macarthur": "01:47",
+    "Picton": "02:10",
+    "Mittagong": "03:06"
+   }
+  },
+  {
+   "no": "4WM7",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Glenfield Loop": "01:49",
+    "Picton": "02:26",
+    "Mittagong": "03:22",
+    "Moss Vale": "03:42",
+    "Goulburn": "04:49"
+   }
+  },
+  {
+   "no": "1229",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "02:22",
+    "Picton": "03:11",
+    "Mittagong": "04:09",
+    "Moss Vale": "04:27"
+   }
+  },
+  {
+   "no": "1311",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Glenfield Loop": "03:01",
+    "Picton": "03:50",
+    "Mittagong": "04:46",
+    "Moss Vale": "04:58",
+    "Goulburn": "06:04"
+   }
+  },
+  {
+   "no": "1223",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 651,
+   "times": {
+    "Macarthur": "03:48",
+    "Picton": "04:19",
+    "Mittagong": "05:42",
+    "Moss Vale": "06:19",
+    "Goulburn": "10:04"
+   }
+  },
+  {
+   "no": "2291",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "05:20",
+    "Mittagong": "06:10",
+    "Moss Vale": "06:40"
+   }
+  },
+  {
+   "no": "1235",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 500,
+   "times": {
+    "Macarthur": "05:03",
+    "Picton": "05:28",
+    "Mittagong": "06:24"
+   }
+  },
+  {
+   "no": "1225",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "10:19",
+    "Picton": "11:07",
+    "Mittagong": "12:05",
+    "Moss Vale": "12:19"
+   }
+  },
+  {
+   "no": "1263",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "11:17",
+    "Picton": "11:53",
+    "Mittagong": "12:43",
+    "Moss Vale": "12:53"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "13:10",
+    "Goulburn": "14:07"
+   }
+  },
+  {
+   "no": "4BM9",
+   "day": "THU",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Glenfield Loop": "13:03",
+    "Picton": "13:39",
+    "Mittagong": "14:37",
+    "Moss Vale": "14:51",
+    "Goulburn": "15:51"
+   }
+  },
+  {
+   "no": "4BM4",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Glenfield Loop": "13:39",
+    "Picton": "14:15",
+    "Mittagong": "15:13",
+    "Moss Vale": "15:27",
+    "Goulburn": "16:24"
+   }
+  },
+  {
+   "no": "5NY3",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Glenfield Loop": "15:05",
+    "Picton": "15:44",
+    "Mittagong": "16:40",
+    "Moss Vale": "16:55",
+    "Goulburn": "18:01"
+   }
+  },
+  {
+   "no": "2293",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "16:30",
+    "Mittagong": "17:20",
+    "Moss Vale": "17:30"
+   }
+  },
+  {
+   "no": "5SM2",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Glenfield Loop": "17:10",
+    "Picton": "17:51",
+    "Mittagong": "18:33",
+    "Moss Vale": "18:44",
+    "Goulburn": "19:38"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "18:59",
+    "Goulburn": "19:56"
+   }
+  },
+  {
+   "no": "9329",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "20:01",
+    "Goulburn": "21:09"
+   }
+  },
+  {
+   "no": "1227",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "19:10",
+    "Picton": "19:56",
+    "Mittagong": "20:54",
+    "Moss Vale": "21:08"
+   }
+  },
+  {
+   "no": "1265",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "20:17",
+    "Picton": "20:52",
+    "Mittagong": "21:42",
+    "Moss Vale": "21:52"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "23:00",
+    "Goulburn": "23:57"
+   }
+  },
+  {
+   "no": "2251",
+   "day": "THU",
+   "operator": "QRN",
+   "commodity": "Minerals",
+   "lengthM": 385,
+   "times": {
+    "Picton": "23:14",
+    "Mittagong": "00:10",
+    "Moss Vale": "00:22",
+    "Goulburn": "01:29"
+   }
+  },
+  {
+   "no": "1261",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "23:50",
+    "Picton": "00:25",
+    "Mittagong": "01:15",
+    "Moss Vale": "01:31"
+   }
+  },
+  {
+   "no": "6SP1",
+   "day": "FRI",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Picton": "01:02",
+    "Mittagong": "02:00",
+    "Moss Vale": "02:14",
+    "Goulburn": "03:11"
+   }
+  },
+  {
+   "no": "1221",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Macarthur": "00:51",
+    "Picton": "01:22",
+    "Mittagong": "02:40",
+    "Moss Vale": "03:08",
+    "Goulburn": "04:40"
+   }
+  },
+  {
+   "no": "1233",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 500,
+   "times": {
+    "Macarthur": "01:47",
+    "Picton": "02:10",
+    "Mittagong": "03:06"
+   }
+  },
+  {
+   "no": "1229",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "02:22",
+    "Picton": "03:11",
+    "Mittagong": "04:09",
+    "Moss Vale": "04:27"
+   }
+  },
+  {
+   "no": "5WM7",
+   "day": "FRI",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Glenfield Loop": "02:50",
+    "Picton": "03:27",
+    "Mittagong": "04:23",
+    "Moss Vale": "04:39",
+    "Goulburn": "05:46"
+   }
+  },
+  {
+   "no": "1311",
+   "day": "FRI",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Glenfield Loop": "03:01",
+    "Picton": "03:50",
+    "Mittagong": "04:46",
+    "Moss Vale": "04:58",
+    "Goulburn": "06:04"
+   }
+  },
+  {
+   "no": "1223",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 651,
+   "times": {
+    "Macarthur": "03:48",
+    "Picton": "04:19",
+    "Mittagong": "05:42",
+    "Moss Vale": "06:19",
+    "Goulburn": "10:04"
+   }
+  },
+  {
+   "no": "2291",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "05:20",
+    "Mittagong": "06:10",
+    "Moss Vale": "06:40"
+   }
+  },
+  {
+   "no": "1235",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 500,
+   "times": {
+    "Macarthur": "05:03",
+    "Picton": "05:28",
+    "Mittagong": "06:24"
+   }
+  },
+  {
+   "no": "6SM1",
+   "day": "FRI",
+   "operator": "AUR",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Picton": "09:35",
+    "Mittagong": "10:33",
+    "Moss Vale": "10:47",
+    "Goulburn": "11:44"
+   }
+  },
+  {
+   "no": "1225",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "10:19",
+    "Picton": "11:07",
+    "Mittagong": "12:05",
+    "Moss Vale": "12:19"
+   }
+  },
+  {
+   "no": "1263",
+   "day": "FRI",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "11:17",
+    "Picton": "11:53",
+    "Mittagong": "12:43",
+    "Moss Vale": "12:53"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "13:10",
+    "Goulburn": "14:07"
+   }
+  },
+  {
+   "no": "6NY3",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Glenfield Loop": "13:02",
+    "Picton": "13:44",
+    "Mittagong": "14:40",
+    "Moss Vale": "14:52",
+    "Goulburn": "15:58"
+   }
+  },
+  {
+   "no": "5BM4",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Glenfield Loop": "13:39",
+    "Picton": "14:15",
+    "Mittagong": "15:13",
+    "Moss Vale": "15:27",
+    "Goulburn": "16:24"
+   }
+  },
+  {
+   "no": "5BM9",
+   "day": "FRI",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Glenfield Loop": "13:18",
+    "Picton": "15:30",
+    "Mittagong": "16:28",
+    "Moss Vale": "16:42",
+    "Goulburn": "17:40"
+   }
+  },
+  {
+   "no": "2293",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "16:30",
+    "Mittagong": "17:20",
+    "Moss Vale": "17:30"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "18:59",
+    "Goulburn": "19:56"
+   }
+  },
+  {
+   "no": "1227",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "19:10",
+    "Picton": "19:56",
+    "Mittagong": "20:54",
+    "Moss Vale": "21:08"
+   }
+  },
+  {
+   "no": "1265",
+   "day": "FRI",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "20:17",
+    "Picton": "20:52",
+    "Mittagong": "21:42",
+    "Moss Vale": "21:52"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "23:00",
+    "Goulburn": "23:57"
+   }
+  },
+  {
+   "no": "2251",
+   "day": "FRI",
+   "operator": "QRN",
+   "commodity": "Minerals",
+   "lengthM": 385,
+   "times": {
+    "Picton": "23:14",
+    "Mittagong": "00:10",
+    "Moss Vale": "00:22",
+    "Goulburn": "01:29"
+   }
+  },
+  {
+   "no": "1261",
+   "day": "FRI",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "23:50",
+    "Picton": "00:25",
+    "Mittagong": "01:15",
+    "Moss Vale": "01:31"
+   }
+  },
+  {
+   "no": "1233",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 500,
+   "times": {
+    "Macarthur": "01:50",
+    "Picton": "02:13",
+    "Mittagong": "03:08"
+   }
+  },
+  {
+   "no": "1229",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Glenfield Loop": "02:22",
+    "Picton": "03:11",
+    "Mittagong": "04:09",
+    "Moss Vale": "04:27"
+   }
+  },
+  {
+   "no": "1311",
+   "day": "SAT",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Glenfield Loop": "03:01",
+    "Picton": "03:50",
+    "Mittagong": "04:46",
+    "Moss Vale": "04:58",
+    "Goulburn": "06:04"
+   }
+  },
+  {
+   "no": "2291",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "05:20",
+    "Mittagong": "06:10",
+    "Moss Vale": "06:40"
+   }
+  },
+  {
+   "no": "7SP1",
+   "day": "SAT",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Picton": "05:42",
+    "Mittagong": "06:40",
+    "Moss Vale": "06:54",
+    "Goulburn": "07:52"
+   }
+  },
+  {
+   "no": "1225",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Macarthur": "10:53",
+    "Picton": "11:27",
+    "Mittagong": "12:29",
+    "Moss Vale": "12:49"
+   }
+  },
+  {
+   "no": "1263",
+   "day": "SAT",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "11:06",
+    "Picton": "11:47",
+    "Mittagong": "12:44",
+    "Moss Vale": "13:05"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "13:24",
+    "Goulburn": "14:21"
+   }
+  },
+  {
+   "no": "2293",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "16:15",
+    "Mittagong": "17:05",
+    "Moss Vale": "17:15"
+   }
+  },
+  {
+   "no": "6BM4",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1440,
+   "times": {
+    "Glenfield Loop": "17:09",
+    "Picton": "17:45",
+    "Mittagong": "18:43",
+    "Moss Vale": "18:57",
+    "Goulburn": "19:54"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "19:42",
+    "Goulburn": "20:39"
+   }
+  },
+  {
+   "no": "1227",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Macarthur": "19:23",
+    "Picton": "19:57",
+    "Mittagong": "20:55",
+    "Moss Vale": "21:09"
+   }
+  },
+  {
+   "no": "6BM9",
+   "day": "SAT",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Glenfield Loop": "19:38",
+    "Picton": "20:14",
+    "Mittagong": "21:12",
+    "Moss Vale": "21:26",
+    "Goulburn": "22:22"
+   }
+  },
+  {
+   "no": "1265",
+   "day": "SAT",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "21:19",
+    "Picton": "21:55",
+    "Mittagong": "22:45",
+    "Moss Vale": "22:55"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "23:07",
+    "Goulburn": "00:04"
+   }
+  },
+  {
+   "no": "1261",
+   "day": "SAT",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "23:36",
+    "Picton": "00:11",
+    "Mittagong": "01:01",
+    "Moss Vale": "01:31"
+   }
+  },
+  {
+   "no": "7SM2",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Glenfield Loop": "00:14",
+    "Picton": "00:50",
+    "Mittagong": "01:48",
+    "Moss Vale": "02:02",
+    "Goulburn": "02:59"
+   }
+  },
+  {
+   "no": "1229",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 530,
+   "times": {
+    "Macarthur": "01:08",
+    "Picton": "01:42",
+    "Mittagong": "02:53",
+    "Moss Vale": "03:11"
+   }
+  },
+  {
+   "no": "7WM7",
+   "day": "SUN",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Glenfield Loop": "01:48",
+    "Picton": "02:25",
+    "Mittagong": "03:21",
+    "Moss Vale": "03:33",
+    "Goulburn": "04:39"
+   }
+  },
+  {
+   "no": "1311",
+   "day": "SUN",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Glenfield Loop": "02:21",
+    "Picton": "03:10",
+    "Mittagong": "04:06",
+    "Moss Vale": "04:18",
+    "Goulburn": "05:24"
+   }
+  },
+  {
+   "no": "2291",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "05:20",
+    "Mittagong": "06:10",
+    "Moss Vale": "06:40"
+   }
+  },
+  {
+   "no": "9327",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "12:20",
+    "Goulburn": "13:17"
+   }
+  },
+  {
+   "no": "1263",
+   "day": "SUN",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "11:10",
+    "Picton": "11:45",
+    "Mittagong": "12:42",
+    "Moss Vale": "12:54"
+   }
+  },
+  {
+   "no": "1SM1",
+   "day": "SUN",
+   "operator": "AUR",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Picton": "14:47",
+    "Mittagong": "15:45",
+    "Moss Vale": "15:59",
+    "Goulburn": "16:56"
+   }
+  },
+  {
+   "no": "7BM4",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Glenfield Loop": "14:49",
+    "Picton": "15:26",
+    "Mittagong": "16:24",
+    "Moss Vale": "16:38",
+    "Goulburn": "17:35"
+   }
+  },
+  {
+   "no": "2293",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 520,
+   "times": {
+    "Picton": "16:15",
+    "Mittagong": "17:05",
+    "Moss Vale": "17:15"
+   }
+  },
+  {
+   "no": "9329",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "18:09",
+    "Goulburn": "19:17"
+   }
+  },
+  {
+   "no": "9823",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "19:42",
+    "Goulburn": "20:39"
+   }
+  },
+  {
+   "no": "1265",
+   "day": "SUN",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "21:19",
+    "Picton": "21:55",
+    "Mittagong": "22:45",
+    "Moss Vale": "22:55"
+   }
+  },
+  {
+   "no": "9325",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Moss Vale": "23:07",
+    "Goulburn": "00:04"
+   }
+  },
+  {
+   "no": "1261",
+   "day": "SUN",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 503,
+   "times": {
+    "Glenfield Loop": "23:27",
+    "Picton": "00:03",
+    "Mittagong": "00:53",
+    "Moss Vale": "01:17"
+   }
+  }
+ ]
+}
