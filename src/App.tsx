@@ -21,10 +21,11 @@ import FreightIcon from './components/FreightIcon';
 import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
 import ProfilePanel from './components/ProfilePanel';
+import Railcams from './components/Railcams';
 import SightingDetail from './components/SightingDetail';
 import SightingForm from './components/SightingForm';
 
-type Tab = 'map' | 'feed' | 'upload' | 'live' | 'news' | 'games' | 'heritage' | 'notes' | 'chat' | 'messages' | 'profile';
+type Tab = 'map' | 'feed' | 'upload' | 'live' | 'news' | 'games' | 'heritage' | 'notes' | 'chat' | 'messages' | 'profile' | 'railcams';
 type ReportTarget = { type: 'sighting' | 'comment' | 'chat_message'; id: string } | null;
 
 function SetupScreen() {
@@ -337,6 +338,7 @@ export default function App() {
     { id: 'chat', label: 'Chat', icon: '💬' },
     { id: 'messages', label: 'Messages', icon: '✉️' },
     { id: 'profile', label: 'Profile', icon: '👤' },
+    { id: 'railcams', label: 'Railcams', icon: '📹' },
   ];
 
   return (
@@ -486,6 +488,8 @@ export default function App() {
               refreshProfiles={() => void refreshProfiles()}
             />
           )}
+
+          {tab === 'railcams' && <Railcams />}
 
           {tab === 'profile' && (
             <ProfilePanel
