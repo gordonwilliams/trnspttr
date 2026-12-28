@@ -18,6 +18,7 @@ import Games from './components/Games';
 import Heritage from './components/Heritage';
 import Notes from './components/Notes';
 import FreightIcon from './components/FreightIcon';
+import { LOGO_EMBLEM, LOGO_WORDMARK } from './lib/logo';
 import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
 import ProfilePanel from './components/ProfilePanel';
@@ -28,14 +29,23 @@ import SightingForm from './components/SightingForm';
 type Tab = 'map' | 'feed' | 'upload' | 'live' | 'news' | 'games' | 'heritage' | 'notes' | 'chat' | 'messages' | 'profile' | 'railcams';
 type ReportTarget = { type: 'sighting' | 'comment' | 'chat_message'; id: string } | null;
 
+function Brand() {
+  return (
+    <div className="brand">
+      <img className="brand-emblem" src={LOGO_EMBLEM} alt="" />
+      <div className="brand-text">
+        <img className="brand-wordmark" src={LOGO_WORDMARK} alt="TRNSPTTR" />
+        <div className="tagline">Spot it. Snap it. Share it.</div>
+      </div>
+    </div>
+  );
+}
+
 function SetupScreen() {
   return (
     <main className="app">
       <header className="topbar">
-        <div>
-          <div className="wordmark"><span>TRN</span>SPTTR</div>
-          <div className="tagline">Train Spotter</div>
-        </div>
+        <Brand />
       </header>
       <section className="card">
         <h2>🚧 Almost ready — one setup step left</h2>
@@ -354,10 +364,7 @@ export default function App() {
   return (
     <main className="app">
       <header className="topbar">
-        <div>
-          <div className="wordmark"><span>TRN</span>SPTTR</div>
-          <div className="tagline">Train Spotter</div>
-        </div>
+        <Brand />
         {profile && (
           <Notifications
             meId={profile.id}
