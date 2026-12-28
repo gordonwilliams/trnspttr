@@ -4,6 +4,11 @@ import 'leaflet/dist/leaflet.css';
 import { trainIconSvg } from '../lib/trainIcon';
 import { lineColour, lineTextColour } from '../lib/lineColours';
 import { addRailcamMarkers } from '../lib/railcams';
+import { supabase } from '../lib/supabase';
+import {
+  predictFreight, isActiveNow,
+  type FreightPrediction, type FreightSighting,
+} from '../lib/freightPredictions';
 
 interface LiveTrain {
   mode: string;
@@ -20,6 +25,7 @@ interface LiveTrain {
   atStation?: boolean;
   dwellS?: number;
   freight?: boolean;
+  predicted?: boolean;
   detail?: string;
 }
 
@@ -202,6 +208,38 @@ export const FREIGHT_CORRIDORS = [
 ];
 export const freightKey = (label: string) =>
   `Freight (timetable estimate)|ARTC paths|${label}`;
+// Community-predicted freight (prototype): patterns mined client-side
+// from members' freight sightings. Opt-in only, never in Closest 20.
+export const PREDICTED_KEY =
+  'Freight (timetable estimate)|Community predictions|🔮 Predicted freight (community)';
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+function escapeHtml(text: string): string {
+  return text.replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] ?? c));
+}
+function predictedTrain(
+  pred: FreightPrediction, pos: { lat: number; lng: number },
+): LiveTrain {
+  const when = pred.kind === 'sequence'
+    ? `Projected from sightings today — last seen ${new Date(pred.lastSeenMs).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' })} near ${escapeHtml(pred.locationName)}`
+    : `${WEEKDAYS[pred.weekday]}s about ${fmtMins(pred.windowStartMin)}–${fmtMins(pred.windowEndMin)} near ${escapeHtml(pred.locationName)}`;
+  return {
+    mode: 'Predicted freight (community)',
+    label: `🔮 ${pred.label}`,
+    route: 'Predicted freight (community)',
+    destination: pred.locationName,
+    estimated: true,
+    predicted: true,
+    detail: `${when}<br/>Based on ${pred.count} member freight sighting${pred.count === 1 ? '' : 's'} · ${pred.confidence} confidence` +
+      `<br/>Community-predicted from sighting patterns — not official, and the train may run early, late or not at all.`,
+    lat: pred.lat,
+    lng: pred.lng,
+    bearing: pred.bearing != null ? Math.round(pred.bearing) : null,
+    speedKmh: pred.speedKmh ?? null,
+    distanceKm: Math.round(haversineKm(pos.lat, pos.lng, pred.lat, pred.lng) * 100) / 100,
+    timestamp: null,
+  };
+}
 interface FreightPath {
   no: string; day: number; operator: string; commodity: string;
   lengthM: number | null; from: string; to: string;
@@ -533,7 +571,7 @@ interface LineSummary { state: string; mode: string; line: string; count: number
 const STATE_ORDER = ['Victoria', 'New South Wales', 'Queensland', 'South Australia',
   'Western Australia (estimated)', 'ACT', 'Freight (timetable estimate)', 'Heritage (scheduled)'];
 const SERVICE_ORDER = ['Metro', 'V/Line', 'Sydney Trains', 'NSW TrainLink', 'Sydney Metro',
-  'Queensland Rail', 'Adelaide Metro', 'Transperth', 'Canberra Light Rail', 'ARTC paths',
+  'Queensland Rail', 'Adelaide Metro', 'Transperth', 'Canberra Light Rail', 'ARTC paths', 'Community predictions',
   'Victoria', 'New South Wales', 'Queensland', 'South Australia', 'Western Australia', 'Tasmania'];
 const STATE_FULL: Record<string, string> = {
   VIC: 'Victoria', NSW: 'New South Wales', QLD: 'Queensland', SA: 'South Australia',
@@ -541,6 +579,7 @@ const STATE_FULL: Record<string, string> = {
 };
 // Full selection key for an estimated train, matching its tree row.
 function estimatedKey(t: LiveTrain): string {
+  if (t.predicted) return PREDICTED_KEY;
   if (t.freight) return freightKey(t.route ?? '');
   if (t.mode === 'Transperth (estimated)') {
     return `Western Australia (estimated)|Transperth|${t.route}`;
@@ -573,6 +612,9 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
     useState<Record<string, string[]>>({});
   const [freightLines, setFreightLines] =
     useState<Record<string, [number, number][]>>({});
+  const [predictions, setPredictions] = useState<FreightPrediction[]>([]);
+  const [freightSightingCount, setFreightSightingCount] = useState<number | null>(null);
+  const freightSightingsRef = useRef<{ at: number; rows: FreightSighting[] } | null>(null);
   const [matchedTotal, setMatchedTotal] = useState<number | null>(null);
   const [treeOpen, setTreeOpen] = useState(false);
   const [showRoutes, setShowRoutes] = useState(() => {
@@ -717,6 +759,30 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
           setFreightLines(lines);
         }
       } catch { /* heritage estimates are optional */ }
+      // Community freight predictions from members' freight sightings,
+      // computed here on-device (cached 5 min; the 20s refresh reuses it).
+      try {
+        if (supabase) {
+          if (!freightSightingsRef.current ||
+              Date.now() - freightSightingsRef.current.at > 5 * 60000) {
+            const { data: rows } = await supabase
+              .from('sightings')
+              .select('spotted_at, latitude, longitude, title, loco, location_name, description')
+              .eq('category', 'freight')
+              .order('spotted_at', { ascending: false })
+              .limit(1000);
+            freightSightingsRef.current = {
+              at: Date.now(), rows: (rows ?? []) as FreightSighting[],
+            };
+          }
+          const rows = freightSightingsRef.current.rows;
+          setFreightSightingCount(rows.length);
+          const preds = predictFreight(rows, new Date());
+          setPredictions(preds);
+          estimatedAll = [...estimatedAll,
+            ...preds.filter((pr) => isActiveNow(pr)).map((pr) => predictedTrain(pr, pos))];
+        }
+      } catch { /* predictions are optional */ }
       const estCounts: Record<string, number> = {};
       for (const t of estimatedAll) {
         const k = estimatedKey(t);
@@ -730,7 +796,7 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
           .slice(0, 100);
       } else {
         // Closest 20 live, plus estimated WA/heritage within 50 km.
-        shown = [...live.slice(0, 20), ...estimatedAll.filter((t) => !t.freight && t.distanceKm <= 50)];
+        shown = [...live.slice(0, 20), ...estimatedAll.filter((t) => !t.freight && !t.predicted && t.distanceKm <= 50)];
       }
       try {
         // Geometry for wherever the shown trains are, not just near the
@@ -739,9 +805,9 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
         railSegsRef.current = segs;
         // Freight pins already sit on the corridor polyline; snapping
         // could pull them onto a parallel broad-gauge line instead.
-        const snapped = snapToRail(shown.filter((t) => !t.freight), segs);
+        const snapped = snapToRail(shown.filter((t) => !t.freight && !t.predicted), segs);
         let si = 0;
-        shown = shown.map((t) => (t.freight ? t : snapped[si++]));
+        shown = shown.map((t) => (t.freight || t.predicted ? t : snapped[si++]));
         for (const t of shown) {
           const stations = stationsNear(t.lat, t.lng);
           if (stations.some(([slat, slng]) => haversineKm(t.lat, t.lng, slat, slng) < 0.15)) {
@@ -938,12 +1004,12 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
       occurrences.set(baseKey, occ + 1);
       const key = `${baseKey}|${occ}`;
       seen.add(key);
-      const colour = lineColour(t.mode, t.route);
+      const colour = t.predicted ? '#8b5cf6' : lineColour(t.mode, t.route);
       const icon = L.divIcon({
         className: 'trn-pin-wrap',
         html: `<div class="live-train-icon" aria-hidden="true">
           ${t.bearing != null ? `<span class="live-train-arrow" style="transform: translate(-50%,-50%) rotate(${t.bearing}deg)${colour ? `;color:${colour}` : ''}">▲</span>` : ''}
-          <span style="display:block;${t.freight ? 'filter:grayscale(70%);opacity:.85;' : ''}${t.bearing != null && t.bearing > 180 ? 'transform: scaleX(-1);' : ''}">${trainIconSvg(t.mode)}</span>
+          <span style="display:block;${t.predicted ? 'filter:hue-rotate(240deg) saturate(1.6);opacity:.9;' : t.freight ? 'filter:grayscale(70%);opacity:.85;' : ''}${t.bearing != null && t.bearing > 180 ? 'transform: scaleX(-1);' : ''}">${trainIconSvg(t.mode)}</span>
           <span class="live-train-num"${colour ? ` style="background:${colour};color:${lineTextColour(colour)}"` : ''}>${i + 1}</span>
         </div>`,
         iconSize: [64, 56],
@@ -1060,7 +1126,7 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
             }
           }
         }
-        animations.push({ entry: existing, fromLat: existing.lat, fromLng: existing.lng, toLat: destLat, toLng: destLng, freight: t.freight });
+        animations.push({ entry: existing, fromLat: existing.lat, fromLng: existing.lng, toLat: destLat, toLng: destLng, freight: t.freight || t.predicted });
       } else {
         // New pin: start at the reported position and glide immediately,
         // so there's no static wait for the first refresh.
@@ -1074,7 +1140,7 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
           entry.stopLng = toLng;
         }
         trainMarkersRef.current.set(key, entry);
-        animations.push({ entry, fromLat: t.lat, fromLng: t.lng, toLat, toLng, freight: t.freight });
+        animations.push({ entry, fromLat: t.lat, fromLng: t.lng, toLat, toLng, freight: t.freight || t.predicted });
       }
       bounds.push([t.lat, t.lng]);
     });
@@ -1142,6 +1208,9 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
       add('Freight (timetable estimate)', 'ARTC paths',
         { key, label: c.label, count: estimatedCounts[key] ?? 0 });
     }
+    add('Freight (timetable estimate)', 'Community predictions',
+      { key: PREDICTED_KEY, label: '🔮 Predicted freight (community)',
+        count: predictions.length });
     for (const r of heritageList) {
       const service = STATE_FULL[r.state] ?? r.state;
       const key = `Heritage (scheduled)|${service}|${r.name}`;
@@ -1316,6 +1385,40 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
             <div className="muted small">Booked paths from the ARTC Master Train Plan — freight may run early, late or not at all. Grey dashed line on the map is the corridor; pins follow the actual railway.</div>
           </div>
         ))}
+      {filterMode === 'lines' && selectedLines.has(PREDICTED_KEY) && (
+        <div className="card">
+          <strong>🔮 Predicted freight (community)</strong>
+          {predictions.length === 0 ? (
+            <div className="muted small">
+              Not enough freight sightings yet to spot a pattern
+              {freightSightingCount != null
+                ? ` — ${freightSightingCount} freight sighting${freightSightingCount === 1 ? '' : 's'} so far`
+                : ''}.
+              Post freight sightings (same place, same weekday, similar time)
+              and predictions will appear here. A pattern needs sightings on
+              at least two different days.
+            </div>
+          ) : (
+            <>
+              {predictions.slice(0, 8).map((pr) => (
+                <div className="muted small" key={pr.id}>
+                  {pr.kind === 'sequence'
+                    ? <>🔮 {pr.label} — projected from sightings today, last seen near {pr.locationName}</>
+                    : <>🔮 {pr.label} — {WEEKDAYS[pr.weekday]}s about {fmtMins(pr.windowStartMin)}–{fmtMins(pr.windowEndMin)} near {pr.locationName}</>}
+                  {' '}· {pr.confidence} confidence · based on {pr.count} sighting{pr.count === 1 ? '' : 's'}
+                  {pos && <> · {haversineKm(pos.lat, pos.lng, pr.lat, pr.lng).toFixed(0)} km away</>}
+                  {isActiveNow(pr) && <> · <strong>pin on map now</strong></>}
+                </div>
+              ))}
+              <div className="muted small">
+                Community-predicted from member sighting patterns — not
+                official. Freight may run early, late or not at all. Purple
+                pins show when a predicted window is near.
+              </div>
+            </>
+          )}
+        </div>
+      )}
       <div ref={containerRef} className="map" role="application" aria-label="Map of live trains near you" />
       <div className="card">
         {trains.length === 0 && !error && (
