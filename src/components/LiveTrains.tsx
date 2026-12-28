@@ -45,6 +45,8 @@ interface HeritageRailway {
   name: string; state: string; url?: string;
   // Annual closures as MM-DD, e.g. Puffing Billy does not run on Christmas Day.
   closedMonthDays?: string[];
+  // One-off closures as YYYY-MM-DD, e.g. a fire-danger day. Never recurs.
+  closedDates?: string[];
   stations: HeritageStation[]; journeys: HeritageJourney[];
 }
 function minutes(t: string): number {
@@ -77,13 +79,14 @@ function estimatedHeritage(
   for (const r of railways) {
     const parts = new Intl.DateTimeFormat('en-AU', {
       timeZone: TZ[r.state] ?? 'Australia/Sydney', weekday: 'short',
-      month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+      year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
     }).formatToParts(now);
     const get = (t: string) => parts.find((x) => x.type === t)?.value ?? '';
     const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
     const monthDay = `${get('month')}-${get('day')}`;
     const mins = Number(get('hour')) % 24 * 60 + Number(get('minute')) + Number(get('second')) / 60;
     if (r.closedMonthDays?.includes(monthDay)) continue;
+    if (r.closedDates?.includes(`${get('year')}-${monthDay}`)) continue;
     for (const j of r.journeys) {
       if (!dayMatches(j.days, day)) continue;
       const dep = minutes(j.dep);
