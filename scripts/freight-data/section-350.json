@@ -1,6 +1,6 @@
 {
  "section": "350",
- "effective": "2026-04-19",
+ "effective": "2026-11-15",
  "trains": [
   {
    "no": "6PM6",
@@ -8,7 +8,6 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
     "Keswick": "06:33",
     "Belair": "07:02",
@@ -22,7 +21,8 @@
     "Kaniva Loop": "12:41",
     "Nhill": "13:08",
     "Dimboola Loop": "14:04"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "6PM1",
@@ -30,21 +30,21 @@
    "operator": "GWI",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "DYS",
    "times": {
     "Keswick": "10:43",
     "Belair": "11:12",
     "Mt Barker Junction": "11:51",
     "Murray Bridge": "12:36",
-    "Tailem Bend": "13:55",
-    "Tintinara": "15:13",
-    "Keith": "15:36",
-    "Bordertown": "16:04",
-    "Wolseley": "16:45",
-    "Kaniva Loop": "17:11",
-    "Nhill": "17:38",
-    "Dimboola Loop": "18:03"
-   }
+    "Tailem Bend": "13:30",
+    "Tintinara": "14:28",
+    "Keith": "15:12",
+    "Bordertown": "15:40",
+    "Wolseley": "16:21",
+    "Kaniva Loop": "16:47",
+    "Nhill": "17:14",
+    "Dimboola Loop": "17:39"
+   },
+   "destCode": "DYS"
   },
   {
    "no": "2AM5",
@@ -52,7 +52,6 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
     "Keswick": "19:10",
     "Belair": "19:39",
@@ -66,7 +65,8 @@
     "Kaniva Loop": "01:07",
     "Nhill": "01:34",
     "Dimboola Loop": "03:25"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "3AM9",
@@ -74,7 +74,6 @@
    "operator": "SCT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SCT",
    "times": {
     "Keswick": "07:56",
     "Belair": "08:50",
@@ -88,7 +87,8 @@
     "Kaniva Loop": "13:31",
     "Nhill": "13:58",
     "Dimboola Loop": "14:23"
-   }
+   },
+   "destCode": "SCT"
   },
   {
    "no": "7PM5",
@@ -96,7 +96,6 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
     "Keswick": "09:18",
     "Belair": "09:47",
@@ -110,7 +109,8 @@
     "Kaniva Loop": "15:57",
     "Nhill": "16:26",
     "Dimboola Loop": "16:55"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "1PM1",
@@ -118,7 +118,6 @@
    "operator": "GWI",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "DYS",
    "times": {
     "Keswick": "11:38",
     "Belair": "12:07",
@@ -132,7 +131,8 @@
     "Kaniva Loop": "16:43",
     "Nhill": "17:10",
     "Dimboola Loop": "17:35"
-   }
+   },
+   "destCode": "DYS"
   },
   {
    "no": "3AM5",
@@ -140,7 +140,6 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
     "Keswick": "19:00",
     "Belair": "19:29",
@@ -154,7 +153,8 @@
     "Kaniva Loop": "00:36",
     "Nhill": "01:03",
     "Dimboola Loop": "01:50"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "1PM9",
@@ -162,13 +162,12 @@
    "operator": "SCT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SCT",
    "times": {
     "Keswick": "01:06",
     "Belair": "01:35",
     "Mt Barker Junction": "02:14",
     "Murray Bridge": "02:59",
-    "Tailem Bend": "03:34",
+    "Tailem Bend": "03:35",
     "Tintinara": "05:07",
     "Keith": "05:30",
     "Bordertown": "05:58",
@@ -176,7 +175,8 @@
     "Kaniva Loop": "07:26",
     "Nhill": "07:53",
     "Dimboola Loop": "08:18"
-   }
+   },
+   "destCode": "SCT"
   },
   {
    "no": "1PM5",
@@ -184,7 +184,6 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
     "Keswick": "07:08",
     "Belair": "07:37",
@@ -198,7 +197,8 @@
     "Kaniva Loop": "13:26",
     "Nhill": "13:53",
     "Dimboola Loop": "15:12"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "2PM1",
@@ -206,7 +206,6 @@
    "operator": "GWI",
    "commodity": "Intermodal",
    "lengthM": 1800,
-   "destCode": "DYS",
    "times": {
     "Keswick": "10:44",
     "Belair": "11:13",
@@ -220,7 +219,8 @@
     "Kaniva Loop": "15:49",
     "Nhill": "16:16",
     "Dimboola Loop": "16:41"
-   }
+   },
+   "destCode": "DYS"
   },
   {
    "no": "4AM5",
@@ -228,7 +228,6 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
     "Keswick": "19:00",
     "Belair": "19:29",
@@ -242,7 +241,8 @@
     "Kaniva Loop": "00:41",
     "Nhill": "01:08",
     "Dimboola Loop": "01:48"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "2PM9",
@@ -250,7 +250,6 @@
    "operator": "SCT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SCT",
    "times": {
     "Keswick": "20:11",
     "Belair": "20:40",
@@ -264,7 +263,8 @@
     "Kaniva Loop": "02:31",
     "Nhill": "02:58",
     "Dimboola Loop": "03:23"
-   }
+   },
+   "destCode": "SCT"
   },
   {
    "no": "2PM5",
@@ -272,9 +272,8 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
-    "Keswick": "07:17",
+    "Keswick": "07:18",
     "Belair": "08:50",
     "Mt Barker Junction": "09:30",
     "Murray Bridge": "10:15",
@@ -286,7 +285,8 @@
     "Kaniva Loop": "13:59",
     "Nhill": "14:26",
     "Dimboola Loop": "14:51"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "2PM6",
@@ -294,7 +294,6 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
     "Keswick": "10:15",
     "Belair": "10:44",
@@ -308,7 +307,30 @@
     "Kaniva Loop": "15:53",
     "Nhill": "16:20",
     "Dimboola Loop": "16:46"
-   }
+   },
+   "destCode": "SDY"
+  },
+  {
+   "no": "3PM1",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Keswick": "11:55",
+    "Belair": "12:24",
+    "Mt Barker Junction": "13:03",
+    "Murray Bridge": "13:48",
+    "Tailem Bend": "14:06",
+    "Tintinara": "15:03",
+    "Keith": "15:25",
+    "Bordertown": "15:53",
+    "Wolseley": "16:34",
+    "Kaniva Loop": "17:00",
+    "Nhill": "17:27",
+    "Dimboola Loop": "17:52"
+   },
+   "destCode": "DYS"
   },
   {
    "no": "3PM7",
@@ -316,7 +338,6 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
     "Keswick": "13:35",
     "Belair": "14:00",
@@ -330,29 +351,8 @@
     "Kaniva Loop": "18:14",
     "Nhill": "18:36",
     "Dimboola Loop": "18:56"
-   }
-  },
-  {
-   "no": "3PM1",
-   "day": "THU",
-   "operator": "GWI",
-   "commodity": "Intermodal",
-   "lengthM": 1500,
-   "destCode": "DYS",
-   "times": {
-    "Keswick": "16:21",
-    "Belair": "16:50",
-    "Mt Barker Junction": "17:29",
-    "Murray Bridge": "18:14",
-    "Tailem Bend": "18:32",
-    "Tintinara": "19:29",
-    "Keith": "19:51",
-    "Bordertown": "20:19",
-    "Wolseley": "21:00",
-    "Kaniva Loop": "21:26",
-    "Nhill": "21:53",
-    "Dimboola Loop": "22:18"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "6AM9",
@@ -360,21 +360,21 @@
    "operator": "SCT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SCT",
    "times": {
-    "Keswick": "06:50",
-    "Belair": "07:19",
+    "Keswick": "06:49",
+    "Belair": "07:18",
     "Mt Barker Junction": "08:21",
-    "Murray Bridge": "09:38",
-    "Tailem Bend": "09:56",
-    "Tintinara": "10:53",
-    "Keith": "11:16",
-    "Bordertown": "11:46",
-    "Wolseley": "12:27",
-    "Kaniva Loop": "12:53",
-    "Nhill": "13:20",
+    "Murray Bridge": "09:37",
+    "Tailem Bend": "09:55",
+    "Tintinara": "10:52",
+    "Keith": "11:15",
+    "Bordertown": "11:45",
+    "Wolseley": "12:26",
+    "Kaniva Loop": "12:52",
+    "Nhill": "13:19",
     "Dimboola Loop": "14:10"
-   }
+   },
+   "destCode": "SCT"
   },
   {
    "no": "3PM6",
@@ -382,7 +382,6 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
     "Keswick": "09:18",
     "Belair": "09:47",
@@ -396,7 +395,8 @@
     "Kaniva Loop": "15:41",
     "Nhill": "16:08",
     "Dimboola Loop": "16:34"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "4PM1",
@@ -404,7 +404,6 @@
    "operator": "GWI",
    "commodity": "Intermodal",
    "lengthM": 1800,
-   "destCode": "DYS",
    "times": {
     "Keswick": "18:12",
     "Belair": "18:41",
@@ -418,7 +417,8 @@
     "Kaniva Loop": "23:34",
     "Nhill": "00:01",
     "Dimboola Loop": "00:53"
-   }
+   },
+   "destCode": "DYS"
   },
   {
    "no": "6AM5",
@@ -426,21 +426,21 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
-    "Keswick": "19:25",
-    "Belair": "19:54",
-    "Mt Barker Junction": "20:33",
-    "Murray Bridge": "21:18",
-    "Tailem Bend": "22:31",
-    "Tintinara": "23:29",
-    "Keith": "00:01",
-    "Bordertown": "00:30",
-    "Wolseley": "01:11",
-    "Kaniva Loop": "02:08",
-    "Nhill": "02:35",
-    "Dimboola Loop": "03:28"
-   }
+    "Keswick": "19:15",
+    "Belair": "19:44",
+    "Mt Barker Junction": "20:23",
+    "Murray Bridge": "21:08",
+    "Tailem Bend": "21:26",
+    "Tintinara": "22:45",
+    "Keith": "23:07",
+    "Bordertown": "23:35",
+    "Wolseley": "00:16",
+    "Kaniva Loop": "00:42",
+    "Nhill": "01:40",
+    "Dimboola Loop": "02:05"
+   },
+   "destCode": "SDY"
   },
   {
    "no": "4PM9",
@@ -448,21 +448,21 @@
    "operator": "SCT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SCT",
    "times": {
-    "Keswick": "03:21",
-    "Belair": "03:50",
-    "Mt Barker Junction": "04:45",
-    "Murray Bridge": "05:31",
-    "Tailem Bend": "06:08",
-    "Tintinara": "07:06",
-    "Keith": "07:44",
-    "Bordertown": "08:13",
-    "Wolseley": "08:55",
-    "Kaniva Loop": "09:21",
-    "Nhill": "09:48",
-    "Dimboola Loop": "10:13"
-   }
+    "Keswick": "01:42",
+    "Belair": "02:11",
+    "Mt Barker Junction": "02:50",
+    "Murray Bridge": "04:16",
+    "Tailem Bend": "04:34",
+    "Tintinara": "05:48",
+    "Keith": "06:10",
+    "Bordertown": "07:15",
+    "Wolseley": "07:58",
+    "Kaniva Loop": "08:24",
+    "Nhill": "08:51",
+    "Dimboola Loop": "09:16"
+   },
+   "destCode": "SCT"
   },
   {
    "no": "4PM4",
@@ -470,9 +470,8 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
-    "Keswick": "07:24",
+    "Keswick": "07:42",
     "Belair": "08:39",
     "Mt Barker Junction": "10:05",
     "Murray Bridge": "10:51",
@@ -484,7 +483,8 @@
     "Kaniva Loop": "14:05",
     "Nhill": "14:32",
     "Dimboola Loop": "14:58"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "7XM4",
@@ -492,7 +492,6 @@
    "operator": "PNT",
    "commodity": "Steel",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
     "Keswick": "02:05",
     "Belair": "02:34",
@@ -506,7 +505,8 @@
     "Kaniva Loop": "09:19",
     "Nhill": "09:48",
     "Dimboola Loop": "10:17"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "5PM9",
@@ -514,7 +514,6 @@
    "operator": "SCT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SCT",
    "times": {
     "Keswick": "02:32",
     "Belair": "03:01",
@@ -528,7 +527,8 @@
     "Kaniva Loop": "07:56",
     "Nhill": "08:23",
     "Dimboola Loop": "08:48"
-   }
+   },
+   "destCode": "SCT"
   },
   {
    "no": "5PM5",
@@ -536,7 +536,6 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
     "Keswick": "09:25",
     "Belair": "09:54",
@@ -550,7 +549,8 @@
     "Kaniva Loop": "15:06",
     "Nhill": "15:33",
     "Dimboola Loop": "15:58"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "6PM7",
@@ -558,7 +558,6 @@
    "operator": "PNT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SDY",
    "times": {
     "Keswick": "15:24",
     "Belair": "15:49",
@@ -572,7 +571,8 @@
     "Kaniva Loop": "20:04",
     "Nhill": "20:26",
     "Dimboola Loop": "20:46"
-   }
+   },
+   "destCode": "SDY"
   },
   {
    "no": "6PM9",
@@ -580,21 +580,21 @@
    "operator": "SCT",
    "commodity": "Intermodal",
    "lengthM": 1500,
-   "destCode": "SCT",
    "times": {
-    "Keswick": "21:22",
-    "Belair": "21:51",
-    "Mt Barker Junction": "22:29",
-    "Murray Bridge": "23:12",
-    "Tailem Bend": "23:30",
-    "Tintinara": "00:29",
-    "Keith": "01:29",
-    "Bordertown": "02:01",
-    "Wolseley": "02:43",
-    "Kaniva Loop": "03:09",
-    "Nhill": "03:36",
-    "Dimboola Loop": "04:01"
-   }
+    "Keswick": "23:04",
+    "Belair": "23:33",
+    "Mt Barker Junction": "00:11",
+    "Murray Bridge": "00:54",
+    "Tailem Bend": "01:12",
+    "Tintinara": "02:42",
+    "Keith": "03:06",
+    "Bordertown": "03:37",
+    "Wolseley": "04:19",
+    "Kaniva Loop": "04:45",
+    "Nhill": "05:12",
+    "Dimboola Loop": "05:37"
+   },
+   "destCode": "SCT"
   }
  ],
  "uncertain": []

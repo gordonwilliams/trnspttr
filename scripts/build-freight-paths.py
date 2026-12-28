@@ -2,13 +2,13 @@
 """Build public/freight-melbourne-adelaide.json from parsed ARTC MTP sections.
 
 Source: ARTC Master Train Plan, VIC-SA sections 200/250/300/350,
-effective 19 April 2026 (https://www.artc.com.au/customers/operations/mtp/).
-The section PDFs were parsed into scripts/freight-data/section-*.json
-(train columns aligned by continuity; blank cells omitted in text
-extraction). ARTC's site blocks this VM's downloads, so when a new
-edition lands, download the four section PDFs in a browser, extract
-with `pdftotext -layout`, re-parse into the same section JSON shape,
-and rerun this script. Times are booked path times, not live running.
+effective 15 November 2026 (https://www.artc.com.au/customers/operations/mtp/).
+Download the section PDFs (curl with a browser UA + retries; the site
+is flaky from this VM) into a directory as nov-<section>.pdf, then:
+  python3 scripts/build-freight-paths.py [pdf-dir]
+Parsed section data is saved to scripts/freight-data/section-*.json.
+Then run: python3 scripts/build-freight-line.py to embed the polyline.
+Times are booked path times, not live running.
 
 Timezone: section 200/250 times are Victorian local. In section 300,
 Dimboola/Nhill/Kaniva are VIC time and Wolseley onward is SA local
@@ -17,10 +17,12 @@ are SA local and Wolseley dep onward is VIC time. Everything is
 converted to minutes since midnight Victorian time on the path's
 start day (values may exceed 1440 for overnight runs).
 """
-import json, os
+import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'scripts', 'freight-data')
+PDF_DIR = sys.argv[1] if len(sys.argv) > 1 else '/tmp/mtp-vicsa-nov'
+EFFECTIVE = '2026-11-15'
 
 # Timing-point coordinates (OpenStreetMap/Nominatim, checked 2026-12-28;
 # loops approximated at their named locality/track position).
@@ -62,9 +64,104 @@ SA_EAST = {'Keswick', 'Belair', 'Mt Barker Junction', 'Murray Bridge',
            'Tailem Bend', 'Tintinara', 'Keith', 'Bordertown'}
 
 
+TIME_RE = re.compile(r'^\d{2}:\d{2}$')
+
+
+def _tokens(line):
+    return [(m.group(), (m.start() + m.end()) / 2)
+            for m in re.finditer(r'\S+', line)]
+
+
+def parse_section(section):
+    """Parse one MTP section PDF (pdftotext -layout column assignment,
+    same approach as build-freight-sydney-melbourne.py). Passenger
+    trains excluded; only corridor timing points kept, dep preferred
+    over arr at each point."""
+    pdf = os.path.join(PDF_DIR, f'nov-{section}.pdf')
+    text = subprocess.run(['pdftotext', '-layout', pdf, '-'],
+                          capture_output=True, text=True, check=True).stdout
+    trains = []
+    for page in text.split('\f'):
+        lines = page.splitlines()
+        head = next((i for i, l in enumerate(lines)
+                     if l.startswith('TRAIN NO')), None)
+        if head is None:
+            continue
+        cols = [(tok, c) for tok, c in _tokens(lines[head]) if c > 20]
+        if not cols:
+            continue
+
+        def assign(line, pred=lambda t: True):
+            out = {}
+            for tok, c in _tokens(line):
+                if c <= 20 or not pred(tok):
+                    continue
+                j = min(range(len(cols)), key=lambda k: abs(cols[k][1] - c))
+                if abs(cols[j][1] - c) <= 7:
+                    out.setdefault(j, []).append(tok)
+            return out
+
+        meta = {}
+        for l in lines[head + 1:head + 8]:
+            for label in ('LENGTH', 'DAYS', 'OPERATOR', 'COMMODITY'):
+                if l.startswith(label):
+                    meta[label] = assign(l)
+        page_trains = []
+        for j, (no, _) in enumerate(cols):
+            commodity = ' '.join(meta.get('COMMODITY', {}).get(j, []))
+            commodity = commodity.replace('General Frei', 'General Freight')
+            if commodity == 'Passenger':
+                page_trains.append(None)
+                continue
+            length = meta.get('LENGTH', {}).get(j, [None])[0]
+            page_trains.append({
+                'no': no,
+                'day': meta.get('DAYS', {}).get(j, [None])[0],
+                'operator': meta.get('OPERATOR', {}).get(j, [''])[0],
+                'commodity': commodity,
+                'lengthM': int(length) if length and length.isdigit()
+                           and int(length) > 0 else None,
+                'times': {},
+            })
+        current = None
+        for l in lines[head + 7:]:
+            if l.startswith('FORMS OR DESTINATION'):
+                dest = assign(l)
+                for j, toks in dest.items():
+                    if page_trains[j] is not None:
+                        page_trains[j]['destCode'] = toks[0]
+                break
+            m = re.match(r'^(.{0,26}?)\s{2,}(arr|dep)\b', l)
+            if m:
+                name = m.group(1).strip()
+                if name:
+                    current = name
+                kind = m.group(2)
+            elif re.match(r'^\s+(arr|dep)\b', l):
+                kind = re.match(r'^\s+(arr|dep)\b', l).group(1)
+            else:
+                continue
+            if current not in POINTS:
+                continue
+            for j, toks in assign(l, lambda t: bool(TIME_RE.match(t))).items():
+                t = page_trains[j]
+                if t is None:
+                    continue
+                prev = t['times'].get(current)
+                if prev is None or kind == 'dep':
+                    t['times'][current] = toks[0]
+        trains.extend(t for t in page_trains if t and t['day'] in DAYS
+                      and len(t['times']) >= 1)
+    return trains
+
+
 def load(section):
-    with open(os.path.join(DATA, f'section-{section}.json')) as f:
-        return json.load(f)['trains']
+    trains = parse_section(section)
+    with open(os.path.join(DATA, f'section-{section}.json'), 'w') as f:
+        json.dump({'section': section, 'effective': EFFECTIVE,
+                   'trains': trains, 'uncertain': []}, f, indent=1)
+    print(f'section {section}: {len(trains)} freight trains')
+    return trains
 
 
 def to_minutes(times, sa_points):
@@ -128,8 +225,8 @@ def main():
     paths.sort(key=lambda p: (p['day'], p['stops'][0][1], p['no']))
     out = {
         'corridor': 'Melbourne–Adelaide',
-        'source': 'ARTC Master Train Plan, effective 19 April 2026',
-        'effective': '2026-04-19',
+        'source': 'ARTC Master Train Plan, effective 15 November 2026',
+        'effective': EFFECTIVE,
         'note': 'Booked freight paths (timetable estimate). Freight may '
                 'run early, late or not at all. Times converted to '
                 'Victorian local; stops are [timing point, minutes '
