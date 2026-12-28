@@ -79,6 +79,9 @@ export default function App() {
   const [dataError, setDataError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('map');
   const [railcamFocus, setRailcamFocus] = useState<string | null>(null);
+  // When a sighting is opened from a Map pin, Back returns to the Map
+  // centred on that pin (Gordon 2026-12-28) instead of auto-fitting.
+  const [mapReturnPoint, setMapReturnPoint] = useState<{ lat: number; lng: number } | null>(null);
   const openRailcam = (channelId: string) => {
     setRailcamFocus(channelId);
     setSelectedId(null);
@@ -294,12 +297,6 @@ export default function App() {
     return rows;
   }, [sightings, search, sort, profiles, categoryFilter, profile]);
 
-  // Map tab "Latest sightings" always shows everyone's newest, regardless
-  // of the Sightings tab filter.
-  const latestSightings = useMemo(
-    () => [...sightings].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 6),
-    [sightings],
-  );
 
   async function submitReport(e: FormEvent) {
     e.preventDefault();
@@ -369,7 +366,7 @@ export default function App() {
         {profile && (
           <Notifications
             meId={profile.id}
-            onOpenSighting={(id) => setSelectedId(id)}
+            onOpenSighting={(id) => { setMapReturnPoint(null); setSelectedId(id); }}
             onOpenMessages={() => { setTab('messages'); setSelectedId(null); }}
           />
         )}
@@ -419,7 +416,7 @@ export default function App() {
           onLikeChange={handleLikeChange}
           onCommentCountChange={handleCommentCountChange}
           profiles={profiles}
-          onBack={() => setSelectedId(null)}
+          onBack={() => { setSelectedId(null); if (mapReturnPoint) setTab('map'); }}
           onEdit={(s) => setEditing(s)}
           onDeleted={async () => { setSelectedId(null); await loadSightings(); }}
           onReport={(type, id) => setReportTarget({ type, id })}
@@ -428,13 +425,12 @@ export default function App() {
         <>
           {tab === 'map' && (
             <section aria-label="Sightings map">
-              <MapView sightings={sightings} sightingsLoaded={sightingsLoaded} onSelect={(s) => setSelectedId(s.id)} onWatchRailcam={openRailcam} />
+              <MapView className="map map-large" sightings={sightings} sightingsLoaded={sightingsLoaded} focusPoint={mapReturnPoint} onSelect={(s) => { setMapReturnPoint({ lat: s.latitude, lng: s.longitude }); setSelectedId(s.id); }} onWatchRailcam={openRailcam} />
               <p className="muted small">
                 {sightings.length === 0
                   ? 'No sightings yet — be the first to drop a pin from the Upload tab.'
                   : `${sightings.length} sighting${sightings.length === 1 ? '' : 's'} on the map. Tap a pin for details. Green pins are approximate locations.`}
               </p>
-              <RecentList sightings={latestSightings} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCounts={likeCounts} commentCounts={commentCounts} unreadComments={unreadComments} myLikes={myLikes} onLikeChange={handleLikeChange} />
             </section>
           )}
 
@@ -470,7 +466,7 @@ export default function App() {
               ) : (
                 <div className="feed">
                   {filtered.map((s) => (
-                    <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={setSelectedId} meId={profile.id} likeCount={likeCounts[s.id] ?? 0} commentCount={commentCounts[s.id] ?? 0} unreadComments={!!unreadComments[s.id]} liked={myLikes.has(s.id)} onLikeChange={handleLikeChange} />
+                    <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={(id) => { setMapReturnPoint(null); setSelectedId(id); }} meId={profile.id} likeCount={likeCounts[s.id] ?? 0} commentCount={commentCounts[s.id] ?? 0} unreadComments={!!unreadComments[s.id]} liked={myLikes.has(s.id)} onLikeChange={handleLikeChange} />
                   ))}
                 </div>
               )}
@@ -534,7 +530,7 @@ export default function App() {
                 key={t.id}
                 type="button"
                 aria-current={!selected && !editing && tab === t.id ? 'page' : undefined}
-                onClick={() => { setTab(t.id); setSelectedId(null); setEditing(null); if (t.id !== 'railcams') setRailcamFocus(null); }}
+                onClick={() => { setTab(t.id); setSelectedId(null); setEditing(null); setMapReturnPoint(null); if (t.id !== 'railcams') setRailcamFocus(null); }}
               >
                 <span className="ico" aria-hidden="true">{t.icon}</span>
                 {t.label}
@@ -628,32 +624,6 @@ function SightingCard({
         </div>
       </div>
     </article>
-  );
-}
-
-function RecentList({
-  sightings, profiles, onSelect, meId, likeCounts, commentCounts, unreadComments, myLikes, onLikeChange,
-}: {
-  sightings: Sighting[];
-  profiles: ProfileMap;
-  onSelect: (id: string) => void;
-  meId: string;
-  likeCounts: Record<string, number>;
-  commentCounts: Record<string, number>;
-  unreadComments: Record<string, boolean>;
-  myLikes: Set<string>;
-  onLikeChange: (sightingId: string, liked: boolean) => void;
-}) {
-  if (sightings.length === 0) return null;
-  return (
-    <>
-      <h2 style={{ marginTop: 20 }}>Latest sightings</h2>
-      <div className="feed">
-        {sightings.map((s) => (
-          <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={onSelect} meId={meId} likeCount={likeCounts[s.id] ?? 0} commentCount={commentCounts[s.id] ?? 0} unreadComments={!!unreadComments[s.id]} liked={myLikes.has(s.id)} onLikeChange={onLikeChange} />
-        ))}
-      </div>
-    </>
   );
 }
 

@@ -22,6 +22,8 @@ interface Props {
    * returned none), so the opening auto-fit knows it has every pin.
    */
   sightingsLoaded?: boolean;
+  /** Return-from-sighting: centre on this pin instead of auto-fitting. */
+  focusPoint?: { lat: number; lng: number } | null;
 }
 
 const SYDNEY: [number, number] = [-33.8688, 151.2093];
@@ -36,7 +38,7 @@ function pinIcon(approx: boolean, sighting?: Sighting): L.DivIcon {
   });
 }
 
-export default function MapView({ sightings, onSelect, picker, className, onWatchRailcam, sightingsLoaded }: Props) {
+export default function MapView({ sightings, onSelect, picker, className, onWatchRailcam, sightingsLoaded, focusPoint }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
@@ -69,6 +71,12 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
   const maybeFitAll = () => {
     const map = mapRef.current;
     if (!map || !showRailcams || fittedRef.current) return;
+    if (focusPoint) {
+      fittedRef.current = true;
+      map.invalidateSize();
+      map.setView([focusPoint.lat, focusPoint.lng], 14, { animate: false });
+      return;
+    }
     if (railcamPointsRef.current === null) return; // cams not loaded yet
     if (!sightingsLoadedRef.current) return; // sightings fetch not finished
     const points: [number, number][] = [];
@@ -99,7 +107,7 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
-    const map = L.map(containerRef.current).setView(SYDNEY, 10);
+    const map = L.map(containerRef.current).setView(focusPoint ? [focusPoint.lat, focusPoint.lng] : SYDNEY, focusPoint ? 14 : 10);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution:
