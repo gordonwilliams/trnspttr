@@ -22,7 +22,6 @@ import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
 import ProfilePanel from './components/ProfilePanel';
 import Railcams from './components/Railcams';
-import PhotoViewer from './components/PhotoViewer';
 import SightingDetail from './components/SightingDetail';
 import SightingForm from './components/SightingForm';
 
@@ -579,7 +578,6 @@ function SightingCard({
   liked: boolean;
   onLikeChange: (sightingId: string, liked: boolean) => void;
 }) {
-  const [viewing, setViewing] = useState(false);
   return (
     <article className="card sighting-card" onClick={() => onSelect(sighting.id)}>
       <div className="sighting-media">
@@ -591,16 +589,6 @@ function SightingCard({
             src={sighting.photoUrl}
             alt={sighting.title}
             loading="lazy"
-            title="Tap to view fullscreen"
-            onClick={(e) => { e.stopPropagation(); setViewing(true); }}
-          />
-        )}
-        {viewing && sighting.photoUrl && (
-          <PhotoViewer
-            src={sighting.photoUrl}
-            alt={sighting.title}
-            caption={`${sighting.title} · ${profileName(profiles, sighting.user_id)}${sighting.location_name ? ` · ${sighting.location_name}` : ''}`}
-            onClose={() => setViewing(false)}
           />
         )}
         <span className="sighting-avatar">

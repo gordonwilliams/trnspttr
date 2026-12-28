@@ -209,8 +209,12 @@ table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(
   font-size: 17px; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.5); cursor: pointer; }
 .railcam-card--focused { border-color: var(--signal); box-shadow: 0 0 0 2px rgba(255,199,44,.45); }
 
-/* Fullscreen photo viewer: tap a sighting photo, pinch/double-tap to zoom */
-.sighting-media img, img.detail-photo { cursor: zoom-in; }
+/* Fullscreen photo viewer: detail photo only, pinch/double-tap to zoom */
+img.detail-photo { cursor: zoom-in; display: block; }
+.detail-photo-wrap { position: relative; }
+.detail-photo-zoom-hint { position: absolute; right: 10px; bottom: 10px; pointer-events: none;
+  background: rgba(10,31,51,.82); color: #fff; font-size: .78rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); }
 .sighting-avatar { pointer-events: none; }
 .photo-viewer { position: fixed; inset: 0; z-index: 2000; display: flex;
   align-items: center; justify-content: center; overflow: hidden;

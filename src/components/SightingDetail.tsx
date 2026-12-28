@@ -163,13 +163,16 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
         <video className="detail-photo" src={sighting.photoUrl} controls playsInline />
       )}
       {sighting.photoUrl && sighting.media_type !== 'video' && (
-        <img
-          className="detail-photo"
-          src={sighting.photoUrl}
-          alt={sighting.title}
-          title="Tap to view fullscreen"
-          onClick={() => setViewing(true)}
-        />
+        <div className="detail-photo-wrap">
+          <img
+            className="detail-photo"
+            src={sighting.photoUrl}
+            alt={sighting.title}
+            title="Tap to view fullscreen"
+            onClick={() => setViewing(true)}
+          />
+          <span className="detail-photo-zoom-hint" aria-hidden="true">🔍 Tap to zoom</span>
+        </div>
       )}
       {viewing && sighting.photoUrl && (
         <PhotoViewer
