@@ -4,6 +4,7 @@
     {
       "date": "2026-12-28",
       "items": [
+        "🔄 Pull-down-to-refresh is back — swipe down at the top of the app to reload, while pinch still zooms only the maps",
         "🗺️ Map tab tidied — the duplicate sightings list under the map is gone and the map is bigger. Tap a pin to open the sighting, and Back returns you to the map centred on that pin",
         "👤 Sighting cards tidied — the spotter's profile pic now sits small in the top-right corner of the photo instead of covering it",
         "🏅 Account badges — names now carry a badge: ★ Admin, 🎬 Contributor, 💛 Supporter or Member. Look for Barrie's Contributor badge beside his name",
