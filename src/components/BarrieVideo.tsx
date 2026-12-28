@@ -135,6 +135,17 @@ export default function BarrieVideo({ me }: { me: Profile }) {
       ) : (
         <p className="muted">🚂 Barrie's latest video will appear here — check back soon!</p>
       )}
+      <p style={{ margin: '10px 0 2px' }}>
+        <a
+          className="btn"
+          href="https://youtube.com/@trainspottingwithbarrie"
+          target="_blank"
+          rel="noreferrer"
+          style={{ display: 'inline-block', textDecoration: 'none' }}
+        >
+          ▶ Train Spotting with Barrie on YouTube ↗
+        </a>
+      </p>
 
       {canEdit && (
         <div style={{ marginTop: 12 }}>
