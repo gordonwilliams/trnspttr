@@ -1,0 +1,966 @@
+{
+  "section": "200",
+  "effective": "2026-04-19",
+  "trains": [
+    {
+      "no": "9743V",
+      "day": "MON",
+      "operator": "SCT",
+      "commodity": "Steel",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "11:33",
+        "ANZAC Siding": "11:44"
+      }
+    },
+    {
+      "no": "2MA5",
+      "day": "MON",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "IFT",
+      "times": {
+        "Tottenham": "17:49",
+        "ANZAC Siding": "18:00",
+        "SCT - Laverton Loop": "18:15",
+        "Manor Loop": "18:23",
+        "North Shore Platform": "18:41",
+        "Gheringhap Loop": "18:57",
+        "Maroona": "20:49",
+        "Ararat Siding": "21:02",
+        "Stawell": "21:27",
+        "Murtoa Station": "22:03",
+        "Horsham": "22:21",
+        "Dimboola Loop": "23:00"
+      }
+    },
+    {
+      "no": "7703V",
+      "day": "MON",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "ANZAC Siding": "18:50"
+      }
+    },
+    {
+      "no": "2MP9",
+      "day": "MON",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "SCT - Laverton Loop": "21:15",
+        "Manor Loop": "21:34",
+        "North Shore Platform": "21:52",
+        "Gheringhap Loop": "22:08",
+        "Maroona": "00:00",
+        "Ararat Siding": "00:13",
+        "Stawell": "00:38",
+        "Murtoa Station": "01:15",
+        "Horsham": "01:55",
+        "Dimboola Loop": "02:27"
+      }
+    },
+    {
+      "no": "7901V",
+      "day": "MON",
+      "operator": "PNB",
+      "commodity": "General freight",
+      "lengthM": 1200,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "21:47",
+        "ANZAC Siding": "21:58",
+        "SCT - Laverton Loop": "22:13",
+        "Manor Loop": "22:21",
+        "North Shore Platform": "22:39",
+        "Gheringhap Loop": "22:55",
+        "Maroona": "01:26"
+      }
+    },
+    {
+      "no": "2MP5",
+      "day": "MON",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "22:09",
+        "ANZAC Siding": "22:20",
+        "SCT - Laverton Loop": "22:35",
+        "Manor Loop": "22:43",
+        "North Shore Platform": "23:01",
+        "Gheringhap Loop": "23:17",
+        "Maroona": "01:09",
+        "Ararat Siding": "01:22",
+        "Stawell": "01:47",
+        "Murtoa Station": "02:23",
+        "Horsham": "02:41",
+        "Dimboola Loop": "03:20"
+      }
+    },
+    {
+      "no": "9721V",
+      "day": "MON",
+      "operator": "SCT",
+      "commodity": "General freight",
+      "lengthM": 1000,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "23:17",
+        "ANZAC Siding": "23:28",
+        "SCT - Laverton Loop": "23:43",
+        "Manor Loop": "23:51",
+        "North Shore Platform": "00:09",
+        "Gheringhap Loop": "00:25",
+        "Maroona": "02:17",
+        "Ararat Siding": "02:30",
+        "Stawell": "02:55",
+        "Murtoa Station": "03:48"
+      }
+    },
+    {
+      "no": "1BM9",
+      "day": "TUE",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 1200,
+      "destCode": "TERM",
+      "times": {
+        "ANZAC Siding": "06:32"
+      }
+    },
+    {
+      "no": "9743V",
+      "day": "TUE",
+      "operator": "SCT",
+      "commodity": "Steel",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "11:33",
+        "ANZAC Siding": "11:44"
+      }
+    },
+    {
+      "no": "3MP1",
+      "day": "TUE",
+      "operator": "GWI",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "14:15",
+        "ANZAC Siding": "14:26",
+        "SCT - Laverton Loop": "14:41",
+        "Manor Loop": "14:49",
+        "North Shore Platform": "15:07",
+        "Gheringhap Loop": "15:41",
+        "Maroona": "17:34",
+        "Ararat Siding": "17:47",
+        "Stawell": "18:12",
+        "Murtoa Station": "18:48",
+        "Horsham": "19:06",
+        "Dimboola Loop": "19:37"
+      }
+    },
+    {
+      "no": "3MA5",
+      "day": "TUE",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "IFT",
+      "times": {
+        "Tottenham": "17:44",
+        "ANZAC Siding": "17:55",
+        "SCT - Laverton Loop": "18:10",
+        "Manor Loop": "18:18",
+        "North Shore Platform": "18:36",
+        "Gheringhap Loop": "18:52",
+        "Maroona": "20:44",
+        "Ararat Siding": "20:57",
+        "Stawell": "21:22",
+        "Murtoa Station": "21:58",
+        "Horsham": "22:16",
+        "Dimboola Loop": "23:00"
+      }
+    },
+    {
+      "no": "7703V",
+      "day": "TUE",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "ANZAC Siding": "18:50"
+      }
+    },
+    {
+      "no": "3MP9",
+      "day": "TUE",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "SCT - Laverton Loop": "21:00",
+        "Manor Loop": "21:09",
+        "North Shore Platform": "21:27",
+        "Gheringhap Loop": "21:43",
+        "Maroona": "23:35",
+        "Ararat Siding": "23:48",
+        "Stawell": "00:13",
+        "Murtoa Station": "00:49",
+        "Horsham": "01:13",
+        "Dimboola Loop": "01:45"
+      }
+    },
+    {
+      "no": "3MP5",
+      "day": "TUE",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "22:09",
+        "ANZAC Siding": "22:20",
+        "SCT - Laverton Loop": "22:35",
+        "Manor Loop": "22:43",
+        "North Shore Platform": "23:01",
+        "Gheringhap Loop": "23:17",
+        "Maroona": "01:09",
+        "Ararat Siding": "01:22",
+        "Stawell": "01:47",
+        "Murtoa Station": "02:23",
+        "Horsham": "02:41",
+        "Dimboola Loop": "03:19"
+      }
+    },
+    {
+      "no": "9721V",
+      "day": "TUE",
+      "operator": "SCT",
+      "commodity": "General freight",
+      "lengthM": 1000,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "22:42",
+        "ANZAC Siding": "22:53",
+        "SCT - Laverton Loop": "23:08",
+        "Manor Loop": "23:16",
+        "North Shore Platform": "23:34",
+        "Gheringhap Loop": "23:50",
+        "Maroona": "01:42",
+        "Ararat Siding": "01:55",
+        "Stawell": "02:20",
+        "Murtoa Station": "02:56"
+      }
+    },
+    {
+      "no": "4MP7",
+      "day": "WED",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "01:19",
+        "ANZAC Siding": "01:28",
+        "SCT - Laverton Loop": "01:41",
+        "Manor Loop": "01:49",
+        "North Shore Platform": "02:03",
+        "Gheringhap Loop": "02:17",
+        "Maroona": "03:57",
+        "Ararat Siding": "04:08",
+        "Stawell": "04:30",
+        "Murtoa Station": "05:05",
+        "Horsham": "05:19",
+        "Dimboola Loop": "06:00"
+      }
+    },
+    {
+      "no": "2BM9",
+      "day": "WED",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 1200,
+      "destCode": "TERM",
+      "times": {
+        "ANZAC Siding": "06:57"
+      }
+    },
+    {
+      "no": "9743V",
+      "day": "WED",
+      "operator": "SCT",
+      "commodity": "Steel",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "11:33",
+        "ANZAC Siding": "11:44"
+      }
+    },
+    {
+      "no": "9751V",
+      "day": "WED",
+      "operator": "GWI",
+      "commodity": "Intermodal",
+      "lengthM": 900,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "16:00",
+        "ANZAC Siding": "16:11",
+        "SCT - Laverton Loop": "16:26",
+        "Manor Loop": "16:34",
+        "North Shore Platform": "16:52"
+      }
+    },
+    {
+      "no": "4MA5",
+      "day": "WED",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "IFT",
+      "times": {
+        "Tottenham": "17:44",
+        "ANZAC Siding": "17:55",
+        "SCT - Laverton Loop": "18:10",
+        "Manor Loop": "18:18",
+        "North Shore Platform": "18:36",
+        "Gheringhap Loop": "18:52",
+        "Maroona": "21:02",
+        "Ararat Siding": "21:15",
+        "Stawell": "21:40",
+        "Murtoa Station": "22:16",
+        "Horsham": "22:34",
+        "Dimboola Loop": "23:12"
+      }
+    },
+    {
+      "no": "7703V",
+      "day": "WED",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "ANZAC Siding": "18:50"
+      }
+    },
+    {
+      "no": "4MA9",
+      "day": "WED",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 1800,
+      "destCode": "BOL",
+      "times": {
+        "SCT - Laverton Loop": "20:00",
+        "Manor Loop": "20:09",
+        "North Shore Platform": "20:27",
+        "Gheringhap Loop": "20:44",
+        "Maroona": "22:53",
+        "Ararat Siding": "23:06",
+        "Stawell": "23:31",
+        "Murtoa Station": "00:07",
+        "Horsham": "00:36",
+        "Dimboola Loop": "01:08"
+      }
+    },
+    {
+      "no": "4MP1",
+      "day": "WED",
+      "operator": "GWI",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "20:55",
+        "ANZAC Siding": "21:06",
+        "SCT - Laverton Loop": "21:37",
+        "Manor Loop": "21:46",
+        "North Shore Platform": "22:04",
+        "Gheringhap Loop": "00:06",
+        "Maroona": "01:58",
+        "Ararat Siding": "02:11",
+        "Stawell": "02:36",
+        "Murtoa Station": "03:42",
+        "Horsham": "04:00",
+        "Dimboola Loop": "04:31"
+      }
+    },
+    {
+      "no": "4MP5",
+      "day": "WED",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "22:04",
+        "ANZAC Siding": "22:15",
+        "SCT - Laverton Loop": "22:30",
+        "Manor Loop": "22:38",
+        "North Shore Platform": "22:56",
+        "Gheringhap Loop": "23:12",
+        "Maroona": "01:04",
+        "Ararat Siding": "01:17",
+        "Stawell": "01:42",
+        "Murtoa Station": "02:18",
+        "Horsham": "02:36",
+        "Dimboola Loop": "03:32"
+      }
+    },
+    {
+      "no": "7901V",
+      "day": "WED",
+      "operator": "PNB",
+      "commodity": "General freight",
+      "lengthM": 1200,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "22:32",
+        "ANZAC Siding": "22:43",
+        "SCT - Laverton Loop": "22:58",
+        "Manor Loop": "23:06",
+        "North Shore Platform": "23:24",
+        "Gheringhap Loop": "23:40",
+        "Maroona": "02:16"
+      }
+    },
+    {
+      "no": "9743V",
+      "day": "THU",
+      "operator": "SCT",
+      "commodity": "Steel",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "11:33",
+        "ANZAC Siding": "11:44"
+      }
+    },
+    {
+      "no": "9751V",
+      "day": "THU",
+      "operator": "GWI",
+      "commodity": "Intermodal",
+      "lengthM": 900,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "15:55",
+        "ANZAC Siding": "16:06",
+        "SCT - Laverton Loop": "16:21",
+        "Manor Loop": "16:29",
+        "North Shore Platform": "16:47"
+      }
+    },
+    {
+      "no": "5MA5",
+      "day": "THU",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "IFT",
+      "times": {
+        "Tottenham": "17:34",
+        "ANZAC Siding": "17:45",
+        "SCT - Laverton Loop": "18:19",
+        "Manor Loop": "18:28",
+        "North Shore Platform": "18:46",
+        "Gheringhap Loop": "19:02",
+        "Maroona": "21:39",
+        "Ararat Siding": "21:52",
+        "Stawell": "22:17",
+        "Murtoa Station": "22:54",
+        "Horsham": "23:13",
+        "Dimboola Loop": "23:58"
+      }
+    },
+    {
+      "no": "7703V",
+      "day": "THU",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "ANZAC Siding": "18:25"
+      }
+    },
+    {
+      "no": "5MP9",
+      "day": "THU",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "SCT - Laverton Loop": "20:25",
+        "Manor Loop": "20:34",
+        "North Shore Platform": "20:52",
+        "Gheringhap Loop": "21:08",
+        "Maroona": "23:00",
+        "Ararat Siding": "23:13",
+        "Stawell": "23:38",
+        "Murtoa Station": "00:14",
+        "Horsham": "00:38",
+        "Dimboola Loop": "01:10"
+      }
+    },
+    {
+      "no": "5MP1",
+      "day": "THU",
+      "operator": "GWI",
+      "commodity": "Intermodal",
+      "lengthM": 1800,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "20:55",
+        "ANZAC Siding": "21:06",
+        "SCT - Laverton Loop": "21:21",
+        "Manor Loop": "21:29",
+        "North Shore Platform": "21:47",
+        "Gheringhap Loop": "00:38",
+        "Maroona": "02:30",
+        "Ararat Siding": "02:43",
+        "Stawell": "03:08",
+        "Murtoa Station": "03:44",
+        "Horsham": "04:02",
+        "Dimboola Loop": "04:45"
+      }
+    },
+    {
+      "no": "5MP5",
+      "day": "THU",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "22:14",
+        "ANZAC Siding": "22:25",
+        "SCT - Laverton Loop": "22:40",
+        "Manor Loop": "22:48",
+        "North Shore Platform": "23:06",
+        "Gheringhap Loop": "23:22",
+        "Maroona": "01:14",
+        "Ararat Siding": "01:27",
+        "Stawell": "01:52",
+        "Murtoa Station": "02:28",
+        "Horsham": "02:46",
+        "Dimboola Loop": "03:24"
+      }
+    },
+    {
+      "no": "9721V",
+      "day": "THU",
+      "operator": "SCT",
+      "commodity": "General freight",
+      "lengthM": 1000,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "22:42",
+        "ANZAC Siding": "22:53",
+        "SCT - Laverton Loop": "23:08",
+        "Manor Loop": "23:16",
+        "North Shore Platform": "23:34",
+        "Gheringhap Loop": "00:12",
+        "Maroona": "02:04",
+        "Ararat Siding": "02:17",
+        "Stawell": "02:42",
+        "Murtoa Station": "03:18"
+      }
+    },
+    {
+      "no": "4BM9",
+      "day": "FRI",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 1200,
+      "destCode": "TERM",
+      "times": {
+        "ANZAC Siding": "04:07"
+      }
+    },
+    {
+      "no": "9743V",
+      "day": "FRI",
+      "operator": "SCT",
+      "commodity": "Steel",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "11:33",
+        "ANZAC Siding": "11:44"
+      }
+    },
+    {
+      "no": "6MP4",
+      "day": "FRI",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "14:02",
+        "ANZAC Siding": "14:13",
+        "SCT - Laverton Loop": "14:28",
+        "Manor Loop": "14:36",
+        "North Shore Platform": "14:54",
+        "Gheringhap Loop": "15:10",
+        "Maroona": "17:02",
+        "Ararat Siding": "17:15",
+        "Stawell": "17:40",
+        "Murtoa Station": "18:16",
+        "Horsham": "18:55",
+        "Dimboola Loop": "19:38"
+      }
+    },
+    {
+      "no": "7703V",
+      "day": "FRI",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "ANZAC Siding": "18:35"
+      }
+    },
+    {
+      "no": "6MP1",
+      "day": "FRI",
+      "operator": "GWI",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "19:45",
+        "ANZAC Siding": "19:56",
+        "SCT - Laverton Loop": "20:27",
+        "Manor Loop": "20:36",
+        "North Shore Platform": "20:54",
+        "Gheringhap Loop": "21:10",
+        "Maroona": "23:31",
+        "Ararat Siding": "23:44",
+        "Stawell": "00:09",
+        "Murtoa Station": "00:45",
+        "Horsham": "01:03",
+        "Dimboola Loop": "02:15"
+      }
+    },
+    {
+      "no": "6MP9",
+      "day": "FRI",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "SCT - Laverton Loop": "20:00",
+        "Manor Loop": "20:09",
+        "North Shore Platform": "20:27",
+        "Gheringhap Loop": "20:43",
+        "Maroona": "22:35",
+        "Ararat Siding": "22:48",
+        "Stawell": "23:13",
+        "Murtoa Station": "23:49",
+        "Horsham": "00:13",
+        "Dimboola Loop": "00:45"
+      }
+    },
+    {
+      "no": "6MP5",
+      "day": "FRI",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "22:09",
+        "ANZAC Siding": "22:20",
+        "SCT - Laverton Loop": "22:35",
+        "Manor Loop": "22:43",
+        "North Shore Platform": "23:01",
+        "Gheringhap Loop": "23:17",
+        "Maroona": "01:09",
+        "Ararat Siding": "01:22",
+        "Stawell": "01:47",
+        "Murtoa Station": "02:23",
+        "Horsham": "02:41",
+        "Dimboola Loop": "03:20"
+      }
+    },
+    {
+      "no": "7901V",
+      "day": "FRI",
+      "operator": "PNB",
+      "commodity": "General freight",
+      "lengthM": 1200,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "22:57",
+        "ANZAC Siding": "23:08",
+        "SCT - Laverton Loop": "23:23",
+        "Manor Loop": "23:44",
+        "North Shore Platform": "00:25",
+        "Gheringhap Loop": "00:41",
+        "Maroona": "02:56"
+      }
+    },
+    {
+      "no": "7MP7",
+      "day": "SAT",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "01:29",
+        "ANZAC Siding": "01:38",
+        "SCT - Laverton Loop": "01:51",
+        "Manor Loop": "02:08",
+        "North Shore Platform": "02:23",
+        "Gheringhap Loop": "02:37",
+        "Maroona": "04:18",
+        "Ararat Siding": "04:30",
+        "Stawell": "04:51",
+        "Murtoa Station": "05:26",
+        "Horsham": "05:40",
+        "Dimboola Loop": "06:20"
+      }
+    },
+    {
+      "no": "9721V",
+      "day": "SAT",
+      "operator": "SCT",
+      "commodity": "General freight",
+      "lengthM": 1000,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "06:17",
+        "ANZAC Siding": "06:28",
+        "SCT - Laverton Loop": "06:43",
+        "Manor Loop": "06:51",
+        "North Shore Platform": "07:09",
+        "Gheringhap Loop": "07:25",
+        "Maroona": "09:17",
+        "Ararat Siding": "09:30",
+        "Stawell": "09:55",
+        "Murtoa Station": "10:31"
+      }
+    },
+    {
+      "no": "5BM9",
+      "day": "SAT",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 1200,
+      "destCode": "TERM",
+      "times": {
+        "ANZAC Siding": "08:47"
+      }
+    },
+    {
+      "no": "9743V",
+      "day": "SAT",
+      "operator": "SCT",
+      "commodity": "Steel",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "09:38",
+        "ANZAC Siding": "09:49"
+      }
+    },
+    {
+      "no": "9751V",
+      "day": "SAT",
+      "operator": "GWI",
+      "commodity": "Intermodal",
+      "lengthM": 900,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "15:30",
+        "ANZAC Siding": "15:41",
+        "SCT - Laverton Loop": "16:11",
+        "Manor Loop": "16:20",
+        "North Shore Platform": "16:38"
+      }
+    },
+    {
+      "no": "7MA9",
+      "day": "SAT",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 1800,
+      "destCode": "BOL",
+      "times": {
+        "SCT - Laverton Loop": "18:00",
+        "Manor Loop": "18:09",
+        "North Shore Platform": "18:27",
+        "Gheringhap Loop": "18:43",
+        "Maroona": "20:54",
+        "Ararat Siding": "21:07",
+        "Stawell": "21:32",
+        "Murtoa Station": "22:08",
+        "Horsham": "22:42",
+        "Dimboola Loop": "23:14"
+      }
+    },
+    {
+      "no": "7MP5",
+      "day": "SAT",
+      "operator": "PNT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "19:04",
+        "ANZAC Siding": "19:15",
+        "SCT - Laverton Loop": "19:30",
+        "Manor Loop": "19:38",
+        "North Shore Platform": "19:56",
+        "Gheringhap Loop": "20:12",
+        "Maroona": "22:04",
+        "Ararat Siding": "22:17",
+        "Stawell": "22:42",
+        "Murtoa Station": "23:18",
+        "Horsham": "23:36",
+        "Dimboola Loop": "00:15"
+      }
+    },
+    {
+      "no": "7MP1",
+      "day": "SAT",
+      "operator": "GWI",
+      "commodity": "Intermodal",
+      "lengthM": 1800,
+      "destCode": "PER",
+      "times": {
+        "Tottenham": "21:05",
+        "ANZAC Siding": "21:16",
+        "SCT - Laverton Loop": "21:31",
+        "Manor Loop": "21:39",
+        "North Shore Platform": "21:57",
+        "Gheringhap Loop": "23:45",
+        "Maroona": "01:37",
+        "Ararat Siding": "01:50",
+        "Stawell": "02:15",
+        "Murtoa Station": "02:51",
+        "Horsham": "03:09",
+        "Dimboola Loop": "03:52"
+      }
+    },
+    {
+      "no": "9743V",
+      "day": "SUN",
+      "operator": "SCT",
+      "commodity": "Steel",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "10:33",
+        "ANZAC Siding": "10:44"
+      }
+    },
+    {
+      "no": "6BM9",
+      "day": "SUN",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 1200,
+      "destCode": "TERM",
+      "times": {
+        "ANZAC Siding": "11:31"
+      }
+    },
+    {
+      "no": "7703V",
+      "day": "SUN",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 250,
+      "destCode": "TERM",
+      "times": {
+        "ANZAC Siding": "13:00"
+      }
+    },
+    {
+      "no": "1MP9",
+      "day": "SUN",
+      "operator": "SCT",
+      "commodity": "Intermodal",
+      "lengthM": 1500,
+      "destCode": "PER",
+      "times": {
+        "SCT - Laverton Loop": "17:00",
+        "Manor Loop": "17:09",
+        "North Shore Platform": "17:45",
+        "Gheringhap Loop": "18:01",
+        "Maroona": "20:09",
+        "Ararat Siding": "20:22",
+        "Stawell": "20:47",
+        "Murtoa Station": "21:23",
+        "Horsham": "22:16",
+        "Dimboola Loop": "22:48"
+      }
+    },
+    {
+      "no": "1MP2",
+      "day": "SUN",
+      "operator": "PNT",
+      "commodity": "Steel",
+      "lengthM": 1500,
+      "destCode": "WEK",
+      "times": {
+        "Tottenham": "17:09",
+        "ANZAC Siding": "17:21",
+        "SCT - Laverton Loop": "17:39",
+        "Manor Loop": "17:47",
+        "North Shore Platform": "18:07",
+        "Gheringhap Loop": "18:23",
+        "Maroona": "20:55",
+        "Ararat Siding": "21:13",
+        "Stawell": "21:38",
+        "Murtoa Station": "22:35",
+        "Horsham": "22:58",
+        "Dimboola Loop": "23:39"
+      }
+    },
+    {
+      "no": "9721V",
+      "day": "SUN",
+      "operator": "SCT",
+      "commodity": "General freight",
+      "lengthM": 1000,
+      "destCode": "TERM",
+      "times": {
+        "Tottenham": "22:57",
+        "ANZAC Siding": "23:08",
+        "SCT - Laverton Loop": "23:23",
+        "Manor Loop": "23:31",
+        "North Shore Platform": "23:49",
+        "Gheringhap Loop": "00:05",
+        "Maroona": "02:19",
+        "Ararat Siding": "02:32",
+        "Stawell": "02:57",
+        "Murtoa Station": "03:33"
+      }
+    }
+  ],
+  "uncertain": []
+}

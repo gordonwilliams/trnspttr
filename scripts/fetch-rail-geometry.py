@@ -31,6 +31,10 @@ LONG_DISTANCE = {
  'qldnorth3': (-23.55, 148.35, -20.95, 150.75),
  'qldnorth4': (-20.65, 146.55, -18.75, 148.75),
  'qldnorth5': (-19.45, 145.65, -16.75, 146.95),
+ # Melbourne–Adelaide freight corridor (2026-12-28): Ararat–Dimboola–
+ # Serviceton and Wolseley–Murray Bridge–Adelaide Hills.
+ 'westvic': (-37.55, 141.05, -36.15, 143.05),
+ 'savic': (-35.65, 138.55, -34.85, 141.05),
 }
 OUT='/home/hatch/workspace/trnspttr-public/public/rail'
 def _proj(lat,lng,lat0):
