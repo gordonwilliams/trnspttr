@@ -831,7 +831,8 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
     markersRef.current = L.layerGroup().addTo(map);
     // 📹 railcam markers: always shown, never counted as trains; tap
     // jumps straight to that cam playing in the Railcams tab.
-    if (onWatchRailcam) addRailcamMarkers(map, onWatchRailcam);
+    // Live map keeps Australian cams only (world cams live on the Sightings Map).
+    if (onWatchRailcam) addRailcamMarkers(map, onWatchRailcam, { countries: ['Australia'] });
     mapRef.current = map;
     const t = window.setTimeout(() => map.invalidateSize(), 150);
     return () => {

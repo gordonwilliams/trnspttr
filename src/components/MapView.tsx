@@ -3,7 +3,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { Sighting } from '../lib/types';
 import { sightingIconMode, trainIconSvg } from '../lib/trainIcon';
-import { addRailcamMarkers, loadRailcams } from '../lib/railcams';
+import { addRailcamMarkers, loadRailcams, railcamCountry } from '../lib/railcams';
 
 interface Props {
   sightings: Sighting[];
@@ -53,7 +53,9 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
 
   // Opening auto-fit (Map tab, Gordon's direction 2026-12-28): when the
   // Sightings Map opens, zoom out to show every sighting pin AND every
-  // 📹 railcam marker. MapView remounts each time the tab is entered, so
+  // Australian 📹 railcam marker (world cams are on the map too, but
+  // excluded from the fit so it stays an Australia view — Gordon's
+  // direction). MapView remounts each time the tab is entered, so
   // fitting once per mount = fitting on open; after that the member's
   // pan/zoom is never fought (no refit on realtime sighting updates).
   const fittedRef = useRef(false);
@@ -109,7 +111,8 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
       loadRailcams()
         .then((data) => {
           railcamPointsRef.current = data.cams
-            .filter((c) => typeof c.lat === 'number' && typeof c.lng === 'number')
+            .filter((c) => railcamCountry(c) === 'Australia'
+              && typeof c.lat === 'number' && typeof c.lng === 'number')
             .map((c) => [c.lat as number, c.lng as number]);
         })
         .catch(() => {
