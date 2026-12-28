@@ -8,6 +8,14 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
+/* Pinch zooms the maps only: no browser page pinch/double-tap zoom, so the
+   fixed tab bar and header never scale. pan-x/pan-y keeps normal scrolling;
+   Leaflet sets touch-action:none on its container for its own pinch. */
+html, body { touch-action: pan-x pan-y; overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, a { touch-action: pan-x pan-y; }
+.chat-list, .modal, .notif-panel { touch-action: pan-x pan-y; overscroll-behavior: contain; }
+.map { touch-action: none; }
 body { background: var(--navy); color: var(--ink); }
 a { color: var(--signal); }
 button { font: inherit; cursor: pointer; }
