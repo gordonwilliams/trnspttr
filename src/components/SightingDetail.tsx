@@ -5,6 +5,7 @@ import {
   type CommentRow, type Profile, type ProfileMap, type Sighting,
 } from '../lib/types';
 import Avatar from './Avatar';
+import PhotoViewer from './PhotoViewer';
 import MapView from './MapView';
 import LikeButton from './LikeButton';
 
@@ -112,6 +113,7 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
   }
 
   const [shareNotice, setShareNotice] = useState<string | null>(null);
+  const [viewing, setViewing] = useState(false);
 
   async function share() {
     const url = `${window.location.origin}/s/${sighting.id}`;
@@ -161,7 +163,21 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
         <video className="detail-photo" src={sighting.photoUrl} controls playsInline />
       )}
       {sighting.photoUrl && sighting.media_type !== 'video' && (
-        <img className="detail-photo" src={sighting.photoUrl} alt={sighting.title} />
+        <img
+          className="detail-photo"
+          src={sighting.photoUrl}
+          alt={sighting.title}
+          title="Tap to view fullscreen"
+          onClick={() => setViewing(true)}
+        />
+      )}
+      {viewing && sighting.photoUrl && (
+        <PhotoViewer
+          src={sighting.photoUrl}
+          alt={sighting.title}
+          caption={`${sighting.title} · ${profileName(profiles, sighting.user_id)}${sighting.location_name ? ` · ${sighting.location_name}` : ''}`}
+          onClose={() => setViewing(false)}
+        />
       )}
       <div className="card">
         <h2 style={{ marginBottom: 6 }}>{sighting.title}</h2>
