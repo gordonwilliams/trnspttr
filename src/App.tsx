@@ -7,6 +7,7 @@ import {
 } from './lib/types';
 import Auth from './components/Auth';
 import Avatar from './components/Avatar';
+import AccountBadge from './components/AccountBadge';
 import Chat from './components/Chat';
 import DirectMessages from './components/DirectMessages';
 import InstallPrompt from './components/InstallPrompt';
@@ -375,7 +376,7 @@ export default function App() {
         {profile && (
           <div className="who">
             G’day, <strong>{profile.display_name || profile.username}</strong>
-            {profile.is_admin && <><br /><span className="pill pill-signal">Admin</span></>}
+            <AccountBadge profile={profile} />
           </div>
         )}
       </header>
@@ -611,7 +612,7 @@ function SightingCard({
           {sighting.is_approximate && <span className="pill pill-green">Approx. location</span>}
         </div>
         <p className="muted small" style={{ marginBottom: 0 }}>
-          {profileName(profiles, sighting.user_id)}
+          {profileName(profiles, sighting.user_id)}<AccountBadge profile={profiles[sighting.user_id]} />
           {sighting.location_name && <> · {sighting.location_name}</>}
           <br />{formatDateTime(sighting.spotted_at)}
         </p>

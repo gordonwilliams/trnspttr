@@ -2,10 +2,11 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
 import { compressImage } from '../lib/image';
 import Avatar from './Avatar';
+import AccountBadge from './AccountBadge';
 import AdminReports from './AdminReports';
 import {
-  formatDateTime, profileName,
-  type InviteCode, type Profile, type ProfileMap, type Report,
+  effectiveAccountType, formatDateTime, profileName,
+  type AccountType, type InviteCode, type Profile, type ProfileMap, type Report,
 } from '../lib/types';
 
 interface Props {
@@ -32,6 +33,9 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
   const [note, setNote] = useState('');
   const [reports, setReports] = useState<Report[]>([]);
   const [avatarBusy, setAvatarBusy] = useState(false);
+  const [memberSearch, setMemberSearch] = useState('');
+  const [typeOverrides, setTypeOverrides] = useState<Record<string, AccountType>>({});
+  const [typeBusy, setTypeBusy] = useState<string | null>(null);
   const [gameBest, setGameBest] = useState<{
     best_score: number;
     best_rank: string | null;
@@ -185,6 +189,22 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
     }
   }
 
+  async function setAccountType(member: Profile, next: AccountType) {
+    setError(null); setNotice(null); setTypeBusy(member.id);
+    const { error: err } = await db().rpc('set_account_type', {
+      p_user_id: member.id,
+      p_account_type: next,
+    });
+    setTypeBusy(null);
+    if (err) {
+      setError(`Could not change @${member.username}'s account type: ${err.message}`);
+    } else {
+      setTypeOverrides((prev) => ({ ...prev, [member.id]: next }));
+      if (member.id === me.id) onProfileUpdated({ ...me, account_type: next, is_admin: next === 'admin' });
+      setNotice(`@${member.username} is now ${next}. Badges update for everyone on refresh.`);
+    }
+  }
+
   async function createCode(e: FormEvent) {
     e.preventDefault();
     setError(null); setNotice(null);
@@ -210,10 +230,10 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
       <div className="card">
         <div className="row" style={{ alignItems: 'center' }}>
           <Avatar profile={profiles[me.id] ?? me} size="large" />
-          <h2 style={{ margin: 0 }}>{me.display_name || me.username}</h2>
+          <h2 style={{ margin: 0 }}>{me.display_name || me.username}<AccountBadge profile={me} /></h2>
         </div>
         <p className="muted">
-          @{me.username}{me.is_admin ? ' · Admin' : ''} · {mySightingCount} sighting{mySightingCount === 1 ? '' : 's'} posted
+          @{me.username} · {mySightingCount} sighting{mySightingCount === 1 ? '' : 's'} posted
         </p>
         {gameBest && (
           <p style={{ margin: '4px 0 10px' }}>
@@ -295,6 +315,50 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
       {me.is_admin && (
         <>
           <AdminReports profiles={profiles} />
+          <div className="card">
+            <h2>🏅 Admin — account types</h2>
+            <p className="muted small">
+              Set a member's badge: ★ Admin, 🎬 Contributor, 💛 Supporter or Member.
+              Making someone Admin also gives them admin powers; you can't demote yourself.
+            </p>
+            <input
+              type="search"
+              value={memberSearch}
+              onChange={(e) => setMemberSearch(e.target.value)}
+              placeholder="Search members by name or @username…"
+              aria-label="Search members for account type"
+              style={{ width: '100%', marginBottom: 10 }}
+            />
+            {Object.values(profiles)
+              .filter((m) => `${m.display_name ?? ''} ${m.username}`.toLowerCase().includes(memberSearch.trim().toLowerCase()))
+              .sort((a, b) => profileName(profiles, a.id).localeCompare(profileName(profiles, b.id)))
+              .map((m) => {
+                const current = typeOverrides[m.id] ?? effectiveAccountType(m);
+                return (
+                  <div key={m.id} className="row" style={{ alignItems: 'center', marginBottom: 8, flexWrap: 'wrap' }}>
+                    <Avatar profile={m} />
+                    <span style={{ flex: 1, minWidth: 140 }}>
+                      <strong>{profileName(profiles, m.id)}</strong>
+                      <AccountBadge profile={{ ...m, account_type: current, is_admin: current === 'admin' }} />
+                      <div className="muted small">@{m.username}</div>
+                    </span>
+                    <select
+                      aria-label={`Account type for @${m.username}`}
+                      value={current}
+                      disabled={typeBusy === m.id || (m.id === me.id && current === 'admin')}
+                      onChange={(e) => void setAccountType(m, e.target.value as AccountType)}
+                      style={{ width: 'auto' }}
+                    >
+                      <option value="member">Member</option>
+                      <option value="contributor">🎬 Contributor</option>
+                      <option value="supporter">💛 Supporter</option>
+                      <option value="admin">★ Admin</option>
+                    </select>
+                  </div>
+                );
+              })}
+          </div>
+
           <div className="card">
             <h2>🎟️ Admin — invite codes</h2>
             <p className="muted small">

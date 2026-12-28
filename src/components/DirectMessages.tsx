@@ -5,6 +5,7 @@ import {
   type DirectMessage, type Profile, type ProfileMap,
 } from '../lib/types';
 import Avatar from './Avatar';
+import AccountBadge from './AccountBadge';
 
 interface Props {
   me: Profile;
@@ -188,7 +189,7 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
                       onClick={() => setSelectedId(id)}
                     >
                       <Avatar profile={profiles[id]} />{' '}
-                      <strong>{profileName(profiles, id)}</strong>
+                      <strong>{profileName(profiles, id)}</strong><AccountBadge profile={profiles[id]} />
                       {last && <span className="muted small"> · {last.body.slice(0, 60)}</span>}
                     </button>
                   );
@@ -230,7 +231,7 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
                   style={{ textAlign: 'left', marginBottom: 8 }}
                   onClick={() => setSelectedId(p.id)}
                 >
-                  <Avatar profile={p} /> <strong>{profileName(profiles, p.id)}</strong>
+                  <Avatar profile={p} /> <strong>{profileName(profiles, p.id)}</strong><AccountBadge profile={p} />
                   <span className="muted small"> @{p.username}</span>
                 </button>
               ))}
@@ -250,7 +251,7 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
               ← All messages
             </button>
             <Avatar profile={selected} />
-            <strong>{profileName(profiles, selectedId)}</strong>
+            <strong>{profileName(profiles, selectedId)}</strong><AccountBadge profile={profiles[selectedId]} />
           </div>
           <div className="chat-list" ref={listRef} style={{ marginTop: 12 }}>
             {thread.length === 0 ? (
@@ -260,7 +261,7 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
                 <div className="chat-msg" key={m.id}>
                   <div className="msg-head">
                     <Avatar profile={profiles[m.sender_id]} />{' '}
-                    <strong>{m.sender_id === me.id ? 'You' : profileName(profiles, m.sender_id)}</strong>
+                    <strong>{m.sender_id === me.id ? 'You' : profileName(profiles, m.sender_id)}</strong>{m.sender_id !== me.id && <AccountBadge profile={profiles[m.sender_id]} />}
                     <span className="when">{formatDateTime(m.created_at)}</span>
                     {m.sender_id === me.id && (
                       <button type="button" className="btn btn-small btn-ghost" onClick={() => void remove(m.id)}>

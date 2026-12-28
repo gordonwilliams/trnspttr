@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { db } from '../lib/supabase';
 import type { Profile, ProfileMap } from '../lib/types';
 import Avatar from './Avatar';
+import AccountBadge from './AccountBadge';
 
 interface GameScoreRow {
   user_id: string;
@@ -187,7 +188,7 @@ export default function PuffingBillyCard({
             <span aria-hidden="true" style={{ fontSize: '1.4rem' }}>🏆</span>
             <Avatar profile={profiles[top.user_id]} size="small" />
             <div style={{ flex: 1, minWidth: 0 }}>
-              <strong>{nameFor(top.user_id)}</strong> holds the highest score
+              <strong>{nameFor(top.user_id)}</strong><AccountBadge profile={profiles[top.user_id]} /> holds the highest score
               {top.best_rank && <div className="muted small">{top.best_rank}</div>}
             </div>
             <strong style={{ color: 'var(--signal)', whiteSpace: 'nowrap' }}>
@@ -201,7 +202,7 @@ export default function PuffingBillyCard({
                 <span className="place">{MEDALS[i] ?? i + 1}</span>
                 <Avatar profile={profiles[row.user_id]} size="small" />
                 <span className="who">
-                  <strong>{nameFor(row.user_id)}</strong>
+                  <strong>{nameFor(row.user_id)}</strong><AccountBadge profile={profiles[row.user_id]} />
                   {row.user_id === me.id && <span className="muted small"> (you)</span>}
                   <div className="muted small">
                     {row.best_rank ? `${row.best_rank} · ` : ''}

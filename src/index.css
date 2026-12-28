@@ -76,6 +76,11 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--signal); ou
   font-weight: 700; background: var(--navy-3); border: 1px solid var(--border); margin-right: 6px; }
 .pill-signal { background: var(--signal); color: #201a00; border-color: var(--signal); }
 .pill-green { background: rgba(47,191,113,.2); border-color: var(--green); color: #b9f4d2; }
+.account-badge { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 9px; border-radius: 999px; border: 1px solid; font-size: 0.68rem; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; white-space: nowrap; line-height: 1.5; }
+.badge-admin { background: linear-gradient(135deg,#ffd21f,#ffb300); color: #231a00; border-color: #ffe57a; }
+.badge-contributor { background: linear-gradient(135deg,#7c4dff,#b388ff); color: #fff; border-color: #d1c4ff; }
+.badge-supporter { background: linear-gradient(135deg,#00bfa5,#64ffda); color: #00332b; border-color: #a7ffeb; }
+.badge-member { background: #22365c; color: #c7d5ee; border-color: #3d5a8a; }
 .detail-photo { width: 100%; max-height: 60vh; object-fit: contain; background: #06131f; border-radius: var(--radius); }
 .comment, .chat-msg { padding: 10px 0; border-bottom: 1px solid var(--border); }
 .comment:last-child, .chat-msg:last-child { border-bottom: none; }

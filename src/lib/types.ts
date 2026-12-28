@@ -1,3 +1,5 @@
+export type AccountType = 'admin' | 'contributor' | 'supporter' | 'member';
+
 export interface Profile {
   id: string;
   username: string;
@@ -6,6 +8,8 @@ export interface Profile {
   /** Short-lived signed URL for avatar_url (a storage path), filled in client-side. */
   avatarUrl?: string;
   is_admin: boolean;
+  /** Optional until the account-types migration is applied. */
+  account_type?: AccountType | null;
   dm_enabled?: boolean;
   email_notifications?: boolean;
   freight_alerts?: boolean;
@@ -76,6 +80,13 @@ export interface InviteCode {
 }
 
 export type ProfileMap = Record<string, Profile>;
+
+export function effectiveAccountType(p?: Profile | null): AccountType {
+  if (!p) return 'member';
+  if (p.is_admin) return 'admin';
+  if (p.account_type && p.account_type !== 'admin') return p.account_type;
+  return 'member';
+}
 
 export function profileName(profiles: ProfileMap, userId: string): string {
   const p = profiles[userId];
