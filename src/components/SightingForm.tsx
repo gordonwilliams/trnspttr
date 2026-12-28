@@ -130,6 +130,15 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
     }
   }
 
+  // Phone-camera fallback (getUserMedia unavailable): a just-taken photo
+  // stamps the sighting time too; an old file picked instead does not.
+  function chooseCameraFile(file: File | null) {
+    if (file && Date.now() - file.lastModified < 5 * 60 * 1000) {
+      setSpottedAt(toLocalInput(new Date(file.lastModified).toISOString()));
+    }
+    chooseFile(file);
+  }
+
   async function openCamera() {
     setError(null);
     try {
@@ -158,13 +167,17 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
   function snapPhoto() {
     const video = videoRef.current;
     if (!video || video.videoWidth === 0) return;
+    // Stamp the sighting time at the snap moment, like the GPS pin —
+    // the form may have been open lineside for a while.
+    const snappedAt = new Date();
+    setSpottedAt(toLocalInput(snappedAt.toISOString()));
     const canvas = document.createElement('canvas');
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     canvas.getContext('2d')?.drawImage(video, 0, 0);
     canvas.toBlob((blob) => {
       if (!blob) return;
-      chooseFile(new File([blob], `trnspttr-${Date.now()}.jpg`, { type: 'image/jpeg' }));
+      chooseFile(new File([blob], `trnspttr-${snappedAt.getTime()}.jpg`, { type: 'image/jpeg' }));
       // Pin on current GPS (camera location).
       navigator.geolocation?.getCurrentPosition(
         (pos) => {
@@ -346,7 +359,7 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
             accept="image/*"
             capture="environment"
             style={{ display: 'none' }}
-            onChange={(e) => chooseFile(e.target.files?.[0] ?? null)}
+            onChange={(e) => chooseCameraFile(e.target.files?.[0] ?? null)}
           />
         </div>
         {photo && (
