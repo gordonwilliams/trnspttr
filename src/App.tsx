@@ -477,7 +477,7 @@ export default function App() {
           )}
 
           {tab === 'live' && <LiveTrains onWatchRailcam={openRailcam} />}
-          {tab === 'news' && <News />}
+          {tab === 'news' && <News me={profile} />}
           {tab === 'games' && <Games me={profile} profiles={profiles} />}
           {tab === 'heritage' && <Heritage />}
           {tab === 'notes' && <Notes me={profile} />}

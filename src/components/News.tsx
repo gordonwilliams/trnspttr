@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import FreightIcon from './FreightIcon';
+import BarrieVideo from './BarrieVideo';
+import type { Profile } from '../lib/types';
 
 interface HeritageItem { date: string; title: string; detail: string; url?: string }
 interface FreightItem { title: string; detail: string; url?: string }
@@ -7,7 +9,7 @@ interface NewsData { updated: string; heritage: HeritageItem[]; freight: Freight
 interface UpdateDay { date: string; items: string[] }
 interface UpdatesData { updated: string; updates: UpdateDay[] }
 
-export default function News() {
+export default function News({ me }: { me: Profile }) {
   const [data, setData] = useState<NewsData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [updates, setUpdates] = useState<UpdatesData | null>(null);
@@ -58,6 +60,8 @@ export default function News() {
           </p>
         </div>
       )}
+
+      <BarrieVideo me={me} />
 
       {updates && updates.updates.length > 0 && (
         <div className="card">
