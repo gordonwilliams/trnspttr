@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNo
 import type { Session } from '@supabase/supabase-js';
 import { db, isConfigured } from './lib/supabase';
 import {
-  formatDateTime, profileName,
+  formatDateTime, isApproved, profileName,
   type Profile, type ProfileMap, type Sighting,
 } from './lib/types';
 import Auth from './components/Auth';
@@ -379,6 +379,13 @@ export default function App() {
       </header>
 
       <InstallPrompt />
+      {profile && !isApproved(profile) && (
+        <div className="approval-banner" role="status">
+          {profile.approval_status === 'rejected'
+            ? '🚫 Your account was not approved, so posting is switched off. If you think that is a mistake, contact Gordon.'
+            : '⏳ Thanks for joining — Gordon will approve your account soon. You can look around; posting unlocks once approved.'}
+        </div>
+      )}
       {dataError && <div className="error" role="alert">{dataError}</div>}
       {reportNotice && <div className="notice" role="status">{reportNotice}</div>}
 
@@ -390,7 +397,8 @@ export default function App() {
             <h2>Share the trains you spot 🚂</h2>
             <p className="muted">
               Post train photos with descriptions, see every sighting on the map, and chat with
-              fellow spotters. Invite-only for now — ask a member for a code.
+              fellow spotters. Join below — Gordon approves new members, or use an invite
+              code to skip the queue.
             </p>
           </section>
           <Auth />
@@ -466,19 +474,28 @@ export default function App() {
               ) : (
                 <div className="feed">
                   {filtered.map((s) => (
-                    <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={(id) => { setMapReturnPoint(null); setSelectedId(id); }} meId={profile.id} likeCount={likeCounts[s.id] ?? 0} commentCount={commentCounts[s.id] ?? 0} unreadComments={!!unreadComments[s.id]} liked={myLikes.has(s.id)} onLikeChange={handleLikeChange} />
+                    <SightingCard key={s.id} sighting={s} profiles={profiles} onSelect={(id) => { setMapReturnPoint(null); setSelectedId(id); }} meId={profile.id} likeCount={likeCounts[s.id] ?? 0} commentCount={commentCounts[s.id] ?? 0} unreadComments={!!unreadComments[s.id]} liked={myLikes.has(s.id)} onLikeChange={handleLikeChange} canPost={isApproved(profile)} />
                   ))}
                 </div>
               )}
             </section>
           )}
 
-          {tab === 'upload' && (
+          {tab === 'upload' && (isApproved(profile) ? (
             <SightingForm
               me={profile}
               onDone={async (id) => { await loadSightings(); setTab('feed'); setSelectedId(id); }}
             />
-          )}
+          ) : (
+            <section className="card">
+              <h2>📸 Posting unlocks once approved</h2>
+              <p className="muted">
+                {profile.approval_status === 'rejected'
+                  ? 'Your account was not approved, so uploads are switched off.'
+                  : 'Gordon is approving new accounts by hand. Once yours is approved you can post sightings here — meanwhile, enjoy the map, Live trains and railcams.'}
+              </p>
+            </section>
+          ))}
 
           {tab === 'live' && <LiveTrains onWatchRailcam={openRailcam} />}
           {tab === 'news' && <News me={profile} />}
@@ -570,12 +587,13 @@ export default function App() {
 }
 
 function SightingCard({
-  sighting, profiles, onSelect, meId, likeCount, commentCount, unreadComments, liked, onLikeChange,
+  sighting, profiles, onSelect, meId, likeCount, commentCount, unreadComments, liked, onLikeChange, canPost,
 }: {
   sighting: Sighting;
   profiles: ProfileMap;
   onSelect: (id: string) => void;
   meId: string;
+  canPost: boolean;
   likeCount: number;
   commentCount: number;
   unreadComments: boolean;
@@ -613,7 +631,7 @@ function SightingCard({
           <br />{formatDateTime(sighting.spotted_at)}
         </p>
         <div style={{ marginTop: 8, display: 'flex', gap: 8, alignItems: 'center' }}>
-          <LikeButton sightingId={sighting.id} meId={meId} count={likeCount} liked={liked} onChange={onLikeChange} />
+          <LikeButton sightingId={sighting.id} meId={meId} count={likeCount} liked={liked} onChange={onLikeChange} disabled={!canPost} />
           <span
             className={`comment-count${unreadComments ? ' unread' : ''}`}
             aria-label={`${commentCount} comment${commentCount === 1 ? '' : 's'}${unreadComments ? ', unread' : ''}`}

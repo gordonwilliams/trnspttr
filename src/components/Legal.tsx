@@ -5,7 +5,7 @@ export default function Legal({ page }: { page: LegalPage }) {
     return (
       <div className="legal">
         <h2>Community rules</h2>
-        <p>TRNSPTTR is a friendly, invite-only spot for people who love trains. Keep it that way:</p>
+        <p>TRNSPTTR is a friendly spot for people who love trains. New members are approved by the admin before they can post. Keep it friendly:</p>
         <ul>
           <li><strong>Stay safe and legal.</strong> Never trespass on rail corridors, climb on equipment, or put yourself or others at risk for a photo. Spot from public places and obey signs and staff directions.</li>
           <li><strong>Only post your own photos</strong> (or photos you have permission to share). Credit the photographer if it is not you.</li>
@@ -26,6 +26,7 @@ export default function Legal({ page }: { page: LegalPage }) {
         <ul>
           <li>Your email address and password (handled by Supabase Auth; passwords are hashed, never stored in plain text).</li>
           <li>Your username and display name.</li>
+          <li>What you tell us when you join: home state and nearest town, how you heard about TRNSPTTR, what you spot, and anything you write about yourself. This helps the admin approve new members and is visible to logged-in members.</li>
           <li>Sightings you post: photo, title, description, loco details, location name, map pin and date/time.</li>
           <li>Comments and chat messages you send, and reports you make.</li>
         </ul>
@@ -38,8 +39,9 @@ export default function Legal({ page }: { page: LegalPage }) {
         </p>
         <h3>Who can see it</h3>
         <p>
-          TRNSPTTR is invite-only. Sightings, comments and chat are visible to logged-in members,
-          not the general public. Photos sit in private storage and are shown via short-lived links.
+          Sightings, comments and chat are visible to logged-in members,
+          not the general public. New accounts can look around straight away but cannot post
+          until the admin approves them. Photos sit in private storage and are shown via short-lived links.
           Data is hosted by Supabase (Sydney region if selected at setup) and the website is served
           by Cloudflare.
         </p>
@@ -59,7 +61,7 @@ export default function Legal({ page }: { page: LegalPage }) {
         <li>TRNSPTTR is a hobby community provided as-is, without warranties. It may change or close; keep your own copies of photos you care about.</li>
         <li>You keep copyright in your photos. By posting, you give TRNSPTTR permission to display them to members within the app.</li>
         <li>You are responsible for what you post and for spotting safely and lawfully. TRNSPTTR is not affiliated with any railway operator.</li>
-        <li>Accounts are invite-only. Do not share your login or invite codes publicly. Admins may suspend accounts that break the community rules.</li>
+        <li>Anyone may apply to join; new accounts need admin approval before posting, and invite codes skip that queue. Do not share your login or invite codes publicly. Admins may reject, suspend or remove accounts that break the community rules.</li>
         <li>Nothing here limits rights you have under Australian consumer law.</li>
       </ul>
     </div>

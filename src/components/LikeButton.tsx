@@ -7,14 +7,16 @@ interface Props {
   count: number;
   liked: boolean;
   onChange: (sightingId: string, liked: boolean) => void;
+  /** Pending/rejected members can see likes but not add their own. */
+  disabled?: boolean;
 }
 
-export default function LikeButton({ sightingId, meId, count, liked, onChange }: Props) {
+export default function LikeButton({ sightingId, meId, count, liked, onChange, disabled }: Props) {
   const [busy, setBusy] = useState(false);
 
   async function toggle(e: React.MouseEvent) {
     e.stopPropagation();
-    if (busy) return;
+    if (busy || disabled) return;
     setBusy(true);
     const next = !liked;
     onChange(sightingId, next); // optimistic
@@ -31,6 +33,8 @@ export default function LikeButton({ sightingId, meId, count, liked, onChange }:
       type="button"
       className={`like-btn${liked ? ' liked' : ''}`}
       onClick={(e) => void toggle(e)}
+      disabled={disabled}
+      title={disabled ? 'Likes unlock once your account is approved' : undefined}
       aria-pressed={liked}
       aria-label={liked ? 'Unlike this sighting' : 'Like this sighting'}
     >

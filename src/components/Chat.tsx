@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
-import { formatDateTime, profileName, type ChatMessage, type Profile, type ProfileMap } from '../lib/types';
+import { formatDateTime, isApproved, profileName, type ChatMessage, type Profile, type ProfileMap } from '../lib/types';
 import Avatar from './Avatar';
 import AccountBadge from './AccountBadge';
 
@@ -193,7 +193,8 @@ export default function Chat({ me, profiles, refreshProfiles, onReport }: Props)
   }
 
   const active = ALL_CHANNELS.find((c) => c.id === channel) ?? ALL_CHANNELS[0];
-  const canPost = channel !== 'announcements' || me.is_admin;
+  const approved = isApproved(me);
+  const canPost = approved && (channel !== 'announcements' || me.is_admin);
 
   return (
     <section className="card" aria-label="Chat channels">
@@ -233,7 +234,7 @@ export default function Chat({ me, profiles, refreshProfiles, onReport }: Props)
                 {(m.user_id === me.id || me.is_admin) && (
                   <button type="button" className="btn btn-small btn-ghost" onClick={() => void remove(m.id)}>Delete</button>
                 )}
-                {m.user_id !== me.id && (
+                {m.user_id !== me.id && approved && (
                   <button type="button" className="btn btn-small btn-ghost" onClick={() => onReport('chat_message', m.id)}>Report</button>
                 )}
               </div>
@@ -255,7 +256,9 @@ export default function Chat({ me, profiles, refreshProfiles, onReport }: Props)
           <button type="submit" className="btn btn-primary" disabled={!body.trim()}>Send</button>
         </form>
       ) : (
-        <p className="muted small">Only Gordon posts in Announcements — reply in General or your state channel.</p>
+        <p className="muted small">{approved
+          ? 'Only Gordon posts in Announcements — reply in General or your state channel.'
+          : '💬 Chat unlocks once Gordon approves your account — have a read meanwhile.'}</p>
       )}
     </section>
   );

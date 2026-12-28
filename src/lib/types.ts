@@ -1,5 +1,7 @@
 export type AccountType = 'admin' | 'contributor' | 'supporter' | 'member';
 
+export type ApprovalStatus = 'approved' | 'pending' | 'rejected';
+
 export interface Profile {
   id: string;
   username: string;
@@ -10,6 +12,14 @@ export interface Profile {
   is_admin: boolean;
   /** Optional until the account-types migration is applied. */
   account_type?: AccountType | null;
+  /** Optional until the open-sign-up migration is applied (absent = approved). */
+  approval_status?: ApprovalStatus | null;
+  home_state?: string | null;
+  home_city?: string | null;
+  heard_about?: string | null;
+  spot_interests?: string | null;
+  about?: string | null;
+  rules_agreed_at?: string | null;
   dm_enabled?: boolean;
   email_notifications?: boolean;
   freight_alerts?: boolean;
@@ -86,6 +96,13 @@ export function effectiveAccountType(p?: Profile | null): AccountType {
   if (p.is_admin) return 'admin';
   if (p.account_type && p.account_type !== 'admin') return p.account_type;
   return 'member';
+}
+
+/** Pending/rejected members can look around but not post. Pre-migration
+ *  profiles have no approval_status and count as approved. */
+export function isApproved(p?: Profile | null): boolean {
+  if (!p) return false;
+  return p.is_admin || !p.approval_status || p.approval_status === 'approved';
 }
 
 export function profileName(profiles: ProfileMap, userId: string): string {

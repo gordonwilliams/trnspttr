@@ -6,7 +6,7 @@ import AccountBadge from './AccountBadge';
 import AdminReports from './AdminReports';
 import {
   effectiveAccountType, formatDateTime, profileName,
-  type AccountType, type InviteCode, type Profile, type ProfileMap, type Report,
+  type AccountType, type ApprovalStatus, type InviteCode, type Profile, type ProfileMap, type Report,
 } from '../lib/types';
 
 interface Props {
@@ -36,6 +36,16 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
   const [memberSearch, setMemberSearch] = useState('');
   const [typeOverrides, setTypeOverrides] = useState<Record<string, AccountType>>({});
   const [typeBusy, setTypeBusy] = useState<string | null>(null);
+  const [approvalOverrides, setApprovalOverrides] = useState<Record<string, ApprovalStatus>>({});
+  const [approvalBusy, setApprovalBusy] = useState<string | null>(null);
+  const approvalOf = (m: Profile): ApprovalStatus =>
+    approvalOverrides[m.id] ?? m.approval_status ?? 'approved';
+  const pendingMembers = Object.values(profiles)
+    .filter((m) => approvalOf(m) === 'pending')
+    .sort((a, b) => a.created_at.localeCompare(b.created_at));
+  const rejectedMembers = Object.values(profiles)
+    .filter((m) => approvalOf(m) === 'rejected')
+    .sort((a, b) => b.created_at.localeCompare(a.created_at));
   const memberQuery = memberSearch.trim().toLowerCase();
   const matchingMembers = memberQuery
     ? Object.values(profiles)
@@ -211,6 +221,25 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
     }
   }
 
+  async function setApproval(member: Profile, status: ApprovalStatus) {
+    setError(null); setNotice(null); setApprovalBusy(member.id);
+    const { error: err } = await db().rpc('set_approval_status', {
+      p_user_id: member.id,
+      p_status: status,
+    });
+    setApprovalBusy(null);
+    if (err) {
+      setError(`Could not update @${member.username}: ${err.message}`);
+    } else {
+      setApprovalOverrides((prev) => ({ ...prev, [member.id]: status }));
+      setNotice(status === 'approved'
+        ? `✅ @${member.username} approved — welcome DM and approval email are on their way.`
+        : status === 'rejected'
+          ? `@${member.username} rejected — they can look around but cannot post.`
+          : `@${member.username} moved back to pending.`);
+    }
+  }
+
   async function createCode(e: FormEvent) {
     e.preventDefault();
     setError(null); setNotice(null);
@@ -321,6 +350,64 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
       {me.is_admin && (
         <>
           <AdminReports profiles={profiles} />
+          {(pendingMembers.length > 0 || rejectedMembers.length > 0) && (
+            <div className="card">
+              <h2>⏳ Admin — member approvals{pendingMembers.length > 0 && (
+                <span className="pill pill-signal" style={{ marginLeft: 8 }}>{pendingMembers.length} waiting</span>
+              )}</h2>
+              <p className="muted small">
+                People who joined without an invite code. They can look around but cannot
+                post until you approve them. Approving sends their welcome DM and an approval email.
+              </p>
+              {pendingMembers.length === 0 && <p className="muted small">Nobody waiting. 🎉</p>}
+              {pendingMembers.map((m) => (
+                <div key={m.id} className="comment" style={{ marginBottom: 10 }}>
+                  <div className="msg-head">
+                    <Avatar profile={m} />
+                    <strong>{profileName(profiles, m.id)}</strong>
+                    <span className="muted small">@{m.username}</span>
+                    <span className="when">joined {formatDateTime(m.created_at)}</span>
+                  </div>
+                  <div className="muted small" style={{ margin: '6px 0' }}>
+                    {[m.home_city, m.home_state].filter(Boolean).join(', ') || 'Location not given'}
+                    {m.heard_about && <> · heard via {m.heard_about}</>}
+                    {m.spot_interests && <> · spots {m.spot_interests}</>}
+                    {m.rules_agreed_at ? ' · ✅ rules agreed' : ' · ⚠️ rules not recorded'}
+                  </div>
+                  {m.about && <div style={{ marginBottom: 8 }}>“{m.about}”</div>}
+                  <div className="row">
+                    <button type="button" className="btn btn-small btn-primary" disabled={approvalBusy === m.id}
+                      onClick={() => void setApproval(m, 'approved')}>
+                      ✅ Approve
+                    </button>
+                    <button type="button" className="btn btn-small btn-ghost" disabled={approvalBusy === m.id}
+                      onClick={() => void setApproval(m, 'rejected')}>
+                      Reject
+                    </button>
+                  </div>
+                </div>
+              ))}
+              {rejectedMembers.length > 0 && (
+                <>
+                  <h3>Rejected</h3>
+                  {rejectedMembers.map((m) => (
+                    <div key={m.id} className="row" style={{ alignItems: 'center', marginBottom: 8, flexWrap: 'wrap' }}>
+                      <Avatar profile={m} />
+                      <span style={{ flex: 1, minWidth: 140 }}>
+                        <strong>{profileName(profiles, m.id)}</strong>
+                        <div className="muted small">@{m.username} · joined {formatDateTime(m.created_at)}</div>
+                      </span>
+                      <button type="button" className="btn btn-small" disabled={approvalBusy === m.id}
+                        onClick={() => void setApproval(m, 'approved')}>
+                        Approve after all
+                      </button>
+                    </div>
+                  ))}
+                </>
+              )}
+            </div>
+          )}
+
           <div className="card">
             <h2>🏅 Admin — account types</h2>
             <p className="muted small">
@@ -375,8 +462,8 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
           <div className="card">
             <h2>🎟️ Admin — invite codes</h2>
             <p className="muted small">
-              Create a code, then send it privately to a friend. They enter it on the sign-up form.
-              Codes are enforced by the database; never post them publicly.
+              Codes are now optional — anyone can join and wait for your approval above. A code
+              skips the queue and approves instantly, so still send codes privately, never post them publicly.
             </p>
             <form onSubmit={createCode}>
               <label className="field">

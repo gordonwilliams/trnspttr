@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
 import {
-  formatDateTime, profileName,
+  formatDateTime, isApproved, profileName,
   type CommentRow, type Profile, type ProfileMap, type Sighting,
 } from '../lib/types';
 import Avatar from './Avatar';
@@ -150,7 +150,7 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
           {(mine || me.is_admin) && (
             <button type="button" className="btn btn-small btn-danger" onClick={() => void deleteSighting()}>Delete</button>
           )}
-          {!mine && (
+          {!mine && isApproved(me) && (
             <button type="button" className="btn btn-small btn-ghost" onClick={() => onReport('sighting', sighting.id)}>Report</button>
           )}
         </div>
@@ -158,7 +158,7 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
       {error && <div className="error" role="alert">{error}</div>}
       {shareNotice && <div className="notice" role="status">{shareNotice}</div>}
       <div style={{ margin: '8px 0' }}>
-        <LikeButton sightingId={sighting.id} meId={me.id} count={likeCount} liked={liked} onChange={onLikeChange} />
+        <LikeButton sightingId={sighting.id} meId={me.id} count={likeCount} liked={liked} onChange={onLikeChange} disabled={!isApproved(me)} />
       </div>
       {sighting.photoUrl && sighting.media_type === 'video' && (
         <video className="detail-photo" src={sighting.photoUrl} controls playsInline />
@@ -208,7 +208,7 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
               {(c.user_id === me.id || me.is_admin) && (
                 <button type="button" className="btn btn-small btn-ghost" onClick={() => void deleteComment(c.id)}>Delete</button>
               )}
-              {c.user_id !== me.id && (
+              {c.user_id !== me.id && isApproved(me) && (
                 <button type="button" className="btn btn-small btn-ghost" onClick={() => onReport('comment', c.id)}>Report</button>
               )}
             </div>
@@ -219,6 +219,8 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
                 className={`like-btn like-btn-small${myCommentLikes.has(c.id) ? ' liked' : ''}`}
                 aria-pressed={myCommentLikes.has(c.id)}
                 aria-label={myCommentLikes.has(c.id) ? 'Unlike this comment' : 'Like this comment'}
+                disabled={!isApproved(me)}
+                title={!isApproved(me) ? 'Likes unlock once your account is approved' : undefined}
                 onClick={() => void toggleCommentLike(c.id)}
               >
                 {myCommentLikes.has(c.id) ? '❤️' : '🤍'} {commentLikeCounts[c.id] ?? 0}
@@ -226,10 +228,14 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
             </div>
           </div>
         ))}
-        <form className="chat-form" onSubmit={addComment}>
-          <input type="text" value={body} onChange={(e) => setBody(e.target.value)} placeholder="Add a comment…" maxLength={1000} aria-label="Add a comment" />
-          <button type="submit" className="btn btn-primary" disabled={!body.trim()}>Post</button>
-        </form>
+        {isApproved(me) ? (
+          <form className="chat-form" onSubmit={addComment}>
+            <input type="text" value={body} onChange={(e) => setBody(e.target.value)} placeholder="Add a comment…" maxLength={1000} aria-label="Add a comment" />
+            <button type="submit" className="btn btn-primary" disabled={!body.trim()}>Post</button>
+          </form>
+        ) : (
+          <p className="muted small">💬 Commenting unlocks once Gordon approves your account.</p>
+        )}
       </div>
     </section>
   );

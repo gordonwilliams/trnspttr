@@ -1,6 +1,6 @@
 import GameCard from './GameCard';
 import PuffingBillyCard from './PuffingBillyCard';
-import type { Profile, ProfileMap } from '../lib/types';
+import { isApproved, type Profile, type ProfileMap } from '../lib/types';
 
 export default function Games({ me, profiles }: { me: Profile; profiles: ProfileMap }) {
   return (
@@ -11,6 +11,9 @@ export default function Games({ me, profiles }: { me: Profile; profiles: Profile
           Train-spotting games for members, with leaderboards. Your best scores and
           saved games live on your account.
         </p>
+        {!isApproved(me) && (
+          <p className="muted small">⏳ Play away — leaderboard scores save once Gordon approves your account.</p>
+        )}
       </div>
 
       <PuffingBillyCard me={me} profiles={profiles} />

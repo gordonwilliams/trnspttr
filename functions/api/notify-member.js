@@ -1,6 +1,9 @@
-// Cloudflare Pages Function: POST /api/notify-member { profileId }
-// Called by a Supabase database trigger when a new member joins.
-// Emails every admin the new member's details via Brevo.
+// Cloudflare Pages Function: POST /api/notify-member { profileId, event? }
+// Called by Supabase database triggers: on profile insert (new member —
+// invite-approved joins get the welcome DM; open sign-ups are 'pending'
+// and admins get an approval-needed email instead) and on approval
+// (event 'approved' — welcome DM + approval email to the member).
+// Emails via Brevo.
 // Secrets: MEMBER_WEBHOOK_SECRET, SUPABASE_SERVICE_ROLE_KEY,
 //          BREVO_API_KEY, EMAIL_FROM (Cloudflare environment variables).
 
@@ -27,8 +30,9 @@ export async function onRequestPost(context) {
 
   let profileId;
   let username;
+  let event;
   try {
-    ({ profileId, username } = await context.request.json());
+    ({ profileId, username, event } = await context.request.json());
   } catch {
     return json({ error: 'Bad request.' }, 400);
   }
@@ -66,12 +70,10 @@ export async function onRequestPost(context) {
     });
   }
   const member = members[0];
-  if (member.admin_notified_at) return json({ sent: 0, note: 'Already notified.' });
-  await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${member.id}`, {
-    method: 'PATCH',
-    headers: { ...svc, 'content-type': 'application/json' },
-    body: JSON.stringify({ admin_notified_at: new Date().toISOString() }),
-  }).catch(() => undefined);
+  // Pre-migration profiles have no approval_status: treat as approved so
+  // invite joins keep the old behaviour until the migration lands.
+  const status = member.approval_status || 'approved';
+  const isApprovalEvent = event === 'approved';
 
   // Admins + email addresses
   const adminsRes = await fetch(
@@ -85,11 +87,45 @@ export async function onRequestPost(context) {
   const recipients = admins
     .map((a) => ({ email: emailById.get(a.id), name: a.display_name || a.username }))
     .filter((r) => r.email);
-  if (!recipients.length) return json({ sent: 0 });
+  const memberEmail = emailById.get(member.id) || 'unknown';
+  const displayName = member.display_name || member.username;
+  const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-  // Automatic welcome DM from the first admin.
-  const welcomeAdmin = admins[0];
-  if (welcomeAdmin && welcomeAdmin.id !== member.id) {
+  async function sendEmail(to, subject, textContent, htmlContent) {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': brevoKey, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        sender: { name: 'TRNSPTTR', email: emailFrom },
+        subject,
+        textContent,
+        htmlContent,
+        messageVersions: to.map((r) => ({ to: [{ email: r.email, name: r.name }] })),
+      }),
+    });
+    return res;
+  }
+
+  // Automatic welcome DM from the first admin, claimed once via
+  // welcome_sent_at so approval + join triggers cannot double-send.
+  async function sendWelcome() {
+    const welcomeAdmin = admins[0];
+    if (!welcomeAdmin || welcomeAdmin.id === member.id) return;
+    if (member.welcome_sent_at) return;
+    const claim = await fetch(
+      `${SUPABASE_URL}/rest/v1/profiles?id=eq.${member.id}&welcome_sent_at=is.null`,
+      {
+        method: 'PATCH',
+        headers: { ...svc, 'content-type': 'application/json', prefer: 'return=representation' },
+        body: JSON.stringify({ welcome_sent_at: new Date().toISOString() }),
+      },
+    ).catch(() => null);
+    if (claim && claim.ok) {
+      const claimed = await claim.json().catch(() => []);
+      if (!claimed.length) return; // another call already sent it
+    }
+    // If the claim PATCH failed (e.g. column not migrated yet), fall
+    // through and send — a duplicate beats no welcome at all.
     const firstName = (member.display_name || member.username).split(' ')[0];
     const welcome = [
       `Welcome to TRNSPTTR, ${firstName}! 🚂 Great to have you aboard.`,
@@ -104,7 +140,7 @@ export async function onRequestPost(context) {
       `- In your Profile you can add a profile picture, turn on "Email me about new sightings" and Freight alerts, and allow direct messages to let other spotters message you.`,
       `- You can also install TRNSPTTR like an app from your browser menu.`,
       ``,
-      `It's brand new and invite-only, so if anything looks odd, message me here and I'll get it fixed. Happy spotting! 📸`,
+      `It's brand new and growing, so if anything looks odd, message me here and I'll get it fixed. Happy spotting! 📸`,
       ``,
       `— ${welcomeAdmin.display_name || welcomeAdmin.username}`,
     ].join('\n');
@@ -119,45 +155,94 @@ export async function onRequestPost(context) {
     }).catch(() => undefined);
   }
 
-  const memberEmail = emailById.get(member.id) || 'unknown';
+  if (isApprovalEvent) {
+    if (status !== 'approved') return json({ sent: 0, note: 'Not approved.' });
+    await sendWelcome();
+    if (memberEmail !== 'unknown') {
+      await sendEmail(
+        [{ email: memberEmail, name: displayName }],
+        '✅ You are approved — welcome to TRNSPTTR!',
+        [
+          `G'day ${displayName},`,
+          ``,
+          `Good news: Gordon has approved your TRNSPTTR account. Posting, chat,`,
+          `messages and game scores are all unlocked.`,
+          ``,
+          `Jump in: ${SITE}`,
+          ``,
+          `Spot it. Snap it. Share it. 🚂`,
+        ].join('\n'),
+        `<p>G'day ${esc(displayName)},</p>` +
+          `<p>Good news: Gordon has approved your TRNSPTTR account. Posting, chat, messages and game scores are all unlocked.</p>` +
+          `<p>Jump in: <a href="${SITE}">${SITE}</a></p><p>Spot it. Snap it. Share it. 🚂</p>`,
+      ).catch(() => undefined);
+    }
+    return json({ sent: 1, note: 'Approval welcome sent.' });
+  }
+
+  // New-profile event. Claim admin notification once; a failed claim PATCH
+  // must not silently drop the admin email.
+  if (member.admin_notified_at) return json({ sent: 0, note: 'Already notified.' });
+  await fetch(`${SUPABASE_URL}/rest/v1/profiles?id=eq.${member.id}`, {
+    method: 'PATCH',
+    headers: { ...svc, 'content-type': 'application/json' },
+    body: JSON.stringify({ admin_notified_at: new Date().toISOString() }),
+  }).catch(() => undefined);
+
+  // Honeypot-rejected bots: no admin email, no welcome.
+  if (status === 'rejected') return json({ sent: 0, note: 'Rejected sign-up, not notified.' });
+
+  if (status === 'approved') await sendWelcome();
+  if (!recipients.length) return json({ sent: 0 });
+
   const joined = new Date(member.created_at).toLocaleString('en-AU', {
     timeZone: 'Australia/Sydney',
     dateStyle: 'medium',
     timeStyle: 'short',
   });
-  const displayName = member.display_name || member.username;
-  const subject = `👋 New TRNSPTTR member: ${displayName} (@${member.username})`;
+  const pending = status === 'pending';
+  const application = [
+    member.home_city || member.home_state
+      ? `From: ${[member.home_city, member.home_state].filter(Boolean).join(', ')}`
+      : null,
+    member.heard_about ? `Heard via: ${member.heard_about}` : null,
+    member.spot_interests ? `Spots: ${member.spot_interests}` : null,
+    member.about ? `About: ${member.about}` : null,
+    member.rules_agreed_at ? 'Rules agreed: yes' : null,
+  ].filter(Boolean);
+  const subject = pending
+    ? `⏳ TRNSPTTR approval needed: ${displayName} (@${member.username})`
+    : `👋 New TRNSPTTR member: ${displayName} (@${member.username})`;
   const textContent = [
     `G'day admin,`,
     ``,
-    `A new member just joined TRNSPTTR:`,
+    pending
+      ? `Someone joined TRNSPTTR without an invite code and is waiting for approval:`
+      : `A new member just joined TRNSPTTR:`,
     ``,
     `Display name: ${displayName}`,
     `Username: @${member.username}`,
     `Email: ${memberEmail}`,
     `Joined: ${joined}`,
+    ...application,
     ``,
-    `Say hello in the chat or send them a direct message (as admin you can message any member): ${SITE}`,
+    pending
+      ? `Approve or reject them in Profile -> Admin -> Member approvals: ${SITE}`
+      : `Say hello in the chat or send them a direct message (as admin you can message any member): ${SITE}`,
   ].join('\n');
-  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const htmlContent =
-    `<p>G'day admin,</p><p>A new member just joined TRNSPTTR:</p>` +
+    `<p>G'day admin,</p><p>${pending
+      ? 'Someone joined TRNSPTTR without an invite code and is <strong>waiting for approval</strong>:'
+      : 'A new member just joined TRNSPTTR:'}</p>` +
     `<p><strong>${esc(displayName)}</strong> (@${esc(member.username)})` +
-    `<br>Email: ${esc(memberEmail)}<br>Joined: ${esc(joined)}</p>` +
-    `<p>Say hello in the chat or send them a direct message (as admin you can message any member): ` +
-    `<a href="${SITE}">${SITE}</a></p>`;
+    `<br>Email: ${esc(memberEmail)}<br>Joined: ${esc(joined)}` +
+    application.map((line) => `<br>${esc(line)}`).join('') +
+    `</p>` +
+    `<p>${pending
+      ? `Approve or reject them in Profile → Admin → Member approvals: <a href="${SITE}">${SITE}</a>`
+      : `Say hello in the chat or send them a direct message (as admin you can message any member): <a href="${SITE}">${SITE}</a>`}</p>`;
 
-  const sendRes = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: { 'api-key': brevoKey, 'content-type': 'application/json' },
-    body: JSON.stringify({
-      sender: { name: 'TRNSPTTR', email: emailFrom },
-      subject,
-      textContent,
-      htmlContent,
-      messageVersions: recipients.map((r) => ({ to: [{ email: r.email, name: r.name }] })),
-    }),
-  });
+  const sendRes = await sendEmail(recipients, subject, textContent, htmlContent);
   if (!sendRes.ok) {
     const detail = await sendRes.text().catch(() => '');
     return json({ error: 'Email provider rejected the send.', detail: detail.slice(0, 200) }, 502);

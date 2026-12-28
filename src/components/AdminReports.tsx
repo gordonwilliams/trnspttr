@@ -168,6 +168,7 @@ export default function AdminReports({ profiles }: { profiles: Record<string, Pr
   const tiles: [string, number | string][] = stats
     ? [
         ['👥 Members', stats.members],
+        ['⏳ Pending approvals', Object.values(profiles).filter((m) => m.approval_status === 'pending').length],
         ['🆕 Joined (7 days)', stats.members7d],
         ['🚂 Sightings', stats.sightings],
         ['📸 Photos', stats.photos],

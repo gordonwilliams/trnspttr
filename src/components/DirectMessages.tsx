@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
 import {
-  formatDateTime, profileName,
+  formatDateTime, isApproved, profileName,
   type DirectMessage, type Profile, type ProfileMap,
 } from '../lib/types';
 import Avatar from './Avatar';
@@ -274,17 +274,21 @@ export default function DirectMessages({ me, profiles, refreshProfiles }: Props)
               ))
             )}
           </div>
-          <form className="chat-form" onSubmit={send}>
-            <input
-              type="text"
-              value={body}
-              onChange={(e) => setBody(e.target.value)}
-              placeholder={`Message ${profileName(profiles, selectedId)}…`}
-              maxLength={2000}
-              aria-label="Direct message"
-            />
-            <button type="submit" className="btn btn-primary" disabled={!body.trim()}>Send</button>
-          </form>
+          {isApproved(me) ? (
+            <form className="chat-form" onSubmit={send}>
+              <input
+                type="text"
+                value={body}
+                onChange={(e) => setBody(e.target.value)}
+                placeholder={`Message ${profileName(profiles, selectedId)}…`}
+                maxLength={2000}
+                aria-label="Direct message"
+              />
+              <button type="submit" className="btn btn-primary" disabled={!body.trim()}>Send</button>
+            </form>
+          ) : (
+            <p className="muted small">✉️ Messaging unlocks once Gordon approves your account.</p>
+          )}
         </>
       )}
     </section>
