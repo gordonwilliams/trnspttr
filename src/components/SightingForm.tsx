@@ -7,7 +7,7 @@ import {
   MAX_UPLOAD_BYTES,
   MAX_VIDEO_SECONDS,
 } from '../lib/video';
-import { readPhotoGps } from '../lib/exif';
+import { readPhotoExif, readVideoCreationTime } from '../lib/exif';
 import type { Profile, Sighting } from '../lib/types';
 import MapView from './MapView';
 
@@ -120,11 +120,31 @@ export default function SightingForm({ me, editing, onDone, onCancel }: Props) {
       })();
     }
     if (file && file.type.startsWith('image/')) {
-      void readPhotoGps(file).then((gps) => {
+      // Gallery photo: EXIF gives both the camera location (pin) and the
+      // taken time (spotted date/time) — an old photo posts with its real
+      // time, not form-open time. In-app camera snaps have no EXIF, so the
+      // snap stamp set in snapPhoto() is untouched. Replacing the photo
+      // while editing updates both, like a camera retake.
+      void readPhotoExif(file).then(({ gps, takenAt }) => {
+        if (takenAt) setSpottedAt(toLocalInput(takenAt.toISOString()));
         if (gps) {
           setLat(gps.lat);
           setLng(gps.lng);
-          setGeoStatus('📍 Pin dropped on the camera location from your photo. Drag it or tap the map to fine-tune, or tick approximate below.');
+          setGeoStatus(
+            takenAt
+              ? '📍 Pin dropped on the camera location from your photo, and date/time set to when it was taken. Drag the pin or tap the map to fine-tune, or tick approximate below.'
+              : '📍 Pin dropped on the camera location from your photo. Drag it or tap the map to fine-tune, or tick approximate below.',
+          );
+        } else if (takenAt) {
+          setGeoStatus('🕐 Date/time set to when the photo was taken. Tap the map to place the pin.');
+        }
+      });
+    }
+    if (file && file.type.startsWith('video/')) {
+      void readVideoCreationTime(file).then((createdAt) => {
+        if (createdAt) {
+          setSpottedAt(toLocalInput(createdAt.toISOString()));
+          setGeoStatus('🕐 Date/time set to when the video was recorded. Tap the map to place the pin.');
         }
       });
     }
