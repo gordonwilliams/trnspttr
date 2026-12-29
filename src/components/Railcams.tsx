@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   loadRailcams, railcamCountry, railcamKey, type Railcam, type RailcamsData,
 } from '../lib/railcams';
+import { haversineKm } from '../lib/freightPredictions';
 
 // ---- "Next train" countdown for cams on live-feed lines ----
 // Gordon's idea: while watching South Yarra / Sunshine, show the next
@@ -16,6 +17,200 @@ const NEXT_TRAIN_ROUTES: Record<string, string[]> = {
   'south-yarra': ['Sandringham', 'Frankston', 'Pakenham', 'Cranbourne', 'Traralgon', 'Bairnsdale'],
   sunshine: ['Sunbury', 'Ballarat', 'Bendigo', 'Geelong', 'Warrnambool', 'Ararat', 'Maryborough', 'Echuca', 'Swan Hill'],
 };
+
+// Booked freight paths past each cam (Gordon spotted a freight on the
+// Sunshine cam that the passenger-only board knew nothing about).
+// Corridors verified against their rail polylines 2026-12-29:
+// South Yarra — Gippsland + Westall–Craigieburn lines pass 0.01 km
+// from the cam. Sunshine — Sydney–Melbourne standard gauge and the
+// Vic Brooklyn/Port/Sunbury routes pass 0.13 km away; Melbourne–
+// Adelaide and the Vic Werribee/Merbein routes run via Brooklyn
+// ~1.9 km south of the cam, so those are labelled as nearby rather
+// than in frame. Everything else is >6 km away and excluded.
+interface FreightCorridorRef { file: string; label: string; nearby?: string }
+const NEXT_FREIGHT_CORRIDORS: Record<string, FreightCorridorRef[]> = {
+  'south-yarra': [
+    { file: '/freight-vic-gippsland-2016.json', label: 'Melbourne–Gippsland (Maryvale paper train, 2016)' },
+    { file: '/freight-vic-westall-craigieburn-2016.json', label: 'Westall–Craigieburn (2016)' },
+  ],
+  sunshine: [
+    { file: '/freight-sydney-melbourne.json', label: 'Sydney–Melbourne (ARTC booked paths)' },
+    { file: '/freight-vic-brooklyn-2016.json', label: 'Craigieburn–Brooklyn Hanson (2016)' },
+    { file: '/freight-vic-port-2016.json', label: 'Craigieburn–Melbourne Port (2016)' },
+    { file: '/freight-vic-sunbury-2016.json', label: 'Melbourne–Sunbury (2016)' },
+    { file: '/freight-melbourne-adelaide.json', label: 'Melbourne–Adelaide (ARTC booked paths)', nearby: 'passes ~2 km south via Brooklyn' },
+    { file: '/freight-vic-werribee-2016.json', label: 'Melbourne–Werribee (2016)', nearby: 'passes ~2 km south via Brooklyn' },
+    { file: '/freight-vic-merbein-2016.json', label: 'Melbourne–Merbein (Mildura line, 2016)', nearby: 'passes ~2 km south via Brooklyn' },
+  ],
+};
+
+interface FreightPathData {
+  no: string; day: number; operator: string; commodity: string;
+  from: string; to: string; stops: [string, number][];
+}
+interface FreightFileData {
+  paths: FreightPathData[];
+  line?: [number, number][];
+  pointKm?: Record<string, number>;
+}
+// One booked passing of the cam: passMins is minutes since midnight
+// (Melbourne time) on the path's start day, may exceed 1440 for
+// overnight/multi-day paths — same convention as the Live tab.
+interface FreightPassing {
+  key: string;
+  title: string;
+  corridor: string;
+  nearby?: string;
+  day: number;
+  passMins: number;
+}
+
+// Arc-length km of the point on the corridor line nearest the cam,
+// plus how far that point is from the cam.
+function camKmOnLine(
+  line: [number, number][], camLat: number, camLng: number,
+): { km: number; distKm: number } | null {
+  if (line.length < 2) return null;
+  const cum = [0];
+  for (let i = 1; i < line.length; i++) {
+    cum.push(cum[i - 1] + haversineKm(line[i - 1][0], line[i - 1][1], line[i][0], line[i][1]));
+  }
+  const latRad = (camLat * Math.PI) / 180;
+  const xy = (p: [number, number]): [number, number] => [
+    (p[1] - camLng) * 111.32 * Math.cos(latRad),
+    (p[0] - camLat) * 110.57,
+  ];
+  let best = { km: 0, distKm: Infinity };
+  for (let i = 0; i < line.length - 1; i++) {
+    const [ax, ay] = xy(line[i]);
+    const [bx, by] = xy(line[i + 1]);
+    const dx = bx - ax;
+    const dy = by - ay;
+    const lenSq = dx * dx + dy * dy;
+    const t = lenSq > 0 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / lenSq)) : 0;
+    const distKm = Math.hypot(ax + dx * t, ay + dy * t);
+    if (distKm < best.distKm) {
+      best = { km: cum[i] + t * (cum[i + 1] - cum[i]), distKm };
+    }
+  }
+  return best;
+}
+
+function freightPassingsFor(
+  ref: FreightCorridorRef, data: FreightFileData, cam: Railcam,
+): FreightPassing[] {
+  if (!data.line || !data.pointKm || cam.lat == null || cam.lng == null) return [];
+  const onLine = camKmOnLine(data.line, cam.lat, cam.lng);
+  // Safety net: a corridor whose line doesn't come near the cam
+  // contributes nothing, whatever the config above says.
+  if (!onLine || onLine.distKm > 2.5) return [];
+  const out: FreightPassing[] = [];
+  for (const path of data.paths) {
+    // Find the timing-point segment whose arc-length range brackets
+    // the cam, and interpolate the booked passing time along it.
+    // Paths whose stops never reach the cam (e.g. terminating short
+    // of it) are skipped — no extrapolation.
+    let passMins: number | null = null;
+    for (let i = 0; i < path.stops.length - 1; i++) {
+      const [aName, aMins] = path.stops[i];
+      const [bName, bMins] = path.stops[i + 1];
+      const aKm = data.pointKm[aName];
+      const bKm = data.pointKm[bName];
+      if (aKm == null || bKm == null || aKm === bKm) continue;
+      if (onLine.km < Math.min(aKm, bKm) || onLine.km > Math.max(aKm, bKm)) continue;
+      passMins = aMins + (bMins - aMins) * ((onLine.km - aKm) / (bKm - aKm));
+      break;
+    }
+    if (passMins == null) continue;
+    out.push({
+      key: `${ref.file}|${path.no}|${path.day}|${Math.round(passMins)}`,
+      title: `${path.no} ${path.operator} to ${path.to}`,
+      corridor: ref.label,
+      nearby: ref.nearby,
+      day: path.day,
+      passMins,
+    });
+  }
+  return out;
+}
+
+// Freight JSON cached per session (module-level, survives tab
+// switches); ETAs are then recomputed locally on the board's tick,
+// never refetched on the 5s passenger poll.
+const freightPassingsCache = new Map<string, Promise<FreightPassing[]>>();
+function loadFreightPassings(cam: Railcam): Promise<FreightPassing[]> {
+  const camId = cam.id ?? '';
+  let cached = freightPassingsCache.get(camId);
+  if (!cached) {
+    cached = Promise.all(
+      (NEXT_FREIGHT_CORRIDORS[camId] ?? []).map(async (ref) => {
+        const res = await fetch(ref.file);
+        if (!res.ok) throw new Error(ref.file);
+        return freightPassingsFor(ref, (await res.json()) as FreightFileData, cam);
+      }),
+    ).then((lists) => lists.flat());
+    // Don't cache a failure for the whole session.
+    cached.catch(() => freightPassingsCache.delete(camId));
+    freightPassingsCache.set(camId, cached);
+  }
+  return cached;
+}
+
+function melbourneDayMins(now: Date): { day: number; mins: number; date: string } {
+  const parts = new Intl.DateTimeFormat('en-AU', {
+    timeZone: 'Australia/Melbourne', weekday: 'short',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+  }).formatToParts(now);
+  const get = (t: string) => parts.find((x) => x.type === t)?.value ?? '';
+  return {
+    day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday')),
+    mins: (Number(get('hour')) % 24) * 60 + Number(get('minute')) + Number(get('second')) / 60,
+    date: `${get('year')}-${get('month')}-${get('day')}`,
+  };
+}
+
+interface FreightDue extends FreightPassing { etaAt: number; deltaMin: number }
+
+// Freight due at the cam: booked within the last 30 min (freight
+// runs early/late and is long — it may be passing now, which is how
+// Gordon's 9721V sighting identifies itself) through the next 12 h.
+// Also returns the next booked freight beyond 12 h, for the quiet
+// message. Multi-day paths handled via start-day offsets.
+function freightDueAt(
+  passings: FreightPassing[], nowMs: number,
+): { due: FreightDue[]; nextBeyond: FreightDue | null } {
+  const { day, mins } = melbourneDayMins(new Date(nowMs));
+  const all: FreightDue[] = [];
+  for (const p of passings) {
+    for (let offset = -3; offset <= 8; offset++) {
+      if (p.day !== (((day + offset) % 7) + 7) % 7) continue;
+      const deltaMin = offset * 1440 + p.passMins - mins;
+      if (deltaMin < -30 || deltaMin > 8 * 1440) continue;
+      all.push({ ...p, deltaMin, etaAt: nowMs + deltaMin * 60000 });
+    }
+  }
+  all.sort((a, b) => a.deltaMin - b.deltaMin);
+  return {
+    due: all.filter((f) => f.deltaMin <= 12 * 60).slice(0, 2),
+    nextBeyond: all.find((f) => f.deltaMin > 12 * 60) ?? null,
+  };
+}
+
+function freightEtaText(f: FreightDue, withWeekday = false): string {
+  const clock = new Date(f.etaAt).toLocaleTimeString('en-AU', {
+    timeZone: 'Australia/Melbourne', hour: 'numeric', minute: '2-digit',
+  });
+  const when = withWeekday
+    ? `${new Date(f.etaAt).toLocaleDateString('en-AU', { timeZone: 'Australia/Melbourne', weekday: 'short' })} ~${clock}`
+    : `~${clock}`;
+  if (f.deltaMin < -2) return `was due ${when} — may be passing now`;
+  if (f.deltaMin <= 2) return `due now (${when})`;
+  if (f.deltaMin < 90) return `due in ~${Math.round(f.deltaMin)} min (${when})`;
+  const h = Math.floor(f.deltaMin / 60);
+  const m = Math.round(f.deltaMin % 60);
+  return `due ${when} (in ~${h}h${m ? ` ${m}m` : ''})`;
+}
 
 interface FeedTrain {
   mode: string;
@@ -102,6 +297,18 @@ function NextTrainBoard({ cam }: { cam: Railcam }) {
   const [next, setNext] = useState<NextTrain[] | null>(null);
   const [failures, setFailures] = useState(0);
   const [now, setNow] = useState(Date.now());
+  const [freight, setFreight] = useState<FreightPassing[] | null>(null);
+  const [freightFailed, setFreightFailed] = useState(false);
+
+  // Booked freight: loaded once (cached per session), ETAs recomputed
+  // locally on each tick below — no refetch on the 5s poll.
+  useEffect(() => {
+    let alive = true;
+    loadFreightPassings(cam)
+      .then((passings) => { if (alive) setFreight(passings); })
+      .catch(() => { if (alive) setFreightFailed(true); });
+    return () => { alive = false; };
+  }, [cam]);
 
   useEffect(() => {
     let alive = true;
@@ -146,41 +353,90 @@ function NextTrainBoard({ cam }: { cam: Railcam }) {
     };
   }, [cam]);
 
+  let passenger: ReactNode;
   if (!next && failures >= 3) {
-    return (
-      <div className="railcam-next muted small">
+    passenger = (
+      <div className="muted small">
         🚂 Next train: live times unavailable right now — keep watching!
       </div>
     );
-  }
-  if (!next) {
-    return <div className="railcam-next muted small">🚂 Next train: checking live trains…</div>;
-  }
-  if (next.length === 0) {
-    return (
-      <div className="railcam-next">
+  } else if (!next) {
+    passenger = <div className="muted small">🚂 Next train: checking live trains…</div>;
+  } else if (next.length === 0) {
+    passenger = (
+      <div>
         🚂 <strong>Next train:</strong> none due past the camera in the next ~20 min
       </div>
     );
+  } else {
+    const [first, ...rest] = next;
+    passenger = (
+      <>
+        <div>
+          🚂 <strong>Next train:</strong> {first.title} — <strong>{etaText(first, now)}</strong>
+          {!first.passing && (
+            <span className="muted small"> · {Math.max(0, first.distanceKm - ((now - first.fetchedAt) / 3600000) * (first.speedKmh / 1.2)).toFixed(1)} km away</span>
+          )}
+        </div>
+        {rest.map((t) => (
+          <div key={t.key} className="muted small">
+            then {t.title} — {etaText(t, now)}
+          </div>
+        ))}
+        <div className="muted small">
+          Estimated from live train positions — times are approximate.
+          {failures > 0 && ' Reconnecting to live times…'}
+        </div>
+      </>
+    );
   }
-  const [first, ...rest] = next;
+
+  // Booked freight gets its own line under the live passenger trains,
+  // shown even when a passenger train is due sooner.
+  let freightBoard: ReactNode = null;
+  if (freightFailed) {
+    freightBoard = (
+      <div className="muted small">🚂 Next freight: booked paths unavailable right now.</div>
+    );
+  } else if (freight) {
+    const { due, nextBeyond } = freightDueAt(freight, now);
+    // One-off fire warning, same as the Live tab (Tue 29 Dec 2026).
+    const fireWarning = melbourneDayMins(new Date(now)).date === '2026-12-29'
+      && due.some((f) => f.corridor.startsWith('Melbourne–Adelaide'));
+    freightBoard = due.length === 0 ? (
+      <div className="muted small">
+        🚂 <strong>Next freight (booked path, estimate):</strong> none booked
+        in the next 12 h
+        {nextBeyond && <> — next is {nextBeyond.title}, {freightEtaText(nextBeyond, true)}</>}.
+      </div>
+    ) : (
+      <>
+        <div>
+          🚂 <strong>Next freight (booked path, estimate):</strong> {due[0].title} —{' '}
+          <strong>{freightEtaText(due[0])}</strong>
+          {due[0].nearby && <span className="muted small"> · {due[0].nearby}</span>}
+        </div>
+        {due[1] && (
+          <div className="muted small">
+            then freight {due[1].title} — {freightEtaText(due[1])}
+            {due[1].nearby && <> · {due[1].nearby}</>}
+          </div>
+        )}
+        <div className="muted small">
+          {due[0].corridor} · booked path only — freight may run early, late or not at all.
+          {fireWarning && (
+            <> ⚠️ Freight through catastrophic fire districts is cancelled today —
+            Melbourne–Adelaide paths are unlikely to be running.</>
+          )}
+        </div>
+      </>
+    );
+  }
+
   return (
     <div className="railcam-next">
-      <div>
-        🚂 <strong>Next train:</strong> {first.title} — <strong>{etaText(first, now)}</strong>
-        {!first.passing && (
-          <span className="muted small"> · {Math.max(0, first.distanceKm - ((now - first.fetchedAt) / 3600000) * (first.speedKmh / 1.2)).toFixed(1)} km away</span>
-        )}
-      </div>
-      {rest.map((t) => (
-        <div key={t.key} className="muted small">
-          then {t.title} — {etaText(t, now)}
-        </div>
-      ))}
-      <div className="muted small">
-        Estimated from live train positions — times are approximate.
-        {failures > 0 && ' Reconnecting to live times…'}
-      </div>
+      {passenger}
+      {freightBoard}
     </div>
   );
 }
