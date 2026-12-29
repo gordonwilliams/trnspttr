@@ -487,8 +487,9 @@ export default function LinesideCheckin({
   railSegmentsFor: (points: { lat: number; lng: number }[]) => Promise<RailSegment[]>;
   freightCorridors: LinesideFreightCorridor[];
 }) {
+  const accountType = effectiveAccountType(profile);
   const entitled = isApproved(profile)
-    && (profile.is_admin || effectiveAccountType(profile) === 'supporter');
+    && (profile.is_admin || accountType === 'supporter' || accountType === 'contributor');
   const [explain, setExplain] = useState(false);
   const [spot, setSpot] = useState<Spot | null>(null);
   const [corridors, setCorridors] = useState<CorridorNear[] | null>(null);
