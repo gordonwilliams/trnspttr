@@ -1,0 +1,1343 @@
+{
+ "section": "nswqld-200",
+ "effective": "2026-11-15",
+ "trains": [
+  {
+   "no": "NW451",
+   "day": "MON",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "01:29",
+    "Islington Junction": "01:31"
+   }
+  },
+  {
+   "no": "ER470",
+   "day": "MON",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "01:28",
+    "Waratah": "01:50",
+    "Islington Junction": "01:58"
+   }
+  },
+  {
+   "no": "1BM9",
+   "day": "MON",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Telegraph Point": "03:40",
+    "Wauchope": "03:54",
+    "Kendall": "04:12",
+    "Taree": "05:08",
+    "Wingham": "05:19",
+    "Mount George": "05:41",
+    "Gloucester": "06:13",
+    "Stroud Road": "06:51",
+    "Dungog": "07:13",
+    "Maitland": "08:26",
+    "Thornton": "08:34",
+    "Hexham": "08:40",
+    "Waratah": "08:48",
+    "Islington Junction": "08:52"
+   }
+  },
+  {
+   "no": "4190",
+   "day": "MON",
+   "operator": "SRS",
+   "commodity": "General Freight",
+   "lengthM": 640,
+   "times": {
+    "Waratah": "09:55",
+    "Islington Junction": "09:57"
+   }
+  },
+  {
+   "no": "NW453",
+   "day": "MON",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "10:53",
+    "Islington Junction": "10:55"
+   }
+  },
+  {
+   "no": "5422",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Maitland": "10:55",
+    "Thornton": "11:10",
+    "Hexham": "11:21",
+    "Waratah": "11:43"
+   }
+  },
+  {
+   "no": "ER474",
+   "day": "MON",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "13:00",
+    "Waratah": "13:22",
+    "Islington Junction": "13:30"
+   }
+  },
+  {
+   "no": "5444",
+   "day": "MON",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Maitland": "13:29",
+    "Thornton": "13:38",
+    "Hexham": "14:14",
+    "Waratah": "14:30"
+   }
+  },
+  {
+   "no": "NW455",
+   "day": "MON",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "18:13",
+    "Islington Junction": "18:15"
+   }
+  },
+  {
+   "no": "LG01",
+   "day": "MON",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "19:57",
+    "Islington Junction": "19:59"
+   }
+  },
+  {
+   "no": "5112",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 800,
+   "times": {
+    "Maitland": "00:29",
+    "Thornton": "00:40",
+    "Hexham": "00:54",
+    "Waratah": "01:04",
+    "Islington Junction": "01:06"
+   }
+  },
+  {
+   "no": "NW451",
+   "day": "TUE",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "01:29",
+    "Islington Junction": "01:31"
+   }
+  },
+  {
+   "no": "ER470",
+   "day": "TUE",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "01:28",
+    "Waratah": "01:50",
+    "Islington Junction": "01:58"
+   }
+  },
+  {
+   "no": "2BW7",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Telegraph Point": "01:32",
+    "Wauchope": "01:46",
+    "Kendall": "02:04",
+    "Taree": "03:00",
+    "Wingham": "03:11",
+    "Mount George": "03:33",
+    "Gloucester": "04:04",
+    "Stroud Road": "04:55",
+    "Dungog": "05:17",
+    "Maitland": "06:58",
+    "Thornton": "07:06",
+    "Hexham": "10:08",
+    "Waratah": "10:16",
+    "Islington Junction": "10:18"
+   }
+  },
+  {
+   "no": "2BM9",
+   "day": "TUE",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Telegraph Point": "02:47",
+    "Wauchope": "03:01",
+    "Kendall": "03:19",
+    "Taree": "04:15",
+    "Wingham": "04:26",
+    "Mount George": "04:48",
+    "Gloucester": "05:20",
+    "Stroud Road": "05:58",
+    "Dungog": "06:36",
+    "Maitland": "07:22",
+    "Thornton": "07:31",
+    "Hexham": "07:38",
+    "Waratah": "07:46",
+    "Islington Junction": "07:50"
+   }
+  },
+  {
+   "no": "2BM4",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Telegraph Point": "03:39",
+    "Wauchope": "03:53",
+    "Kendall": "04:11",
+    "Taree": "05:07",
+    "Wingham": "05:18",
+    "Mount George": "05:40",
+    "Gloucester": "06:12",
+    "Stroud Road": "07:00",
+    "Dungog": "07:23",
+    "Maitland": "08:26",
+    "Thornton": "08:34",
+    "Hexham": "08:42",
+    "Waratah": "08:50",
+    "Islington Junction": "08:54"
+   }
+  },
+  {
+   "no": "4190",
+   "day": "TUE",
+   "operator": "SRS",
+   "commodity": "General Freight",
+   "lengthM": 640,
+   "times": {
+    "Waratah": "09:55",
+    "Islington Junction": "09:57"
+   }
+  },
+  {
+   "no": "NW453",
+   "day": "TUE",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "10:53",
+    "Islington Junction": "10:55"
+   }
+  },
+  {
+   "no": "5430",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Maitland": "10:22",
+    "Thornton": "10:31",
+    "Hexham": "10:36",
+    "Waratah": "10:51"
+   }
+  },
+  {
+   "no": "ER474",
+   "day": "TUE",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "13:00",
+    "Waratah": "13:22",
+    "Islington Junction": "13:30"
+   }
+  },
+  {
+   "no": "5446",
+   "day": "TUE",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Maitland": "13:07",
+    "Thornton": "13:16",
+    "Hexham": "15:14",
+    "Waratah": "15:30"
+   }
+  },
+  {
+   "no": "NW455",
+   "day": "TUE",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "18:13",
+    "Islington Junction": "18:15"
+   }
+  },
+  {
+   "no": "LG01",
+   "day": "TUE",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "19:57",
+    "Islington Junction": "19:59"
+   }
+  },
+  {
+   "no": "5132",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Maitland": "21:22",
+    "Thornton": "21:31",
+    "Hexham": "21:36",
+    "Waratah": "21:44",
+    "Islington Junction": "21:46"
+   }
+  },
+  {
+   "no": "NW451",
+   "day": "WED",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "01:29",
+    "Islington Junction": "01:31"
+   }
+  },
+  {
+   "no": "ER470",
+   "day": "WED",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "01:28",
+    "Waratah": "01:50",
+    "Islington Junction": "01:58"
+   }
+  },
+  {
+   "no": "3BW7",
+   "day": "WED",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Telegraph Point": "03:42",
+    "Wauchope": "03:56",
+    "Kendall": "04:14",
+    "Taree": "04:59",
+    "Wingham": "05:09",
+    "Mount George": "05:31",
+    "Gloucester": "06:02",
+    "Stroud Road": "06:39",
+    "Dungog": "07:01",
+    "Maitland": "07:46",
+    "Thornton": "08:00",
+    "Hexham": "10:06",
+    "Waratah": "10:15",
+    "Islington Junction": "10:18"
+   }
+  },
+  {
+   "no": "3BM4",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Telegraph Point": "04:12",
+    "Wauchope": "04:26",
+    "Kendall": "04:44",
+    "Taree": "05:40",
+    "Wingham": "05:51",
+    "Mount George": "06:13",
+    "Gloucester": "06:45",
+    "Stroud Road": "07:28",
+    "Dungog": "07:50",
+    "Maitland": "08:32",
+    "Thornton": "08:40",
+    "Hexham": "08:45",
+    "Waratah": "08:52",
+    "Islington Junction": "08:54"
+   }
+  },
+  {
+   "no": "3BS6",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Telegraph Point": "04:43",
+    "Wauchope": "04:57",
+    "Kendall": "05:15",
+    "Taree": "06:11",
+    "Wingham": "06:22",
+    "Mount George": "06:44",
+    "Gloucester": "07:16",
+    "Stroud Road": "07:54",
+    "Dungog": "08:16",
+    "Maitland": "09:01",
+    "Thornton": "09:09",
+    "Hexham": "09:14",
+    "Waratah": "09:21",
+    "Islington Junction": "11:05"
+   }
+  },
+  {
+   "no": "4190",
+   "day": "WED",
+   "operator": "SRS",
+   "commodity": "General Freight",
+   "lengthM": 640,
+   "times": {
+    "Waratah": "09:55",
+    "Islington Junction": "09:57"
+   }
+  },
+  {
+   "no": "NW453",
+   "day": "WED",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "10:53",
+    "Islington Junction": "10:55"
+   }
+  },
+  {
+   "no": "5420",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Maitland": "10:44",
+    "Thornton": "10:59",
+    "Hexham": "11:10",
+    "Waratah": "11:32"
+   }
+  },
+  {
+   "no": "ER474",
+   "day": "WED",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "13:00",
+    "Waratah": "13:22",
+    "Islington Junction": "13:30"
+   }
+  },
+  {
+   "no": "5444",
+   "day": "WED",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Maitland": "13:18",
+    "Thornton": "13:31",
+    "Hexham": "14:14",
+    "Waratah": "14:30"
+   }
+  },
+  {
+   "no": "8454",
+   "day": "WED",
+   "operator": "AUR",
+   "commodity": "Minerals",
+   "lengthM": 900,
+   "times": {
+    "Maitland": "16:47",
+    "Thornton": "17:02",
+    "Hexham": "17:13",
+    "Waratah": "17:35"
+   }
+  },
+  {
+   "no": "NW455",
+   "day": "WED",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "18:13",
+    "Islington Junction": "18:15"
+   }
+  },
+  {
+   "no": "LG01",
+   "day": "WED",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "19:57",
+    "Islington Junction": "19:59"
+   }
+  },
+  {
+   "no": "5112",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 800,
+   "times": {
+    "Maitland": "00:29",
+    "Thornton": "00:40",
+    "Hexham": "00:54",
+    "Waratah": "01:04",
+    "Islington Junction": "01:06"
+   }
+  },
+  {
+   "no": "NW451",
+   "day": "THU",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "01:29",
+    "Islington Junction": "01:31"
+   }
+  },
+  {
+   "no": "ER470",
+   "day": "THU",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "01:28",
+    "Waratah": "01:50",
+    "Islington Junction": "01:58"
+   }
+  },
+  {
+   "no": "4BM9",
+   "day": "THU",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Telegraph Point": "03:36",
+    "Wauchope": "03:50",
+    "Kendall": "04:08",
+    "Taree": "05:02",
+    "Wingham": "05:13",
+    "Mount George": "05:35",
+    "Gloucester": "06:07",
+    "Stroud Road": "06:47",
+    "Dungog": "07:09",
+    "Maitland": "07:53",
+    "Thornton": "08:01",
+    "Hexham": "08:35",
+    "Waratah": "08:46",
+    "Islington Junction": "08:49"
+   }
+  },
+  {
+   "no": "4BM4",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Telegraph Point": "04:14",
+    "Wauchope": "04:28",
+    "Kendall": "04:46",
+    "Taree": "05:40",
+    "Wingham": "05:51",
+    "Mount George": "06:13",
+    "Gloucester": "07:11",
+    "Stroud Road": "07:50",
+    "Dungog": "08:12",
+    "Maitland": "08:56",
+    "Thornton": "09:04",
+    "Hexham": "09:18",
+    "Waratah": "09:26",
+    "Islington Junction": "09:28"
+   }
+  },
+  {
+   "no": "4190",
+   "day": "THU",
+   "operator": "SRS",
+   "commodity": "General Freight",
+   "lengthM": 640,
+   "times": {
+    "Waratah": "09:55",
+    "Islington Junction": "09:57"
+   }
+  },
+  {
+   "no": "NW453",
+   "day": "THU",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "10:53",
+    "Islington Junction": "10:55"
+   }
+  },
+  {
+   "no": "5430",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Maitland": "10:55",
+    "Thornton": "11:10",
+    "Hexham": "11:21",
+    "Waratah": "11:43"
+   }
+  },
+  {
+   "no": "4BS4",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Telegraph Point": "07:34",
+    "Wauchope": "07:48",
+    "Kendall": "08:08",
+    "Taree": "09:05",
+    "Wingham": "09:16",
+    "Mount George": "09:39",
+    "Gloucester": "10:12",
+    "Stroud Road": "11:06",
+    "Dungog": "11:30",
+    "Maitland": "12:26",
+    "Thornton": "12:34",
+    "Hexham": "12:39",
+    "Waratah": "12:54",
+    "Islington Junction": "16:05"
+   }
+  },
+  {
+   "no": "ER474",
+   "day": "THU",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "13:00",
+    "Waratah": "13:22",
+    "Islington Junction": "13:30"
+   }
+  },
+  {
+   "no": "5446",
+   "day": "THU",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Maitland": "14:24",
+    "Thornton": "14:33",
+    "Hexham": "15:14",
+    "Waratah": "15:30"
+   }
+  },
+  {
+   "no": "8468",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 820,
+   "times": {
+    "Maitland": "16:25",
+    "Thornton": "16:40",
+    "Hexham": "16:51",
+    "Waratah": "17:13"
+   }
+  },
+  {
+   "no": "NW455",
+   "day": "THU",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "18:13",
+    "Islington Junction": "18:15"
+   }
+  },
+  {
+   "no": "LG01",
+   "day": "THU",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "19:57",
+    "Islington Junction": "19:59"
+   }
+  },
+  {
+   "no": "NW451",
+   "day": "FRI",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "01:29",
+    "Islington Junction": "01:31"
+   }
+  },
+  {
+   "no": "ER470",
+   "day": "FRI",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "01:28",
+    "Waratah": "01:50",
+    "Islington Junction": "01:58"
+   }
+  },
+  {
+   "no": "5BW7",
+   "day": "FRI",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Telegraph Point": "02:24",
+    "Wauchope": "02:38",
+    "Kendall": "02:56",
+    "Taree": "03:41",
+    "Wingham": "03:51",
+    "Mount George": "04:13",
+    "Gloucester": "04:44",
+    "Stroud Road": "05:21",
+    "Dungog": "05:54",
+    "Maitland": "08:33",
+    "Thornton": "08:41",
+    "Hexham": "10:08",
+    "Waratah": "10:16",
+    "Islington Junction": "10:18"
+   }
+  },
+  {
+   "no": "5BM9",
+   "day": "FRI",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Telegraph Point": "03:36",
+    "Wauchope": "03:50",
+    "Kendall": "04:08",
+    "Taree": "05:00",
+    "Wingham": "05:11",
+    "Mount George": "05:33",
+    "Gloucester": "06:05",
+    "Stroud Road": "06:43",
+    "Dungog": "07:05",
+    "Maitland": "07:49",
+    "Thornton": "08:00",
+    "Hexham": "08:35",
+    "Waratah": "08:46",
+    "Islington Junction": "08:49"
+   }
+  },
+  {
+   "no": "5BM4",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Telegraph Point": "04:52",
+    "Wauchope": "05:06",
+    "Kendall": "05:24",
+    "Taree": "06:17",
+    "Wingham": "06:28",
+    "Mount George": "06:50",
+    "Gloucester": "07:22",
+    "Stroud Road": "08:00",
+    "Dungog": "08:22",
+    "Maitland": "09:06",
+    "Thornton": "09:14",
+    "Hexham": "09:19",
+    "Waratah": "09:26",
+    "Islington Junction": "09:28"
+   }
+  },
+  {
+   "no": "4190",
+   "day": "FRI",
+   "operator": "SRS",
+   "commodity": "General Freight",
+   "lengthM": 640,
+   "times": {
+    "Waratah": "09:55",
+    "Islington Junction": "09:57"
+   }
+  },
+  {
+   "no": "NW453",
+   "day": "FRI",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "10:53",
+    "Islington Junction": "10:55"
+   }
+  },
+  {
+   "no": "5BS6",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Telegraph Point": "05:26",
+    "Wauchope": "05:40",
+    "Kendall": "05:58",
+    "Taree": "06:54",
+    "Wingham": "07:05",
+    "Mount George": "07:27",
+    "Gloucester": "07:59",
+    "Stroud Road": "08:37",
+    "Dungog": "08:59",
+    "Maitland": "10:27",
+    "Thornton": "10:35",
+    "Hexham": "10:55",
+    "Waratah": "11:03",
+    "Islington Junction": "11:05"
+   }
+  },
+  {
+   "no": "5420",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Maitland": "10:55",
+    "Thornton": "11:10",
+    "Hexham": "11:21",
+    "Waratah": "11:43"
+   }
+  },
+  {
+   "no": "ER474",
+   "day": "FRI",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "13:00",
+    "Waratah": "13:22",
+    "Islington Junction": "13:30"
+   }
+  },
+  {
+   "no": "5444",
+   "day": "FRI",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Maitland": "13:40",
+    "Thornton": "13:55",
+    "Hexham": "14:06",
+    "Waratah": "14:28"
+   }
+  },
+  {
+   "no": "NW455",
+   "day": "FRI",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "18:13",
+    "Islington Junction": "18:15"
+   }
+  },
+  {
+   "no": "LG01",
+   "day": "FRI",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "19:57",
+    "Islington Junction": "19:59"
+   }
+  },
+  {
+   "no": "5132",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Maitland": "21:22",
+    "Thornton": "21:31",
+    "Hexham": "21:36",
+    "Waratah": "21:44",
+    "Islington Junction": "21:46"
+   }
+  },
+  {
+   "no": "NW451",
+   "day": "SAT",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "01:20",
+    "Islington Junction": "01:22"
+   }
+  },
+  {
+   "no": "5112",
+   "day": "SAT",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 800,
+   "times": {
+    "Maitland": "01:13",
+    "Thornton": "01:23",
+    "Hexham": "01:39",
+    "Waratah": "01:49",
+    "Islington Junction": "01:52"
+   }
+  },
+  {
+   "no": "ER470",
+   "day": "SAT",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "01:50",
+    "Waratah": "02:16",
+    "Islington Junction": "02:24"
+   }
+  },
+  {
+   "no": "5976",
+   "day": "SAT",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": null,
+   "times": {
+    "Maitland": "06:09",
+    "Thornton": "06:24",
+    "Hexham": "06:39",
+    "Waratah": "06:47",
+    "Islington Junction": "06:49"
+   }
+  },
+  {
+   "no": "6BS6",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Telegraph Point": "03:37",
+    "Wauchope": "03:51",
+    "Kendall": "04:09",
+    "Taree": "05:10",
+    "Wingham": "05:20",
+    "Mount George": "05:42",
+    "Gloucester": "06:13",
+    "Stroud Road": "07:13",
+    "Dungog": "07:36",
+    "Maitland": "08:21",
+    "Thornton": "08:29",
+    "Hexham": "08:35",
+    "Waratah": "08:44",
+    "Islington Junction": "08:49"
+   }
+  },
+  {
+   "no": "NW453",
+   "day": "SAT",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "09:51",
+    "Islington Junction": "09:53"
+   }
+  },
+  {
+   "no": "6BW7",
+   "day": "SAT",
+   "operator": "QUB",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Telegraph Point": "04:48",
+    "Wauchope": "05:02",
+    "Kendall": "05:20",
+    "Taree": "06:05",
+    "Wingham": "06:15",
+    "Mount George": "06:37",
+    "Gloucester": "07:08",
+    "Stroud Road": "08:06",
+    "Dungog": "08:29",
+    "Maitland": "09:21",
+    "Thornton": "09:29",
+    "Hexham": "10:18",
+    "Waratah": "10:26",
+    "Islington Junction": "10:28"
+   }
+  },
+  {
+   "no": "5430",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Maitland": "11:17",
+    "Thornton": "11:32",
+    "Hexham": "11:43",
+    "Waratah": "12:05"
+   }
+  },
+  {
+   "no": "6BM9",
+   "day": "SAT",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Telegraph Point": "06:23",
+    "Wauchope": "06:37",
+    "Kendall": "06:55",
+    "Taree": "07:56",
+    "Wingham": "08:07",
+    "Mount George": "08:29",
+    "Gloucester": "09:01",
+    "Stroud Road": "09:55",
+    "Dungog": "10:17",
+    "Maitland": "11:22",
+    "Thornton": "11:33",
+    "Hexham": "11:41",
+    "Waratah": "11:51",
+    "Islington Junction": "11:54"
+   }
+  },
+  {
+   "no": "6BM4",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Telegraph Point": "07:16",
+    "Wauchope": "07:30",
+    "Kendall": "07:48",
+    "Taree": "08:41",
+    "Wingham": "08:51",
+    "Mount George": "09:13",
+    "Gloucester": "09:45",
+    "Stroud Road": "10:22",
+    "Dungog": "11:03",
+    "Maitland": "11:47",
+    "Thornton": "11:55",
+    "Hexham": "12:16",
+    "Waratah": "12:26",
+    "Islington Junction": "12:29"
+   }
+  },
+  {
+   "no": "8454",
+   "day": "SAT",
+   "operator": "AUR",
+   "commodity": "Minerals",
+   "lengthM": 900,
+   "times": {
+    "Maitland": "13:07",
+    "Thornton": "13:22",
+    "Hexham": "13:33",
+    "Waratah": "13:55"
+   }
+  },
+  {
+   "no": "5446",
+   "day": "SAT",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Maitland": "13:29",
+    "Thornton": "13:38",
+    "Hexham": "14:59",
+    "Waratah": "15:15"
+   }
+  },
+  {
+   "no": "ER474",
+   "day": "SAT",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "15:22",
+    "Waratah": "15:48",
+    "Islington Junction": "15:57"
+   }
+  },
+  {
+   "no": "NW455",
+   "day": "SAT",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "17:26",
+    "Islington Junction": "17:28"
+   }
+  },
+  {
+   "no": "LG01",
+   "day": "SAT",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "20:08",
+    "Islington Junction": "20:10"
+   }
+  },
+  {
+   "no": "NW451",
+   "day": "SUN",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "01:32",
+    "Islington Junction": "01:35"
+   }
+  },
+  {
+   "no": "ER470",
+   "day": "SUN",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "01:50",
+    "Waratah": "02:16",
+    "Islington Junction": "02:24"
+   }
+  },
+  {
+   "no": "5976",
+   "day": "SUN",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": null,
+   "times": {
+    "Maitland": "04:41",
+    "Thornton": "04:56",
+    "Hexham": "06:39",
+    "Waratah": "06:47",
+    "Islington Junction": "06:49"
+   }
+  },
+  {
+   "no": "7BM4",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Telegraph Point": "03:39",
+    "Wauchope": "03:53",
+    "Kendall": "04:11",
+    "Taree": "05:30",
+    "Wingham": "05:40",
+    "Mount George": "06:02",
+    "Gloucester": "06:33",
+    "Stroud Road": "07:13",
+    "Dungog": "08:01",
+    "Maitland": "08:45",
+    "Thornton": "08:55",
+    "Hexham": "09:09",
+    "Waratah": "09:18",
+    "Islington Junction": "09:22"
+   }
+  },
+  {
+   "no": "NW453",
+   "day": "SUN",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "09:51",
+    "Islington Junction": "09:53"
+   }
+  },
+  {
+   "no": "5420",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Maitland": "11:07",
+    "Thornton": "11:26",
+    "Hexham": "12:44",
+    "Waratah": "13:00"
+   }
+  },
+  {
+   "no": "7BS4",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1200,
+   "times": {
+    "Telegraph Point": "07:35",
+    "Wauchope": "07:49",
+    "Kendall": "08:09",
+    "Taree": "09:02",
+    "Wingham": "09:13",
+    "Mount George": "09:36",
+    "Gloucester": "10:09",
+    "Stroud Road": "11:07",
+    "Dungog": "11:31",
+    "Maitland": "12:18",
+    "Thornton": "12:26",
+    "Hexham": "12:31",
+    "Waratah": "12:46",
+    "Islington Junction": "18:19"
+   }
+  },
+  {
+   "no": "5448",
+   "day": "SUN",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Maitland": "12:34",
+    "Thornton": "12:43",
+    "Hexham": "14:14",
+    "Waratah": "14:30"
+   }
+  },
+  {
+   "no": "ER474",
+   "day": "SUN",
+   "operator": "PNC",
+   "commodity": "Coal",
+   "lengthM": 760,
+   "times": {
+    "Hexham": "15:22",
+    "Waratah": "15:48",
+    "Islington Junction": "15:57"
+   }
+  },
+  {
+   "no": "NW455",
+   "day": "SUN",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "17:26",
+    "Islington Junction": "17:28"
+   }
+  },
+  {
+   "no": "LG01",
+   "day": "SUN",
+   "operator": "SSR",
+   "commodity": "Coal",
+   "lengthM": 850,
+   "times": {
+    "Waratah": "20:08",
+    "Islington Junction": "20:10"
+   }
+  },
+  {
+   "no": "8468",
+   "day": "SUN",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 820,
+   "times": {
+    "Maitland": "19:10",
+    "Thornton": "19:25",
+    "Hexham": "19:36",
+    "Waratah": "19:58"
+   }
+  },
+  {
+   "no": "5132",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Maitland": "21:22",
+    "Thornton": "21:31",
+    "Hexham": "21:36",
+    "Waratah": "21:44",
+    "Islington Junction": "21:46"
+   }
+  }
+ ]
+}

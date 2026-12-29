@@ -1,0 +1,810 @@
+{
+ "section": "NSW-SA-100",
+ "effective": "2026-11-15",
+ "printedTimezone": "EST",
+ "trains": [
+  {
+   "no": "1YN2",
+   "day": "MON",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Broken Hill": "00:25",
+    "Kinalung": "01:15",
+    "Menindee": "02:03",
+    "Kaleentha": "02:59",
+    "Darnick": "03:51",
+    "Ivanhoe": "04:43",
+    "Trida": "05:38",
+    "Matakana": "06:46",
+    "Euabalong West": "07:23",
+    "Kiacatoo": "07:56",
+    "Condobolin": "08:22",
+    "Yarrabandai": "08:59",
+    "Bogan Gate": "09:16",
+    "Goobang Jct": "13:18"
+   },
+   "arrTimes": {
+    "Goobang Jct": "09:54"
+   },
+   "branch": null,
+   "destCode": "MDO"
+  },
+  {
+   "no": "1XG1",
+   "day": "MON",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1000,
+   "times": {
+    "Broken Hill": "03:35",
+    "Kinalung": "04:17",
+    "Menindee": "04:50",
+    "Kaleentha": "05:33",
+    "Darnick": "06:10",
+    "Ivanhoe": "06:47",
+    "Trida": "07:28",
+    "Matakana": "08:19",
+    "Euabalong West": "08:46",
+    "Kiacatoo": "09:10",
+    "Condobolin": "09:29",
+    "Yarrabandai": "09:58",
+    "Bogan Gate": "10:11",
+    "Goobang Jct": "10:40"
+   },
+   "arrTimes": {
+    "Goobang Jct": "10:40"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "8922",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Forbes": "01:40",
+    "Wirrinya": "02:17",
+    "Caragabal": "02:34",
+    "Bribbaree": "03:04",
+    "Milvale": "03:27",
+    "Stockinbingal": "03:51",
+    "Cootamundra West": "04:26"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "IHB"
+  },
+  {
+   "no": "DYN2",
+   "day": "MON",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": null,
+   "times": {
+    "Goobang Jct": "09:00"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "PKS"
+  },
+  {
+   "no": "7PS1",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Broken Hill": "13:00",
+    "Kinalung": "13:42",
+    "Menindee": "14:15",
+    "Kaleentha": "14:58",
+    "Darnick": "15:35",
+    "Ivanhoe": "17:05",
+    "Trida": "17:47",
+    "Matakana": "18:38",
+    "Euabalong West": "19:05",
+    "Kiacatoo": "19:29",
+    "Condobolin": "19:48",
+    "Yarrabandai": "21:42",
+    "Bogan Gate": "21:56",
+    "Goobang Jct": "22:34",
+    "Forbes": "23:05",
+    "Wirrinya": "23:35",
+    "Caragabal": "23:49",
+    "Bribbaree": "00:54",
+    "Milvale": "01:14",
+    "Stockinbingal": "01:34",
+    "Cootamundra West": "02:09"
+   },
+   "arrTimes": {
+    "Ivanhoe": "16:13",
+    "Yarrabandai": "20:18",
+    "Goobang Jct": "22:24"
+   },
+   "branch": null,
+   "destCode": "GLW"
+  },
+  {
+   "no": "8894",
+   "day": "MON",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 250,
+   "times": {
+    "Goobang Jct": "15:20"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "BTH"
+  },
+  {
+   "no": "8922",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Forbes": "02:48",
+    "Wirrinya": "03:25",
+    "Caragabal": "03:42",
+    "Bribbaree": "04:12",
+    "Milvale": "04:35",
+    "Stockinbingal": "04:59",
+    "Cootamundra West": "05:34"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "IHB"
+  },
+  {
+   "no": "8922",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Wirrinya": "01:30",
+    "Caragabal": "01:48",
+    "Bribbaree": "02:18",
+    "Milvale": "02:40",
+    "Stockinbingal": "03:04",
+    "Cootamundra West": "03:39"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "IHB"
+  },
+  {
+   "no": "1PS6",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Broken Hill": "11:40",
+    "Kinalung": "12:22",
+    "Menindee": "12:55",
+    "Kaleentha": "14:28",
+    "Darnick": "15:06",
+    "Ivanhoe": "15:43",
+    "Trida": "16:24",
+    "Matakana": "17:15",
+    "Euabalong West": "17:42",
+    "Kiacatoo": "18:06",
+    "Condobolin": "18:25",
+    "Yarrabandai": "18:55",
+    "Bogan Gate": "19:08",
+    "Goobang Jct": "04:13",
+    "Forbes": "04:44",
+    "Wirrinya": "05:14",
+    "Caragabal": "05:28",
+    "Bribbaree": "05:52",
+    "Milvale": "06:12",
+    "Stockinbingal": "06:32",
+    "Cootamundra West": "07:07"
+   },
+   "arrTimes": {
+    "Kaleentha": "13:39",
+    "Goobang Jct": "19:47"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "8126",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Goobang Jct": "16:00",
+    "Forbes": "16:31",
+    "Wirrinya": "17:01",
+    "Caragabal": "17:15",
+    "Bribbaree": "17:39",
+    "Milvale": "17:59",
+    "Stockinbingal": "18:19",
+    "Cootamundra West": "18:54"
+   },
+   "arrTimes": {
+    "Goobang Jct": "15:00"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "8432",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 450,
+   "times": {
+    "Goobang Jct": "15:08"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "MDO"
+  },
+  {
+   "no": "3YN2",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Broken Hill": "22:07",
+    "Kinalung": "22:58",
+    "Menindee": "23:46",
+    "Kaleentha": "00:42",
+    "Darnick": "01:34",
+    "Ivanhoe": "02:26",
+    "Trida": "03:24",
+    "Matakana": "05:55",
+    "Euabalong West": "06:33",
+    "Kiacatoo": "07:06",
+    "Condobolin": "07:32",
+    "Yarrabandai": "09:52",
+    "Bogan Gate": "10:10",
+    "Goobang Jct": "13:36"
+   },
+   "arrTimes": {
+    "Matakana": "04:33",
+    "Yarrabandai": "08:10",
+    "Goobang Jct": "10:48"
+   },
+   "branch": null,
+   "destCode": "MDO"
+  },
+  {
+   "no": "1501S",
+   "day": "WED",
+   "operator": "AUR",
+   "commodity": "Minerals",
+   "lengthM": 940,
+   "times": {
+    "Broken Hill": "01:25",
+    "Kinalung": "02:07",
+    "Menindee": "02:40",
+    "Kaleentha": "03:23",
+    "Darnick": "04:00"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "T802",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 500,
+   "times": {
+    "Goobang Jct": "11:00"
+   },
+   "arrTimes": {
+    "Goobang Jct": "11:25"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "2PS1",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Broken Hill": "12:56",
+    "Kinalung": "15:12",
+    "Menindee": "15:46",
+    "Kaleentha": "17:00",
+    "Darnick": "17:38",
+    "Ivanhoe": "18:15",
+    "Trida": "18:56",
+    "Matakana": "19:47",
+    "Euabalong West": "20:14",
+    "Kiacatoo": "20:38",
+    "Condobolin": "20:57",
+    "Yarrabandai": "21:26",
+    "Bogan Gate": "21:39",
+    "Goobang Jct": "22:17",
+    "Forbes": "22:48",
+    "Wirrinya": "23:18",
+    "Caragabal": "23:32",
+    "Bribbaree": "01:01",
+    "Milvale": "01:21",
+    "Stockinbingal": "01:41",
+    "Cootamundra West": "02:16"
+   },
+   "arrTimes": {
+    "Kinalung": "13:39",
+    "Kaleentha": "16:30",
+    "Goobang Jct": "22:07"
+   },
+   "branch": null,
+   "destCode": "GLW"
+  },
+  {
+   "no": "8922",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Forbes": "02:48",
+    "Wirrinya": "03:25",
+    "Caragabal": "03:42",
+    "Bribbaree": "04:12",
+    "Milvale": "04:35",
+    "Stockinbingal": "04:59",
+    "Cootamundra West": "05:34"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "IHB"
+  },
+  {
+   "no": "2PS7",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Broken Hill": "16:10",
+    "Kinalung": "16:51",
+    "Menindee": "17:24",
+    "Kaleentha": "18:03",
+    "Darnick": "18:38",
+    "Ivanhoe": "19:13",
+    "Trida": "19:51",
+    "Matakana": "20:38",
+    "Euabalong West": "21:03",
+    "Kiacatoo": "21:26",
+    "Condobolin": "21:44",
+    "Yarrabandai": "22:10",
+    "Bogan Gate": "22:22",
+    "Goobang Jct": "05:00",
+    "Forbes": "05:31",
+    "Wirrinya": "06:01",
+    "Caragabal": "06:15",
+    "Bribbaree": "06:39",
+    "Milvale": "06:59",
+    "Stockinbingal": "07:30",
+    "Cootamundra West": "08:06"
+   },
+   "arrTimes": {
+    "Goobang Jct": "22:44",
+    "Stockinbingal": "07:20"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "3PS7",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Broken Hill": "12:20",
+    "Kinalung": "13:01",
+    "Menindee": "13:34",
+    "Kaleentha": "14:13",
+    "Darnick": "14:48",
+    "Ivanhoe": "15:23",
+    "Trida": "16:20",
+    "Matakana": "17:08",
+    "Euabalong West": "17:33",
+    "Kiacatoo": "17:56",
+    "Condobolin": "18:14",
+    "Yarrabandai": "18:40",
+    "Bogan Gate": "18:52",
+    "Goobang Jct": "01:30",
+    "Forbes": "02:01",
+    "Wirrinya": "02:31",
+    "Caragabal": "02:45",
+    "Bribbaree": "03:09",
+    "Milvale": "03:29",
+    "Stockinbingal": "03:49",
+    "Cootamundra West": "04:24"
+   },
+   "arrTimes": {
+    "Trida": "16:02",
+    "Goobang Jct": "19:28"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "8432",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 450,
+   "times": {
+    "Goobang Jct": "15:39"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "MDO"
+  },
+  {
+   "no": "8922",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Forbes": "02:48",
+    "Wirrinya": "03:25",
+    "Caragabal": "03:42",
+    "Bribbaree": "04:12",
+    "Milvale": "04:35",
+    "Stockinbingal": "04:59",
+    "Cootamundra West": "05:34"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "IHB"
+  },
+  {
+   "no": "8126",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 900,
+   "times": {
+    "Goobang Jct": "08:05",
+    "Forbes": "08:35",
+    "Wirrinya": "09:05",
+    "Caragabal": "09:19",
+    "Bribbaree": "09:43",
+    "Milvale": "10:03",
+    "Stockinbingal": "10:23",
+    "Cootamundra West": "10:58"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "3PG1",
+   "day": "THU",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Broken Hill": "20:35",
+    "Kinalung": "22:00",
+    "Menindee": "22:36",
+    "Kaleentha": "23:26",
+    "Darnick": "00:09",
+    "Ivanhoe": "00:52",
+    "Trida": "01:41",
+    "Matakana": "02:42",
+    "Euabalong West": "03:14",
+    "Kiacatoo": "04:54",
+    "Condobolin": "05:18",
+    "Yarrabandai": "05:57",
+    "Bogan Gate": "06:13",
+    "Goobang Jct": "06:48"
+   },
+   "arrTimes": {
+    "Kinalung": "21:20",
+    "Kiacatoo": "03:44",
+    "Goobang Jct": "06:48"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "3PS1",
+   "day": "FRI",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1300,
+   "times": {
+    "Broken Hill": "00:35",
+    "Kinalung": "01:17",
+    "Menindee": "01:50",
+    "Kaleentha": "02:33",
+    "Darnick": "03:10",
+    "Ivanhoe": "03:47",
+    "Trida": "04:28",
+    "Matakana": "06:03",
+    "Euabalong West": "06:31",
+    "Kiacatoo": "06:55",
+    "Condobolin": "07:14",
+    "Yarrabandai": "07:43",
+    "Bogan Gate": "07:56",
+    "Goobang Jct": "09:10",
+    "Forbes": "10:33",
+    "Wirrinya": "11:03",
+    "Caragabal": "11:17",
+    "Bribbaree": "11:41",
+    "Milvale": "12:01",
+    "Stockinbingal": "12:21",
+    "Cootamundra West": "12:56"
+   },
+   "arrTimes": {
+    "Matakana": "05:20",
+    "Goobang Jct": "08:24"
+   },
+   "branch": null,
+   "destCode": "GLW"
+  },
+  {
+   "no": "4PS6",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Broken Hill": "19:55",
+    "Kinalung": "20:37",
+    "Menindee": "21:10",
+    "Kaleentha": "21:53",
+    "Darnick": "22:30",
+    "Ivanhoe": "23:07",
+    "Trida": "23:50",
+    "Matakana": "00:44",
+    "Euabalong West": "01:12",
+    "Kiacatoo": "01:38",
+    "Condobolin": "01:58",
+    "Yarrabandai": "02:29",
+    "Bogan Gate": "02:42",
+    "Goobang Jct": "07:20",
+    "Forbes": "07:51",
+    "Wirrinya": "08:21",
+    "Caragabal": "08:35",
+    "Bribbaree": "08:59",
+    "Milvale": "09:49",
+    "Stockinbingal": "10:10",
+    "Cootamundra West": "10:45"
+   },
+   "arrTimes": {
+    "Goobang Jct": "03:21",
+    "Milvale": "09:20"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "8802",
+   "day": "SUN",
+   "operator": "AUR",
+   "commodity": "Minerals",
+   "lengthM": 940,
+   "times": {
+    "Broken Hill": "01:00",
+    "Kinalung": "01:42",
+    "Menindee": "02:15",
+    "Kaleentha": "03:00",
+    "Darnick": "03:40"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "8922",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Forbes": "00:58",
+    "Wirrinya": "01:35",
+    "Caragabal": "01:52",
+    "Bribbaree": "02:22",
+    "Milvale": "02:44",
+    "Stockinbingal": "03:07",
+    "Cootamundra West": "03:42"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "IHB"
+  },
+  {
+   "no": "T802",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": 1500,
+   "times": {
+    "Goobang Jct": "12:30"
+   },
+   "arrTimes": {
+    "Goobang Jct": "12:55"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "8126",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Goobang Jct": "14:45",
+    "Forbes": "15:16",
+    "Wirrinya": "15:46",
+    "Caragabal": "16:00",
+    "Bribbaree": "16:24",
+    "Milvale": "16:44",
+    "Stockinbingal": "17:04",
+    "Cootamundra West": "17:39"
+   },
+   "arrTimes": {
+    "Goobang Jct": "13:45"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "8924",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 680,
+   "times": {
+    "Forbes": "23:43",
+    "Wirrinya": "01:03",
+    "Caragabal": "01:21",
+    "Bribbaree": "01:51",
+    "Milvale": "02:14",
+    "Stockinbingal": "02:38",
+    "Cootamundra West": "03:13"
+   },
+   "arrTimes": {
+    "Wirrinya": "00:21"
+   },
+   "branch": null,
+   "destCode": "IHB"
+  },
+  {
+   "no": "7YN2",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Broken Hill": "01:50",
+    "Kinalung": "02:41",
+    "Menindee": "03:29",
+    "Kaleentha": "04:25",
+    "Darnick": "05:17",
+    "Ivanhoe": "06:09",
+    "Trida": "07:04",
+    "Matakana": "08:12",
+    "Euabalong West": "08:49",
+    "Kiacatoo": "09:22",
+    "Condobolin": "09:48",
+    "Yarrabandai": "10:25",
+    "Bogan Gate": "10:42",
+    "Goobang Jct": "12:20",
+    "Forbes": "12:54",
+    "Wirrinya": "13:31",
+    "Caragabal": "13:48",
+    "Bribbaree": "14:32",
+    "Milvale": "14:54",
+    "Stockinbingal": "15:17",
+    "Cootamundra West": "15:52"
+   },
+   "arrTimes": {
+    "Goobang Jct": "11:20"
+   },
+   "branch": null,
+   "destCode": "MDO"
+  },
+  {
+   "no": "5PS6",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Broken Hill": "10:20",
+    "Kinalung": "11:02",
+    "Menindee": "11:35",
+    "Kaleentha": "12:18",
+    "Darnick": "12:55",
+    "Ivanhoe": "13:32",
+    "Trida": "14:13",
+    "Matakana": "15:04",
+    "Euabalong West": "15:31",
+    "Kiacatoo": "15:55",
+    "Condobolin": "16:14",
+    "Yarrabandai": "16:43",
+    "Bogan Gate": "16:56",
+    "Goobang Jct": "19:00",
+    "Forbes": "19:31",
+    "Wirrinya": "20:01",
+    "Caragabal": "20:15",
+    "Bribbaree": "20:39",
+    "Milvale": "20:59",
+    "Stockinbingal": "21:19",
+    "Cootamundra West": "21:54"
+   },
+   "arrTimes": {
+    "Goobang Jct": "17:24"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "DYN2",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "General Freight",
+   "lengthM": null,
+   "times": {
+    "Goobang Jct": "11:52"
+   },
+   "arrTimes": {},
+   "branch": null,
+   "destCode": "PKS"
+  },
+  {
+   "no": "6PS7",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Broken Hill": "16:10",
+    "Kinalung": "16:52",
+    "Menindee": "17:25",
+    "Kaleentha": "18:05",
+    "Darnick": "18:40",
+    "Ivanhoe": "19:16",
+    "Trida": "20:00",
+    "Matakana": "20:47",
+    "Euabalong West": "21:12",
+    "Kiacatoo": "21:35",
+    "Condobolin": "21:53",
+    "Yarrabandai": "22:19",
+    "Bogan Gate": "22:32",
+    "Goobang Jct": "02:12",
+    "Forbes": "02:43",
+    "Wirrinya": "03:13",
+    "Caragabal": "03:27",
+    "Bribbaree": "03:51",
+    "Milvale": "04:11",
+    "Stockinbingal": "04:37",
+    "Cootamundra West": "05:14"
+   },
+   "arrTimes": {
+    "Goobang Jct": "22:55",
+    "Stockinbingal": "04:32"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  }
+ ]
+}

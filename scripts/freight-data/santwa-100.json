@@ -1,0 +1,1812 @@
+{
+ "section": "SANTWA-100",
+ "effective": "2026-11-15",
+ "printedTimezone": "CST",
+ "trains": [
+  {
+   "no": "7DA2",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "02:50",
+    "Port Augusta": "02:59",
+    "Winninowie": "03:26",
+    "Port Germein": "03:59",
+    "Coonamia": "04:12",
+    "Crystal Brook": "04:37",
+    "Snowtown": "05:17",
+    "Bowmans": "05:47",
+    "Mallala": "06:16",
+    "Two Wells": "06:26",
+    "Bolivar": "06:36",
+    "Dry Creek": "06:48"
+   },
+   "arrTimes": {
+    "Dry Creek": "06:54"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "8104S",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "03:20",
+    "Port Augusta": "03:30",
+    "Winninowie": "03:59",
+    "Port Germein": "04:38",
+    "Coonamia": "04:51",
+    "Crystal Brook": "05:17",
+    "Snowtown": "06:04",
+    "Bowmans": "06:40",
+    "Mallala": "07:13",
+    "Two Wells": "07:24",
+    "Bolivar": "07:36",
+    "Dry Creek": "07:50"
+   },
+   "arrTimes": {
+    "Dry Creek": "07:55"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "4120S",
+   "day": "MON",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 670,
+   "times": {
+    "Bowmans": "11:35",
+    "Mallala": "12:09",
+    "Two Wells": "12:20",
+    "Bolivar": "12:49",
+    "Dry Creek": "13:04"
+   },
+   "arrTimes": {
+    "Bolivar": "12:34",
+    "Dry Creek": "13:09"
+   },
+   "branch": null,
+   "destCode": "DPW"
+  },
+  {
+   "no": "7PS1",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "03:50",
+    "Port Augusta": "03:59",
+    "Winninowie": "04:26",
+    "Port Germein": "04:59",
+    "Coonamia": "05:12",
+    "Crystal Brook": "05:37"
+   },
+   "arrTimes": {
+    "Crystal Brook": "05:37"
+   },
+   "branch": null,
+   "destCode": "GLW"
+  },
+  {
+   "no": "6911S",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "05:22"
+   },
+   "arrTimes": {
+    "Spencer Junction": "05:22"
+   },
+   "branch": "Whyalla",
+   "destCode": "API"
+  },
+  {
+   "no": "7PM5",
+   "day": "MON",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "10:15",
+    "Port Augusta": "10:24",
+    "Winninowie": "10:51",
+    "Port Germein": "11:24",
+    "Coonamia": "11:46",
+    "Crystal Brook": "12:12",
+    "Snowtown": "12:52",
+    "Bowmans": "13:48",
+    "Mallala": "14:18",
+    "Two Wells": "14:28",
+    "Bolivar": "14:38",
+    "Dry Creek": "14:50"
+   },
+   "arrTimes": {
+    "Bowmans": "13:23",
+    "Dry Creek": "14:55"
+   },
+   "branch": null,
+   "destCode": "SDY"
+  },
+  {
+   "no": "4500S",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 985,
+   "times": {
+    "Pt Pirie": "14:15",
+    "Coonamia": "14:23",
+    "Crystal Brook": "14:49"
+   },
+   "arrTimes": {
+    "Crystal Brook": "14:49"
+   },
+   "branch": null,
+   "destCode": "BKH"
+  },
+  {
+   "no": "1160S",
+   "day": "MON",
+   "operator": "SCT",
+   "commodity": "Steel",
+   "lengthM": null,
+   "times": {
+    "Bolivar": "19:00",
+    "Dry Creek": "19:15"
+   },
+   "arrTimes": {
+    "Dry Creek": "19:20"
+   },
+   "branch": null,
+   "destCode": "WIF"
+  },
+  {
+   "no": "4172S",
+   "day": "MON",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Port Germein": "17:25",
+    "Coonamia": "17:39",
+    "Crystal Brook": "18:04",
+    "Snowtown": "18:44",
+    "Bowmans": "19:14",
+    "Mallala": "19:43",
+    "Two Wells": "19:53",
+    "Bolivar": "20:05"
+   },
+   "arrTimes": {
+    "Bolivar": "20:05"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "5100S",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 940,
+   "times": {
+    "Snowtown": "21:33",
+    "Bowmans": "22:09",
+    "Mallala": "22:42",
+    "Two Wells": "22:53",
+    "Bolivar": "23:22",
+    "Dry Creek": "23:37"
+   },
+   "arrTimes": {
+    "Bolivar": "23:06",
+    "Dry Creek": "23:37"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "6460S",
+   "day": "MON",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "16:45"
+   },
+   "arrTimes": {
+    "Spencer Junction": "16:45"
+   },
+   "branch": "Whyalla",
+   "destCode": "TERM"
+  },
+  {
+   "no": "1PM1",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "20:37",
+    "Port Augusta": "20:46",
+    "Winninowie": "21:13",
+    "Port Germein": "21:46",
+    "Coonamia": "21:59",
+    "Crystal Brook": "22:24",
+    "Snowtown": "23:04",
+    "Bowmans": "00:08",
+    "Mallala": "01:01",
+    "Two Wells": "01:33",
+    "Bolivar": "01:44",
+    "Dry Creek": "01:56"
+   },
+   "arrTimes": {
+    "Bowmans": "23:35",
+    "Two Wells": "01:12",
+    "Dry Creek": "02:01"
+   },
+   "branch": null,
+   "destCode": "DYS"
+  },
+  {
+   "no": "3AM9",
+   "day": "TUE",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Bolivar": "06:15",
+    "Dry Creek": "06:28"
+   },
+   "arrTimes": {
+    "Dry Creek": "06:33"
+   },
+   "branch": null,
+   "destCode": "SCT"
+  },
+  {
+   "no": "1PS6",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "04:20",
+    "Port Augusta": "04:29",
+    "Winninowie": "04:56",
+    "Port Germein": "05:29",
+    "Coonamia": "05:42",
+    "Crystal Brook": "06:07"
+   },
+   "arrTimes": {
+    "Crystal Brook": "06:07"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "6913S",
+   "day": "TUE",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "05:22"
+   },
+   "arrTimes": {
+    "Spencer Junction": "05:22"
+   },
+   "branch": "Whyalla",
+   "destCode": "API"
+  },
+  {
+   "no": "8104S",
+   "day": "TUE",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "08:25",
+    "Port Augusta": "08:35",
+    "Winninowie": "09:04",
+    "Port Germein": "09:43",
+    "Coonamia": "09:56",
+    "Crystal Brook": "10:22",
+    "Snowtown": "11:09",
+    "Bowmans": "11:45",
+    "Mallala": "12:18",
+    "Two Wells": "14:15",
+    "Bolivar": "14:28",
+    "Dry Creek": "14:42"
+   },
+   "arrTimes": {
+    "Two Wells": "12:30",
+    "Dry Creek": "14:47"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "1PM5",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "10:25",
+    "Port Augusta": "10:34",
+    "Winninowie": "11:01",
+    "Port Germein": "11:34",
+    "Coonamia": "11:47",
+    "Crystal Brook": "12:12",
+    "Snowtown": "12:52",
+    "Bowmans": "15:28",
+    "Mallala": "15:58",
+    "Two Wells": "16:08",
+    "Bolivar": "16:18",
+    "Dry Creek": "16:30"
+   },
+   "arrTimes": {
+    "Bowmans": "14:33",
+    "Dry Creek": "16:35"
+   },
+   "branch": null,
+   "destCode": "SDY"
+  },
+  {
+   "no": "1160S",
+   "day": "TUE",
+   "operator": "SCT",
+   "commodity": "Steel",
+   "lengthM": null,
+   "times": {
+    "Bolivar": "19:20",
+    "Dry Creek": "19:35"
+   },
+   "arrTimes": {
+    "Dry Creek": "19:40"
+   },
+   "branch": null,
+   "destCode": "WIF"
+  },
+  {
+   "no": "3YN2",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "12:15",
+    "Port Augusta": "12:25",
+    "Winninowie": "12:54",
+    "Port Germein": "13:33",
+    "Coonamia": "13:46",
+    "Crystal Brook": "14:12"
+   },
+   "arrTimes": {
+    "Spencer Junction": "11:45",
+    "Crystal Brook": "14:12"
+   },
+   "branch": "Whyalla",
+   "destCode": "MDO"
+  },
+  {
+   "no": "1PM9",
+   "day": "TUE",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "12:59",
+    "Port Augusta": "13:07",
+    "Winninowie": "13:34",
+    "Port Germein": "15:49",
+    "Coonamia": "16:08",
+    "Crystal Brook": "16:33",
+    "Snowtown": "17:13",
+    "Bowmans": "18:00",
+    "Mallala": "18:29",
+    "Two Wells": "18:39",
+    "Bolivar": "00:15",
+    "Dry Creek": "00:28"
+   },
+   "arrTimes": {
+    "Port Germein": "14:14",
+    "Bolivar": "18:50",
+    "Dry Creek": "00:33"
+   },
+   "branch": null,
+   "destCode": "SCT"
+  },
+  {
+   "no": "6412S",
+   "day": "TUE",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 250,
+   "times": {
+    "Spencer Junction": "16:02"
+   },
+   "arrTimes": {
+    "Spencer Junction": "16:02"
+   },
+   "branch": "Whyalla",
+   "destCode": "TERM"
+  },
+  {
+   "no": "6460S",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "16:45"
+   },
+   "arrTimes": {
+    "Spencer Junction": "16:45"
+   },
+   "branch": "Whyalla",
+   "destCode": "TERM"
+  },
+  {
+   "no": "2PM1",
+   "day": "TUE",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "19:35",
+    "Port Augusta": "19:44",
+    "Winninowie": "20:42",
+    "Port Germein": "21:34",
+    "Coonamia": "21:47",
+    "Crystal Brook": "22:12",
+    "Snowtown": "23:20",
+    "Bowmans": "00:23",
+    "Mallala": "00:52",
+    "Two Wells": "01:02",
+    "Bolivar": "01:12",
+    "Dry Creek": "01:24"
+   },
+   "arrTimes": {
+    "Winninowie": "20:12",
+    "Dry Creek": "01:29"
+   },
+   "branch": null,
+   "destCode": "DYS"
+  },
+  {
+   "no": "8102S",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "00:00",
+    "Port Augusta": "00:09",
+    "Winninowie": "00:38",
+    "Port Germein": "01:50",
+    "Coonamia": "02:04",
+    "Crystal Brook": "02:30",
+    "Snowtown": "03:17",
+    "Bowmans": "03:53",
+    "Mallala": "04:26",
+    "Two Wells": "05:10",
+    "Bolivar": "05:23",
+    "Dry Creek": "05:37"
+   },
+   "arrTimes": {
+    "Port Germein": "01:18",
+    "Two Wells": "04:38",
+    "Dry Creek": "05:37"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "2DA2",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "02:55",
+    "Port Augusta": "03:04",
+    "Winninowie": "03:31",
+    "Port Germein": "04:04",
+    "Coonamia": "04:17",
+    "Crystal Brook": "04:42",
+    "Snowtown": "05:22",
+    "Bowmans": "05:52",
+    "Mallala": "06:21",
+    "Two Wells": "06:31",
+    "Bolivar": "06:41",
+    "Dry Creek": "06:53"
+   },
+   "arrTimes": {
+    "Dry Creek": "06:58"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "4120S",
+   "day": "WED",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 670,
+   "times": {
+    "Bowmans": "11:20",
+    "Mallala": "11:54",
+    "Two Wells": "12:06",
+    "Bolivar": "13:05",
+    "Dry Creek": "13:20"
+   },
+   "arrTimes": {
+    "Bolivar": "12:20",
+    "Dry Creek": "13:25"
+   },
+   "branch": null,
+   "destCode": "DPW"
+  },
+  {
+   "no": "6911S",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "03:12"
+   },
+   "arrTimes": {
+    "Spencer Junction": "03:12"
+   },
+   "branch": "Whyalla",
+   "destCode": "API"
+  },
+  {
+   "no": "2PS1",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "03:22",
+    "Port Augusta": "03:31",
+    "Winninowie": "03:58",
+    "Port Germein": "04:31",
+    "Coonamia": "04:44",
+    "Crystal Brook": "05:09"
+   },
+   "arrTimes": {
+    "Crystal Brook": "05:09"
+   },
+   "branch": null,
+   "destCode": "GLW"
+  },
+  {
+   "no": "2PS7",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "09:05",
+    "Port Augusta": "09:17",
+    "Winninowie": "09:40",
+    "Port Germein": "10:08",
+    "Coonamia": "10:19",
+    "Crystal Brook": "10:39"
+   },
+   "arrTimes": {
+    "Crystal Brook": "10:39"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "2PM9",
+   "day": "WED",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "09:38",
+    "Port Augusta": "09:46",
+    "Winninowie": "10:13",
+    "Port Germein": "10:46",
+    "Coonamia": "10:59",
+    "Crystal Brook": "11:24",
+    "Snowtown": "12:34",
+    "Bowmans": "13:19",
+    "Mallala": "13:49",
+    "Two Wells": "13:59",
+    "Bolivar": "19:20",
+    "Dry Creek": "19:33"
+   },
+   "arrTimes": {
+    "Bowmans": "13:05",
+    "Bolivar": "14:10",
+    "Dry Creek": "19:38"
+   },
+   "branch": null,
+   "destCode": "SCT"
+  },
+  {
+   "no": "2PM5",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "09:59",
+    "Port Augusta": "10:08",
+    "Winninowie": "11:10",
+    "Port Germein": "11:44",
+    "Coonamia": "12:05",
+    "Crystal Brook": "12:33",
+    "Snowtown": "13:50",
+    "Bowmans": "15:13",
+    "Mallala": "15:43",
+    "Two Wells": "15:53",
+    "Bolivar": "16:03",
+    "Dry Creek": "16:15"
+   },
+   "arrTimes": {
+    "Winninowie": "10:36",
+    "Snowtown": "13:32",
+    "Bowmans": "14:22",
+    "Dry Creek": "16:20"
+   },
+   "branch": null,
+   "destCode": "SDY"
+  },
+  {
+   "no": "4500S",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 985,
+   "times": {
+    "Pt Pirie": "11:10",
+    "Coonamia": "11:18",
+    "Crystal Brook": "11:44"
+   },
+   "arrTimes": {
+    "Crystal Brook": "11:44"
+   },
+   "branch": null,
+   "destCode": "PEY"
+  },
+  {
+   "no": "1160S",
+   "day": "WED",
+   "operator": "SCT",
+   "commodity": "Steel",
+   "lengthM": null,
+   "times": {
+    "Bolivar": "19:00",
+    "Dry Creek": "19:15"
+   },
+   "arrTimes": {
+    "Dry Creek": "19:20"
+   },
+   "branch": null,
+   "destCode": "WIF"
+  },
+  {
+   "no": "6460S",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "15:25"
+   },
+   "arrTimes": {
+    "Spencer Junction": "15:25"
+   },
+   "branch": "Whyalla",
+   "destCode": "TERM"
+  },
+  {
+   "no": "2PM6",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "16:00",
+    "Port Augusta": "16:09",
+    "Winninowie": "17:34",
+    "Port Germein": "18:15",
+    "Coonamia": "18:34",
+    "Crystal Brook": "18:59",
+    "Snowtown": "19:39",
+    "Bowmans": "20:09",
+    "Mallala": "21:38",
+    "Two Wells": "21:48",
+    "Bolivar": "21:58",
+    "Dry Creek": "22:10"
+   },
+   "arrTimes": {
+    "Winninowie": "16:37",
+    "Dry Creek": "22:16"
+   },
+   "branch": null,
+   "destCode": "SDY"
+  },
+  {
+   "no": "3PM1",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "23:20",
+    "Port Augusta": "23:29",
+    "Winninowie": "23:56",
+    "Port Germein": "00:35",
+    "Coonamia": "00:49",
+    "Crystal Brook": "01:14",
+    "Snowtown": "01:54",
+    "Bowmans": "02:24",
+    "Mallala": "02:53",
+    "Two Wells": "03:03",
+    "Bolivar": "03:13",
+    "Dry Creek": "03:25"
+   },
+   "arrTimes": {
+    "Port Germein": "00:30",
+    "Dry Creek": "03:30"
+   },
+   "branch": null,
+   "destCode": "DYS"
+  },
+  {
+   "no": "6913S",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "23:57"
+   },
+   "arrTimes": {
+    "Spencer Junction": "23:57"
+   },
+   "branch": "Whyalla",
+   "destCode": "API"
+  },
+  {
+   "no": "3DA2",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "01:24",
+    "Port Augusta": "01:32",
+    "Winninowie": "02:15",
+    "Port Germein": "03:26",
+    "Coonamia": "03:40",
+    "Crystal Brook": "04:05",
+    "Snowtown": "04:45",
+    "Bowmans": "05:15",
+    "Mallala": "05:44",
+    "Two Wells": "05:54",
+    "Bolivar": "06:04",
+    "Dry Creek": "06:16"
+   },
+   "arrTimes": {
+    "Winninowie": "02:00",
+    "Port Germein": "02:52",
+    "Dry Creek": "06:22"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "3PS7",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "04:05",
+    "Port Augusta": "04:13",
+    "Winninowie": "04:36",
+    "Port Germein": "05:05",
+    "Coonamia": "05:16",
+    "Crystal Brook": "05:36"
+   },
+   "arrTimes": {
+    "Crystal Brook": "05:36"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "3PM7",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "08:10",
+    "Port Augusta": "08:18",
+    "Winninowie": "08:42",
+    "Port Germein": "09:10",
+    "Coonamia": "09:21",
+    "Crystal Brook": "09:42",
+    "Snowtown": "10:19",
+    "Bowmans": "10:45",
+    "Mallala": "11:09",
+    "Two Wells": "11:18",
+    "Bolivar": "11:27",
+    "Dry Creek": "11:37"
+   },
+   "arrTimes": {
+    "Dry Creek": "11:42"
+   },
+   "branch": null,
+   "destCode": "SDY"
+  },
+  {
+   "no": "4120S",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 670,
+   "times": {
+    "Bowmans": "11:30",
+    "Mallala": "12:04",
+    "Two Wells": "12:15",
+    "Bolivar": "12:29",
+    "Dry Creek": "12:43"
+   },
+   "arrTimes": {
+    "Dry Creek": "12:48"
+   },
+   "branch": null,
+   "destCode": "DPW"
+  },
+  {
+   "no": "8104S",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "09:31",
+    "Port Augusta": "09:40",
+    "Winninowie": "10:09",
+    "Port Germein": "11:15",
+    "Coonamia": "11:28",
+    "Crystal Brook": "11:54",
+    "Snowtown": "12:41",
+    "Bowmans": "13:17",
+    "Mallala": "13:50",
+    "Two Wells": "14:18",
+    "Bolivar": "14:31",
+    "Dry Creek": "14:45"
+   },
+   "arrTimes": {
+    "Two Wells": "14:02",
+    "Dry Creek": "14:50"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "4172S",
+   "day": "THU",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Port Germein": "14:00",
+    "Coonamia": "14:14",
+    "Crystal Brook": "14:39",
+    "Snowtown": "16:03",
+    "Bowmans": "16:33",
+    "Mallala": "17:02",
+    "Two Wells": "17:12",
+    "Bolivar": "17:23"
+   },
+   "arrTimes": {
+    "Bolivar": "17:23"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "3PS1",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "10:00",
+    "Port Augusta": "10:09",
+    "Winninowie": "11:17",
+    "Port Germein": "11:51",
+    "Coonamia": "12:44",
+    "Crystal Brook": "13:10"
+   },
+   "arrTimes": {
+    "Winninowie": "10:37",
+    "Crystal Brook": "13:10"
+   },
+   "branch": null,
+   "destCode": "GLW"
+  },
+  {
+   "no": "3PG1",
+   "day": "THU",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "11:12",
+    "Port Augusta": "11:20",
+    "Winninowie": "11:47",
+    "Port Germein": "14:30",
+    "Coonamia": "14:44",
+    "Crystal Brook": "15:09"
+   },
+   "arrTimes": {
+    "Port Germein": "12:21",
+    "Crystal Brook": "15:09"
+   },
+   "branch": null,
+   "destCode": "SCP"
+  },
+  {
+   "no": "3DA6",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "14:40",
+    "Port Augusta": "14:49",
+    "Winninowie": "15:16",
+    "Port Germein": "15:49",
+    "Coonamia": "16:02",
+    "Crystal Brook": "16:27",
+    "Snowtown": "17:08",
+    "Bowmans": "17:38",
+    "Mallala": "18:07",
+    "Two Wells": "18:17",
+    "Bolivar": "18:27",
+    "Dry Creek": "18:39"
+   },
+   "arrTimes": {
+    "Dry Creek": "18:39"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "1160S",
+   "day": "THU",
+   "operator": "SCT",
+   "commodity": "Steel",
+   "lengthM": null,
+   "times": {
+    "Bolivar": "19:00",
+    "Dry Creek": "19:15"
+   },
+   "arrTimes": {
+    "Dry Creek": "19:20"
+   },
+   "branch": null,
+   "destCode": "WIF"
+  },
+  {
+   "no": "3PM6",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "15:47",
+    "Port Augusta": "15:56",
+    "Winninowie": "17:11",
+    "Port Germein": "17:45",
+    "Coonamia": "17:58",
+    "Crystal Brook": "18:26",
+    "Snowtown": "19:38",
+    "Bowmans": "20:08",
+    "Mallala": "20:37",
+    "Two Wells": "21:08",
+    "Bolivar": "21:45",
+    "Dry Creek": "21:59"
+   },
+   "arrTimes": {
+    "Winninowie": "16:24",
+    "Two Wells": "20:48",
+    "Bolivar": "21:20",
+    "Dry Creek": "22:05"
+   },
+   "branch": null,
+   "destCode": "SDY"
+  },
+  {
+   "no": "6412S",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 250,
+   "times": {
+    "Spencer Junction": "16:02"
+   },
+   "arrTimes": {
+    "Spencer Junction": "16:02"
+   },
+   "branch": "Whyalla",
+   "destCode": "TERM"
+  },
+  {
+   "no": "6460S",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "16:50"
+   },
+   "arrTimes": {
+    "Spencer Junction": "16:50"
+   },
+   "branch": "Whyalla",
+   "destCode": "TERM"
+  },
+  {
+   "no": "4PM1",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "19:35",
+    "Port Augusta": "19:44",
+    "Winninowie": "20:17",
+    "Port Germein": "20:51",
+    "Coonamia": "21:04",
+    "Crystal Brook": "21:29",
+    "Snowtown": "22:09",
+    "Bowmans": "22:39",
+    "Mallala": "00:21",
+    "Two Wells": "00:31",
+    "Bolivar": "00:41",
+    "Dry Creek": "00:53"
+   },
+   "arrTimes": {
+    "Winninowie": "20:12",
+    "Dry Creek": "00:58"
+   },
+   "branch": null,
+   "destCode": "DYS"
+  },
+  {
+   "no": "6AM9",
+   "day": "FRI",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Bolivar": "05:15",
+    "Dry Creek": "05:28"
+   },
+   "arrTimes": {
+    "Dry Creek": "05:33"
+   },
+   "branch": null,
+   "destCode": "SCT"
+  },
+  {
+   "no": "6913S",
+   "day": "FRI",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "08:12"
+   },
+   "arrTimes": {
+    "Spencer Junction": "08:12"
+   },
+   "branch": "Whyalla",
+   "destCode": "API"
+  },
+  {
+   "no": "8102S",
+   "day": "FRI",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "09:45",
+    "Port Augusta": "09:55",
+    "Winninowie": "10:24",
+    "Port Germein": "11:03",
+    "Coonamia": "11:16",
+    "Crystal Brook": "11:42",
+    "Snowtown": "12:29",
+    "Bowmans": "13:21",
+    "Mallala": "13:55",
+    "Two Wells": "14:06",
+    "Bolivar": "14:37",
+    "Dry Creek": "14:52"
+   },
+   "arrTimes": {
+    "Bowmans": "13:06",
+    "Bolivar": "14:19",
+    "Dry Creek": "14:57"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "1160S",
+   "day": "FRI",
+   "operator": "SCT",
+   "commodity": "Steel",
+   "lengthM": null,
+   "times": {
+    "Bolivar": "18:45",
+    "Dry Creek": "19:00"
+   },
+   "arrTimes": {
+    "Dry Creek": "19:06"
+   },
+   "branch": null,
+   "destCode": "WIF"
+  },
+  {
+   "no": "4172S",
+   "day": "FRI",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Port Germein": "15:30",
+    "Coonamia": "15:44",
+    "Crystal Brook": "16:09",
+    "Snowtown": "17:09",
+    "Bowmans": "17:39",
+    "Mallala": "18:08",
+    "Two Wells": "18:36",
+    "Bolivar": "18:48"
+   },
+   "arrTimes": {
+    "Two Wells": "18:19",
+    "Bolivar": "18:48"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "4PS6",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "11:00",
+    "Port Augusta": "11:09",
+    "Winninowie": "11:36",
+    "Port Germein": "12:09",
+    "Coonamia": "12:22",
+    "Crystal Brook": "12:47"
+   },
+   "arrTimes": {
+    "Crystal Brook": "12:47"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "4PM9",
+   "day": "FRI",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "13:03",
+    "Port Augusta": "13:11",
+    "Winninowie": "13:38",
+    "Port Germein": "14:17",
+    "Coonamia": "14:31",
+    "Crystal Brook": "14:56",
+    "Snowtown": "15:59",
+    "Bowmans": "16:30",
+    "Mallala": "16:59",
+    "Two Wells": "17:09",
+    "Bolivar": "00:30",
+    "Dry Creek": "00:43"
+   },
+   "arrTimes": {
+    "Port Germein": "14:12",
+    "Snowtown": "15:37",
+    "Bolivar": "17:20",
+    "Dry Creek": "00:48"
+   },
+   "branch": null,
+   "destCode": "SCT"
+  },
+  {
+   "no": "4500S",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 965,
+   "times": {
+    "Pt Pirie": "14:05",
+    "Coonamia": "14:13",
+    "Crystal Brook": "14:39"
+   },
+   "arrTimes": {
+    "Crystal Brook": "14:39"
+   },
+   "branch": null,
+   "destCode": "PEY"
+  },
+  {
+   "no": "6460S",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "14:45"
+   },
+   "arrTimes": {
+    "Spencer Junction": "14:45"
+   },
+   "branch": "Whyalla",
+   "destCode": "TERM"
+  },
+  {
+   "no": "6911S",
+   "day": "FRI",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "20:52"
+   },
+   "arrTimes": {
+    "Spencer Junction": "20:52"
+   },
+   "branch": "Whyalla",
+   "destCode": "API"
+  },
+  {
+   "no": "4PM4",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "22:15",
+    "Port Augusta": "22:24",
+    "Winninowie": "22:51",
+    "Port Germein": "23:24",
+    "Coonamia": "23:40",
+    "Crystal Brook": "00:05",
+    "Snowtown": "00:45",
+    "Bowmans": "02:00",
+    "Mallala": "02:29",
+    "Two Wells": "02:39",
+    "Bolivar": "03:22",
+    "Dry Creek": "03:35"
+   },
+   "arrTimes": {
+    "Bolivar": "02:50",
+    "Dry Creek": "03:40"
+   },
+   "branch": null,
+   "destCode": "SDY"
+  },
+  {
+   "no": "5DA2",
+   "day": "SAT",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "01:50",
+    "Port Augusta": "01:59",
+    "Winninowie": "02:26",
+    "Port Germein": "03:45",
+    "Coonamia": "03:59",
+    "Crystal Brook": "04:24",
+    "Snowtown": "05:04",
+    "Bowmans": "05:34",
+    "Mallala": "06:03",
+    "Two Wells": "06:13",
+    "Bolivar": "06:57",
+    "Dry Creek": "07:10"
+   },
+   "arrTimes": {
+    "Port Germein": "03:00",
+    "Bolivar": "06:24",
+    "Dry Creek": "07:15"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "8104S",
+   "day": "SAT",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "06:30",
+    "Port Augusta": "06:40",
+    "Winninowie": "07:09",
+    "Port Germein": "07:48",
+    "Coonamia": "08:01",
+    "Crystal Brook": "08:27",
+    "Snowtown": "09:41",
+    "Bowmans": "10:17",
+    "Mallala": "10:50",
+    "Two Wells": "11:01",
+    "Bolivar": "11:13",
+    "Dry Creek": "11:27"
+   },
+   "arrTimes": {
+    "Dry Creek": "11:32"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "7YN2",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "12:30",
+    "Port Augusta": "12:40",
+    "Winninowie": "13:09",
+    "Port Germein": "14:17",
+    "Coonamia": "14:38",
+    "Crystal Brook": "15:14"
+   },
+   "arrTimes": {
+    "Spencer Junction": "12:00",
+    "Port Germein": "13:49",
+    "Crystal Brook": "15:14"
+   },
+   "branch": "Whyalla",
+   "destCode": "MDO"
+  },
+  {
+   "no": "5PM5",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "13:55",
+    "Port Augusta": "14:04",
+    "Winninowie": "14:50",
+    "Port Germein": "15:49",
+    "Coonamia": "16:02",
+    "Crystal Brook": "16:27",
+    "Snowtown": "17:07",
+    "Bowmans": "17:55",
+    "Mallala": "18:25",
+    "Two Wells": "18:35",
+    "Bolivar": "18:45",
+    "Dry Creek": "18:57"
+   },
+   "arrTimes": {
+    "Winninowie": "14:32",
+    "Bowmans": "17:38",
+    "Dry Creek": "19:02"
+   },
+   "branch": null,
+   "destCode": "SDY"
+  },
+  {
+   "no": "5PM9",
+   "day": "SAT",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "16:16",
+    "Port Augusta": "16:24",
+    "Winninowie": "16:51",
+    "Port Germein": "17:24",
+    "Coonamia": "17:37",
+    "Crystal Brook": "18:02",
+    "Snowtown": "19:10",
+    "Bowmans": "19:40",
+    "Mallala": "20:09",
+    "Two Wells": "20:19",
+    "Bolivar": "01:40",
+    "Dry Creek": "01:53"
+   },
+   "arrTimes": {
+    "Bolivar": "20:30",
+    "Dry Creek": "01:59"
+   },
+   "branch": null,
+   "destCode": "SCT"
+  },
+  {
+   "no": "6460S",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "16:45"
+   },
+   "arrTimes": {
+    "Spencer Junction": "16:45"
+   },
+   "branch": "Whyalla",
+   "destCode": "TERM"
+  },
+  {
+   "no": "7XM4",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "17:05",
+    "Port Augusta": "17:15",
+    "Winninowie": "17:44",
+    "Port Germein": "18:23",
+    "Coonamia": "18:36",
+    "Crystal Brook": "19:20",
+    "Snowtown": "20:07",
+    "Bowmans": "21:20",
+    "Mallala": "21:54",
+    "Two Wells": "22:05",
+    "Bolivar": "22:18",
+    "Dry Creek": "22:32"
+   },
+   "arrTimes": {
+    "Bowmans": "20:44",
+    "Dry Creek": "22:37"
+   },
+   "branch": null,
+   "destCode": "SDY"
+  },
+  {
+   "no": "5PS6",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "22:00",
+    "Port Augusta": "22:09",
+    "Winninowie": "22:36",
+    "Port Germein": "23:15",
+    "Coonamia": "23:29",
+    "Crystal Brook": "00:00"
+   },
+   "arrTimes": {
+    "Port Germein": "23:10",
+    "Crystal Brook": "00:00"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "6DA2",
+   "day": "SUN",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "04:30",
+    "Port Augusta": "04:39",
+    "Winninowie": "05:06",
+    "Port Germein": "05:39",
+    "Coonamia": "05:52",
+    "Crystal Brook": "06:17",
+    "Snowtown": "06:57",
+    "Bowmans": "07:27",
+    "Mallala": "07:56",
+    "Two Wells": "08:06",
+    "Bolivar": "08:16",
+    "Dry Creek": "08:28"
+   },
+   "arrTimes": {
+    "Dry Creek": "08:35"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "8102S",
+   "day": "SUN",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "06:21",
+    "Port Augusta": "06:31",
+    "Winninowie": "07:00",
+    "Port Germein": "08:10",
+    "Coonamia": "08:23",
+    "Crystal Brook": "08:49",
+    "Snowtown": "09:36",
+    "Bowmans": "10:12",
+    "Mallala": "10:45",
+    "Two Wells": "10:56",
+    "Bolivar": "11:21",
+    "Dry Creek": "11:36"
+   },
+   "arrTimes": {
+    "Bolivar": "11:09",
+    "Dry Creek": "11:41"
+   },
+   "branch": null,
+   "destCode": "PFL"
+  },
+  {
+   "no": "6PS7",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "07:51",
+    "Port Augusta": "07:59",
+    "Winninowie": "08:40",
+    "Port Germein": "09:09",
+    "Coonamia": "09:20",
+    "Crystal Brook": "09:40"
+   },
+   "arrTimes": {
+    "Winninowie": "08:23",
+    "Crystal Brook": "09:40"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "6PM7",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "10:00",
+    "Port Augusta": "10:08",
+    "Winninowie": "10:31",
+    "Port Germein": "10:59",
+    "Coonamia": "11:10",
+    "Crystal Brook": "11:30",
+    "Snowtown": "12:04",
+    "Bowmans": "12:30",
+    "Mallala": "12:54",
+    "Two Wells": "13:25",
+    "Bolivar": "13:35",
+    "Dry Creek": "13:45"
+   },
+   "arrTimes": {
+    "Two Wells": "13:04",
+    "Dry Creek": "13:50"
+   },
+   "branch": null,
+   "destCode": "SDY"
+  },
+  {
+   "no": "4172S",
+   "day": "SUN",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Port Germein": "12:00",
+    "Coonamia": "12:14",
+    "Crystal Brook": "12:39",
+    "Snowtown": "13:19",
+    "Bowmans": "14:43",
+    "Mallala": "15:13",
+    "Two Wells": "15:23",
+    "Bolivar": "15:35"
+   },
+   "arrTimes": {
+    "Bowmans": "14:20",
+    "Bolivar": "15:35"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "6PM9",
+   "day": "SUN",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "10:41",
+    "Port Augusta": "10:49",
+    "Winninowie": "11:16",
+    "Port Germein": "13:15",
+    "Coonamia": "13:29",
+    "Crystal Brook": "13:54",
+    "Snowtown": "15:20",
+    "Bowmans": "15:51",
+    "Mallala": "16:22",
+    "Two Wells": "16:49",
+    "Bolivar": "21:50",
+    "Dry Creek": "22:04"
+   },
+   "arrTimes": {
+    "Port Germein": "12:12",
+    "Snowtown": "15:04",
+    "Two Wells": "16:34",
+    "Bolivar": "17:02",
+    "Dry Creek": "22:10"
+   },
+   "branch": null,
+   "destCode": "SCT"
+  },
+  {
+   "no": "6PM1",
+   "day": "SUN",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "12:50",
+    "Port Augusta": "12:59",
+    "Winninowie": "13:26",
+    "Port Germein": "13:59",
+    "Coonamia": "14:12",
+    "Crystal Brook": "14:37",
+    "Snowtown": "16:05",
+    "Bowmans": "16:35",
+    "Mallala": "17:27",
+    "Two Wells": "17:37",
+    "Bolivar": "18:19",
+    "Dry Creek": "18:32"
+   },
+   "arrTimes": {
+    "Bolivar": "17:48",
+    "Dry Creek": "18:38"
+   },
+   "branch": null,
+   "destCode": "DYS"
+  },
+  {
+   "no": "4120S",
+   "day": "SUN",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 670,
+   "times": {
+    "Bowmans": "19:00",
+    "Mallala": "19:34",
+    "Two Wells": "19:45",
+    "Bolivar": "19:57",
+    "Dry Creek": "20:11"
+   },
+   "arrTimes": {
+    "Dry Creek": "20:16"
+   },
+   "branch": null,
+   "destCode": "DPW"
+  },
+  {
+   "no": "1YN2",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "13:30",
+    "Port Augusta": "13:40",
+    "Winninowie": "14:09",
+    "Port Germein": "16:36",
+    "Coonamia": "16:50",
+    "Crystal Brook": "17:16"
+   },
+   "arrTimes": {
+    "Spencer Junction": "11:45",
+    "Port Germein": "14:49",
+    "Crystal Brook": "17:16"
+   },
+   "branch": "Whyalla",
+   "destCode": "MDO"
+  },
+  {
+   "no": "6913S",
+   "day": "SUN",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "13:37"
+   },
+   "arrTimes": {
+    "Spencer Junction": "13:37"
+   },
+   "branch": "Whyalla",
+   "destCode": "API"
+  },
+  {
+   "no": "6460S",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "16:45"
+   },
+   "arrTimes": {
+    "Spencer Junction": "16:45"
+   },
+   "branch": "Whyalla",
+   "destCode": "TERM"
+  },
+  {
+   "no": "6PM6",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "17:40",
+    "Port Augusta": "17:49",
+    "Winninowie": "18:16",
+    "Port Germein": "18:49",
+    "Coonamia": "19:02",
+    "Crystal Brook": "19:27",
+    "Snowtown": "20:07",
+    "Bowmans": "20:37",
+    "Mallala": "21:06",
+    "Two Wells": "21:16",
+    "Bolivar": "21:26",
+    "Dry Creek": "21:38"
+   },
+   "arrTimes": {
+    "Dry Creek": "21:43"
+   },
+   "branch": null,
+   "destCode": "SDY"
+  },
+  {
+   "no": "1XG1",
+   "day": "SUN",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1000,
+   "times": {
+    "Port Germein": "21:00",
+    "Coonamia": "21:14",
+    "Crystal Brook": "21:39"
+   },
+   "arrTimes": {
+    "Crystal Brook": "21:39"
+   },
+   "branch": null,
+   "destCode": "SCP"
+  }
+ ]
+}

@@ -1,0 +1,592 @@
+{
+ "section": "NSW-SA-300",
+ "effective": "2026-11-15",
+ "printedTimezone": "CST",
+ "trains": [
+  {
+   "no": "7PS1",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Crystal Brook": "05:37",
+    "Gladstone": "06:01",
+    "Caltowie": "06:21",
+    "Jamestown": "06:36",
+    "Yongala": "06:57",
+    "Peterborough": "07:07",
+    "Hillgrange": "07:32",
+    "Yunta": "08:03",
+    "Mannahill": "08:34",
+    "Olary": "08:56",
+    "Mingary": "09:40",
+    "Broken Hill": "13:00"
+   },
+   "arrTimes": {
+    "Mingary": "09:25",
+    "Broken Hill": "10:39"
+   },
+   "branch": null,
+   "destCode": "GLW"
+  },
+  {
+   "no": "5553S",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 700,
+   "times": {
+    "Broken Hill": "12:45"
+   },
+   "arrTimes": {
+    "Broken Hill": "12:45"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "4500S",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 985,
+   "times": {
+    "Crystal Brook": "14:49",
+    "Gladstone": "15:14",
+    "Caltowie": "15:34",
+    "Jamestown": "15:49",
+    "Yongala": "16:12",
+    "Peterborough": "16:23",
+    "Hillgrange": "16:54",
+    "Yunta": "17:32",
+    "Mannahill": "18:08",
+    "Olary": "18:37",
+    "Mingary": "19:13",
+    "Broken Hill": "20:31"
+   },
+   "arrTimes": {
+    "Broken Hill": "20:31"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "5555S",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 700,
+   "times": {
+    "Broken Hill": "18:20"
+   },
+   "arrTimes": {
+    "Broken Hill": "18:20"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "1PS6",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Crystal Brook": "06:07",
+    "Gladstone": "06:31",
+    "Caltowie": "06:51",
+    "Jamestown": "07:06",
+    "Yongala": "07:27",
+    "Peterborough": "07:37",
+    "Hillgrange": "08:02",
+    "Yunta": "08:33",
+    "Mannahill": "09:04",
+    "Olary": "09:26",
+    "Mingary": "09:54",
+    "Broken Hill": "11:40"
+   },
+   "arrTimes": {
+    "Broken Hill": "10:52"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "5553S",
+   "day": "TUE",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 700,
+   "times": {
+    "Broken Hill": "12:45"
+   },
+   "arrTimes": {
+    "Broken Hill": "12:45"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "3YN2",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Crystal Brook": "14:12",
+    "Gladstone": "14:37",
+    "Caltowie": "14:57",
+    "Jamestown": "15:12",
+    "Yongala": "15:35",
+    "Peterborough": "15:46",
+    "Hillgrange": "16:17",
+    "Yunta": "17:44",
+    "Mannahill": "18:21",
+    "Olary": "18:50",
+    "Mingary": "19:25",
+    "Broken Hill": "22:07"
+   },
+   "arrTimes": {
+    "Yunta": "16:56",
+    "Broken Hill": "20:37"
+   },
+   "branch": null,
+   "destCode": "MDO"
+  },
+  {
+   "no": "1501S",
+   "day": "TUE",
+   "operator": "AUR",
+   "commodity": "Minerals",
+   "lengthM": 940,
+   "times": {
+    "Crystal Brook": "14:40",
+    "Gladstone": "15:14",
+    "Caltowie": "15:35",
+    "Jamestown": "15:50",
+    "Yongala": "16:11",
+    "Peterborough": "17:26",
+    "Hillgrange": "18:19",
+    "Yunta": "18:51",
+    "Mannahill": "19:22",
+    "Olary": "19:44",
+    "Mingary": "20:12",
+    "Broken Hill": "01:25"
+   },
+   "arrTimes": {
+    "Gladstone": "15:04",
+    "Peterborough": "16:22",
+    "Hillgrange": "17:53",
+    "Broken Hill": "21:10"
+   },
+   "branch": null,
+   "destCode": "TMA"
+  },
+  {
+   "no": "2PS1",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Crystal Brook": "05:09",
+    "Gladstone": "05:33",
+    "Caltowie": "05:53",
+    "Jamestown": "06:08",
+    "Yongala": "06:29",
+    "Peterborough": "06:39",
+    "Hillgrange": "07:04",
+    "Yunta": "07:35",
+    "Mannahill": "08:06",
+    "Olary": "08:28",
+    "Mingary": "08:56",
+    "Broken Hill": "12:56"
+   },
+   "arrTimes": {
+    "Broken Hill": "09:54"
+   },
+   "branch": null,
+   "destCode": "GLW"
+  },
+  {
+   "no": "2PS7",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Crystal Brook": "10:39",
+    "Gladstone": "11:01",
+    "Caltowie": "11:16",
+    "Jamestown": "11:28",
+    "Yongala": "11:45",
+    "Peterborough": "11:53",
+    "Hillgrange": "12:17",
+    "Yunta": "12:47",
+    "Mannahill": "13:13",
+    "Olary": "13:34",
+    "Mingary": "14:17",
+    "Broken Hill": "16:10"
+   },
+   "arrTimes": {
+    "Mingary": "14:01",
+    "Broken Hill": "15:10"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "4500S",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 985,
+   "times": {
+    "Crystal Brook": "11:44",
+    "Gladstone": "12:09",
+    "Caltowie": "12:29",
+    "Jamestown": "12:44",
+    "Yongala": "13:07",
+    "Peterborough": "13:18",
+    "Hillgrange": "13:49",
+    "Yunta": "14:27",
+    "Mannahill": "15:45",
+    "Olary": "16:52",
+    "Mingary": "18:02"
+   },
+   "arrTimes": {
+    "Mannahill": "15:04",
+    "Olary": "16:16",
+    "Mingary": "17:30"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "5553S",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 700,
+   "times": {
+    "Broken Hill": "18:30"
+   },
+   "arrTimes": {
+    "Broken Hill": "18:30"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "3PS7",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Crystal Brook": "05:36",
+    "Gladstone": "05:58",
+    "Caltowie": "06:13",
+    "Jamestown": "06:25",
+    "Yongala": "06:42",
+    "Peterborough": "06:50",
+    "Hillgrange": "07:14",
+    "Yunta": "07:44",
+    "Mannahill": "08:10",
+    "Olary": "08:31",
+    "Mingary": "10:00",
+    "Broken Hill": "12:20"
+   },
+   "arrTimes": {
+    "Mingary": "08:58",
+    "Broken Hill": "10:55"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "5553S",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 700,
+   "times": {
+    "Broken Hill": "10:35"
+   },
+   "arrTimes": {
+    "Broken Hill": "10:35"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "3PS1",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Crystal Brook": "13:10",
+    "Gladstone": "13:34",
+    "Caltowie": "13:54",
+    "Jamestown": "14:09",
+    "Yongala": "14:30",
+    "Peterborough": "14:40",
+    "Hillgrange": "15:05",
+    "Yunta": "15:36",
+    "Mannahill": "16:07",
+    "Olary": "16:29",
+    "Mingary": "16:57",
+    "Broken Hill": "00:35"
+   },
+   "arrTimes": {
+    "Broken Hill": "17:55"
+   },
+   "branch": null,
+   "destCode": "GLW"
+  },
+  {
+   "no": "3PG1",
+   "day": "THU",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Crystal Brook": "15:09",
+    "Gladstone": "15:33",
+    "Caltowie": "15:53",
+    "Jamestown": "16:08",
+    "Yongala": "16:29",
+    "Peterborough": "16:39",
+    "Hillgrange": "17:04",
+    "Yunta": "17:35",
+    "Mannahill": "18:06",
+    "Olary": "18:28",
+    "Mingary": "18:56",
+    "Broken Hill": "20:35"
+   },
+   "arrTimes": {
+    "Broken Hill": "19:55"
+   },
+   "branch": null,
+   "destCode": "SCP"
+  },
+  {
+   "no": "5555S",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 700,
+   "times": {
+    "Broken Hill": "16:15"
+   },
+   "arrTimes": {
+    "Broken Hill": "16:15"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "4PS6",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Crystal Brook": "12:47",
+    "Gladstone": "13:11",
+    "Caltowie": "13:31",
+    "Jamestown": "13:46",
+    "Yongala": "14:07",
+    "Peterborough": "14:17",
+    "Hillgrange": "14:42",
+    "Yunta": "15:13",
+    "Mannahill": "16:16",
+    "Olary": "16:39",
+    "Mingary": "17:07",
+    "Broken Hill": "19:55"
+   },
+   "arrTimes": {
+    "Mannahill": "15:45",
+    "Broken Hill": "18:05"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "5553S",
+   "day": "FRI",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 670,
+   "times": {
+    "Broken Hill": "13:30"
+   },
+   "arrTimes": {
+    "Broken Hill": "13:30"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "4500S",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 965,
+   "times": {
+    "Crystal Brook": "14:39",
+    "Gladstone": "15:04",
+    "Caltowie": "15:24",
+    "Jamestown": "15:39",
+    "Yongala": "16:02",
+    "Peterborough": "16:13",
+    "Hillgrange": "17:35",
+    "Yunta": "18:14",
+    "Mannahill": "18:50",
+    "Olary": "19:19",
+    "Mingary": "19:54"
+   },
+   "arrTimes": {
+    "Hillgrange": "16:45"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "7YN2",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Crystal Brook": "15:14",
+    "Gladstone": "15:39",
+    "Caltowie": "15:59",
+    "Jamestown": "16:14",
+    "Yongala": "16:37",
+    "Peterborough": "16:56",
+    "Hillgrange": "17:28",
+    "Yunta": "18:35",
+    "Mannahill": "19:12",
+    "Olary": "19:41",
+    "Mingary": "20:16",
+    "Broken Hill": "01:50"
+   },
+   "arrTimes": {
+    "Peterborough": "16:49",
+    "Yunta": "18:07",
+    "Broken Hill": "21:28"
+   },
+   "branch": null,
+   "destCode": "MDO"
+  },
+  {
+   "no": "5PS6",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Crystal Brook": "00:00",
+    "Gladstone": "00:24",
+    "Caltowie": "00:44",
+    "Jamestown": "00:59",
+    "Yongala": "01:20",
+    "Peterborough": "01:30",
+    "Hillgrange": "01:55",
+    "Yunta": "02:26",
+    "Mannahill": "02:57",
+    "Olary": "03:19",
+    "Mingary": "03:47",
+    "Broken Hill": "10:20"
+   },
+   "arrTimes": {
+    "Broken Hill": "04:45"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "6PS7",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Crystal Brook": "09:40",
+    "Gladstone": "10:02",
+    "Caltowie": "10:17",
+    "Jamestown": "10:29",
+    "Yongala": "10:46",
+    "Peterborough": "10:54",
+    "Hillgrange": "11:18",
+    "Yunta": "12:00",
+    "Mannahill": "12:29",
+    "Olary": "12:51",
+    "Mingary": "13:18",
+    "Broken Hill": "16:10"
+   },
+   "arrTimes": {
+    "Yunta": "11:49",
+    "Broken Hill": "14:15"
+   },
+   "branch": null,
+   "destCode": "TKF"
+  },
+  {
+   "no": "1YN2",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1500,
+   "times": {
+    "Crystal Brook": "17:16",
+    "Gladstone": "17:41",
+    "Caltowie": "18:01",
+    "Jamestown": "18:16",
+    "Yongala": "18:39",
+    "Peterborough": "18:50",
+    "Hillgrange": "19:21",
+    "Yunta": "19:59",
+    "Mannahill": "20:35",
+    "Olary": "21:04",
+    "Mingary": "21:39",
+    "Broken Hill": "00:25"
+   },
+   "arrTimes": {
+    "Broken Hill": "22:51"
+   },
+   "branch": null,
+   "destCode": "MDO"
+  },
+  {
+   "no": "1XG1",
+   "day": "SUN",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1000,
+   "times": {
+    "Crystal Brook": "21:39",
+    "Gladstone": "22:03",
+    "Caltowie": "22:23",
+    "Jamestown": "22:38",
+    "Yongala": "22:59",
+    "Peterborough": "23:09",
+    "Hillgrange": "23:34",
+    "Yunta": "00:05",
+    "Mannahill": "00:36",
+    "Olary": "00:58",
+    "Mingary": "01:56",
+    "Broken Hill": "03:35"
+   },
+   "arrTimes": {
+    "Mingary": "01:27",
+    "Broken Hill": "02:55"
+   },
+   "branch": null,
+   "destCode": "SCP"
+  }
+ ]
+}

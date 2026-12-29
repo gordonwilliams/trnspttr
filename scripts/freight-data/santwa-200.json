@@ -1,0 +1,1227 @@
+{
+ "section": "SANTWA-200",
+ "effective": "2026-11-15",
+ "printedTimezone": "CST",
+ "trains": [
+  {
+   "no": "7MP1",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "00:18",
+    "Bookaloo": "01:45",
+    "Pimba": "03:06",
+    "Coondambo": "04:49",
+    "Kingoonya": "05:31",
+    "Tarcoola": "06:45",
+    "Malbooma": "07:37",
+    "Wynbring": "08:31",
+    "Barton": "09:50",
+    "Ooldea": "11:14",
+    "Watson": "11:35",
+    "Cook": "11:45"
+   },
+   "arrTimes": {
+    "Coondambo": "04:26",
+    "Malbooma": "07:14",
+    "Cook": "13:15"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "1801S",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "03:13",
+    "Bookaloo": "04:23",
+    "Pimba": "05:45"
+   },
+   "arrTimes": {
+    "Pimba": "05:45"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "6911S",
+   "day": "MON",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "09:05",
+    "Bookaloo": "10:15",
+    "Pimba": "12:12",
+    "Coondambo": "13:32",
+    "Kingoonya": "14:47",
+    "Tarcoola": "16:50"
+   },
+   "arrTimes": {
+    "Spencer Junction": "05:22",
+    "Pimba": "11:37",
+    "Tarcoola": "15:53"
+   },
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "1MP9",
+   "day": "MON",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "14:48",
+    "Bookaloo": "15:58",
+    "Pimba": "17:43",
+    "Coondambo": "19:21",
+    "Kingoonya": "20:03",
+    "Tarcoola": "21:55",
+    "Malbooma": "22:24",
+    "Wynbring": "23:17",
+    "Barton": "00:53",
+    "Ooldea": "02:08",
+    "Watson": "02:29",
+    "Cook": "02:19"
+   },
+   "arrTimes": {
+    "Coondambo": "19:03",
+    "Tarcoola": "21:09",
+    "Cook": "03:49"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "1MP2",
+   "day": "MON",
+   "operator": "PNT",
+   "commodity": "Steel",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "19:20",
+    "Bookaloo": "20:41",
+    "Pimba": "22:10",
+    "Coondambo": "23:35",
+    "Kingoonya": "00:20",
+    "Tarcoola": "01:28",
+    "Malbooma": "02:00",
+    "Wynbring": "02:56",
+    "Barton": "04:40",
+    "Ooldea": "05:58",
+    "Watson": "06:25",
+    "Cook": "07:21"
+   },
+   "arrTimes": {
+    "Cook": "07:51"
+   },
+   "branch": null,
+   "destCode": "WEK"
+  },
+  {
+   "no": "2AD1",
+   "day": "TUE",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "04:00",
+    "Bookaloo": "05:10",
+    "Pimba": "06:31",
+    "Coondambo": "07:50",
+    "Kingoonya": "08:31",
+    "Tarcoola": "09:59"
+   },
+   "arrTimes": {
+    "Tarcoola": "09:36"
+   },
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "1803S",
+   "day": "TUE",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "05:39",
+    "Bookaloo": "07:18",
+    "Pimba": "08:40"
+   },
+   "arrTimes": {
+    "Pimba": "08:40"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "6913S",
+   "day": "TUE",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "06:52",
+    "Bookaloo": "08:02",
+    "Pimba": "10:55",
+    "Coondambo": "12:39",
+    "Kingoonya": "13:20",
+    "Tarcoola": "14:25"
+   },
+   "arrTimes": {
+    "Spencer Junction": "05:22",
+    "Pimba": "10:23"
+   },
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "2MP9",
+   "day": "TUE",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "16:49",
+    "Bookaloo": "17:58",
+    "Pimba": "19:19",
+    "Coondambo": "20:44",
+    "Kingoonya": "21:25",
+    "Tarcoola": "22:30",
+    "Malbooma": "23:20",
+    "Wynbring": "00:14",
+    "Barton": "01:33",
+    "Ooldea": "02:48",
+    "Watson": "03:09",
+    "Cook": "02:50"
+   },
+   "arrTimes": {
+    "Malbooma": "22:59",
+    "Cook": "04:20"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "2MP5",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "18:12",
+    "Bookaloo": "19:22",
+    "Pimba": "20:43",
+    "Coondambo": "22:02",
+    "Kingoonya": "22:43",
+    "Tarcoola": "23:48",
+    "Malbooma": "00:16",
+    "Wynbring": "01:30",
+    "Barton": "02:50",
+    "Ooldea": "04:37",
+    "Watson": "04:58",
+    "Cook": "05:10"
+   },
+   "arrTimes": {
+    "Wynbring": "01:10",
+    "Cook": "06:10"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "2SP7",
+   "day": "TUE",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "22:15",
+    "Bookaloo": "23:20",
+    "Pimba": "00:34",
+    "Coondambo": "01:48",
+    "Kingoonya": "02:24",
+    "Tarcoola": "04:00",
+    "Malbooma": "04:26",
+    "Wynbring": "05:14",
+    "Barton": "06:26",
+    "Ooldea": "07:33",
+    "Watson": "07:53",
+    "Cook": "08:00"
+   },
+   "arrTimes": {
+    "Tarcoola": "03:40",
+    "Cook": "09:00"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "4801S",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "01:30",
+    "Bookaloo": "02:59",
+    "Pimba": "04:55"
+   },
+   "arrTimes": {
+    "Pimba": "04:55"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "3AD1",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "03:35",
+    "Bookaloo": "04:45",
+    "Pimba": "07:05",
+    "Coondambo": "08:25",
+    "Kingoonya": "09:06",
+    "Tarcoola": "10:35"
+   },
+   "arrTimes": {
+    "Pimba": "06:32"
+   },
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "6911S",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "04:42",
+    "Bookaloo": "06:40",
+    "Pimba": "08:40",
+    "Coondambo": "10:33",
+    "Kingoonya": "11:15",
+    "Tarcoola": "12:20"
+   },
+   "arrTimes": {
+    "Spencer Junction": "03:12",
+    "Bookaloo": "05:53",
+    "Pimba": "08:03",
+    "Coondambo": "10:01"
+   },
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "1803S",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "14:18",
+    "Bookaloo": "15:28",
+    "Pimba": "16:50"
+   },
+   "arrTimes": {
+    "Pimba": "16:50"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "3MP9",
+   "day": "WED",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "15:01",
+    "Bookaloo": "16:10",
+    "Pimba": "17:31",
+    "Coondambo": "18:50",
+    "Kingoonya": "19:31",
+    "Tarcoola": "21:01",
+    "Malbooma": "21:30",
+    "Wynbring": "22:23",
+    "Barton": "00:04",
+    "Ooldea": "01:19",
+    "Watson": "01:40",
+    "Cook": "01:20"
+   },
+   "arrTimes": {
+    "Tarcoola": "20:37",
+    "Cook": "02:50"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "3MP1",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "15:37",
+    "Bookaloo": "16:39",
+    "Pimba": "18:00",
+    "Coondambo": "22:06",
+    "Kingoonya": "22:42",
+    "Tarcoola": "23:40",
+    "Malbooma": "00:26",
+    "Wynbring": "01:15",
+    "Barton": "02:49",
+    "Ooldea": "03:56",
+    "Watson": "04:16",
+    "Cook": "03:52"
+   },
+   "arrTimes": {
+    "Coondambo": "21:51",
+    "Malbooma": "00:06",
+    "Cook": "05:22"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "4MP7",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "16:45",
+    "Bookaloo": "17:47",
+    "Pimba": "19:01",
+    "Coondambo": "20:14",
+    "Kingoonya": "20:49",
+    "Tarcoola": "22:01",
+    "Malbooma": "22:26",
+    "Wynbring": "23:33",
+    "Barton": "00:46",
+    "Ooldea": "01:52",
+    "Watson": "02:12",
+    "Cook": "02:18"
+   },
+   "arrTimes": {
+    "Wynbring": "23:15",
+    "Cook": "03:18"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "3MP5",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "18:55",
+    "Bookaloo": "20:05",
+    "Pimba": "21:26",
+    "Coondambo": "22:45",
+    "Kingoonya": "23:26",
+    "Tarcoola": "00:47",
+    "Malbooma": "01:16",
+    "Wynbring": "02:09",
+    "Barton": "03:38",
+    "Ooldea": "04:53",
+    "Watson": "05:14",
+    "Cook": "05:27"
+   },
+   "arrTimes": {
+    "Tarcoola": "00:32",
+    "Cook": "06:27"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "3SP7",
+   "day": "WED",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "22:15",
+    "Bookaloo": "23:18",
+    "Pimba": "00:32",
+    "Coondambo": "01:45",
+    "Kingoonya": "02:26",
+    "Tarcoola": "03:24",
+    "Malbooma": "03:49",
+    "Wynbring": "04:37",
+    "Barton": "05:49",
+    "Ooldea": "06:56",
+    "Watson": "07:16",
+    "Cook": "07:25"
+   },
+   "arrTimes": {
+    "Cook": "08:25"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "3SP1",
+   "day": "WED",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "23:51",
+    "Bookaloo": "01:18",
+    "Pimba": "02:39",
+    "Coondambo": "04:15",
+    "Kingoonya": "04:56",
+    "Tarcoola": "06:18",
+    "Malbooma": "06:46",
+    "Wynbring": "07:39",
+    "Barton": "08:58",
+    "Ooldea": "11:13",
+    "Watson": "11:34",
+    "Cook": "11:44"
+   },
+   "arrTimes": {
+    "Cook": "12:44"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "6913S",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "01:30",
+    "Bookaloo": "02:57",
+    "Pimba": "05:08",
+    "Coondambo": "06:28",
+    "Kingoonya": "07:09",
+    "Tarcoola": "08:30"
+   },
+   "arrTimes": {
+    "Spencer Junction": "23:57",
+    "Pimba": "04:56",
+    "Tarcoola": "08:15"
+   },
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "4AD1",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "03:36",
+    "Bookaloo": "04:46",
+    "Pimba": "06:07",
+    "Coondambo": "07:46",
+    "Kingoonya": "08:28",
+    "Tarcoola": "09:38"
+   },
+   "arrTimes": {
+    "Coondambo": "07:27",
+    "Tarcoola": "09:33"
+   },
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "1801S",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "12:41",
+    "Bookaloo": "14:32",
+    "Pimba": "15:55"
+   },
+   "arrTimes": {
+    "Bookaloo": "14:09",
+    "Pimba": "15:55"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "4MP5",
+   "day": "THU",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "18:12",
+    "Bookaloo": "19:22",
+    "Pimba": "20:43",
+    "Coondambo": "22:02",
+    "Kingoonya": "22:43",
+    "Tarcoola": "23:48",
+    "Malbooma": "00:16",
+    "Wynbring": "01:09",
+    "Barton": "02:28",
+    "Ooldea": "04:12",
+    "Watson": "04:33",
+    "Cook": "04:45"
+   },
+   "arrTimes": {
+    "Cook": "05:45"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "4MP1",
+   "day": "THU",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "23:05",
+    "Bookaloo": "00:35",
+    "Pimba": "01:57",
+    "Coondambo": "03:16",
+    "Kingoonya": "03:57",
+    "Tarcoola": "05:02",
+    "Malbooma": "06:06",
+    "Wynbring": "07:00",
+    "Barton": "09:15",
+    "Ooldea": "10:31",
+    "Watson": "10:52",
+    "Cook": "10:32"
+   },
+   "arrTimes": {
+    "Bookaloo": "00:16",
+    "Malbooma": "05:31",
+    "Barton": "08:20",
+    "Cook": "12:02"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "5AD1",
+   "day": "FRI",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "05:30",
+    "Bookaloo": "07:02",
+    "Pimba": "08:23",
+    "Coondambo": "09:42",
+    "Kingoonya": "10:23",
+    "Tarcoola": "11:35"
+   },
+   "arrTimes": {},
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "5SP5",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "07:55",
+    "Bookaloo": "09:05",
+    "Pimba": "10:30",
+    "Coondambo": "11:50",
+    "Kingoonya": "12:31",
+    "Tarcoola": "13:36",
+    "Malbooma": "14:04",
+    "Wynbring": "15:43",
+    "Barton": "17:02",
+    "Ooldea": "18:17",
+    "Watson": "18:38",
+    "Cook": "21:02"
+   },
+   "arrTimes": {
+    "Pimba": "10:27",
+    "Cook": "19:52"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "1803S",
+   "day": "FRI",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "09:43",
+    "Bookaloo": "10:53",
+    "Pimba": "13:00"
+   },
+   "arrTimes": {
+    "Pimba": "13:00"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "5MP9",
+   "day": "FRI",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "16:09",
+    "Bookaloo": "17:18",
+    "Pimba": "18:39",
+    "Coondambo": "19:58",
+    "Kingoonya": "20:39",
+    "Tarcoola": "21:44",
+    "Malbooma": "22:12",
+    "Wynbring": "23:05",
+    "Barton": "00:24",
+    "Ooldea": "01:39",
+    "Watson": "02:00",
+    "Cook": "01:40"
+   },
+   "arrTimes": {
+    "Cook": "03:10"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "5MP5",
+   "day": "FRI",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "19:00",
+    "Bookaloo": "20:10",
+    "Pimba": "21:31",
+    "Coondambo": "23:17",
+    "Kingoonya": "00:30",
+    "Tarcoola": "01:35",
+    "Malbooma": "02:03",
+    "Wynbring": "02:56",
+    "Barton": "04:15",
+    "Ooldea": "05:30",
+    "Watson": "05:51",
+    "Cook": "06:05"
+   },
+   "arrTimes": {
+    "Cook": "07:05"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "6913S",
+   "day": "FRI",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "20:28",
+    "Bookaloo": "22:05",
+    "Pimba": "00:00",
+    "Coondambo": "01:51",
+    "Kingoonya": "02:50",
+    "Tarcoola": "03:55"
+   },
+   "arrTimes": {
+    "Spencer Junction": "08:12"
+   },
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "5MP1",
+   "day": "FRI",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "22:18",
+    "Bookaloo": "23:28",
+    "Pimba": "01:39",
+    "Coondambo": "02:59",
+    "Kingoonya": "03:40",
+    "Tarcoola": "04:45",
+    "Malbooma": "05:13",
+    "Wynbring": "06:06",
+    "Barton": "07:25",
+    "Ooldea": "08:40",
+    "Watson": "09:01",
+    "Cook": "08:43"
+   },
+   "arrTimes": {
+    "Pimba": "01:12",
+    "Cook": "10:13"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "6SP1",
+   "day": "SAT",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "04:10",
+    "Bookaloo": "06:46",
+    "Pimba": "08:35",
+    "Coondambo": "11:02",
+    "Kingoonya": "12:15",
+    "Tarcoola": "13:20",
+    "Malbooma": "13:48",
+    "Wynbring": "14:41",
+    "Barton": "16:00",
+    "Ooldea": "17:15",
+    "Watson": "18:21",
+    "Cook": "18:53"
+   },
+   "arrTimes": {
+    "Pimba": "08:08",
+    "Watson": "17:37",
+    "Cook": "20:08"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "6AD1",
+   "day": "SAT",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "04:40",
+    "Bookaloo": "05:50",
+    "Pimba": "07:11",
+    "Coondambo": "08:30",
+    "Kingoonya": "09:11",
+    "Tarcoola": "10:18"
+   },
+   "arrTimes": {},
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "6SP5",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "06:30",
+    "Bookaloo": "07:40",
+    "Pimba": "09:01",
+    "Coondambo": "10:20",
+    "Kingoonya": "11:01",
+    "Tarcoola": "12:06",
+    "Malbooma": "12:34",
+    "Wynbring": "13:27",
+    "Barton": "14:46",
+    "Ooldea": "16:01",
+    "Watson": "16:22",
+    "Cook": "17:30"
+   },
+   "arrTimes": {
+    "Cook": "17:32"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "6911S",
+   "day": "SAT",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "09:05",
+    "Bookaloo": "10:35",
+    "Pimba": "11:57",
+    "Coondambo": "13:37",
+    "Kingoonya": "14:50",
+    "Tarcoola": "16:20"
+   },
+   "arrTimes": {
+    "Spencer Junction": "20:52",
+    "Bookaloo": "10:16",
+    "Kingoonya": "14:19",
+    "Tarcoola": "15:57"
+   },
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "1801S",
+   "day": "SAT",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "09:55",
+    "Bookaloo": "11:28",
+    "Pimba": "12:50"
+   },
+   "arrTimes": {
+    "Pimba": "12:50"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "6MP4",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "11:00",
+    "Bookaloo": "12:10",
+    "Pimba": "13:31",
+    "Coondambo": "14:50",
+    "Kingoonya": "15:38",
+    "Tarcoola": "16:44",
+    "Malbooma": "17:12",
+    "Wynbring": "18:05",
+    "Barton": "19:24",
+    "Ooldea": "21:00",
+    "Watson": "21:22",
+    "Cook": "21:55"
+   },
+   "arrTimes": {
+    "Kingoonya": "15:32",
+    "Ooldea": "20:40",
+    "Cook": "22:55"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "6MP9",
+   "day": "SAT",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "15:14",
+    "Bookaloo": "16:23",
+    "Pimba": "17:44",
+    "Coondambo": "19:03",
+    "Kingoonya": "19:44",
+    "Tarcoola": "21:10",
+    "Malbooma": "21:39",
+    "Wynbring": "22:32",
+    "Barton": "02:35",
+    "Ooldea": "03:52",
+    "Watson": "04:13",
+    "Cook": "03:55"
+   },
+   "arrTimes": {
+    "Tarcoola": "20:50",
+    "Barton": "23:52",
+    "Cook": "05:25"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "7MP7",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "16:45",
+    "Bookaloo": "17:47",
+    "Pimba": "19:01",
+    "Coondambo": "20:14",
+    "Kingoonya": "20:49",
+    "Tarcoola": "22:07",
+    "Malbooma": "22:32",
+    "Wynbring": "23:58",
+    "Barton": "01:11",
+    "Ooldea": "02:18",
+    "Watson": "02:38",
+    "Cook": "02:45"
+   },
+   "arrTimes": {
+    "Wynbring": "23:44",
+    "Cook": "03:45"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "6MP1",
+   "day": "SAT",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1500,
+   "times": {
+    "Spencer Junction": "19:10",
+    "Bookaloo": "20:31",
+    "Pimba": "21:45",
+    "Coondambo": "22:58",
+    "Kingoonya": "23:33",
+    "Tarcoola": "01:22",
+    "Malbooma": "01:48",
+    "Wynbring": "03:39",
+    "Barton": "04:52",
+    "Ooldea": "05:59",
+    "Watson": "06:19",
+    "Cook": "05:57"
+   },
+   "arrTimes": {
+    "Tarcoola": "01:02",
+    "Wynbring": "03:02",
+    "Cook": "07:27"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "7AD1",
+   "day": "SAT",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "21:10",
+    "Bookaloo": "22:20",
+    "Pimba": "23:41",
+    "Coondambo": "01:00",
+    "Kingoonya": "02:14",
+    "Tarcoola": "03:20"
+   },
+   "arrTimes": {
+    "Kingoonya": "01:57"
+   },
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "7SP7",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "22:35",
+    "Bookaloo": "23:37",
+    "Pimba": "01:07",
+    "Coondambo": "02:21",
+    "Kingoonya": "02:56",
+    "Tarcoola": "03:54",
+    "Malbooma": "04:50",
+    "Wynbring": "05:39",
+    "Barton": "06:51",
+    "Ooldea": "07:58",
+    "Watson": "08:18",
+    "Cook": "08:25"
+   },
+   "arrTimes": {
+    "Pimba": "00:52",
+    "Malbooma": "04:20",
+    "Cook": "09:25"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "6MP5",
+   "day": "SAT",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "23:45",
+    "Bookaloo": "00:55",
+    "Pimba": "02:16",
+    "Coondambo": "03:52",
+    "Kingoonya": "05:00",
+    "Tarcoola": "06:07",
+    "Malbooma": "06:35",
+    "Wynbring": "07:28",
+    "Barton": "09:00",
+    "Ooldea": "10:15",
+    "Watson": "10:36",
+    "Cook": "10:46"
+   },
+   "arrTimes": {
+    "Kingoonya": "04:34",
+    "Cook": "11:46"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "7SP1",
+   "day": "SUN",
+   "operator": "GWI",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "07:50",
+    "Bookaloo": "09:46",
+    "Pimba": "11:08",
+    "Coondambo": "12:27",
+    "Kingoonya": "13:28",
+    "Tarcoola": "14:33",
+    "Malbooma": "15:40",
+    "Wynbring": "16:34",
+    "Barton": "17:53",
+    "Ooldea": "19:08",
+    "Watson": "19:29",
+    "Cook": "19:39"
+   },
+   "arrTimes": {
+    "Bookaloo": "09:27",
+    "Malbooma": "15:02",
+    "Cook": "20:39"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "1803S",
+   "day": "SUN",
+   "operator": "GWI",
+   "commodity": "General Freight",
+   "lengthM": 600,
+   "times": {
+    "Spencer Junction": "09:06",
+    "Bookaloo": "10:38",
+    "Pimba": "12:00"
+   },
+   "arrTimes": {
+    "Pimba": "12:00"
+   },
+   "branch": null,
+   "destCode": "TERM"
+  },
+  {
+   "no": "7GP1",
+   "day": "SUN",
+   "operator": "SCT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "12:46",
+    "Bookaloo": "13:55",
+    "Pimba": "15:40",
+    "Coondambo": "16:59",
+    "Kingoonya": "18:10",
+    "Tarcoola": "19:15",
+    "Malbooma": "19:43",
+    "Wynbring": "20:36",
+    "Barton": "21:55",
+    "Ooldea": "23:22",
+    "Watson": "23:43",
+    "Cook": "00:07"
+   },
+   "arrTimes": {
+    "Cook": "01:22"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "6913S",
+   "day": "SUN",
+   "operator": "GWI",
+   "commodity": "Minerals",
+   "lengthM": 1272,
+   "times": {
+    "Spencer Junction": "14:25",
+    "Bookaloo": "16:00",
+    "Pimba": "17:22",
+    "Coondambo": "18:59",
+    "Kingoonya": "20:00",
+    "Tarcoola": "21:10"
+   },
+   "arrTimes": {
+    "Spencer Junction": "13:37",
+    "Bookaloo": "15:36",
+    "Kingoonya": "19:41"
+   },
+   "branch": "Darwin line",
+   "destCode": "TERM"
+  },
+  {
+   "no": "7SP5",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "18:10",
+    "Bookaloo": "19:20",
+    "Pimba": "20:41",
+    "Coondambo": "22:00",
+    "Kingoonya": "22:41",
+    "Tarcoola": "23:46",
+    "Malbooma": "00:14",
+    "Wynbring": "01:07",
+    "Barton": "02:33",
+    "Ooldea": "03:49",
+    "Watson": "04:10",
+    "Cook": "04:20"
+   },
+   "arrTimes": {
+    "Barton": "02:27",
+    "Cook": "05:20"
+   },
+   "branch": null,
+   "destCode": "PER"
+  },
+  {
+   "no": "7MP5",
+   "day": "SUN",
+   "operator": "PNT",
+   "commodity": "Intermodal",
+   "lengthM": 1800,
+   "times": {
+    "Spencer Junction": "18:50",
+    "Bookaloo": "20:00",
+    "Pimba": "21:21",
+    "Coondambo": "22:40",
+    "Kingoonya": "23:21",
+    "Tarcoola": "00:59",
+    "Malbooma": "01:28",
+    "Wynbring": "02:43",
+    "Barton": "04:02",
+    "Ooldea": "05:40",
+    "Watson": "06:01",
+    "Cook": "06:12"
+   },
+   "arrTimes": {
+    "Tarcoola": "00:27",
+    "Cook": "07:12"
+   },
+   "branch": null,
+   "destCode": "PER"
+  }
+ ]
+}

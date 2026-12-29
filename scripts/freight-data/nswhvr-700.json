@@ -1,0 +1,220 @@
+{
+ "section": "nswhvr-700",
+ "effective": "2026-11-15",
+ "trains": [
+  {
+   "no": "1847",
+   "day": "MON",
+   "operator": "SSR",
+   "commodity": "General Freight",
+   "lengthM": 1280,
+   "times": {
+    "Dubbo": "03:41",
+    "Troy Jct": "03:50"
+   }
+  },
+  {
+   "no": "8112",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 840,
+   "times": {
+    "Timjelly": "10:30",
+    "Narwonah": "10:43",
+    "Narromine": "18:02",
+    "Minore": "18:27",
+    "Dubbo": "18:54"
+   }
+  },
+  {
+   "no": "1847",
+   "day": "TUE",
+   "operator": "SSR",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Dubbo": "12:15",
+    "Troy Jct": "12:22"
+   }
+  },
+  {
+   "no": "8454",
+   "day": "WED",
+   "operator": "AUR",
+   "commodity": "Minerals",
+   "lengthM": 900,
+   "times": {
+    "Narromine": "00:20",
+    "Minore": "00:45",
+    "Dubbo": "01:20",
+    "Troy Jct": "01:26",
+    "Elong Elong": "02:35",
+    "Merrygoen": "06:50",
+    "Dunedoo": "07:40",
+    "Gulgong": "08:45"
+   }
+  },
+  {
+   "no": "8124",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Narromine": "16:38",
+    "Minore": "17:04",
+    "Dubbo": "17:32"
+   }
+  },
+  {
+   "no": "8468",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 820,
+   "times": {
+    "Narromine": "01:11",
+    "Minore": "01:36",
+    "Dubbo": "02:11",
+    "Troy Jct": "02:17",
+    "Elong Elong": "03:26",
+    "Merrygoen": "05:41",
+    "Dunedoo": "06:31",
+    "Gulgong": "08:08"
+   }
+  },
+  {
+   "no": "1847",
+   "day": "THU",
+   "operator": "SSR",
+   "commodity": "General Freight",
+   "lengthM": 1280,
+   "times": {
+    "Dubbo": "07:34",
+    "Troy Jct": "07:41"
+   }
+  },
+  {
+   "no": "4833",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 450,
+   "times": {
+    "Goobang Jct": "07:57",
+    "Nanardine": "08:05",
+    "Goonumbla": "08:12"
+   }
+  },
+  {
+   "no": "8112",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 840,
+   "times": {
+    "Timjelly": "10:30",
+    "Narwonah": "10:43",
+    "Narromine": "18:02",
+    "Minore": "18:27",
+    "Dubbo": "18:54"
+   }
+  },
+  {
+   "no": "8124",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Narromine": "18:20",
+    "Minore": "18:45",
+    "Dubbo": "19:13"
+   }
+  },
+  {
+   "no": "8454",
+   "day": "FRI",
+   "operator": "AUR",
+   "commodity": "Minerals",
+   "lengthM": 900,
+   "times": {
+    "Narromine": "19:57",
+    "Minore": "20:22",
+    "Dubbo": "20:57",
+    "Troy Jct": "21:03",
+    "Elong Elong": "22:12",
+    "Merrygoen": "03:46",
+    "Dunedoo": "04:36",
+    "Gulgong": "05:41"
+   }
+  },
+  {
+   "no": "1847",
+   "day": "SAT",
+   "operator": "SSR",
+   "commodity": "General Freight",
+   "lengthM": 1280,
+   "times": {
+    "Dubbo": "06:53",
+    "Troy Jct": "07:00"
+   }
+  },
+  {
+   "no": "4833",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 450,
+   "times": {
+    "Goobang Jct": "07:39",
+    "Nanardine": "07:47",
+    "Goonumbla": "07:54"
+   }
+  },
+  {
+   "no": "8112",
+   "day": "SAT",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 840,
+   "times": {
+    "Timjelly": "10:30",
+    "Narwonah": "10:43",
+    "Narromine": "17:44",
+    "Minore": "18:09",
+    "Dubbo": "18:36"
+   }
+  },
+  {
+   "no": "8468",
+   "day": "SUN",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 820,
+   "times": {
+    "Narromine": "04:11",
+    "Minore": "04:36",
+    "Dubbo": "05:11",
+    "Troy Jct": "05:17",
+    "Elong Elong": "06:26",
+    "Merrygoen": "08:41",
+    "Dunedoo": "09:31",
+    "Gulgong": "10:36"
+   }
+  },
+  {
+   "no": "8124",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Narromine": "17:00",
+    "Minore": "17:26",
+    "Dubbo": "17:54"
+   }
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "section": "nswhvr-600",
+ "effective": "2026-11-15",
+ "trains": [
+  {
+   "no": "1847",
+   "day": "MON",
+   "operator": "SSR",
+   "commodity": "General Freight",
+   "lengthM": 1280,
+   "times": {
+    "Troy Jct": "03:39",
+    "Dubbo": "03:41"
+   }
+  },
+  {
+   "no": "8148",
+   "day": "MON",
+   "operator": "SSR",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Troy Jct": "10:14",
+    "Dubbo": "10:20"
+   }
+  },
+  {
+   "no": "4853",
+   "day": "MON",
+   "operator": "AUR",
+   "commodity": "Minerals",
+   "lengthM": 900,
+   "times": {
+    "Gulgong": "19:03",
+    "Dunedoo": "19:58",
+    "Merrygoen": "22:48",
+    "Elong Elong": "00:03",
+    "Troy Jct": "01:12",
+    "Dubbo": "01:28",
+    "Minore": "01:53",
+    "Narromine": "02:23"
+   }
+  },
+  {
+   "no": "1813",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 840,
+   "times": {
+    "Troy Jct": "06:00",
+    "Dubbo": "06:13",
+    "Minore": "06:44",
+    "Narromine": "08:09",
+    "Narwonah": "08:20",
+    "Timjelly": "08:31"
+   }
+  },
+  {
+   "no": "1847",
+   "day": "TUE",
+   "operator": "SSR",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Troy Jct": "12:13",
+    "Dubbo": "12:15"
+   }
+  },
+  {
+   "no": "8432",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 450,
+   "times": {
+    "Goonumbla": "14:50",
+    "Nanardine": "14:57",
+    "Goobang Jct": "15:11"
+   }
+  },
+  {
+   "no": "4867",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 820,
+   "times": {
+    "Gulgong": "15:06",
+    "Dunedoo": "15:58",
+    "Merrygoen": "17:39",
+    "Elong Elong": "18:54",
+    "Troy Jct": "20:15",
+    "Dubbo": "20:33",
+    "Minore": "21:04",
+    "Narromine": "22:29"
+   }
+  },
+  {
+   "no": "8112",
+   "day": "TUE",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 840,
+   "times": {
+    "Narromine": "16:54",
+    "Narwonah": "10:43",
+    "Timjelly": "10:30"
+   }
+  },
+  {
+   "no": "8148",
+   "day": "TUE",
+   "operator": "SSR",
+   "commodity": "General Freight",
+   "lengthM": 1290,
+   "times": {
+    "Troy Jct": "17:20",
+    "Dubbo": "17:26"
+   }
+  },
+  {
+   "no": "1823",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Troy Jct": "03:33",
+    "Dubbo": "03:35",
+    "Minore": "04:04",
+    "Narromine": "04:27"
+   }
+  },
+  {
+   "no": "1847",
+   "day": "THU",
+   "operator": "SSR",
+   "commodity": "General Freight",
+   "lengthM": 1280,
+   "times": {
+    "Troy Jct": "07:32",
+    "Dubbo": "07:34"
+   }
+  },
+  {
+   "no": "1813",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 840,
+   "times": {
+    "Troy Jct": "06:17",
+    "Dubbo": "06:30",
+    "Minore": "07:01",
+    "Narromine": "08:26",
+    "Narwonah": "08:37",
+    "Timjelly": "08:48"
+   }
+  },
+  {
+   "no": "8432",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Minerals",
+   "lengthM": 450,
+   "times": {
+    "Goonumbla": "15:21",
+    "Nanardine": "15:28",
+    "Goobang Jct": "15:42"
+   }
+  },
+  {
+   "no": "8112",
+   "day": "THU",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 840,
+   "times": {
+    "Narromine": "16:54",
+    "Narwonah": "10:43",
+    "Timjelly": "10:30"
+   }
+  },
+  {
+   "no": "8148",
+   "day": "THU",
+   "operator": "SSR",
+   "commodity": "General Freight",
+   "lengthM": 1290,
+   "times": {
+    "Troy Jct": "17:20",
+    "Dubbo": "17:26"
+   }
+  },
+  {
+   "no": "4853",
+   "day": "THU",
+   "operator": "AUR",
+   "commodity": "Minerals",
+   "lengthM": 900,
+   "times": {
+    "Gulgong": "19:35",
+    "Dunedoo": "20:30",
+    "Merrygoen": "23:20",
+    "Elong Elong": "00:35",
+    "Troy Jct": "01:44",
+    "Dubbo": "02:00",
+    "Minore": "02:25",
+    "Narromine": "02:55"
+   }
+  },
+  {
+   "no": "1823",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Troy Jct": "05:25",
+    "Dubbo": "05:27",
+    "Minore": "05:58",
+    "Narromine": "07:08"
+   }
+  },
+  {
+   "no": "4867",
+   "day": "FRI",
+   "operator": "QUB",
+   "commodity": "Minerals",
+   "lengthM": 820,
+   "times": {
+    "Gulgong": "21:05",
+    "Dunedoo": "21:57",
+    "Merrygoen": "23:38",
+    "Elong Elong": "00:53",
+    "Troy Jct": "02:14",
+    "Dubbo": "02:32",
+    "Minore": "03:03",
+    "Narromine": "04:28"
+   }
+  },
+  {
+   "no": "1847",
+   "day": "SAT",
+   "operator": "SSR",
+   "commodity": "General Freight",
+   "lengthM": 1280,
+   "times": {
+    "Troy Jct": "06:51",
+    "Dubbo": "06:53"
+   }
+  },
+  {
+   "no": "1823",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Troy Jct": "05:02",
+    "Dubbo": "05:04",
+    "Minore": "05:33",
+    "Narromine": "05:56"
+   }
+  },
+  {
+   "no": "1813",
+   "day": "SAT",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 840,
+   "times": {
+    "Troy Jct": "06:00",
+    "Dubbo": "06:13",
+    "Minore": "06:44",
+    "Narromine": "08:09",
+    "Narwonah": "08:20",
+    "Timjelly": "08:31"
+   }
+  },
+  {
+   "no": "8148",
+   "day": "SAT",
+   "operator": "SSR",
+   "commodity": "General Freight",
+   "lengthM": 1290,
+   "times": {
+    "Troy Jct": "17:29",
+    "Dubbo": "17:35"
+   }
+  },
+  {
+   "no": "8112",
+   "day": "SAT",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 840,
+   "times": {
+    "Narromine": "16:54",
+    "Narwonah": "10:43",
+    "Timjelly": "10:30"
+   }
+  }
+ ]
+}

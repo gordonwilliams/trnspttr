@@ -1,0 +1,3500 @@
+{
+ "section": "nswhvr-500",
+ "effective": "2026-11-15",
+ "trains": [
+  {
+   "no": "524",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "00:52",
+    "Boggabri": "01:13",
+    "Gunnedah": "02:05",
+    "Werris Creek": "04:52",
+    "Quirindi": "05:19",
+    "Willow Tree": "05:52",
+    "Murrurundi": "07:17",
+    "Scone": "08:00",
+    "Aberdeen": "09:00",
+    "Muswellbrook": "09:14"
+   }
+  },
+  {
+   "no": "526",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "01:05",
+    "Boggabri Coal Loader Junction": "01:35",
+    "Boggabri": "01:42",
+    "Gunnedah": "02:49",
+    "Werris Creek": "05:46",
+    "Quirindi": "06:13",
+    "Willow Tree": "06:46",
+    "Murrurundi": "08:09",
+    "Scone": "09:19",
+    "Aberdeen": "09:35",
+    "Muswellbrook": "10:16"
+   }
+  },
+  {
+   "no": "5444",
+   "day": "MON",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Narrabri Junction": "00:36",
+    "Narrabri Coal Junction": "01:40",
+    "Boggabri Coal Loader Junction": "02:10",
+    "Boggabri": "02:30",
+    "Gunnedah": "03:33",
+    "Werris Creek": "06:42",
+    "Quirindi": "07:09",
+    "Willow Tree": "07:42",
+    "Murrurundi": "09:11",
+    "Scone": "10:04",
+    "Aberdeen": "10:20",
+    "Muswellbrook": "11:00"
+   }
+  },
+  {
+   "no": "528",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "01:40",
+    "Boggabri Coal Loader Junction": "02:10",
+    "Boggabri": "02:30",
+    "Gunnedah": "03:33",
+    "Werris Creek": "06:42",
+    "Quirindi": "07:09",
+    "Willow Tree": "07:42",
+    "Murrurundi": "09:11",
+    "Scone": "10:04",
+    "Aberdeen": "10:20",
+    "Muswellbrook": "11:00"
+   }
+  },
+  {
+   "no": "530",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "03:32",
+    "Boggabri": "03:39",
+    "Gunnedah": "04:23",
+    "Werris Creek": "07:36",
+    "Quirindi": "08:03",
+    "Willow Tree": "08:36",
+    "Murrurundi": "10:04",
+    "Scone": "10:48",
+    "Aberdeen": "11:11",
+    "Muswellbrook": "11:39"
+   }
+  },
+  {
+   "no": "532",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "03:47",
+    "Boggabri Coal Loader Junction": "04:17",
+    "Boggabri": "04:24",
+    "Gunnedah": "05:16",
+    "Werris Creek": "08:30",
+    "Quirindi": "08:57",
+    "Willow Tree": "09:30",
+    "Murrurundi": "10:56",
+    "Scone": "11:39",
+    "Aberdeen": "12:05",
+    "Muswellbrook": "12:57"
+   }
+  },
+  {
+   "no": "534",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "04:42",
+    "Boggabri": "05:03",
+    "Gunnedah": "06:12",
+    "Werris Creek": "09:24",
+    "Quirindi": "09:51",
+    "Willow Tree": "10:14",
+    "Murrurundi": "12:58",
+    "Scone": "13:54",
+    "Aberdeen": "14:10",
+    "Muswellbrook": "14:24"
+   }
+  },
+  {
+   "no": "536",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "05:30",
+    "Boggabri Coal Loader Junction": "06:00",
+    "Boggabri": "06:07",
+    "Gunnedah": "07:04",
+    "Werris Creek": "10:11",
+    "Quirindi": "10:38",
+    "Willow Tree": "12:05",
+    "Murrurundi": "14:28",
+    "Scone": "15:11",
+    "Aberdeen": "15:27",
+    "Muswellbrook": "15:54"
+   }
+  },
+  {
+   "no": "538",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "07:52",
+    "Boggabri": "08:15",
+    "Gunnedah": "08:57",
+    "Werris Creek": "11:30",
+    "Quirindi": "11:57",
+    "Willow Tree": "13:00",
+    "Murrurundi": "15:20",
+    "Scone": "16:03",
+    "Aberdeen": "16:19",
+    "Muswellbrook": "16:33"
+   }
+  },
+  {
+   "no": "540",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "09:47",
+    "Boggabri Coal Loader Junction": "10:17",
+    "Boggabri": "10:24",
+    "Gunnedah": "11:06",
+    "Werris Creek": "12:43",
+    "Quirindi": "13:10",
+    "Willow Tree": "14:40",
+    "Murrurundi": "16:12",
+    "Scone": "17:14",
+    "Aberdeen": "17:30",
+    "Muswellbrook": "17:44"
+   }
+  },
+  {
+   "no": "542",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "10:47",
+    "Boggabri": "10:54",
+    "Gunnedah": "11:46",
+    "Werris Creek": "14:10",
+    "Quirindi": "15:09",
+    "Willow Tree": "15:47",
+    "Murrurundi": "17:14",
+    "Scone": "18:36",
+    "Aberdeen": "18:52",
+    "Muswellbrook": "19:46"
+   }
+  },
+  {
+   "no": "544",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "11:08",
+    "Boggabri Coal Loader Junction": "11:38",
+    "Boggabri": "11:45",
+    "Gunnedah": "12:27",
+    "Werris Creek": "15:25",
+    "Quirindi": "16:02",
+    "Willow Tree": "16:35",
+    "Murrurundi": "18:02",
+    "Scone": "19:14",
+    "Aberdeen": "19:59",
+    "Muswellbrook": "20:13"
+   }
+  },
+  {
+   "no": "546",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "12:17",
+    "Boggabri": "12:24",
+    "Gunnedah": "13:26",
+    "Werris Creek": "16:30",
+    "Quirindi": "16:57",
+    "Willow Tree": "17:30",
+    "Murrurundi": "18:54",
+    "Scone": "20:02",
+    "Aberdeen": "21:52",
+    "Muswellbrook": "22:06"
+   }
+  },
+  {
+   "no": "5112",
+   "day": "MON",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 800,
+   "times": {
+    "Narrabri Junction": "17:23",
+    "Narrabri Coal Junction": "18:00",
+    "Boggabri Coal Loader Junction": "18:24",
+    "Boggabri": "18:36",
+    "Gunnedah": "19:18",
+    "Werris Creek": "20:44",
+    "Quirindi": "21:07",
+    "Willow Tree": "21:21",
+    "Murrurundi": "22:01",
+    "Scone": "22:32",
+    "Aberdeen": "22:44",
+    "Muswellbrook": "22:55"
+   }
+  },
+  {
+   "no": "506",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "16:40",
+    "Boggabri Coal Loader Junction": "17:10",
+    "Boggabri": "17:32",
+    "Gunnedah": "18:14",
+    "Werris Creek": "21:00",
+    "Quirindi": "21:42",
+    "Willow Tree": "22:05",
+    "Murrurundi": "23:29",
+    "Scone": "00:12",
+    "Aberdeen": "00:28",
+    "Muswellbrook": "00:42"
+   }
+  },
+  {
+   "no": "508",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "18:57",
+    "Boggabri": "19:04",
+    "Gunnedah": "19:46",
+    "Werris Creek": "21:58",
+    "Quirindi": "22:25",
+    "Willow Tree": "22:58",
+    "Murrurundi": "00:17",
+    "Scone": "01:00",
+    "Aberdeen": "01:21",
+    "Muswellbrook": "01:35"
+   }
+  },
+  {
+   "no": "510",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "19:11",
+    "Boggabri Coal Loader Junction": "19:41",
+    "Boggabri": "19:48",
+    "Gunnedah": "20:36",
+    "Werris Creek": "22:32",
+    "Quirindi": "23:13",
+    "Willow Tree": "23:46",
+    "Murrurundi": "01:09",
+    "Scone": "01:52",
+    "Aberdeen": "02:08",
+    "Muswellbrook": "02:22"
+   }
+  },
+  {
+   "no": "512",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "19:36",
+    "Boggabri Coal Loader Junction": "20:06",
+    "Boggabri": "20:36",
+    "Gunnedah": "21:28",
+    "Werris Creek": "23:39",
+    "Quirindi": "00:06",
+    "Willow Tree": "00:29",
+    "Murrurundi": "02:01",
+    "Scone": "02:44",
+    "Aberdeen": "03:00",
+    "Muswellbrook": "03:34"
+   }
+  },
+  {
+   "no": "514",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "20:57",
+    "Boggabri": "21:15",
+    "Gunnedah": "22:08",
+    "Werris Creek": "00:08",
+    "Quirindi": "00:35",
+    "Willow Tree": "01:15",
+    "Murrurundi": "02:53",
+    "Scone": "03:36",
+    "Aberdeen": "03:52",
+    "Muswellbrook": "04:06"
+   }
+  },
+  {
+   "no": "516",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "21:10",
+    "Boggabri Coal Loader Junction": "21:40",
+    "Boggabri": "22:00",
+    "Gunnedah": "22:52",
+    "Werris Creek": "00:56",
+    "Quirindi": "01:23",
+    "Willow Tree": "02:05",
+    "Murrurundi": "03:45",
+    "Scone": "04:28",
+    "Aberdeen": "04:44",
+    "Muswellbrook": "05:13"
+   }
+  },
+  {
+   "no": "518",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "22:22",
+    "Boggabri": "22:29",
+    "Gunnedah": "23:37",
+    "Werris Creek": "01:44",
+    "Quirindi": "02:11",
+    "Willow Tree": "02:51",
+    "Murrurundi": "04:37",
+    "Scone": "05:27",
+    "Aberdeen": "05:49",
+    "Muswellbrook": "06:46"
+   }
+  },
+  {
+   "no": "520",
+   "day": "MON",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "22:30",
+    "Boggabri Coal Loader Junction": "23:00",
+    "Boggabri": "23:17",
+    "Gunnedah": "00:09",
+    "Werris Creek": "02:32",
+    "Quirindi": "02:59",
+    "Willow Tree": "03:45",
+    "Murrurundi": "05:29",
+    "Scone": "06:17",
+    "Aberdeen": "06:56",
+    "Muswellbrook": "07:14"
+   }
+  },
+  {
+   "no": "5430",
+   "day": "MON",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Moree Wheat Sidings": "20:18",
+    "Bellata": "22:10",
+    "Narrabri Junction": "23:31",
+    "Narrabri Coal Junction": "00:11",
+    "Boggabri Coal Loader Junction": "00:41",
+    "Boggabri": "00:48",
+    "Gunnedah": "01:30",
+    "Werris Creek": "04:00",
+    "Quirindi": "04:27",
+    "Willow Tree": "05:00",
+    "Murrurundi": "06:21",
+    "Scone": "07:15",
+    "Aberdeen": "07:31",
+    "Muswellbrook": "07:45"
+   }
+  },
+  {
+   "no": "522",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "00:11",
+    "Boggabri Coal Loader Junction": "00:41",
+    "Boggabri": "00:48",
+    "Gunnedah": "01:30",
+    "Werris Creek": "04:00",
+    "Quirindi": "04:27",
+    "Willow Tree": "05:00",
+    "Murrurundi": "06:21",
+    "Scone": "07:15",
+    "Aberdeen": "07:31",
+    "Muswellbrook": "07:45"
+   }
+  },
+  {
+   "no": "524",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "01:07",
+    "Boggabri": "01:14",
+    "Gunnedah": "02:19",
+    "Werris Creek": "04:55",
+    "Quirindi": "05:22",
+    "Willow Tree": "05:55",
+    "Murrurundi": "07:16",
+    "Scone": "07:59",
+    "Aberdeen": "08:15",
+    "Muswellbrook": "08:29"
+   }
+  },
+  {
+   "no": "5446",
+   "day": "TUE",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Narrabri Junction": "01:16",
+    "Narrabri Coal Junction": "02:00",
+    "Boggabri Coal Loader Junction": "02:30",
+    "Boggabri": "02:47",
+    "Gunnedah": "03:45",
+    "Werris Creek": "06:08",
+    "Quirindi": "06:35",
+    "Willow Tree": "07:18",
+    "Murrurundi": "08:47",
+    "Scone": "09:40",
+    "Aberdeen": "10:01",
+    "Muswellbrook": "10:37"
+   }
+  },
+  {
+   "no": "526",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "02:00",
+    "Boggabri Coal Loader Junction": "02:30",
+    "Boggabri": "02:48",
+    "Gunnedah": "03:45",
+    "Werris Creek": "06:08",
+    "Quirindi": "06:35",
+    "Willow Tree": "07:18",
+    "Murrurundi": "08:47",
+    "Scone": "09:40",
+    "Aberdeen": "10:01",
+    "Muswellbrook": "10:37"
+   }
+  },
+  {
+   "no": "528",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "03:12",
+    "Boggabri": "03:33",
+    "Gunnedah": "04:40",
+    "Werris Creek": "06:56",
+    "Quirindi": "07:23",
+    "Willow Tree": "08:00",
+    "Murrurundi": "09:46",
+    "Scone": "10:29",
+    "Aberdeen": "10:55",
+    "Muswellbrook": "11:09"
+   }
+  },
+  {
+   "no": "530",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "04:04",
+    "Boggabri Coal Loader Junction": "04:34",
+    "Boggabri": "04:41",
+    "Gunnedah": "05:23",
+    "Werris Creek": "07:44",
+    "Quirindi": "08:11",
+    "Willow Tree": "08:55",
+    "Murrurundi": "10:39",
+    "Scone": "11:22",
+    "Aberdeen": "11:38",
+    "Muswellbrook": "12:00"
+   }
+  },
+  {
+   "no": "532",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "05:02",
+    "Boggabri": "05:09",
+    "Gunnedah": "06:37",
+    "Werris Creek": "09:10",
+    "Quirindi": "09:37",
+    "Willow Tree": "10:00",
+    "Murrurundi": "11:31",
+    "Scone": "12:40",
+    "Aberdeen": "12:56",
+    "Muswellbrook": "13:10"
+   }
+  },
+  {
+   "no": "534",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "05:17",
+    "Boggabri Coal Loader Junction": "05:47",
+    "Boggabri": "05:54",
+    "Gunnedah": "07:27",
+    "Werris Creek": "10:00",
+    "Quirindi": "10:39",
+    "Willow Tree": "11:02",
+    "Murrurundi": "12:34",
+    "Scone": "13:54",
+    "Aberdeen": "14:10",
+    "Muswellbrook": "14:24"
+   }
+  },
+  {
+   "no": "536",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "06:22",
+    "Boggabri": "07:27",
+    "Gunnedah": "08:19",
+    "Werris Creek": "11:30",
+    "Quirindi": "11:57",
+    "Willow Tree": "12:20",
+    "Murrurundi": "14:28",
+    "Scone": "15:11",
+    "Aberdeen": "15:46",
+    "Muswellbrook": "16:00"
+   }
+  },
+  {
+   "no": "538",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "07:55",
+    "Boggabri Coal Loader Junction": "08:25",
+    "Boggabri": "08:44",
+    "Gunnedah": "10:32",
+    "Werris Creek": "12:30",
+    "Quirindi": "12:57",
+    "Willow Tree": "13:20",
+    "Murrurundi": "15:14",
+    "Scone": "16:07",
+    "Aberdeen": "16:23",
+    "Muswellbrook": "16:37"
+   }
+  },
+  {
+   "no": "540",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "09:43",
+    "Boggabri Coal Loader Junction": "10:13",
+    "Boggabri": "10:20",
+    "Gunnedah": "11:22",
+    "Werris Creek": "13:17",
+    "Quirindi": "13:58",
+    "Willow Tree": "14:44",
+    "Murrurundi": "16:06",
+    "Scone": "16:49",
+    "Aberdeen": "17:05",
+    "Muswellbrook": "17:20"
+   }
+  },
+  {
+   "no": "5132",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Narrabri Junction": "11:48",
+    "Narrabri Coal Junction": "12:25",
+    "Boggabri Coal Loader Junction": "12:46",
+    "Boggabri": "12:57",
+    "Gunnedah": "13:35",
+    "Werris Creek": "15:54",
+    "Quirindi": "16:13",
+    "Willow Tree": "16:28",
+    "Murrurundi": "17:13",
+    "Scone": "17:43",
+    "Aberdeen": "18:27",
+    "Muswellbrook": "18:40"
+   }
+  },
+  {
+   "no": "542",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "10:41",
+    "Boggabri Coal Loader Junction": "11:11",
+    "Boggabri": "11:18",
+    "Gunnedah": "12:12",
+    "Werris Creek": "14:15",
+    "Quirindi": "15:22",
+    "Willow Tree": "16:04",
+    "Murrurundi": "18:03",
+    "Scone": "18:46",
+    "Aberdeen": "19:02",
+    "Muswellbrook": "20:09"
+   }
+  },
+  {
+   "no": "544",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "12:43",
+    "Boggabri Coal Loader Junction": "13:13",
+    "Boggabri": "13:20",
+    "Gunnedah": "14:22",
+    "Werris Creek": "16:37",
+    "Quirindi": "17:04",
+    "Willow Tree": "17:37",
+    "Murrurundi": "19:31",
+    "Scone": "21:04",
+    "Aberdeen": "21:35",
+    "Muswellbrook": "22:01"
+   }
+  },
+  {
+   "no": "546",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "14:27",
+    "Boggabri": "14:47",
+    "Gunnedah": "16:10",
+    "Werris Creek": "18:57",
+    "Quirindi": "19:24",
+    "Willow Tree": "19:47",
+    "Murrurundi": "21:04",
+    "Scone": "22:00",
+    "Aberdeen": "22:16",
+    "Muswellbrook": "22:45"
+   }
+  },
+  {
+   "no": "502",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "15:25",
+    "Boggabri Coal Loader Junction": "15:55",
+    "Boggabri": "16:13",
+    "Gunnedah": "17:44",
+    "Werris Creek": "19:50",
+    "Quirindi": "20:27",
+    "Willow Tree": "21:07",
+    "Murrurundi": "22:36",
+    "Scone": "23:22",
+    "Aberdeen": "23:38",
+    "Muswellbrook": "23:52"
+   }
+  },
+  {
+   "no": "504",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "17:22",
+    "Boggabri Coal Loader Junction": "17:52",
+    "Boggabri": "18:09",
+    "Gunnedah": "19:18",
+    "Werris Creek": "21:24",
+    "Quirindi": "21:51",
+    "Willow Tree": "22:14",
+    "Murrurundi": "23:29",
+    "Scone": "00:25",
+    "Aberdeen": "00:57",
+    "Muswellbrook": "01:29"
+   }
+  },
+  {
+   "no": "506",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "18:50",
+    "Boggabri Coal Loader Junction": "19:20",
+    "Boggabri": "19:27",
+    "Gunnedah": "20:09",
+    "Werris Creek": "22:12",
+    "Quirindi": "22:39",
+    "Willow Tree": "23:02",
+    "Murrurundi": "00:21",
+    "Scone": "01:15",
+    "Aberdeen": "01:51",
+    "Muswellbrook": "02:05"
+   }
+  },
+  {
+   "no": "508",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "19:16",
+    "Boggabri Coal Loader Junction": "19:46",
+    "Boggabri": "20:06",
+    "Gunnedah": "20:58",
+    "Werris Creek": "23:03",
+    "Quirindi": "23:40",
+    "Willow Tree": "00:03",
+    "Murrurundi": "01:22",
+    "Scone": "02:05",
+    "Aberdeen": "02:35",
+    "Muswellbrook": "03:01"
+   }
+  },
+  {
+   "no": "510",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "20:27",
+    "Boggabri": "20:34",
+    "Gunnedah": "21:46",
+    "Werris Creek": "00:00",
+    "Quirindi": "00:27",
+    "Willow Tree": "01:20",
+    "Murrurundi": "02:51",
+    "Scone": "03:34",
+    "Aberdeen": "04:00",
+    "Muswellbrook": "04:36"
+   }
+  },
+  {
+   "no": "512",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "21:56",
+    "Boggabri": "22:03",
+    "Gunnedah": "22:45",
+    "Werris Creek": "00:55",
+    "Quirindi": "01:22",
+    "Willow Tree": "02:02",
+    "Murrurundi": "03:44",
+    "Scone": "04:27",
+    "Aberdeen": "04:43",
+    "Muswellbrook": "05:13"
+   }
+  },
+  {
+   "no": "514",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "22:16",
+    "Boggabri Coal Loader Junction": "22:46",
+    "Boggabri": "22:53",
+    "Gunnedah": "23:35",
+    "Werris Creek": "01:43",
+    "Quirindi": "02:10",
+    "Willow Tree": "02:50",
+    "Murrurundi": "04:36",
+    "Scone": "05:29",
+    "Aberdeen": "05:49",
+    "Muswellbrook": "06:46"
+   }
+  },
+  {
+   "no": "516",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "23:12",
+    "Boggabri": "23:34",
+    "Gunnedah": "00:26",
+    "Werris Creek": "02:36",
+    "Quirindi": "03:03",
+    "Willow Tree": "03:45",
+    "Murrurundi": "05:28",
+    "Scone": "06:21",
+    "Aberdeen": "06:37",
+    "Muswellbrook": "07:15"
+   }
+  },
+  {
+   "no": "5420",
+   "day": "TUE",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Moree Wheat Sidings": "20:03",
+    "Bellata": "22:00",
+    "Narrabri Junction": "23:06",
+    "Narrabri Coal Junction": "23:46",
+    "Boggabri Coal Loader Junction": "00:16",
+    "Boggabri": "00:23",
+    "Gunnedah": "01:15",
+    "Werris Creek": "03:24",
+    "Quirindi": "03:51",
+    "Willow Tree": "04:45",
+    "Murrurundi": "06:22",
+    "Scone": "07:05",
+    "Aberdeen": "07:21",
+    "Muswellbrook": "08:15"
+   }
+  },
+  {
+   "no": "518",
+   "day": "TUE",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "23:46",
+    "Boggabri Coal Loader Junction": "00:16",
+    "Boggabri": "00:23",
+    "Gunnedah": "01:15",
+    "Werris Creek": "03:24",
+    "Quirindi": "03:51",
+    "Willow Tree": "04:45",
+    "Murrurundi": "06:22",
+    "Scone": "07:05",
+    "Aberdeen": "07:21",
+    "Muswellbrook": "08:15"
+   }
+  },
+  {
+   "no": "520",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "00:42",
+    "Boggabri": "01:11",
+    "Gunnedah": "02:03",
+    "Werris Creek": "04:13",
+    "Quirindi": "04:40",
+    "Willow Tree": "05:35",
+    "Murrurundi": "07:14",
+    "Scone": "07:57",
+    "Aberdeen": "08:37",
+    "Muswellbrook": "08:51"
+   }
+  },
+  {
+   "no": "522",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "01:30",
+    "Boggabri Coal Loader Junction": "02:00",
+    "Boggabri": "02:07",
+    "Gunnedah": "02:53",
+    "Werris Creek": "05:10",
+    "Quirindi": "05:37",
+    "Willow Tree": "06:30",
+    "Murrurundi": "08:09",
+    "Scone": "08:52",
+    "Aberdeen": "09:36",
+    "Muswellbrook": "10:17"
+   }
+  },
+  {
+   "no": "5444",
+   "day": "WED",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Narrabri Junction": "01:46",
+    "Narrabri Coal Junction": "02:26",
+    "Boggabri Coal Loader Junction": "02:56",
+    "Boggabri": "03:03",
+    "Gunnedah": "03:45",
+    "Werris Creek": "06:28",
+    "Quirindi": "06:55",
+    "Willow Tree": "07:28",
+    "Murrurundi": "08:56",
+    "Scone": "10:01",
+    "Aberdeen": "10:17",
+    "Muswellbrook": "10:45"
+   }
+  },
+  {
+   "no": "524",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "02:26",
+    "Boggabri Coal Loader Junction": "02:56",
+    "Boggabri": "03:03",
+    "Gunnedah": "03:45",
+    "Werris Creek": "06:28",
+    "Quirindi": "06:55",
+    "Willow Tree": "07:28",
+    "Murrurundi": "08:56",
+    "Scone": "10:01",
+    "Aberdeen": "10:17",
+    "Muswellbrook": "10:45"
+   }
+  },
+  {
+   "no": "526",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "03:21",
+    "Boggabri": "03:45",
+    "Gunnedah": "04:37",
+    "Werris Creek": "07:15",
+    "Quirindi": "07:42",
+    "Willow Tree": "08:15",
+    "Murrurundi": "09:50",
+    "Scone": "10:43",
+    "Aberdeen": "10:59",
+    "Muswellbrook": "11:37"
+   }
+  },
+  {
+   "no": "528",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "03:35",
+    "Boggabri Coal Loader Junction": "04:05",
+    "Boggabri": "04:24",
+    "Gunnedah": "05:51",
+    "Werris Creek": "08:40",
+    "Quirindi": "09:07",
+    "Willow Tree": "09:30",
+    "Murrurundi": "10:49",
+    "Scone": "11:32",
+    "Aberdeen": "11:48",
+    "Muswellbrook": "12:58"
+   }
+  },
+  {
+   "no": "530",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "05:32",
+    "Boggabri": "05:50",
+    "Gunnedah": "07:11",
+    "Werris Creek": "09:27",
+    "Quirindi": "09:54",
+    "Willow Tree": "10:47",
+    "Murrurundi": "12:34",
+    "Scone": "13:54",
+    "Aberdeen": "14:10",
+    "Muswellbrook": "14:24"
+   }
+  },
+  {
+   "no": "532",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "06:20",
+    "Boggabri Coal Loader Junction": "06:50",
+    "Boggabri": "07:36",
+    "Gunnedah": "08:37",
+    "Werris Creek": "10:22",
+    "Quirindi": "10:49",
+    "Willow Tree": "11:50",
+    "Murrurundi": "13:26",
+    "Scone": "14:33",
+    "Aberdeen": "15:05",
+    "Muswellbrook": "15:19"
+   }
+  },
+  {
+   "no": "534",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "09:47",
+    "Boggabri Coal Loader Junction": "10:17",
+    "Boggabri": "10:24",
+    "Gunnedah": "11:06",
+    "Werris Creek": "12:45",
+    "Quirindi": "13:12",
+    "Willow Tree": "13:45",
+    "Murrurundi": "15:10",
+    "Scone": "16:15",
+    "Aberdeen": "16:31",
+    "Muswellbrook": "16:55"
+   }
+  },
+  {
+   "no": "536",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "10:47",
+    "Boggabri": "10:54",
+    "Gunnedah": "11:50",
+    "Werris Creek": "14:17",
+    "Quirindi": "14:56",
+    "Willow Tree": "15:19",
+    "Murrurundi": "16:52",
+    "Scone": "17:35",
+    "Aberdeen": "17:51",
+    "Muswellbrook": "18:15"
+   }
+  },
+  {
+   "no": "538",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "11:10",
+    "Boggabri Coal Loader Junction": "11:40",
+    "Boggabri": "11:47",
+    "Gunnedah": "12:49",
+    "Werris Creek": "15:11",
+    "Quirindi": "15:57",
+    "Willow Tree": "16:20",
+    "Murrurundi": "17:48",
+    "Scone": "18:31",
+    "Aberdeen": "19:22",
+    "Muswellbrook": "19:46"
+   }
+  },
+  {
+   "no": "540",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "12:52",
+    "Boggabri": "12:59",
+    "Gunnedah": "13:41",
+    "Werris Creek": "16:18",
+    "Quirindi": "16:45",
+    "Willow Tree": "17:18",
+    "Murrurundi": "18:40",
+    "Scone": "19:29",
+    "Aberdeen": "19:58",
+    "Muswellbrook": "20:12"
+   }
+  },
+  {
+   "no": "502",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "13:07",
+    "Boggabri Coal Loader Junction": "13:37",
+    "Boggabri": "13:44",
+    "Gunnedah": "14:40",
+    "Werris Creek": "17:50",
+    "Quirindi": "18:27",
+    "Willow Tree": "19:54",
+    "Murrurundi": "21:16",
+    "Scone": "21:59",
+    "Aberdeen": "22:15",
+    "Muswellbrook": "23:45"
+   }
+  },
+  {
+   "no": "5112",
+   "day": "WED",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 800,
+   "times": {
+    "Narrabri Junction": "17:03",
+    "Narrabri Coal Junction": "17:40",
+    "Boggabri Coal Loader Junction": "18:04",
+    "Boggabri": "18:16",
+    "Gunnedah": "19:10",
+    "Werris Creek": "20:36",
+    "Quirindi": "20:59",
+    "Willow Tree": "21:13",
+    "Murrurundi": "21:53",
+    "Scone": "22:24",
+    "Aberdeen": "22:36",
+    "Muswellbrook": "22:47"
+   }
+  },
+  {
+   "no": "504",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "16:30",
+    "Boggabri Coal Loader Junction": "17:00",
+    "Boggabri": "17:07",
+    "Gunnedah": "18:12",
+    "Werris Creek": "21:26",
+    "Quirindi": "21:53",
+    "Willow Tree": "22:16",
+    "Murrurundi": "23:42",
+    "Scone": "00:25",
+    "Aberdeen": "00:41",
+    "Muswellbrook": "01:18"
+   }
+  },
+  {
+   "no": "506",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "18:37",
+    "Boggabri": "19:04",
+    "Gunnedah": "19:46",
+    "Werris Creek": "22:14",
+    "Quirindi": "22:41",
+    "Willow Tree": "23:15",
+    "Murrurundi": "00:34",
+    "Scone": "01:17",
+    "Aberdeen": "01:33",
+    "Muswellbrook": "02:30"
+   }
+  },
+  {
+   "no": "508",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "19:12",
+    "Boggabri Coal Loader Junction": "19:42",
+    "Boggabri": "19:49",
+    "Gunnedah": "20:47",
+    "Werris Creek": "23:08",
+    "Quirindi": "23:35",
+    "Willow Tree": "00:08",
+    "Murrurundi": "01:26",
+    "Scone": "02:09",
+    "Aberdeen": "02:25",
+    "Muswellbrook": "03:25"
+   }
+  },
+  {
+   "no": "510",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "20:12",
+    "Boggabri": "20:19",
+    "Gunnedah": "21:33",
+    "Werris Creek": "00:02",
+    "Quirindi": "00:29",
+    "Willow Tree": "01:02",
+    "Murrurundi": "02:18",
+    "Scone": "03:01",
+    "Aberdeen": "03:27",
+    "Muswellbrook": "04:18"
+   }
+  },
+  {
+   "no": "512",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "20:47",
+    "Boggabri Coal Loader Junction": "21:17",
+    "Boggabri": "21:24",
+    "Gunnedah": "22:19",
+    "Werris Creek": "00:56",
+    "Quirindi": "01:23",
+    "Willow Tree": "01:46",
+    "Murrurundi": "03:10",
+    "Scone": "03:53",
+    "Aberdeen": "04:11",
+    "Muswellbrook": "04:54"
+   }
+  },
+  {
+   "no": "514",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "21:19",
+    "Boggabri Coal Loader Junction": "21:49",
+    "Boggabri": "22:06",
+    "Gunnedah": "22:59",
+    "Werris Creek": "01:44",
+    "Quirindi": "02:24",
+    "Willow Tree": "02:47",
+    "Murrurundi": "04:01",
+    "Scone": "04:44",
+    "Aberdeen": "05:43",
+    "Muswellbrook": "06:44"
+   }
+  },
+  {
+   "no": "516",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "22:27",
+    "Boggabri": "22:48",
+    "Gunnedah": "23:44",
+    "Werris Creek": "02:51",
+    "Quirindi": "03:18",
+    "Willow Tree": "04:00",
+    "Murrurundi": "05:27",
+    "Scone": "06:23",
+    "Aberdeen": "06:39",
+    "Muswellbrook": "07:15"
+   }
+  },
+  {
+   "no": "5430",
+   "day": "WED",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Moree Wheat Sidings": "20:03",
+    "Bellata": "21:46",
+    "Narrabri Junction": "23:11",
+    "Narrabri Coal Junction": "23:51",
+    "Boggabri Coal Loader Junction": "00:22",
+    "Boggabri": "00:29",
+    "Gunnedah": "01:11",
+    "Werris Creek": "03:41",
+    "Quirindi": "04:08",
+    "Willow Tree": "04:41",
+    "Murrurundi": "06:19",
+    "Scone": "07:02",
+    "Aberdeen": "07:45",
+    "Muswellbrook": "08:22"
+   }
+  },
+  {
+   "no": "518",
+   "day": "WED",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "23:52",
+    "Boggabri Coal Loader Junction": "00:22",
+    "Boggabri": "00:29",
+    "Gunnedah": "01:11",
+    "Werris Creek": "03:41",
+    "Quirindi": "04:08",
+    "Willow Tree": "04:41",
+    "Murrurundi": "06:19",
+    "Scone": "07:02",
+    "Aberdeen": "07:45",
+    "Muswellbrook": "08:22"
+   }
+  },
+  {
+   "no": "520",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "01:10",
+    "Boggabri Coal Loader Junction": "01:40",
+    "Boggabri": "01:47",
+    "Gunnedah": "02:39",
+    "Werris Creek": "04:31",
+    "Quirindi": "04:58",
+    "Willow Tree": "05:31",
+    "Murrurundi": "07:11",
+    "Scone": "08:19",
+    "Aberdeen": "08:35",
+    "Muswellbrook": "08:52"
+   }
+  },
+  {
+   "no": "522",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "02:12",
+    "Boggabri": "02:32",
+    "Gunnedah": "03:32",
+    "Werris Creek": "05:19",
+    "Quirindi": "05:46",
+    "Willow Tree": "06:20",
+    "Murrurundi": "08:20",
+    "Scone": "09:03",
+    "Aberdeen": "09:35",
+    "Muswellbrook": "10:17"
+   }
+  },
+  {
+   "no": "524",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "02:57",
+    "Boggabri": "03:04",
+    "Gunnedah": "04:16",
+    "Werris Creek": "06:11",
+    "Quirindi": "06:38",
+    "Willow Tree": "07:15",
+    "Murrurundi": "09:05",
+    "Scone": "10:00",
+    "Aberdeen": "10:16",
+    "Muswellbrook": "11:03"
+   }
+  },
+  {
+   "no": "5446",
+   "day": "THU",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Narrabri Junction": "02:21",
+    "Narrabri Coal Junction": "03:01",
+    "Boggabri Coal Loader Junction": "03:31",
+    "Boggabri": "03:55",
+    "Gunnedah": "04:48",
+    "Werris Creek": "07:05",
+    "Quirindi": "07:32",
+    "Willow Tree": "08:15",
+    "Murrurundi": "09:58",
+    "Scone": "10:45",
+    "Aberdeen": "11:01",
+    "Muswellbrook": "11:34"
+   }
+  },
+  {
+   "no": "526",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "03:01",
+    "Boggabri Coal Loader Junction": "03:31",
+    "Boggabri": "03:55",
+    "Gunnedah": "04:48",
+    "Werris Creek": "07:05",
+    "Quirindi": "07:32",
+    "Willow Tree": "08:15",
+    "Murrurundi": "09:58",
+    "Scone": "10:45",
+    "Aberdeen": "11:01",
+    "Muswellbrook": "11:34"
+   }
+  },
+  {
+   "no": "528",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "03:50",
+    "Boggabri Coal Loader Junction": "04:20",
+    "Boggabri": "04:41",
+    "Gunnedah": "05:38",
+    "Werris Creek": "07:57",
+    "Quirindi": "08:24",
+    "Willow Tree": "09:10",
+    "Murrurundi": "10:50",
+    "Scone": "11:33",
+    "Aberdeen": "11:51",
+    "Muswellbrook": "12:57"
+   }
+  },
+  {
+   "no": "530",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "05:32",
+    "Boggabri": "05:39",
+    "Gunnedah": "06:44",
+    "Werris Creek": "08:45",
+    "Quirindi": "09:12",
+    "Willow Tree": "10:05",
+    "Murrurundi": "11:42",
+    "Scone": "13:08",
+    "Aberdeen": "13:55",
+    "Muswellbrook": "14:35"
+   }
+  },
+  {
+   "no": "532",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "05:30",
+    "Boggabri Coal Loader Junction": "06:00",
+    "Boggabri": "06:18",
+    "Gunnedah": "07:37",
+    "Werris Creek": "09:37",
+    "Quirindi": "10:04",
+    "Willow Tree": "10:50",
+    "Murrurundi": "13:06",
+    "Scone": "14:25",
+    "Aberdeen": "14:41",
+    "Muswellbrook": "15:10"
+   }
+  },
+  {
+   "no": "534",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "06:47",
+    "Boggabri": "07:09",
+    "Gunnedah": "08:06",
+    "Werris Creek": "10:25",
+    "Quirindi": "10:52",
+    "Willow Tree": "12:20",
+    "Murrurundi": "14:12",
+    "Scone": "15:09",
+    "Aberdeen": "15:45",
+    "Muswellbrook": "15:59"
+   }
+  },
+  {
+   "no": "536",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "07:36",
+    "Boggabri Coal Loader Junction": "08:06",
+    "Boggabri": "08:13",
+    "Gunnedah": "09:06",
+    "Werris Creek": "11:35",
+    "Quirindi": "12:16",
+    "Willow Tree": "13:10",
+    "Murrurundi": "15:21",
+    "Scone": "16:09",
+    "Aberdeen": "16:25",
+    "Muswellbrook": "16:49"
+   }
+  },
+  {
+   "no": "538",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "09:47",
+    "Boggabri Coal Loader Junction": "10:17",
+    "Boggabri": "10:24",
+    "Gunnedah": "11:06",
+    "Werris Creek": "12:43",
+    "Quirindi": "13:10",
+    "Willow Tree": "14:41",
+    "Murrurundi": "16:13",
+    "Scone": "17:18",
+    "Aberdeen": "17:45",
+    "Muswellbrook": "18:15"
+   }
+  },
+  {
+   "no": "540",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "10:19",
+    "Boggabri Coal Loader Junction": "10:49",
+    "Boggabri": "11:06",
+    "Gunnedah": "11:58",
+    "Werris Creek": "13:33",
+    "Quirindi": "14:00",
+    "Willow Tree": "15:20",
+    "Murrurundi": "17:05",
+    "Scone": "18:35",
+    "Aberdeen": "18:51",
+    "Muswellbrook": "19:46"
+   }
+  },
+  {
+   "no": "542",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "12:01",
+    "Boggabri Coal Loader Junction": "12:31",
+    "Boggabri": "12:38",
+    "Gunnedah": "13:36",
+    "Werris Creek": "15:40",
+    "Quirindi": "16:45",
+    "Willow Tree": "17:22",
+    "Murrurundi": "18:39",
+    "Scone": "19:22",
+    "Aberdeen": "19:59",
+    "Muswellbrook": "20:13"
+   }
+  },
+  {
+   "no": "544",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "13:42",
+    "Boggabri": "14:00",
+    "Gunnedah": "15:02",
+    "Werris Creek": "17:10",
+    "Quirindi": "17:44",
+    "Willow Tree": "18:17",
+    "Murrurundi": "19:34",
+    "Scone": "20:18",
+    "Aberdeen": "20:34",
+    "Muswellbrook": "21:36"
+   }
+  },
+  {
+   "no": "546",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "14:21",
+    "Boggabri Coal Loader Junction": "14:51",
+    "Boggabri": "14:58",
+    "Gunnedah": "15:53",
+    "Werris Creek": "18:12",
+    "Quirindi": "18:39",
+    "Willow Tree": "19:02",
+    "Murrurundi": "20:24",
+    "Scone": "21:29",
+    "Aberdeen": "21:45",
+    "Muswellbrook": "22:09"
+   }
+  },
+  {
+   "no": "548",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "15:52",
+    "Boggabri": "16:13",
+    "Gunnedah": "17:08",
+    "Werris Creek": "19:01",
+    "Quirindi": "19:40",
+    "Willow Tree": "20:03",
+    "Murrurundi": "21:26",
+    "Scone": "22:13",
+    "Aberdeen": "22:39",
+    "Muswellbrook": "22:53"
+   }
+  },
+  {
+   "no": "502",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Werris Creek": "20:02",
+    "Quirindi": "20:29",
+    "Willow Tree": "20:52",
+    "Murrurundi": "22:14",
+    "Scone": "23:03",
+    "Aberdeen": "23:19",
+    "Muswellbrook": "23:57"
+   }
+  },
+  {
+   "no": "504",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "16:40",
+    "Boggabri Coal Loader Junction": "17:10",
+    "Boggabri": "17:33",
+    "Gunnedah": "18:15",
+    "Werris Creek": "20:56",
+    "Quirindi": "21:23",
+    "Willow Tree": "21:46",
+    "Murrurundi": "23:04",
+    "Scone": "23:47",
+    "Aberdeen": "00:03",
+    "Muswellbrook": "01:04"
+   }
+  },
+  {
+   "no": "506",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "17:52",
+    "Boggabri": "17:59",
+    "Gunnedah": "20:09",
+    "Werris Creek": "22:18",
+    "Quirindi": "22:55",
+    "Willow Tree": "23:18",
+    "Murrurundi": "00:39",
+    "Scone": "01:33",
+    "Aberdeen": "01:49",
+    "Muswellbrook": "02:09"
+   }
+  },
+  {
+   "no": "508",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "19:11",
+    "Boggabri Coal Loader Junction": "19:41",
+    "Boggabri": "20:31",
+    "Gunnedah": "21:23",
+    "Werris Creek": "23:22",
+    "Quirindi": "23:49",
+    "Willow Tree": "00:12",
+    "Murrurundi": "01:34",
+    "Scone": "02:17",
+    "Aberdeen": "02:49",
+    "Muswellbrook": "03:03"
+   }
+  },
+  {
+   "no": "510",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "20:55",
+    "Boggabri": "21:02",
+    "Gunnedah": "21:55",
+    "Werris Creek": "00:00",
+    "Quirindi": "00:37",
+    "Willow Tree": "01:10",
+    "Murrurundi": "02:29",
+    "Scone": "03:12",
+    "Aberdeen": "03:49",
+    "Muswellbrook": "04:03"
+   }
+  },
+  {
+   "no": "512",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "21:17",
+    "Boggabri Coal Loader Junction": "21:47",
+    "Boggabri": "21:54",
+    "Gunnedah": "22:46",
+    "Werris Creek": "00:53",
+    "Quirindi": "01:30",
+    "Willow Tree": "01:53",
+    "Murrurundi": "03:25",
+    "Scone": "04:08",
+    "Aberdeen": "04:24",
+    "Muswellbrook": "04:38"
+   }
+  },
+  {
+   "no": "514",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "21:48",
+    "Boggabri Coal Loader Junction": "22:18",
+    "Boggabri": "22:25",
+    "Gunnedah": "23:17",
+    "Werris Creek": "01:46",
+    "Quirindi": "02:13",
+    "Willow Tree": "02:46",
+    "Murrurundi": "04:17",
+    "Scone": "05:29",
+    "Aberdeen": "06:24",
+    "Muswellbrook": "06:44"
+   }
+  },
+  {
+   "no": "516",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "22:52",
+    "Boggabri": "23:10",
+    "Gunnedah": "00:09",
+    "Werris Creek": "02:20",
+    "Quirindi": "03:01",
+    "Willow Tree": "03:35",
+    "Murrurundi": "05:14",
+    "Scone": "06:18",
+    "Aberdeen": "07:15",
+    "Muswellbrook": "07:39"
+   }
+  },
+  {
+   "no": "5420",
+   "day": "THU",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Moree Wheat Sidings": "20:03",
+    "Bellata": "22:00",
+    "Narrabri Junction": "23:06",
+    "Narrabri Coal Junction": "00:01",
+    "Boggabri Coal Loader Junction": "00:31",
+    "Boggabri": "00:38",
+    "Gunnedah": "01:30",
+    "Werris Creek": "03:20",
+    "Quirindi": "03:47",
+    "Willow Tree": "04:30",
+    "Murrurundi": "06:07",
+    "Scone": "07:33",
+    "Aberdeen": "07:56",
+    "Muswellbrook": "08:22"
+   }
+  },
+  {
+   "no": "518",
+   "day": "THU",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "23:55",
+    "Boggabri Coal Loader Junction": "00:25",
+    "Boggabri": "00:38",
+    "Gunnedah": "01:30",
+    "Werris Creek": "03:20",
+    "Quirindi": "03:47",
+    "Willow Tree": "04:30",
+    "Murrurundi": "06:07",
+    "Scone": "07:33",
+    "Aberdeen": "07:56",
+    "Muswellbrook": "08:22"
+   }
+  },
+  {
+   "no": "520",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "01:02",
+    "Boggabri": "01:23",
+    "Gunnedah": "02:15",
+    "Werris Creek": "04:08",
+    "Quirindi": "04:35",
+    "Willow Tree": "05:20",
+    "Murrurundi": "06:59",
+    "Scone": "08:24",
+    "Aberdeen": "08:40",
+    "Muswellbrook": "09:14"
+   }
+  },
+  {
+   "no": "522",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "01:15",
+    "Boggabri Coal Loader Junction": "01:45",
+    "Boggabri": "01:52",
+    "Gunnedah": "03:07",
+    "Werris Creek": "05:43",
+    "Quirindi": "06:10",
+    "Willow Tree": "06:33",
+    "Murrurundi": "08:32",
+    "Scone": "09:16",
+    "Aberdeen": "09:32",
+    "Muswellbrook": "10:17"
+   }
+  },
+  {
+   "no": "5444",
+   "day": "FRI",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Narrabri Junction": "00:35",
+    "Narrabri Coal Junction": "02:11",
+    "Boggabri Coal Loader Junction": "02:41",
+    "Boggabri": "02:48",
+    "Gunnedah": "03:40",
+    "Werris Creek": "06:33",
+    "Quirindi": "07:00",
+    "Willow Tree": "07:45",
+    "Murrurundi": "09:24",
+    "Scone": "10:07",
+    "Aberdeen": "10:23",
+    "Muswellbrook": "11:07"
+   }
+  },
+  {
+   "no": "524",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "02:11",
+    "Boggabri Coal Loader Junction": "02:41",
+    "Boggabri": "02:48",
+    "Gunnedah": "03:40",
+    "Werris Creek": "06:33",
+    "Quirindi": "07:00",
+    "Willow Tree": "07:45",
+    "Murrurundi": "09:24",
+    "Scone": "10:07",
+    "Aberdeen": "10:23",
+    "Muswellbrook": "11:07"
+   }
+  },
+  {
+   "no": "526",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "03:27",
+    "Boggabri Coal Loader Junction": "03:57",
+    "Boggabri": "04:04",
+    "Gunnedah": "04:46",
+    "Werris Creek": "07:27",
+    "Quirindi": "07:54",
+    "Willow Tree": "08:37",
+    "Murrurundi": "10:16",
+    "Scone": "10:59",
+    "Aberdeen": "11:15",
+    "Muswellbrook": "11:39"
+   }
+  },
+  {
+   "no": "528",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "04:26",
+    "Boggabri Coal Loader Junction": "04:56",
+    "Boggabri": "05:03",
+    "Gunnedah": "05:45",
+    "Werris Creek": "08:15",
+    "Quirindi": "08:42",
+    "Willow Tree": "09:30",
+    "Murrurundi": "10:54",
+    "Scone": "11:37",
+    "Aberdeen": "12:21",
+    "Muswellbrook": "12:57"
+   }
+  },
+  {
+   "no": "530",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "06:02",
+    "Boggabri": "06:09",
+    "Gunnedah": "07:41",
+    "Werris Creek": "09:42",
+    "Quirindi": "10:09",
+    "Willow Tree": "10:32",
+    "Murrurundi": "11:46",
+    "Scone": "12:49",
+    "Aberdeen": "13:05",
+    "Muswellbrook": "13:55"
+   }
+  },
+  {
+   "no": "532",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "06:25",
+    "Boggabri Coal Loader Junction": "06:55",
+    "Boggabri": "07:02",
+    "Gunnedah": "08:25",
+    "Werris Creek": "10:30",
+    "Quirindi": "10:57",
+    "Willow Tree": "11:20",
+    "Murrurundi": "12:57",
+    "Scone": "14:06",
+    "Aberdeen": "14:22",
+    "Muswellbrook": "14:36"
+   }
+  },
+  {
+   "no": "534",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "07:47",
+    "Boggabri": "08:06",
+    "Gunnedah": "09:09",
+    "Werris Creek": "11:30",
+    "Quirindi": "11:57",
+    "Willow Tree": "12:20",
+    "Murrurundi": "14:40",
+    "Scone": "15:23",
+    "Aberdeen": "15:39",
+    "Muswellbrook": "15:53"
+   }
+  },
+  {
+   "no": "536",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "10:15",
+    "Boggabri": "10:22",
+    "Gunnedah": "11:04",
+    "Werris Creek": "12:55",
+    "Quirindi": "13:22",
+    "Willow Tree": "13:45",
+    "Murrurundi": "15:25",
+    "Scone": "16:08",
+    "Aberdeen": "16:34",
+    "Muswellbrook": "16:48"
+   }
+  },
+  {
+   "no": "538",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "10:35",
+    "Boggabri Coal Loader Junction": "11:05",
+    "Boggabri": "11:12",
+    "Gunnedah": "11:54",
+    "Werris Creek": "13:44",
+    "Quirindi": "14:11",
+    "Willow Tree": "15:00",
+    "Murrurundi": "16:17",
+    "Scone": "17:00",
+    "Aberdeen": "17:21",
+    "Muswellbrook": "17:35"
+   }
+  },
+  {
+   "no": "5132",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Narrabri Junction": "11:48",
+    "Narrabri Coal Junction": "12:25",
+    "Boggabri Coal Loader Junction": "12:46",
+    "Boggabri": "12:57",
+    "Gunnedah": "13:29",
+    "Werris Creek": "16:03",
+    "Quirindi": "16:22",
+    "Willow Tree": "16:38",
+    "Murrurundi": "17:23",
+    "Scone": "17:53",
+    "Aberdeen": "18:27",
+    "Muswellbrook": "18:40"
+   }
+  },
+  {
+   "no": "540",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "11:32",
+    "Boggabri": "11:54",
+    "Gunnedah": "12:57",
+    "Werris Creek": "15:11",
+    "Quirindi": "15:38",
+    "Willow Tree": "16:01",
+    "Murrurundi": "18:17",
+    "Scone": "19:14",
+    "Aberdeen": "19:56",
+    "Muswellbrook": "20:10"
+   }
+  },
+  {
+   "no": "542",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "12:49",
+    "Boggabri Coal Loader Junction": "13:19",
+    "Boggabri": "13:36",
+    "Gunnedah": "14:40",
+    "Werris Creek": "16:55",
+    "Quirindi": "17:22",
+    "Willow Tree": "18:15",
+    "Murrurundi": "19:45",
+    "Scone": "21:01",
+    "Aberdeen": "21:17",
+    "Muswellbrook": "21:31"
+   }
+  },
+  {
+   "no": "544",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "14:10",
+    "Boggabri Coal Loader Junction": "14:40",
+    "Boggabri": "14:47",
+    "Gunnedah": "16:10",
+    "Werris Creek": "18:28",
+    "Quirindi": "18:55",
+    "Willow Tree": "19:22",
+    "Murrurundi": "20:38",
+    "Scone": "21:27",
+    "Aberdeen": "21:43",
+    "Muswellbrook": "22:01"
+   }
+  },
+  {
+   "no": "5112",
+   "day": "FRI",
+   "operator": "QUB",
+   "commodity": "General Freight",
+   "lengthM": 800,
+   "times": {
+    "Narrabri Junction": "17:03",
+    "Narrabri Coal Junction": "17:40",
+    "Boggabri Coal Loader Junction": "18:04",
+    "Boggabri": "18:16",
+    "Gunnedah": "18:58",
+    "Werris Creek": "20:24",
+    "Quirindi": "20:47",
+    "Willow Tree": "21:01",
+    "Murrurundi": "21:41",
+    "Scone": "22:12",
+    "Aberdeen": "22:24",
+    "Muswellbrook": "22:43"
+   }
+  },
+  {
+   "no": "502",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "15:07",
+    "Boggabri": "15:26",
+    "Gunnedah": "17:32",
+    "Werris Creek": "19:21",
+    "Quirindi": "19:48",
+    "Willow Tree": "20:21",
+    "Murrurundi": "22:43",
+    "Scone": "23:26",
+    "Aberdeen": "23:42",
+    "Muswellbrook": "00:22"
+   }
+  },
+  {
+   "no": "504",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "18:37",
+    "Boggabri": "18:56",
+    "Gunnedah": "19:38",
+    "Werris Creek": "21:18",
+    "Quirindi": "21:45",
+    "Willow Tree": "22:14",
+    "Murrurundi": "23:32",
+    "Scone": "00:15",
+    "Aberdeen": "00:31",
+    "Muswellbrook": "01:18"
+   }
+  },
+  {
+   "no": "506",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "18:46",
+    "Boggabri Coal Loader Junction": "19:16",
+    "Boggabri": "19:23",
+    "Gunnedah": "20:25",
+    "Werris Creek": "22:12",
+    "Quirindi": "22:39",
+    "Willow Tree": "23:02",
+    "Murrurundi": "00:46",
+    "Scone": "01:29",
+    "Aberdeen": "01:56",
+    "Muswellbrook": "02:24"
+   }
+  },
+  {
+   "no": "508",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "19:56",
+    "Boggabri Coal Loader Junction": "20:26",
+    "Boggabri": "20:33",
+    "Gunnedah": "21:15",
+    "Werris Creek": "23:03",
+    "Quirindi": "23:30",
+    "Willow Tree": "23:53",
+    "Murrurundi": "01:37",
+    "Scone": "02:20",
+    "Aberdeen": "02:37",
+    "Muswellbrook": "02:51"
+   }
+  },
+  {
+   "no": "5976",
+   "day": "FRI",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": null,
+   "times": {
+    "Moree Wheat Sidings": "11:00",
+    "Bellata": "16:24",
+    "Narrabri Junction": "18:05",
+    "Narrabri Coal Junction": "19:55",
+    "Boggabri Coal Loader Junction": "20:25",
+    "Boggabri": "20:32",
+    "Gunnedah": "21:14",
+    "Werris Creek": "23:51",
+    "Quirindi": "00:18",
+    "Willow Tree": "00:56",
+    "Murrurundi": "02:24",
+    "Scone": "03:07",
+    "Aberdeen": "03:23",
+    "Muswellbrook": "03:37"
+   }
+  },
+  {
+   "no": "510",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "21:02",
+    "Boggabri": "21:09",
+    "Gunnedah": "22:01",
+    "Werris Creek": "23:51",
+    "Quirindi": "00:18",
+    "Willow Tree": "00:55",
+    "Murrurundi": "02:24",
+    "Scone": "03:07",
+    "Aberdeen": "03:23",
+    "Muswellbrook": "03:37"
+   }
+  },
+  {
+   "no": "512",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "21:26",
+    "Boggabri Coal Loader Junction": "21:56",
+    "Boggabri": "22:03",
+    "Gunnedah": "22:51",
+    "Werris Creek": "00:39",
+    "Quirindi": "01:06",
+    "Willow Tree": "01:40",
+    "Murrurundi": "03:16",
+    "Scone": "03:59",
+    "Aberdeen": "04:15",
+    "Muswellbrook": "04:36"
+   }
+  },
+  {
+   "no": "514",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "22:25",
+    "Boggabri": "22:42",
+    "Gunnedah": "23:35",
+    "Werris Creek": "01:29",
+    "Quirindi": "01:56",
+    "Willow Tree": "02:30",
+    "Murrurundi": "04:08",
+    "Scone": "04:51",
+    "Aberdeen": "05:07",
+    "Muswellbrook": "05:49"
+   }
+  },
+  {
+   "no": "516",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "22:37",
+    "Boggabri Coal Loader Junction": "23:07",
+    "Boggabri": "23:27",
+    "Gunnedah": "00:19",
+    "Werris Creek": "02:17",
+    "Quirindi": "02:44",
+    "Willow Tree": "03:35",
+    "Murrurundi": "05:00",
+    "Scone": "06:05",
+    "Aberdeen": "06:35",
+    "Muswellbrook": "07:04"
+   }
+  },
+  {
+   "no": "518",
+   "day": "FRI",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "23:52",
+    "Boggabri": "23:59",
+    "Gunnedah": "01:03",
+    "Werris Creek": "03:10",
+    "Quirindi": "03:50",
+    "Willow Tree": "04:13",
+    "Murrurundi": "05:59",
+    "Scone": "06:54",
+    "Aberdeen": "07:35",
+    "Muswellbrook": "08:15"
+   }
+  },
+  {
+   "no": "5430",
+   "day": "FRI",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Moree Wheat Sidings": "20:03",
+    "Bellata": "22:05",
+    "Narrabri Junction": "23:16",
+    "Narrabri Coal Junction": "00:16",
+    "Boggabri Coal Loader Junction": "00:46",
+    "Boggabri": "00:53",
+    "Gunnedah": "02:02",
+    "Werris Creek": "04:10",
+    "Quirindi": "04:51",
+    "Willow Tree": "05:25",
+    "Murrurundi": "06:51",
+    "Scone": "07:53",
+    "Aberdeen": "08:32",
+    "Muswellbrook": "08:46"
+   }
+  },
+  {
+   "no": "520",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "00:16",
+    "Boggabri Coal Loader Junction": "00:46",
+    "Boggabri": "00:53",
+    "Gunnedah": "02:02",
+    "Werris Creek": "04:10",
+    "Quirindi": "04:51",
+    "Willow Tree": "05:25",
+    "Murrurundi": "06:51",
+    "Scone": "07:53",
+    "Aberdeen": "08:32",
+    "Muswellbrook": "08:46"
+   }
+  },
+  {
+   "no": "522",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "01:22",
+    "Boggabri": "01:39",
+    "Gunnedah": "03:16",
+    "Werris Creek": "05:19",
+    "Quirindi": "05:46",
+    "Willow Tree": "06:20",
+    "Murrurundi": "07:49",
+    "Scone": "08:43",
+    "Aberdeen": "09:15",
+    "Muswellbrook": "09:29"
+   }
+  },
+  {
+   "no": "524",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "01:46",
+    "Boggabri Coal Loader Junction": "02:16",
+    "Boggabri": "02:33",
+    "Gunnedah": "04:01",
+    "Werris Creek": "06:15",
+    "Quirindi": "06:42",
+    "Willow Tree": "07:23",
+    "Murrurundi": "08:44",
+    "Scone": "09:39",
+    "Aberdeen": "10:05",
+    "Muswellbrook": "10:19"
+   }
+  },
+  {
+   "no": "5446",
+   "day": "SAT",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Narrabri Junction": "02:41",
+    "Narrabri Coal Junction": "03:21",
+    "Boggabri Coal Loader Junction": "03:51",
+    "Boggabri": "03:58",
+    "Gunnedah": "04:41",
+    "Werris Creek": "07:22",
+    "Quirindi": "07:49",
+    "Willow Tree": "08:22",
+    "Murrurundi": "09:43",
+    "Scone": "10:29",
+    "Aberdeen": "10:45",
+    "Muswellbrook": "10:59"
+   }
+  },
+  {
+   "no": "526",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "03:22",
+    "Boggabri Coal Loader Junction": "03:52",
+    "Boggabri": "03:59",
+    "Gunnedah": "04:41",
+    "Werris Creek": "07:22",
+    "Quirindi": "07:49",
+    "Willow Tree": "08:22",
+    "Murrurundi": "09:43",
+    "Scone": "10:29",
+    "Aberdeen": "10:45",
+    "Muswellbrook": "10:59"
+   }
+  },
+  {
+   "no": "528",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "04:42",
+    "Boggabri": "04:49",
+    "Gunnedah": "05:31",
+    "Werris Creek": "08:53",
+    "Quirindi": "09:30",
+    "Willow Tree": "09:53",
+    "Murrurundi": "11:12",
+    "Scone": "12:05",
+    "Aberdeen": "12:21",
+    "Muswellbrook": "12:56"
+   }
+  },
+  {
+   "no": "530",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "05:34",
+    "Boggabri Coal Loader Junction": "06:04",
+    "Boggabri": "06:11",
+    "Gunnedah": "06:53",
+    "Werris Creek": "09:54",
+    "Quirindi": "10:31",
+    "Willow Tree": "10:54",
+    "Murrurundi": "12:34",
+    "Scone": "13:54",
+    "Aberdeen": "14:10",
+    "Muswellbrook": "14:24"
+   }
+  },
+  {
+   "no": "532",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "06:32",
+    "Boggabri": "06:53",
+    "Gunnedah": "07:48",
+    "Werris Creek": "10:45",
+    "Quirindi": "11:45",
+    "Willow Tree": "12:08",
+    "Murrurundi": "14:12",
+    "Scone": "15:05",
+    "Aberdeen": "15:21",
+    "Muswellbrook": "16:04"
+   }
+  },
+  {
+   "no": "534",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "08:03",
+    "Boggabri Coal Loader Junction": "08:33",
+    "Boggabri": "08:40",
+    "Gunnedah": "09:22",
+    "Werris Creek": "11:40",
+    "Quirindi": "12:47",
+    "Willow Tree": "13:10",
+    "Murrurundi": "15:22",
+    "Scone": "16:05",
+    "Aberdeen": "16:21",
+    "Muswellbrook": "16:40"
+   }
+  },
+  {
+   "no": "536",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "09:47",
+    "Boggabri Coal Loader Junction": "10:17",
+    "Boggabri": "10:24",
+    "Gunnedah": "11:06",
+    "Werris Creek": "13:17",
+    "Quirindi": "13:44",
+    "Willow Tree": "14:41",
+    "Murrurundi": "16:14",
+    "Scone": "16:57",
+    "Aberdeen": "17:13",
+    "Muswellbrook": "17:27"
+   }
+  },
+  {
+   "no": "538",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "10:47",
+    "Boggabri": "10:54",
+    "Gunnedah": "11:57",
+    "Werris Creek": "15:11",
+    "Quirindi": "15:38",
+    "Willow Tree": "16:12",
+    "Murrurundi": "17:41",
+    "Scone": "18:31",
+    "Aberdeen": "18:47",
+    "Muswellbrook": "19:05"
+   }
+  },
+  {
+   "no": "540",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "11:16",
+    "Boggabri Coal Loader Junction": "11:46",
+    "Boggabri": "11:53",
+    "Gunnedah": "13:16",
+    "Werris Creek": "16:05",
+    "Quirindi": "16:32",
+    "Willow Tree": "17:00",
+    "Murrurundi": "18:33",
+    "Scone": "19:18",
+    "Aberdeen": "19:50",
+    "Muswellbrook": "20:04"
+   }
+  },
+  {
+   "no": "542",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "12:11",
+    "Boggabri Coal Loader Junction": "12:41",
+    "Boggabri": "12:48",
+    "Gunnedah": "14:02",
+    "Werris Creek": "16:55",
+    "Quirindi": "17:22",
+    "Willow Tree": "17:45",
+    "Murrurundi": "19:19",
+    "Scone": "20:02",
+    "Aberdeen": "21:14",
+    "Muswellbrook": "21:28"
+   }
+  },
+  {
+   "no": "544",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "13:17",
+    "Boggabri": "13:36",
+    "Gunnedah": "14:46",
+    "Werris Creek": "17:44",
+    "Quirindi": "18:11",
+    "Willow Tree": "18:38",
+    "Murrurundi": "20:11",
+    "Scone": "21:19",
+    "Aberdeen": "21:47",
+    "Muswellbrook": "22:01"
+   }
+  },
+  {
+   "no": "546",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "14:40",
+    "Boggabri Coal Loader Junction": "15:10",
+    "Boggabri": "15:17",
+    "Gunnedah": "16:20",
+    "Werris Creek": "18:33",
+    "Quirindi": "19:00",
+    "Willow Tree": "19:23",
+    "Murrurundi": "22:07",
+    "Scone": "22:50",
+    "Aberdeen": "23:06",
+    "Muswellbrook": "23:20"
+   }
+  },
+  {
+   "no": "502",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "16:30",
+    "Boggabri Coal Loader Junction": "17:00",
+    "Boggabri": "17:07",
+    "Gunnedah": "18:06",
+    "Werris Creek": "20:25",
+    "Quirindi": "20:52",
+    "Willow Tree": "21:25",
+    "Murrurundi": "23:00",
+    "Scone": "23:43",
+    "Aberdeen": "23:59",
+    "Muswellbrook": "00:13"
+   }
+  },
+  {
+   "no": "504",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "17:27",
+    "Boggabri": "17:46",
+    "Gunnedah": "18:56",
+    "Werris Creek": "21:10",
+    "Quirindi": "21:37",
+    "Willow Tree": "22:15",
+    "Murrurundi": "23:52",
+    "Scone": "00:35",
+    "Aberdeen": "00:51",
+    "Muswellbrook": "01:20"
+   }
+  },
+  {
+   "no": "5976",
+   "day": "SAT",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": null,
+   "times": {
+    "Moree Wheat Sidings": "11:00",
+    "Bellata": "16:24",
+    "Narrabri Junction": "18:03",
+    "Narrabri Coal Junction": "18:41",
+    "Boggabri Coal Loader Junction": "19:11",
+    "Boggabri": "19:18",
+    "Gunnedah": "20:00",
+    "Werris Creek": "22:00",
+    "Quirindi": "22:27",
+    "Willow Tree": "23:10",
+    "Murrurundi": "00:44",
+    "Scone": "01:27",
+    "Aberdeen": "01:43",
+    "Muswellbrook": "02:13"
+   }
+  },
+  {
+   "no": "506",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "18:41",
+    "Boggabri Coal Loader Junction": "19:11",
+    "Boggabri": "19:18",
+    "Gunnedah": "20:00",
+    "Werris Creek": "22:00",
+    "Quirindi": "22:27",
+    "Willow Tree": "23:10",
+    "Murrurundi": "00:44",
+    "Scone": "01:27",
+    "Aberdeen": "01:43",
+    "Muswellbrook": "02:13"
+   }
+  },
+  {
+   "no": "508",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "19:10",
+    "Boggabri Coal Loader Junction": "19:40",
+    "Boggabri": "19:57",
+    "Gunnedah": "20:44",
+    "Werris Creek": "22:50",
+    "Quirindi": "23:17",
+    "Willow Tree": "00:05",
+    "Murrurundi": "01:36",
+    "Scone": "02:19",
+    "Aberdeen": "02:35",
+    "Muswellbrook": "03:04"
+   }
+  },
+  {
+   "no": "510",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "19:53",
+    "Boggabri Coal Loader Junction": "20:23",
+    "Boggabri": "20:30",
+    "Gunnedah": "21:12",
+    "Werris Creek": "23:46",
+    "Quirindi": "00:13",
+    "Willow Tree": "00:54",
+    "Murrurundi": "02:28",
+    "Scone": "03:28",
+    "Aberdeen": "03:44",
+    "Muswellbrook": "04:02"
+   }
+  },
+  {
+   "no": "512",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "20:48",
+    "Boggabri Coal Loader Junction": "21:18",
+    "Boggabri": "21:25",
+    "Gunnedah": "22:07",
+    "Werris Creek": "00:34",
+    "Quirindi": "01:01",
+    "Willow Tree": "01:35",
+    "Murrurundi": "03:20",
+    "Scone": "04:12",
+    "Aberdeen": "04:28",
+    "Muswellbrook": "04:42"
+   }
+  },
+  {
+   "no": "514",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "21:43",
+    "Boggabri": "21:50",
+    "Gunnedah": "22:53",
+    "Werris Creek": "01:22",
+    "Quirindi": "01:49",
+    "Willow Tree": "02:35",
+    "Murrurundi": "04:12",
+    "Scone": "04:55",
+    "Aberdeen": "05:11",
+    "Muswellbrook": "05:25"
+   }
+  },
+  {
+   "no": "516",
+   "day": "SAT",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "22:57",
+    "Boggabri": "23:18",
+    "Gunnedah": "00:00",
+    "Werris Creek": "02:47",
+    "Quirindi": "03:14",
+    "Willow Tree": "03:47",
+    "Murrurundi": "05:39",
+    "Scone": "06:55",
+    "Aberdeen": "07:25",
+    "Muswellbrook": "07:39"
+   }
+  },
+  {
+   "no": "5420",
+   "day": "SAT",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Moree Wheat Sidings": "19:33",
+    "Bellata": "21:20",
+    "Narrabri Junction": "22:26",
+    "Narrabri Coal Junction": "00:06",
+    "Boggabri Coal Loader Junction": "00:36",
+    "Boggabri": "00:43",
+    "Gunnedah": "01:25",
+    "Werris Creek": "04:19",
+    "Quirindi": "04:56",
+    "Willow Tree": "05:37",
+    "Murrurundi": "07:06",
+    "Scone": "07:49",
+    "Aberdeen": "08:18",
+    "Muswellbrook": "08:32"
+   }
+  },
+  {
+   "no": "518",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "00:06",
+    "Boggabri Coal Loader Junction": "00:36",
+    "Boggabri": "00:43",
+    "Gunnedah": "01:25",
+    "Werris Creek": "04:19",
+    "Quirindi": "04:56",
+    "Willow Tree": "05:37",
+    "Murrurundi": "07:06",
+    "Scone": "07:49",
+    "Aberdeen": "08:18",
+    "Muswellbrook": "08:32"
+   }
+  },
+  {
+   "no": "526",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "01:02",
+    "Boggabri": "01:09",
+    "Gunnedah": "02:44",
+    "Werris Creek": "05:17",
+    "Quirindi": "05:44",
+    "Willow Tree": "06:20",
+    "Murrurundi": "07:58",
+    "Scone": "08:41",
+    "Aberdeen": "08:57",
+    "Muswellbrook": "09:21"
+   }
+  },
+  {
+   "no": "5448",
+   "day": "SUN",
+   "operator": "SSR",
+   "commodity": "Grain",
+   "lengthM": 1024,
+   "times": {
+    "Narrabri Junction": "01:11",
+    "Narrabri Coal Junction": "02:16",
+    "Boggabri Coal Loader Junction": "02:46",
+    "Boggabri": "02:53",
+    "Gunnedah": "03:35",
+    "Werris Creek": "06:11",
+    "Quirindi": "06:38",
+    "Willow Tree": "07:13",
+    "Murrurundi": "08:50",
+    "Scone": "09:33",
+    "Aberdeen": "09:49",
+    "Muswellbrook": "10:03"
+   }
+  },
+  {
+   "no": "528",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "02:16",
+    "Boggabri Coal Loader Junction": "02:46",
+    "Boggabri": "02:53",
+    "Gunnedah": "03:35",
+    "Werris Creek": "06:11",
+    "Quirindi": "06:38",
+    "Willow Tree": "07:13",
+    "Murrurundi": "08:50",
+    "Scone": "09:33",
+    "Aberdeen": "09:49",
+    "Muswellbrook": "10:03"
+   }
+  },
+  {
+   "no": "530",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "03:12",
+    "Boggabri": "03:35",
+    "Gunnedah": "04:52",
+    "Werris Creek": "07:00",
+    "Quirindi": "07:27",
+    "Willow Tree": "08:00",
+    "Murrurundi": "09:42",
+    "Scone": "10:25",
+    "Aberdeen": "10:41",
+    "Muswellbrook": "10:55"
+   }
+  },
+  {
+   "no": "532",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "04:00",
+    "Boggabri Coal Loader Junction": "04:30",
+    "Boggabri": "04:52",
+    "Gunnedah": "06:19",
+    "Werris Creek": "07:54",
+    "Quirindi": "08:21",
+    "Willow Tree": "09:00",
+    "Murrurundi": "10:34",
+    "Scone": "11:17",
+    "Aberdeen": "11:33",
+    "Muswellbrook": "11:58"
+   }
+  },
+  {
+   "no": "534",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "05:12",
+    "Boggabri": "05:31",
+    "Gunnedah": "06:51",
+    "Werris Creek": "08:56",
+    "Quirindi": "09:23",
+    "Willow Tree": "10:00",
+    "Murrurundi": "11:19",
+    "Scone": "12:02",
+    "Aberdeen": "12:18",
+    "Muswellbrook": "12:58"
+   }
+  },
+  {
+   "no": "536",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "05:25",
+    "Boggabri Coal Loader Junction": "05:55",
+    "Boggabri": "06:44",
+    "Gunnedah": "07:41",
+    "Werris Creek": "09:46",
+    "Quirindi": "10:13",
+    "Willow Tree": "10:38",
+    "Murrurundi": "12:34",
+    "Scone": "13:54",
+    "Aberdeen": "14:10",
+    "Muswellbrook": "14:34"
+   }
+  },
+  {
+   "no": "538",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "07:15",
+    "Boggabri Coal Loader Junction": "07:45",
+    "Boggabri": "08:06",
+    "Gunnedah": "08:48",
+    "Werris Creek": "12:07",
+    "Quirindi": "12:34",
+    "Willow Tree": "13:15",
+    "Murrurundi": "15:09",
+    "Scone": "15:52",
+    "Aberdeen": "16:08",
+    "Muswellbrook": "16:22"
+   }
+  },
+  {
+   "no": "540",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "08:42",
+    "Boggabri": "08:49",
+    "Gunnedah": "10:53",
+    "Werris Creek": "12:55",
+    "Quirindi": "13:22",
+    "Willow Tree": "14:30",
+    "Murrurundi": "16:01",
+    "Scone": "16:44",
+    "Aberdeen": "17:01",
+    "Muswellbrook": "17:32"
+   }
+  },
+  {
+   "no": "542",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "10:18",
+    "Boggabri": "10:25",
+    "Gunnedah": "11:37",
+    "Werris Creek": "13:45",
+    "Quirindi": "14:56",
+    "Willow Tree": "15:19",
+    "Murrurundi": "16:53",
+    "Scone": "17:36",
+    "Aberdeen": "17:52",
+    "Muswellbrook": "18:16"
+   }
+  },
+  {
+   "no": "5132",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "General Freight",
+   "lengthM": 900,
+   "times": {
+    "Narrabri Junction": "11:48",
+    "Narrabri Coal Junction": "12:25",
+    "Boggabri Coal Loader Junction": "12:46",
+    "Boggabri": "12:57",
+    "Gunnedah": "13:29",
+    "Werris Creek": "16:09",
+    "Quirindi": "16:28",
+    "Willow Tree": "16:54",
+    "Murrurundi": "17:40",
+    "Scone": "18:21",
+    "Aberdeen": "18:34",
+    "Muswellbrook": "18:58"
+   }
+  },
+  {
+   "no": "544",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "10:25",
+    "Boggabri Coal Loader Junction": "10:55",
+    "Boggabri": "11:18",
+    "Gunnedah": "12:23",
+    "Werris Creek": "15:17",
+    "Quirindi": "15:44",
+    "Willow Tree": "16:07",
+    "Murrurundi": "18:37",
+    "Scone": "19:20",
+    "Aberdeen": "19:49",
+    "Muswellbrook": "20:03"
+   }
+  },
+  {
+   "no": "546",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "13:22",
+    "Boggabri": "13:29",
+    "Gunnedah": "14:49",
+    "Werris Creek": "16:56",
+    "Quirindi": "17:23",
+    "Willow Tree": "17:56",
+    "Murrurundi": "19:29",
+    "Scone": "20:12",
+    "Aberdeen": "20:28",
+    "Muswellbrook": "21:30"
+   }
+  },
+  {
+   "no": "548",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "14:00",
+    "Boggabri Coal Loader Junction": "14:30",
+    "Boggabri": "14:47",
+    "Gunnedah": "15:56",
+    "Werris Creek": "17:53",
+    "Quirindi": "18:20",
+    "Willow Tree": "18:43",
+    "Murrurundi": "19:57",
+    "Scone": "21:03",
+    "Aberdeen": "21:46",
+    "Muswellbrook": "22:00"
+   }
+  },
+  {
+   "no": "502",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "15:07",
+    "Boggabri": "15:26",
+    "Gunnedah": "16:40",
+    "Werris Creek": "18:41",
+    "Quirindi": "19:08",
+    "Willow Tree": "19:31",
+    "Murrurundi": "20:49",
+    "Scone": "22:39",
+    "Aberdeen": "22:55",
+    "Muswellbrook": "23:29"
+   }
+  },
+  {
+   "no": "504",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "16:29",
+    "Boggabri": "16:36",
+    "Gunnedah": "17:30",
+    "Werris Creek": "20:09",
+    "Quirindi": "20:49",
+    "Willow Tree": "21:12",
+    "Murrurundi": "22:34",
+    "Scone": "23:23",
+    "Aberdeen": "23:56",
+    "Muswellbrook": "00:10"
+   }
+  },
+  {
+   "no": "506",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "17:00",
+    "Boggabri Coal Loader Junction": "17:30",
+    "Boggabri": "17:37",
+    "Gunnedah": "18:19",
+    "Werris Creek": "21:10",
+    "Quirindi": "21:37",
+    "Willow Tree": "22:00",
+    "Murrurundi": "23:38",
+    "Scone": "00:21",
+    "Aberdeen": "00:37",
+    "Muswellbrook": "00:51"
+   }
+  },
+  {
+   "no": "508",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "17:29",
+    "Boggabri Coal Loader Junction": "17:59",
+    "Boggabri": "18:16",
+    "Gunnedah": "19:09",
+    "Werris Creek": "21:58",
+    "Quirindi": "22:25",
+    "Willow Tree": "22:48",
+    "Murrurundi": "00:30",
+    "Scone": "01:13",
+    "Aberdeen": "01:29",
+    "Muswellbrook": "01:55"
+   }
+  },
+  {
+   "no": "510",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "18:46",
+    "Boggabri Coal Loader Junction": "19:16",
+    "Boggabri": "19:23",
+    "Gunnedah": "20:05",
+    "Werris Creek": "22:31",
+    "Quirindi": "23:08",
+    "Willow Tree": "23:45",
+    "Murrurundi": "01:22",
+    "Scone": "02:05",
+    "Aberdeen": "02:21",
+    "Muswellbrook": "02:47"
+   }
+  },
+  {
+   "no": "512",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "19:45",
+    "Boggabri Coal Loader Junction": "20:15",
+    "Boggabri": "20:34",
+    "Gunnedah": "21:16",
+    "Werris Creek": "23:29",
+    "Quirindi": "23:56",
+    "Willow Tree": "00:35",
+    "Murrurundi": "02:19",
+    "Scone": "03:02",
+    "Aberdeen": "03:18",
+    "Muswellbrook": "03:32"
+   }
+  },
+  {
+   "no": "514",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "20:54",
+    "Boggabri": "21:01",
+    "Gunnedah": "22:04",
+    "Werris Creek": "00:17",
+    "Quirindi": "00:44",
+    "Willow Tree": "01:25",
+    "Murrurundi": "03:11",
+    "Scone": "03:54",
+    "Aberdeen": "04:10",
+    "Muswellbrook": "04:24"
+   }
+  },
+  {
+   "no": "516",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "21:31",
+    "Boggabri Coal Loader Junction": "22:01",
+    "Boggabri": "22:08",
+    "Gunnedah": "22:55",
+    "Werris Creek": "01:05",
+    "Quirindi": "01:32",
+    "Willow Tree": "02:20",
+    "Murrurundi": "03:49",
+    "Scone": "04:32",
+    "Aberdeen": "04:48",
+    "Muswellbrook": "05:13"
+   }
+  },
+  {
+   "no": "518",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Boggabri Coal Loader Junction": "22:27",
+    "Boggabri": "22:48",
+    "Gunnedah": "23:45",
+    "Werris Creek": "01:53",
+    "Quirindi": "02:20",
+    "Willow Tree": "03:10",
+    "Murrurundi": "04:41",
+    "Scone": "05:32",
+    "Aberdeen": "05:48",
+    "Muswellbrook": "06:46"
+   }
+  },
+  {
+   "no": "520",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "22:45",
+    "Boggabri Coal Loader Junction": "23:15",
+    "Boggabri": "23:35",
+    "Gunnedah": "00:38",
+    "Werris Creek": "02:44",
+    "Quirindi": "03:11",
+    "Willow Tree": "03:50",
+    "Murrurundi": "05:33",
+    "Scone": "06:16",
+    "Aberdeen": "07:00",
+    "Muswellbrook": "07:14"
+   }
+  },
+  {
+   "no": "5422",
+   "day": "SUN",
+   "operator": "PNB",
+   "commodity": "Grain",
+   "lengthM": 1020,
+   "times": {
+    "Moree Wheat Sidings": "20:03",
+    "Bellata": "22:00",
+    "Narrabri Junction": "23:11",
+    "Narrabri Coal Junction": "23:51",
+    "Boggabri Coal Loader Junction": "00:21",
+    "Boggabri": "00:28",
+    "Gunnedah": "01:18",
+    "Werris Creek": "03:32",
+    "Quirindi": "03:59",
+    "Willow Tree": "04:40",
+    "Murrurundi": "06:25",
+    "Scone": "07:18",
+    "Aberdeen": "07:34",
+    "Muswellbrook": "08:20"
+   }
+  },
+  {
+   "no": "522",
+   "day": "SUN",
+   "operator": "AVC",
+   "commodity": "Coal",
+   "lengthM": null,
+   "times": {
+    "Narrabri Coal Junction": "23:51",
+    "Boggabri Coal Loader Junction": "00:21",
+    "Boggabri": "00:28",
+    "Gunnedah": "01:18",
+    "Werris Creek": "03:32",
+    "Quirindi": "03:59",
+    "Willow Tree": "04:40",
+    "Murrurundi": "06:25",
+    "Scone": "07:18",
+    "Aberdeen": "07:34",
+    "Muswellbrook": "08:20"
+   }
+  }
+ ]
+}

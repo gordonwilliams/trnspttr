@@ -208,6 +208,19 @@ function estimatedWA(now: Date, pos: { lat: number; lng: number }, includeAll: b
 export const FREIGHT_CORRIDORS = [
   { label: 'Melbourne–Adelaide', file: '/freight-melbourne-adelaide.json', group: 'ARTC paths' },
   { label: 'Sydney–Melbourne', file: '/freight-sydney-melbourne.json', group: 'ARTC paths' },
+  // National freight (2026-12-29, Gordon: "All of them — go national
+  // freight"): remaining ARTC MTP corridors, same 15 Nov 2026 edition.
+  // Honest extents: Sydney–Brisbane modelled Islington Junction–Acacia
+  // Ridge/Bromelton; Adelaide–Kalgoorlie ends Parkeston (Perth section
+  // is WA network, not in MTP); Broken Hill modelled Cootamundra
+  // West–Crystal Brook; Maroona–Portland section is blank in the MTP
+  // (seasonal grain runs as-required) so it has a line but 0 paths.
+  { label: 'Sydney–Brisbane', file: '/freight-sydney-brisbane.json', group: 'ARTC paths' },
+  { label: 'Adelaide–Kalgoorlie (for Perth)', file: '/freight-adelaide-kalgoorlie.json', group: 'ARTC paths' },
+  { label: 'Sydney–Adelaide via Broken Hill', file: '/freight-broken-hill.json', group: 'ARTC paths' },
+  { label: 'Hunter Valley (Kooragang–Gulgong–Parkes)', file: '/freight-hunter-valley.json', group: 'ARTC paths' },
+  { label: 'Hunter Valley (Muswellbrook–Moree)', file: '/freight-hunter-moree.json', group: 'ARTC paths' },
+  { label: 'Maroona–Portland', file: '/freight-maroona-portland.json', group: 'ARTC paths' },
   // Vic freight from the 2016 V/Line Central Eastbound schedules
   // (Gordon's PDF, effective 4 July 2016). Clearly labelled 2016 —
   // times may have changed; his lineside observations suggest the
@@ -347,8 +360,9 @@ function estimatedFreight(
   const { day, mins } = vicNow(now);
   const out: LiveTrain[] = [];
   for (const path of data.paths) {
-    // A path may have started today or yesterday (overnight runs).
-    for (const startOffset of [0, -1]) {
+    // A path may have started today or up to three days ago
+    // (overnight runs; Adelaide–Kalgoorlie takes ~2–3 days).
+    for (const startOffset of [0, -1, -2, -3]) {
       if (path.day !== ((day + startOffset) % 7 + 7) % 7) continue;
       const t = mins - startOffset * 1440;
       const stops = path.stops;
@@ -486,6 +500,34 @@ const RAIL_REGIONS: [string, number, number, number, number][] = [
   ['riverina1', -36.25, 146.80, -34.75, 147.95],
   ['riverina2', -35.15, 147.45, -34.35, 149.85],
   ['macarthur', -34.55, 150.30, -33.85, 151.00],
+  // National freight corridors (2026-12-29): Hunter west/Moree,
+  // Portland, SA north/Nullarbor, Broken Hill line geometry.
+  ['hunterwest1', -32.65, 149.4, -32.05, 151.05],
+  ['hunterwest2', -32.55, 148.05, -31.6, 149.75],
+  ['hunterwest3', -33.35, 147.95, -32.05, 148.55],
+  ['moree1', -32.4, 150.45, -31.2, 151.05],
+  ['moree2', -31.5, 149.6, -30.15, 150.85],
+  ['moree3', -30.5, 149.55, -29.3, 150.05],
+  ['narromine1', -32.32, 148.14, -32.18, 148.32],
+  ['portland1', -38.05, 141.75, -37.3, 142.95],
+  ['portland2', -38.45, 141.4, -37.8, 142.1],
+  ['sa-north1', -35.0, 138.0, -33.55, 138.8],
+  ['sa-north2', -33.55, 137.45, -32.25, 138.45],
+  ['sa-north3', -32.65, 136.3, -30.95, 137.85],
+  ['sa-north4', -31.35, 134.15, -30.55, 136.55],
+  ['nullarbor1', -31.1, 132.3, -30.35, 134.85],
+  ['nullarbor2', -31.1, 130.15, -30.35, 132.6],
+  ['nullarbor3', -31.25, 127.85, -30.4, 130.65],
+  ['nullarbor4', -31.35, 126.05, -30.55, 128.35],
+  ['nullarbor5', -31.25, 123.4, -30.5, 126.55],
+  ['nullarbor6', -31.05, 121.15, -30.45, 123.65],
+  ['brokenhill1', -34.85, 147.6, -32.95, 148.4],
+  ['brokenhill2', -33.5, 146.15, -32.8, 148.4],
+  ['brokenhill3', -33.3, 144.0, -32.55, 146.45],
+  ['brokenhill4', -33.0, 142.15, -32.3, 144.25],
+  ['brokenhill5', -32.6, 140.3, -31.65, 142.65],
+  ['brokenhill6', -33.25, 138.55, -31.95, 141.1],
+  ['brokenhill7', -33.6, 137.95, -32.75, 138.95],
 ];
 function regionsAt(lat: number, lng: number): string[] {
   return RAIL_REGIONS
@@ -653,6 +695,9 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
   const [predictions, setPredictions] = useState<FreightPrediction[]>([]);
   const [freightSightingCount, setFreightSightingCount] = useState<number | null>(null);
   const freightSightingsRef = useRef<{ at: number; rows: FreightSighting[] } | null>(null);
+  // Freight corridor data is static per deploy and now national (several
+  // MB with polylines) — fetch each corridor once, not every 20 s refresh.
+  const freightDataRef = useRef(new Map<string, FreightData>());
   const [matchedTotal, setMatchedTotal] = useState<number | null>(null);
   const [treeOpen, setTreeOpen] = useState(false);
   const [showRoutes, setShowRoutes] = useState(() => {
@@ -784,9 +829,13 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
           const lines: Record<string, [number, number][]> = {};
           await Promise.all(FREIGHT_CORRIDORS.map(async (c) => {
             try {
-              const fRes = await fetch(`${c.file}?v=${Date.now()}`);
-              if (!fRes.ok) return;
-              const fData = (await fRes.json()) as FreightData;
+              let fData = freightDataRef.current.get(c.file);
+              if (!fData) {
+                const fRes = await fetch(c.file);
+                if (!fRes.ok) return;
+                fData = (await fRes.json()) as FreightData;
+                freightDataRef.current.set(c.file, fData);
+              }
               estimatedAll = [...estimatedAll,
                 ...estimatedFreight(fData, new Date(), pos, c.label)];
               upcoming[c.label] = upcomingFreight(fData, new Date());
@@ -1413,14 +1462,18 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
       </div>
       {filterMode === 'lines' && FREIGHT_CORRIDORS
         .filter((c) => selectedLines.has(freightKey(c.label))
-          && (freightUpcoming[c.label]?.length ?? 0) > 0)
+          && ((freightUpcoming[c.label]?.length ?? 0) > 0
+            || c.label === 'Maroona–Portland'))
         .map((c) => (
           <div className="card" key={c.label}>
             <strong>🚂 Upcoming {c.label} freight paths today</strong>
             {freightFireWarning(c.label, new Date()) && (
               <div className="small"><strong>{FREIGHT_FIRE_WARNING}</strong></div>
             )}
-            {freightUpcoming[c.label].map((u) => (
+            {c.label === 'Maroona–Portland' && (
+              <div className="muted small">No booked paths in the current ARTC Master Train Plan — Portland grain runs as-required, so there are no pins to show yet. The dashed line is the corridor; if a future timetable books paths, they’ll appear here.</div>
+            )}
+            {(freightUpcoming[c.label] ?? []).map((u) => (
               <div className="muted small" key={u}>{u}</div>
             ))}
             <div className="muted small">{c.label.includes('Maryvale')
