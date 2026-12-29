@@ -1,6 +1,6 @@
 /* TRNSPTTR service worker: makes the site installable and keeps the
    app shell available offline. Live data always comes from the network. */
-const CACHE = 'trnspttr-v41';
+const CACHE = 'trnspttr-v42';
 const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -24,6 +24,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   // Never cache API, auth, storage, or map tiles.
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return; // live data: network only
 
   if (request.mode === 'navigate') {
     // Network first for pages, fall back to cache offline. Only the app

@@ -35,6 +35,8 @@ interface NextTrain {
   etaAt: number; // epoch ms, estimated
   distanceKm: number;
   passing: boolean;
+  speedKmh: number;
+  fetchedAt: number;
 }
 
 function bearingTo(lat1: number, lng1: number, lat2: number, lng2: number): number {
@@ -77,6 +79,8 @@ function estimateNextTrains(cam: Railcam, trains: FeedTrain[], now: number): Nex
       etaAt: now + etaMin * 60000,
       distanceKm: dist,
       passing,
+      speedKmh,
+      fetchedAt: now,
     });
   }
   return out.sort((a, b) => a.etaAt - b.etaAt).slice(0, 3);
@@ -88,8 +92,9 @@ function etaText(train: NextTrain, now: number): string {
   const clock = new Date(train.etaAt).toLocaleTimeString('en-AU', {
     hour: 'numeric', minute: '2-digit',
   });
-  if (mins < 0.75) return `due any moment (~${clock})`;
-  if (mins < 1.75) return `arriving in ~1 min (${clock})`;
+  const secs = Math.max(0, Math.round((train.etaAt - now) / 1000));
+  if (secs < 45) return `due any moment (~${clock})`;
+  if (secs < 180) return `arriving in ~${Math.floor(secs / 60)}m ${String(secs % 60).padStart(2, '0')}s (${clock})`;
   return `arriving in ~${Math.round(mins)} min (${clock})`;
 }
 
@@ -103,7 +108,7 @@ function NextTrainBoard({ cam }: { cam: Railcam }) {
     const load = async () => {
       if (document.hidden) return;
       try {
-        const res = await fetch(`/api/trains?lat=${cam.lat}&lng=${cam.lng}`);
+        const res = await fetch(`/api/trains?lat=${cam.lat}&lng=${cam.lng}`, { cache: 'no-store' });
         if (!res.ok) throw new Error('feed');
         const data = await res.json();
         if (!alive) return;
@@ -114,7 +119,7 @@ function NextTrainBoard({ cam }: { cam: Railcam }) {
       }
     };
     load();
-    const poll = window.setInterval(load, 20000);
+    const poll = window.setInterval(load, 5000);
     const tick = window.setInterval(() => setNow(Date.now()), 1000);
     return () => {
       alive = false;
@@ -146,7 +151,7 @@ function NextTrainBoard({ cam }: { cam: Railcam }) {
       <div>
         🚂 <strong>Next train:</strong> {first.title} — <strong>{etaText(first, now)}</strong>
         {!first.passing && (
-          <span className="muted small"> · {first.distanceKm.toFixed(1)} km away</span>
+          <span className="muted small"> · {Math.max(0, first.distanceKm - ((now - first.fetchedAt) / 3600000) * (first.speedKmh / 1.2)).toFixed(1)} km away</span>
         )}
       </div>
       {rest.map((t) => (

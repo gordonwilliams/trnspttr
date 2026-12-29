@@ -4,6 +4,7 @@
     {
       "date": "2026-12-29",
       "items": [
+        "📹 Railcam Next train board now refreshes every 5 seconds with a live seconds countdown — and a caching bug that could freeze it on old times is fixed.",
         "📹 Railcams now tell you what's coming — while watching the South Yarra or Sunshine cam, a Next train board under the video counts down the next train due past the camera (line, destination, ~minutes and clock time), estimated from live train positions and updated every 20 seconds. No more staring at empty platforms wondering!",
         "🚂 Freight goes national on Live — tick Freight (timetable estimate) → ARTC paths for Sydney–Brisbane, Adelaide–Kalgoorlie (for Perth, across the Nullarbor), Sydney–Adelaide via Broken Hill, the Hunter Valley coal lines to Gulgong/Parkes and Moree, and Maroona–Portland. Booked paths from the ARTC Master Train Plan (15 Nov 2026) — freight may run early, late or not at all, and Portland grain runs as-required so it has a line but no booked pins yet. Grey pins follow the actual railway; tell us in Chat what you actually see!",
         "🚂 Maryvale paper train now estimated all the way to the mill — 9475's grey pin keeps going past Pakenham (9:00 pm weekdays) through Warragul, Moe and Morwell to Maryvale paper mill about 10:50 pm, and 9476 starts at the mill about 11:13 am for Pakenham 1:03 pm. Times beyond Pakenham are estimated from distance and average speed (~96 km, ~110 min) — they're not in the 2016 timetable, so tell us in Chat what you actually see!",
