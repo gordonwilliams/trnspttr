@@ -206,11 +206,20 @@ function estimatedWA(now: Date, pos: { lat: number; lng: number }, includeAll: b
 // scripts/build-freight-sydney-melbourne.py. Stop times are minutes
 // since midnight local time on the path's start day (may exceed 1440).
 export const FREIGHT_CORRIDORS = [
-  { label: 'Melbourne–Adelaide', file: '/freight-melbourne-adelaide.json' },
-  { label: 'Sydney–Melbourne', file: '/freight-sydney-melbourne.json' },
+  { label: 'Melbourne–Adelaide', file: '/freight-melbourne-adelaide.json', group: 'ARTC paths' },
+  { label: 'Sydney–Melbourne', file: '/freight-sydney-melbourne.json', group: 'ARTC paths' },
+  // Vic freight from the 2016 V/Line Central Eastbound schedules
+  // (Gordon's PDF, effective 4 July 2016). Clearly labelled 2016 —
+  // times may have changed; his lineside observations suggest the
+  // Pakenham timing of the Maryvale paper train is still similar.
+  { label: 'Melbourne–Gippsland (Maryvale paper train, 2016)', file: '/freight-vic-gippsland-2016.json', group: 'Vic freight (2016 timetable)' },
+  { label: 'Craigieburn–Brooklyn Hanson (2016)', file: '/freight-vic-brooklyn-2016.json', group: 'Vic freight (2016 timetable)' },
+  { label: 'Craigieburn–Melbourne Port (2016)', file: '/freight-vic-port-2016.json', group: 'Vic freight (2016 timetable)' },
 ];
-export const freightKey = (label: string) =>
-  `Freight (timetable estimate)|ARTC paths|${label}`;
+export const freightKey = (label: string) => {
+  const group = FREIGHT_CORRIDORS.find((c) => c.label === label)?.group ?? 'ARTC paths';
+  return `Freight (timetable estimate)|${group}|${label}`;
+};
 // Community-predicted freight (prototype): patterns mined client-side
 // from members' freight sightings. Opt-in only, never in Closest 20.
 export const PREDICTED_KEY =
@@ -591,7 +600,7 @@ interface LineSummary { state: string; mode: string; line: string; count: number
 const STATE_ORDER = ['Victoria', 'New South Wales', 'Queensland', 'South Australia',
   'Western Australia (estimated)', 'ACT', 'Freight (timetable estimate)', 'Heritage (scheduled)'];
 const SERVICE_ORDER = ['Metro', 'V/Line', 'Sydney Trains', 'NSW TrainLink', 'Sydney Metro',
-  'Queensland Rail', 'Adelaide Metro', 'Transperth', 'Canberra Light Rail', 'ARTC paths', 'Community predictions',
+  'Queensland Rail', 'Adelaide Metro', 'Transperth', 'Canberra Light Rail', 'ARTC paths', 'Vic freight (2016 timetable)', 'Community predictions',
   'Victoria', 'New South Wales', 'Queensland', 'South Australia', 'Western Australia', 'Tasmania'];
 const STATE_FULL: Record<string, string> = {
   VIC: 'Victoria', NSW: 'New South Wales', QLD: 'Queensland', SA: 'South Australia',
@@ -1225,7 +1234,7 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
     }
     for (const c of FREIGHT_CORRIDORS) {
       const key = freightKey(c.label);
-      add('Freight (timetable estimate)', 'ARTC paths',
+      add('Freight (timetable estimate)', c.group,
         { key, label: c.label, count: estimatedCounts[key] ?? 0 });
     }
     add('Freight (timetable estimate)', 'Community predictions',
@@ -1405,7 +1414,9 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
             {freightUpcoming[c.label].map((u) => (
               <div className="muted small" key={u}>{u}</div>
             ))}
-            <div className="muted small">Booked paths from the ARTC Master Train Plan — freight may run early, late or not at all. Grey dashed line on the map is the corridor; pins follow the actual railway.</div>
+            <div className="muted small">{c.group.startsWith('Vic freight')
+              ? 'Booked paths from a 2016 timetable — times may have changed, and freight may run early, late or not at all. Grey dashed line on the map is the corridor; pins follow the actual railway.'
+              : 'Booked paths from the ARTC Master Train Plan — freight may run early, late or not at all. Grey dashed line on the map is the corridor; pins follow the actual railway.'}</div>
           </div>
         ))}
       {filterMode === 'lines' && selectedLines.has(PREDICTED_KEY) && (

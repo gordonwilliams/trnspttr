@@ -30,6 +30,14 @@ CORRIDORS = {
         'freight-sydney-melbourne.json',
         ['melbourne', 'seymour', 'riverina1', 'riverina2',
          'southernhighlands', 'macarthur', 'sydney']),
+    # Vic freight from the 2016 V/Line Central Eastbound schedules
+    # (scripts/build-freight-vic-2016.py).
+    'vic-gippsland-2016': (
+        'freight-vic-gippsland-2016.json', ['melbourne', 'gippsland']),
+    'vic-brooklyn-2016': (
+        'freight-vic-brooklyn-2016.json', ['melbourne']),
+    'vic-port-2016': (
+        'freight-vic-port-2016.json', ['melbourne']),
 }
 CORRIDOR = sys.argv[1] if len(sys.argv) > 1 else 'melbourne-adelaide'
 DATA_FILE, REGIONS = CORRIDORS[CORRIDOR]
