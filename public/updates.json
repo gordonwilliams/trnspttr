@@ -4,17 +4,10 @@
     {
       "date": "2026-12-29",
       "items": [
-        "📹 Railcam Next train board now includes freight — under the South Yarra and Sunshine videos, a Next freight line shows the next booked freight path due past the camera (train number, operator, destination and ~time), from the ARTC booked paths and 2016 Vic freight timetables. Booked paths are estimates — freight may run early, late or not at all.",
-        "📹 Railcam Next train board fixed: it could wrongly say live times unavailable when the live feed was slow — it now loads much faster, retries quietly, and keeps the last good times instead of giving up.",
-        "📹 Railcam Next train board now refreshes every 5 seconds with a live seconds countdown — and a caching bug that could freeze it on old times is fixed.",
-        "📹 Railcams now tell you what's coming — while watching the South Yarra or Sunshine cam, a Next train board under the video counts down the next train due past the camera (line, destination, ~minutes and clock time), estimated from live train positions and updated every 20 seconds. No more staring at empty platforms wondering!",
-        "🚂 Freight goes national on Live — tick Freight (timetable estimate) → ARTC paths for Sydney–Brisbane, Adelaide–Kalgoorlie (for Perth, across the Nullarbor), Sydney–Adelaide via Broken Hill, the Hunter Valley coal lines to Gulgong/Parkes and Moree, and Maroona–Portland. Booked paths from the ARTC Master Train Plan (15 Nov 2026) — freight may run early, late or not at all, and Portland grain runs as-required so it has a line but no booked pins yet. Grey pins follow the actual railway; tell us in Chat what you actually see!",
-        "🚂 Maryvale paper train now estimated all the way to the mill — 9475's grey pin keeps going past Pakenham (9:00 pm weekdays) through Warragul, Moe and Morwell to Maryvale paper mill about 10:50 pm, and 9476 starts at the mill about 11:13 am for Pakenham 1:03 pm. Times beyond Pakenham are estimated from distance and average speed (~96 km, ~110 min) — they're not in the 2016 timetable, so tell us in Chat what you actually see!",
-        "🚂 More Vic freight on Live — the return workings join the 2016 routes (Maryvale paper train back through Pakenham about 1:03 pm weekdays, 1:20 pm weekends; Brooklyn Hanson and Melbourne Port returns), plus four new ticks under Freight → Vic freight (2016 timetable): Melbourne–Sunbury, Melbourne–Werribee, Westall–Craigieburn and the overnight Melbourne–Merbein Mildura line freight via Geelong, Ballarat, Maryborough, Donald and Ouyen. Still a 2016 timetable, so times may have changed — tell us in Chat what you actually see!",
-        "🚂 Vic freight routes join Live — tick Freight (timetable estimate) → Vic freight (2016 timetable) in Choose lines for the Maryvale paper train through Pakenham (booked 9:00 pm weekdays, 8:56 pm weekends), Craigieburn–Brooklyn Hanson and Craigieburn–Melbourne Port evening freight. These are from a 2016 V/Line timetable, so times may have changed — Gordon's lineside watching suggests the Pakenham timing is still similar. Tell us in Chat what you actually see! Booked paths only: freight may run early, late or not at all",
+        "📹 Railcam Next train board — while watching the South Yarra or Sunshine cam, a board under the video counts down what's coming past the camera, so no more staring at empty platforms wondering!\n• Live passenger trains: line, destination, ~minutes and clock time, estimated from live positions, refreshing every 5 seconds with a seconds countdown\n• Next freight: the next booked freight path due past the camera (train number, operator, destination and ~time) from the ARTC booked paths and 2016 Vic freight timetables — booked paths are estimates, freight may run early, late or not at all",
+        "🚂 A big day for freight on Live — tick Freight (timetable estimate) in Choose lines. Booked paths only: freight may run early, late or not at all, so tell us in Chat what you actually see!\n• Freight goes national: ARTC paths for Sydney–Brisbane, Adelaide–Kalgoorlie (for Perth, across the Nullarbor), Sydney–Adelaide via Broken Hill, the Hunter Valley coal lines to Gulgong/Parkes and Moree, and Maroona–Portland (Portland grain runs as-required, so it has a line but no booked pins yet), from the ARTC Master Train Plan (15 Nov 2026). Grey pins follow the actual railway\n• Vic freight (2016 timetable): seven ticks including the Maryvale paper train through Pakenham (9:00 pm weekdays, 8:56 pm weekends; return about 1:03 pm weekdays, 1:20 pm weekends), Craigieburn–Brooklyn Hanson and Craigieburn–Melbourne Port both ways, Melbourne–Sunbury, Melbourne–Werribee, Westall–Craigieburn and the overnight Melbourne–Merbein Mildura line freight via Geelong, Ballarat, Maryborough, Donald and Ouyen. It's a 2016 V/Line timetable so times may have changed — Gordon's lineside watching suggests the Pakenham timing is still similar\n• Maryvale paper train estimated all the way to the mill: 9475 keeps going past Pakenham through Warragul, Moe and Morwell to Maryvale paper mill about 10:50 pm, and 9476 starts at the mill about 11:13 am for Pakenham 1:03 pm. Times beyond Pakenham are estimated from distance and average speed (~96 km, ~110 min), not from the 2016 timetable",
         "✉️ Messages fixed — the latest direct message and reply box no longer hide under the tab icons; the thread scrolls right to the bottom",
-        "🔥 Melbourne–Adelaide freight cancelled through catastrophic fire districts today (Tue 29 Dec) — booked-path pins are unlikely to be running; stay away from lineside in fire country",
-        "🔥 Puffing Billy closed today (Tue 29 Dec) for extreme fire danger — Live won't show its estimated trains today. Stay cool and check VicEmergency before heading out"
+        "🔥 Fire danger today (Tue 29 Dec) — stay cool, check VicEmergency, and stay away from lineside in fire country\n• Puffing Billy closed for extreme fire danger, so Live won't show its estimated trains today\n• Melbourne–Adelaide freight cancelled through catastrophic fire districts — booked-path pins are unlikely to be running"
       ]
     },
     {
@@ -22,44 +15,28 @@
       "items": [
         "🔮 Predicted freight (prototype) — tick Freight → Community predictions → 🔮 Predicted freight in Live → Choose lines. TRNSPTTR now looks for patterns in members' freight sightings (same place, same weekday, similar time) and predicts when unadvertised freight may run again, with a confidence label. Purple pins appear when a predicted window is near. Community-predicted, not official — and it gets smarter every time you post a freight sighting",
         "🚪 TRNSPTTR is open — friends can now join without an invite code, Gordon approves new members. Invite codes still work and skip the queue, so send one if you want a mate straight in",
-        "🔄 Pull-down-to-refresh is back — swipe down at the top of the app to reload, while pinch still zooms only the maps",
-        "🗺️ Map tab tidied — the duplicate sightings list under the map is gone and the map is bigger. Tap a pin to open the sighting, and Back returns you to the map centred on that pin",
-        "👤 Sighting cards tidied — the spotter's profile pic now sits small in the top-right corner of the photo instead of covering it",
-        "🏅 Account badges — names now carry a badge: ★ Admin, 🎬 Contributor, 💛 Supporter or Member. Look for Barrie's Contributor badge beside his name",
-        "🎨 New look — TRNSPTTR has a proper logo! The train-in-a-viewfinder emblem now heads the app and is your home-screen icon if you install it. Spot it. Snap it. Share it.",
-        "🕐 Gallery uploads now read the photo's taken time — pick an older photo and the date/time (and pin, if the photo has GPS) fill in from when and where you actually took it. Videos too, from their recorded time",
-        "📷 The in-app camera now stamps the date and time when you snap, same as it drops the map pin — open Upload, wait lineside, snap, and the time is the snap minute",
-        "🎬 New on the News tab — Train Spotting with Barrie! Barrie's latest YouTube video now sits between the Spotter Challenge and these updates; tap to watch in the app",
-        "🌍 Railcams go worldwide — 20 live cameras from 10 more countries join the Railcams tab: York, Crewe and Dawlish in the UK, Shinjuku and Kyoto in Japan, Prague, Amersfoort, Pōkeno in NZ, Seoul, Taiwan and big US junctions like Rochelle and Folkston. Australian cams still show by default — tick more countries in the 🌍 Choose railcams menu at the bottom of the tab. Every cam has a 📹 marker on the Sightings Map (zoom out to find them); the map still opens framed on Australia",
-        "🔍 Open a sighting and tap its photo to view it fullscreen — pinch or double-tap to zoom right in on the loco, drag to pan, swipe down or tap ✕ to close. Tapping a photo in the feed opens the full sighting",
-        "🤏 Pinch to zoom now zooms the map only — the page and the tab bar stay put, on the Map and Live tabs and everywhere else",
-        "🗺️ The Sightings Map now opens zoomed out to show every sighting pin and every 📹 railcam marker at once — pan and zoom from there as you like, it won't fight you",
-        "📹 New railcam — Port of Townsville joins the Railcams tab: the official port camera with freight wagons on the port rail siding in frame (parked rakes and shunting rather than passing trains). Look for its 📹 marker on the Map and Live maps in Townsville, Queensland",
-        "📹 Railcams on the maps — look for the 📹 markers at South Yarra and Sunshine on the Map and Live maps; tap one and it jumps straight to that camera playing in the Railcams tab",
-        "🚂 Melbourne–Adelaide freight paths updated to the current ARTC Master Train Plan (15 November 2026 edition) — same grey dashed corridor in Live → Choose lines → Freight (timetable estimate), with refreshed booked times. Booked paths only: freight may run early, late or not at all",
-        "🚂 Sydney–Melbourne freight paths join Live — tick Freight (timetable estimate) → Sydney–Melbourne in Choose lines to see booked freight trains gliding Tottenham–Seymour–Albury–Wagga–Junee–Goulburn–Sydney along the grey dashed corridor, from the ARTC Master Train Plan (November 2026 edition). NSW members: tell us in Chat how the estimates match real trains. Booked paths only: freight may run early, late or not at all",
-        "🚂 Freight pins now hug the railway — Melbourne–Adelaide freight estimates follow the actual line (grey dashed corridor on the Live map) instead of cutting across country between timing points",
-        "🚂 Freight paths on Live (pilot) — tick Freight (timetable estimate) → Melbourne–Adelaide in Choose lines to see booked freight trains gliding along the corridor from the ARTC Master Train Plan working timetable, with train number, operator and next booked timing point. Booked paths only: freight may run early, late or not at all",
-        "📹 New Railcams tab — watch live lineside cameras in the app: South Yarra junction (with sound) and Sunshine station, streamed by fellow enthusiasts on YouTube. Know an NSW or interstate railcam? Tell us in Chat and we will add it",
-        "🚂 New in Games — the Puffing Billy Driver Simulator! Drive Belgrave to Gembrook, score out of 100, and fight for the top of the member scoreboard",
+        "📹 New Railcams tab, gone worldwide — watch live lineside cameras in the app, streamed by fellow enthusiasts on YouTube\n• Australian cams by default: South Yarra junction (with sound), Sunshine station and the Port of Townsville camera (freight wagons and shunting on the port siding)\n• 20 more cameras from 10 more countries: York, Crewe and Dawlish in the UK, Shinjuku and Kyoto in Japan, Prague, Amersfoort, Pōkeno in NZ, Seoul, Taiwan and big US junctions like Rochelle and Folkston — tick more countries in the 🌍 Choose railcams menu at the bottom of the tab\n• Every cam has a 📹 marker on the Sightings Map (the map still opens framed on Australia); tap a marker and it jumps straight to that camera playing. Know an NSW or interstate railcam? Tell us in Chat",
+        "🚂 Freight paths arrive on Live — tick Freight (timetable estimate) in Choose lines to see booked freight trains gliding along the actual railway (grey dashed corridor), with train number, operator and next booked timing point. Booked paths only: freight may run early, late or not at all\n• Melbourne–Adelaide pilot, updated to the current ARTC Master Train Plan (15 November 2026 edition) with refreshed booked times, pins hugging the line instead of cutting across country\n• Sydney–Melbourne joins, Tottenham–Seymour–Albury–Wagga–Junee–Goulburn–Sydney from the ARTC Master Train Plan (November 2026 edition) — NSW members, tell us in Chat how the estimates match real trains",
+        "🗺️ Map tab tidied — the Sightings Map opens zoomed out to show every sighting pin and 📹 railcam marker at once (pan and zoom from there, it won't fight you), the duplicate sightings list under the map is gone and the map is bigger. Tap a pin to open the sighting, and Back returns you to the map centred on that pin",
+        "🤏 Zoom and photos sorted\n• Pinch to zoom now zooms the map only — the page and tab bar stay put — and pull-down-to-refresh is back: swipe down at the top of the app to reload\n• Open a sighting and tap its photo to view it fullscreen: pinch or double-tap to zoom right in on the loco, drag to pan, swipe down or tap ✕ to close. Tapping a photo in the feed opens the full sighting\n• Sighting cards tidied: the spotter's profile pic now sits small in the top-right corner of the photo instead of covering it",
+        "🎨 New look, badges and Barrie\n• TRNSPTTR has a proper logo! The train-in-a-viewfinder emblem now heads the app and is your home-screen icon if you install it. Spot it. Snap it. Share it.\n• Account badges: names now carry ★ Admin, 🎬 Contributor, 💛 Supporter or Member — look for Barrie's Contributor badge beside his name\n• New on the News tab: Train Spotting with Barrie! His latest YouTube video sits between the Spotter Challenge and these updates; tap to watch in the app",
+        "📷 Photo times fill themselves in\n• The in-app camera stamps the date and time when you snap, same as it drops the map pin — open Upload, wait lineside, snap, and the time is the snap minute\n• Gallery uploads read the photo's taken time (and pin, if the photo has GPS), so an older photo files under when and where you actually took it. Videos too, from their recorded time",
+        "🎮 New in Games — the Puffing Billy Driver Simulator! Drive Belgrave to Gembrook, score out of 100, and fight for the top of the member scoreboard",
         "🎬 Bigger videos welcome — clips up to 60 seconds (input up to 150 MB) are now compressed on your phone to at most 25 MB before uploading, so a big phone video no longer eats the storage",
-        "🛤️ Long-distance Live trains now hug the tracks — North Coast XPTs from Maitland through Coffs Harbour and Casino to Brisbane, and Queensland trains from Gympie through Rockhampton and Townsville to Cairns, snap to the railway and pause at stations like city trains",
-        "🚂 Heritage tab grows — Thirlmere's summer 1920s railmotor (26 Dec–28 Feb, steam back in March) is now listed under Thirlmere, plus Byron Bay Solar Train, The Rail Motor Society, Illawarra Light Railway, The Picnic Train and Transport Heritage NSW mainline tours; Byron Bay also joins the Live heritage estimates"
+        "🛤️ Live and heritage reach further\n• Long-distance Live trains hug the tracks: North Coast XPTs from Maitland through Coffs Harbour and Casino to Brisbane, and Queensland trains from Gympie through Rockhampton and Townsville to Cairns, snap to the railway and pause at stations like city trains\n• Heritage tab grows: Thirlmere's summer 1920s railmotor (26 Dec–28 Feb, steam back in March), plus Byron Bay Solar Train, The Rail Motor Society, Illawarra Light Railway, The Picnic Train and Transport Heritage NSW mainline tours; Byron Bay also joins the Live heritage estimates"
       ]
     },
     {
       "date": "2026-12-27",
       "items": [
-        "🔭 Sightings tab has a new binoculars icon, so it's easy to tell apart from Heritage",
-        "🎮 New Games tab — Coupling Up has moved out of News into its own home, with room for more games to come",
-        "💬 Chat revamped with channels — General, Announcements, a channel for every state and territory, plus Heritage, Freight, ID & photo help, Trip reports & meetups and The Buffet Car, with unread dots"
+        "💬 Chat revamped with channels — General, Announcements, a channel for every state and territory, plus Heritage, Freight, ID & photo help, Trip reports & meetups and The Buffet Car, with unread dots",
+        "🎮 New Games tab — Coupling Up has moved out of News into its own home, with room for more games to come, and the Sightings tab has a new 🔭 binoculars icon so it's easy to tell apart from Heritage"
       ]
     },
     {
       "date": "2026-12-26",
       "items": [
-        "🗺️ Live map now draws the full coloured route lines under the trains — shared corridors show each line's colour side by side. Toggle with the 🎨 Route colours button",
-        "🎨 Live trains now wear their line colours — Pakenham cyan, Frankston green, T1 yellow, Gold Coast gold and so on, on the map pins, the list and the Choose lines filter",
+        "🎨 Live trains wear their line colours — Pakenham cyan, Frankston green, T1 yellow, Gold Coast gold and so on, on the map pins, the list and the Choose lines filter, with the full coloured route lines drawn under the trains (shared corridors show each line's colour side by side). Toggle with the 🎨 Route colours button",
         "✉️ Messages tab tidied — welcome-only threads no longer clutter Your conversations; members appear there once the chat goes beyond the welcome",
         "📧 Sign-up confirmation emails fixed — no more “email rate limit exceeded”, and the Log in screen now has a Resend confirmation email button if yours goes missing"
       ]
@@ -67,39 +44,24 @@
     {
       "date": "2026-12-25",
       "items": [
-        "💾 Coupling Up now autosaves to your account as you play — stop mid-evening and resume where Barry left off, even on another device",
-        "🎮 New in the News tab: Coupling Up, a train-spotter adventure game — finish Barry's evening and your score lands on the member leaderboard automatically. Highest score takes the trophy!",
+        "🎮 Coupling Up, a train-spotter adventure game, arrives in the News tab — finish Barry's evening and your score lands on the member leaderboard automatically, highest score takes the trophy! It also autosaves to your account as you play, so stop mid-evening and resume where Barry left off, even on another device",
         "🔍 Messages → Message a member is now searchable by name or @username"
       ]
     },
     {
       "date": "2026-12-24",
       "items": [
-        "❤️ You can now like comments — the commenter gets a notification",
+        "💬 Comments come alive — sighting cards now show the comment count next to the likes, the count glows yellow with a dot when there are comments you haven't read, you get a 🔔 notification when someone comments on your sighting, and you can ❤️ like comments (the commenter gets a notification)",
         "👤 Sightings tab now has a My posts option to see just your own sightings",
-        "🛤️ Interstate and regional live trains now snap to the track and pause at stations like Victorian ones — Sydney, Brisbane, Perth, Adelaide, Canberra, Gold Coast, Newcastle, Wollongong, Blue Mountains, Central Coast, Hunter, Sunshine Coast, Geelong, Gippsland, Ballarat, Bendigo, Seymour, Warrnambool and Bunbury geometry added",
-        "🌳 Live tab filter tree — tick states, services and lines to follow your favourites anywhere in Australia, or stay with the closest 20",
-        "💬 The comment count glows yellow with a dot when there are comments you haven't read",
-        "🔔 You now get a notification when someone comments on your sighting",
-        "💬 Sighting cards now show the number of comments next to the likes",
-        "📡 Live tracker now shows the 20 closest trains (up from 10), by member request",
-        "🚉 Live trains now pause at stations instead of gliding through, and stop closer to the station rather than well before it",
-        "🚄 The live speed readout is steadier, keeping its baseline between refreshes"
+        "📡 Live tracker grows up, by member request\n• Shows the 20 closest trains (up from 10), with a filter tree to tick states, services and lines and follow your favourites anywhere in Australia\n• Trains pause at stations instead of gliding through, stop closer to the station, and the live speed readout is steadier between refreshes\n• Interstate and regional trains snap to the track and pause at stations like Victorian ones — Sydney, Brisbane, Perth, Adelaide, Canberra, Gold Coast, Newcastle, Wollongong, Blue Mountains, Central Coast, Hunter, Sunshine Coast, Geelong, Gippsland, Ballarat, Bendigo, Seymour, Warrnambool and Bunbury geometry added"
       ]
     },
     {
       "date": "2026-12-23",
       "items": [
-        "🗺️ Live train pins now glide smoothly between refreshes and snap onto the railway line, and the Live map no longer recentres on you when it refreshes",
-        "🚄 Live trains now show a calculated speed when the feed doesn't report one",
-        "🔆 Your screen now stays awake while you're watching the Live tab",
-        "🎄 The heritage tracker now knows which railways are closed on Christmas Day, so there are no phantom heritage trains",
-        "🇦🇺 Live tracker goes national — Queensland Rail, Adelaide Metro trains & trams and Canberra Light Rail join Victoria and NSW, with estimated Transperth (WA) trains from the timetable",
-        "🚂 Heritage estimates grow to 21 railways Australia-wide, adding Kuranda, Pemberton, Bennett Brook and Busselton Jetty, each in its own state timezone",
-        "🚂 New Heritage tab with heritage railway timetables Australia-wide — Puffing Billy, Thirlmere, Zig Zag, Kuranda and more",
-        "📝 New Notes tab for your private free-form notes, saved to your account",
-        "🧭 Tab bar is now two rows so every tab fits on screen",
-        "🚆 Live tracker expanded to NSW — Sydney Trains, NSW TrainLink and Sydney Metro, with destinations",
+        "🇦🇺 Live tracker goes national — NSW (Sydney Trains, NSW TrainLink and Sydney Metro, with destinations), Queensland Rail, Adelaide Metro trains & trams and Canberra Light Rail join Victoria, with estimated Transperth (WA) trains from the timetable\n• Pins glide smoothly between refreshes and snap onto the railway line, the map no longer recentres on you when it refreshes, trains show a calculated speed when the feed doesn't report one, and your screen stays awake while you're watching the Live tab",
+        "🚂 New Heritage tab with heritage railway timetables Australia-wide — Puffing Billy, Thirlmere, Zig Zag, Kuranda and more — and heritage estimates grow to 21 railways, adding Kuranda, Pemberton, Bennett Brook and Busselton Jetty, each in its own state timezone. The tracker also knows which railways are closed on Christmas Day, so there are no phantom heritage trains 🎄",
+        "📝 New Notes tab for your private free-form notes, saved to your account, and the tab bar is now two rows so every tab fits on screen 🧭",
         "🎄 Christmas–New Year Spotter Challenge card in the News tab — suburban, regional, heritage and a freight bonus, anywhere in Australia"
       ]
     }

@@ -197,7 +197,9 @@ table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(
 .camera-snap { width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; background: var(--yellow); font-size: 2rem; cursor: pointer; }
 
 .updates-list { margin: 6px 0 2px; padding-left: 18px; }
-.updates-list li { margin: 3px 0; }
+.updates-list li { margin: 8px 0; line-height: 1.45; }
+.updates-list li > span { display: block; }
+.updates-sub { margin: 2px 0 2px 14px; color: var(--muted); font-size: .92em; }
 
 .live-tree { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; max-height: 55vh; overflow: auto; }
 .live-tree-row { display: flex; align-items: center; gap: 8px; padding-top: 5px; padding-bottom: 5px; }

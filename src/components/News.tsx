@@ -73,7 +73,13 @@ export default function News({ me }: { me: Profile }) {
                 <strong>{new Date(`${day.date}T00:00:00`).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' })}</strong>
               </div>
               <ul className="updates-list">
-                {day.items.map((item) => <li key={item}>{item}</li>)}
+                {day.items.map((item) => (
+                  <li key={item}>
+                    {item.split('\n').map((line, i) => (
+                      <span key={i} className={i > 0 ? 'updates-sub' : undefined}>{line}</span>
+                    ))}
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
