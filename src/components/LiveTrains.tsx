@@ -303,6 +303,21 @@ function vicNow(now: Date): { day: number; mins: number } {
     mins: (Number(get('hour')) % 24) * 60 + Number(get('minute')) + Number(get('second')) / 60,
   };
 }
+// One-off fire warning (Tue 29 Dec 2026): freight through catastrophic
+// fire districts cancelled; Melbourne–Adelaide runs through the Wimmera
+// and SA Murraylands. Warn, don't hide — evening paths after the cool
+// change might still run. Date-checked in Melbourne time, auto-expires.
+const FREIGHT_FIRE_WARNING =
+  '⚠️ Freight through catastrophic fire districts is cancelled today — ' +
+  'this booked path is unlikely to be running. Don’t go lineside for it.';
+function freightFireWarning(corridor: string, now: Date): boolean {
+  if (corridor !== 'Melbourne–Adelaide') return false;
+  const date = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Australia/Melbourne',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(now);
+  return date === '2026-12-29';
+}
 function fmtMins(mins: number): string {
   const m = ((Math.round(mins) % 1440) + 1440) % 1440;
   return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -358,6 +373,8 @@ function estimatedFreight(
           `<br/>${path.from} → ${path.to}` +
           `<br/>Next: ${bName} booked ${fmtMins(bMins)}` +
           `<br/>Timetable estimate — freight may run early, late or not at all.` +
+          (freightFireWarning(corridor, now)
+            ? `<br/><strong>${FREIGHT_FIRE_WARNING}</strong>` : '') +
           `<br/>Paths: ${data.source}`,
         lat, lng,
         bearing: ((Math.round(bearing) % 360) + 360) % 360,
@@ -1382,6 +1399,9 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
         .map((c) => (
           <div className="card" key={c.label}>
             <strong>🚂 Upcoming {c.label} freight paths today</strong>
+            {freightFireWarning(c.label, new Date()) && (
+              <div className="small"><strong>{FREIGHT_FIRE_WARNING}</strong></div>
+            )}
             {freightUpcoming[c.label].map((u) => (
               <div className="muted small" key={u}>{u}</div>
             ))}
