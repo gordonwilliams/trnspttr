@@ -4,6 +4,7 @@
     {
       "date": "2026-12-29",
       "items": [
+        "📹 Railcam Next train board fixed: it could wrongly say live times unavailable when the live feed was slow — it now loads much faster, retries quietly, and keeps the last good times instead of giving up.",
         "📹 Railcam Next train board now refreshes every 5 seconds with a live seconds countdown — and a caching bug that could freeze it on old times is fixed.",
         "📹 Railcams now tell you what's coming — while watching the South Yarra or Sunshine cam, a Next train board under the video counts down the next train due past the camera (line, destination, ~minutes and clock time), estimated from live train positions and updated every 20 seconds. No more staring at empty platforms wondering!",
         "🚂 Freight goes national on Live — tick Freight (timetable estimate) → ARTC paths for Sydney–Brisbane, Adelaide–Kalgoorlie (for Perth, across the Nullarbor), Sydney–Adelaide via Broken Hill, the Hunter Valley coal lines to Gulgong/Parkes and Moree, and Maroona–Portland. Booked paths from the ARTC Master Train Plan (15 Nov 2026) — freight may run early, late or not at all, and Portland grain runs as-required so it has a line but no booked pins yet. Grey pins follow the actual railway; tell us in Chat what you actually see!",

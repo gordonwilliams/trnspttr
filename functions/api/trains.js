@@ -244,11 +244,15 @@ export async function onRequestGet(context) {
     );
   }
 
+  // board=1: railcam "Next train" board. Only the VIC feeds are needed
+  // and map snapping is skipped below, so this answers fast enough for
+  // 5-second polling instead of fetching every national feed (~4s).
+  const board = url.searchParams.get('board') === '1';
   const all = [];
   const errors = [];
   const feeds = VIC_FEEDS.map((f) => ({ ...f, headers: { KeyID: key } }));
-  for (const f of [...QLD_FEEDS, ...SA_FEEDS]) feeds.push({ ...f, headers: f.headers || {} });
-  if (context.env.ACT_CLIENT_ID && context.env.ACT_CLIENT_SECRET) {
+  if (!board) for (const f of [...QLD_FEEDS, ...SA_FEEDS]) feeds.push({ ...f, headers: f.headers || {} });
+  if (!board && context.env.ACT_CLIENT_ID && context.env.ACT_CLIENT_SECRET) {
     feeds.push({
       mode: 'Canberra Light Rail',
       url: 'https://transport.api.act.gov.au/gtfs/data/gtfs/v2/vehicle-positions-mywayplus.pb',
@@ -257,7 +261,7 @@ export async function onRequestGet(context) {
       filter: (t) => /lr|rail|light/i.test(String(t.route || '')) || /lr|rail/i.test(String(t.label || '')),
     });
   }
-  if (context.env.TFNSW_API_KEY) {
+  if (!board && context.env.TFNSW_API_KEY) {
     for (const f of NSW_FEEDS) {
       feeds.push({ ...f, headers: { Authorization: `apikey ${context.env.TFNSW_API_KEY}` } });
     }
@@ -265,7 +269,7 @@ export async function onRequestGet(context) {
   await Promise.all(
     feeds.map(async (feed) => {
       try {
-        const res = await fetch(feed.url, { headers: feed.headers });
+        const res = await fetch(feed.url, { headers: feed.headers, signal: AbortSignal.timeout(8000) });
         if (!res.ok) {
           errors.push(`${feed.mode}: HTTP ${res.status}`);
           return;
@@ -347,7 +351,8 @@ export async function onRequestGet(context) {
 
   // Snap pins onto OpenStreetMap railway lines server-side (cached), so
   // they sit on the track. Client-side snapping proved unreliable.
-  {
+  // Skipped for the railcam board, which only needs distances.
+  if (!board) {
     try {
       const d = 0.09;
       const rlat = Math.round(lat * 10) / 10;

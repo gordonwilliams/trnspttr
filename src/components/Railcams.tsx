@@ -100,22 +100,40 @@ function etaText(train: NextTrain, now: number): string {
 
 function NextTrainBoard({ cam }: { cam: Railcam }) {
   const [next, setNext] = useState<NextTrain[] | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failures, setFailures] = useState(0);
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
     let alive = true;
+    let inFlight = false;
+    // board=1: server fetches only the VIC feeds and skips map snapping,
+    // so this answers in well under a second instead of ~4s fetching
+    // every national feed. lines= restricts to routes past this cam.
+    const routes = NEXT_TRAIN_ROUTES[cam.id ?? ''] ?? [];
+    const lines = routes.flatMap((r) => [`Metro|${r}`, `V/Line|${r}`]).join(',');
     const load = async () => {
-      if (document.hidden) return;
+      // Single in-flight request: the API can take seconds on a phone
+      // connection, and overlapping 5s polls piled up and failed,
+      // which showed a false "live times unavailable".
+      if (document.hidden || inFlight) return;
+      inFlight = true;
       try {
-        const res = await fetch(`/api/trains?lat=${cam.lat}&lng=${cam.lng}`, { cache: 'no-store' });
+        const res = await fetch(
+          `/api/trains?lat=${cam.lat}&lng=${cam.lng}&board=1&lines=${encodeURIComponent(lines)}`,
+          { cache: 'no-store', signal: AbortSignal.timeout(15000) },
+        );
         if (!res.ok) throw new Error('feed');
         const data = await res.json();
         if (!alive) return;
         setNext(estimateNextTrains(cam, data.trains ?? [], Date.now()));
-        setFailed(false);
+        setFailures(0);
       } catch {
-        if (alive) setFailed(true);
+        // Transient failure: keep the last good board and retry on the
+        // next poll. Only repeated failures with no data ever received
+        // count as "unavailable".
+        if (alive) setFailures((f) => f + 1);
+      } finally {
+        inFlight = false;
       }
     };
     load();
@@ -128,7 +146,7 @@ function NextTrainBoard({ cam }: { cam: Railcam }) {
     };
   }, [cam]);
 
-  if (failed && !next) {
+  if (!next && failures >= 3) {
     return (
       <div className="railcam-next muted small">
         🚂 Next train: live times unavailable right now — keep watching!
@@ -159,7 +177,10 @@ function NextTrainBoard({ cam }: { cam: Railcam }) {
           then {t.title} — {etaText(t, now)}
         </div>
       ))}
-      <div className="muted small">Estimated from live train positions — times are approximate.</div>
+      <div className="muted small">
+        Estimated from live train positions — times are approximate.
+        {failures > 0 && ' Reconnecting to live times…'}
+      </div>
     </div>
   );
 }
