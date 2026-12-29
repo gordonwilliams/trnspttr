@@ -48,6 +48,11 @@ LONG_DISTANCE = {
  # Mittagong-Picton-Macarthur-Glenfield: southernhighlands east edge and
  # sydney south edge left this stretch with no geometry.
  'macarthur': (-34.55, 150.30, -33.85, 151.00),
+ # North-western Victoria (2026-12-29): Ballarat-Maryborough-Donald-
+ # Ouyen-Mildura-Merbein for the 2016 PN 9101 Mildura freight paths.
+ 'northwest1': (-37.75, 142.75, -36.55, 143.95),
+ 'northwest2': (-36.85, 142.15, -35.55, 143.55),
+ 'northwest3': (-35.65, 141.75, -34.05, 142.75),
 }
 OUT='/home/hatch/workspace/trnspttr-public/public/rail'
 def _proj(lat,lng,lat0):

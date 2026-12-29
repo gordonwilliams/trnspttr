@@ -38,6 +38,16 @@ CORRIDORS = {
         'freight-vic-brooklyn-2016.json', ['melbourne']),
     'vic-port-2016': (
         'freight-vic-port-2016.json', ['melbourne']),
+    'vic-sunbury-2016': (
+        'freight-vic-sunbury-2016.json', ['melbourne']),
+    'vic-werribee-2016': (
+        'freight-vic-werribee-2016.json', ['melbourne', 'geelong']),
+    'vic-westall-craigieburn-2016': (
+        'freight-vic-westall-craigieburn-2016.json', ['melbourne']),
+    'vic-merbein-2016': (
+        'freight-vic-merbein-2016.json',
+        ['melbourne', 'geelong', 'gheringhap', 'ballarat',
+         'northwest1', 'northwest2', 'northwest3']),
 }
 CORRIDOR = sys.argv[1] if len(sys.argv) > 1 else 'melbourne-adelaide'
 DATA_FILE, REGIONS = CORRIDORS[CORRIDOR]

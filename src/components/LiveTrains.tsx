@@ -215,6 +215,13 @@ export const FREIGHT_CORRIDORS = [
   { label: 'Melbourne–Gippsland (Maryvale paper train, 2016)', file: '/freight-vic-gippsland-2016.json', group: 'Vic freight (2016 timetable)' },
   { label: 'Craigieburn–Brooklyn Hanson (2016)', file: '/freight-vic-brooklyn-2016.json', group: 'Vic freight (2016 timetable)' },
   { label: 'Craigieburn–Melbourne Port (2016)', file: '/freight-vic-port-2016.json', group: 'Vic freight (2016 timetable)' },
+  // Central Westbound + North Western Down (same 2016 edition, added
+  // 2026-12-29): return workings join the three corridors above;
+  // these four are the extra distinct routes.
+  { label: 'Melbourne–Sunbury (2016)', file: '/freight-vic-sunbury-2016.json', group: 'Vic freight (2016 timetable)' },
+  { label: 'Melbourne–Werribee (2016)', file: '/freight-vic-werribee-2016.json', group: 'Vic freight (2016 timetable)' },
+  { label: 'Westall–Craigieburn (2016)', file: '/freight-vic-westall-craigieburn-2016.json', group: 'Vic freight (2016 timetable)' },
+  { label: 'Melbourne–Merbein (Mildura line, 2016)', file: '/freight-vic-merbein-2016.json', group: 'Vic freight (2016 timetable)' },
 ];
 export const freightKey = (label: string) => {
   const group = FREIGHT_CORRIDORS.find((c) => c.label === label)?.group ?? 'ARTC paths';
