@@ -15,6 +15,11 @@ REGIONS = {
  'seymour': (-37.45, 144.95, -35.95, 147.00),
  'warnambool': (-38.45, 142.35, -38.05, 144.35),
  'bunbury': (-33.45, 115.55, -32.45, 115.95),
+ # Narromine yard (2026-12-29): the simplified long-distance geometry
+ # (hunterwest2/3) disconnects at Narromine, where the Parkes line
+ # diverges; unsimplified geometry including yard tracks bridges it
+ # for the Hunter Valley freight corridor line.
+ 'narromine1': (-32.32, 148.14, -32.18, 148.32),
 }
 # Long-distance corridors added 2026-12-28 (North Coast NSW + Queensland
 # north of Gympie). Fetched with simplification (12 m Douglas-Peucker),
@@ -53,6 +58,46 @@ LONG_DISTANCE = {
  'northwest1': (-37.75, 142.75, -36.55, 143.95),
  'northwest2': (-36.85, 142.15, -35.55, 143.55),
  'northwest3': (-35.65, 141.75, -34.05, 142.75),
+ # Maroona–Portland freight corridor (2026-12-29): westvic/gheringhap
+ # only reach Willaura and warnambool starts east of Hamilton, so the
+ # Hamilton–Portland stretch had no geometry. Two overlapping chunks:
+ # Maroona–Hamilton and Hamilton–Portland.
+ 'portland1': (-38.05, 141.75, -37.30, 142.95),
+ 'portland2': (-38.45, 141.40, -37.80, 142.10),
+ # Adelaide–Kalgoorlie (Parkeston) freight corridor (2026-12-29):
+ # Dry Creek–Crystal Brook–Port Augusta/Spencer Junction, then the
+ # Trans-Australian via Tarcoola and Cook to Parkeston. Sparse
+ # country, so boxes are long and thin with overlaps at the seams.
+ 'sa-north1': (-35.00, 138.00, -33.55, 138.80),
+ 'sa-north2': (-33.55, 137.45, -32.25, 138.45),
+ 'sa-north3': (-32.65, 136.30, -30.95, 137.85),
+ 'sa-north4': (-31.35, 134.15, -30.55, 136.55),
+ 'nullarbor1': (-31.10, 132.30, -30.35, 134.85),
+ 'nullarbor2': (-31.10, 130.15, -30.35, 132.60),
+ 'nullarbor3': (-31.25, 127.85, -30.40, 130.65),
+ 'nullarbor4': (-31.35, 126.05, -30.55, 128.35),
+ 'nullarbor5': (-31.25, 123.40, -30.50, 126.55),
+ 'nullarbor6': (-31.05, 121.15, -30.45, 123.65),
+ # Sydney–Adelaide via Broken Hill freight corridor (2026-12-29),
+ # modelled Cootamundra West–Parkes–Condobolin–Ivanhoe–Menindee–
+ # Broken Hill–Peterborough–Crystal Brook.
+ 'brokenhill1': (-34.85, 147.60, -32.95, 148.40),
+ 'brokenhill2': (-33.50, 146.15, -32.80, 148.40),
+ 'brokenhill3': (-33.30, 144.00, -32.55, 146.45),
+ 'brokenhill4': (-33.00, 142.15, -32.30, 144.25),
+ 'brokenhill5': (-32.60, 140.30, -31.65, 142.65),
+ 'brokenhill6': (-33.25, 138.55, -31.95, 141.10),
+ 'brokenhill7': (-33.60, 137.95, -32.75, 138.95),
+ # Hunter Valley / Moree freight corridors (2026-12-29): hunter only
+ # reaches Muswellbrook, so Muswellbrook-Gulgong, Gulgong-Dubbo-
+ # Narromine, Narromine-Parkes (Goobang Jct) and the Muswellbrook-
+ # Werris Creek-Narrabri-Moree line had no geometry.
+ 'hunterwest1': (-32.65, 149.40, -32.05, 151.05),
+ 'hunterwest2': (-32.55, 148.05, -31.60, 149.75),
+ 'hunterwest3': (-33.35, 147.95, -32.05, 148.55),
+ 'moree1': (-32.40, 150.45, -31.20, 151.05),
+ 'moree2': (-31.50, 149.60, -30.15, 150.85),
+ 'moree3': (-30.50, 149.55, -29.30, 150.05),
 }
 OUT='/home/hatch/workspace/trnspttr-public/public/rail'
 def _proj(lat,lng,lat0):

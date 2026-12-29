@@ -48,6 +48,42 @@ CORRIDORS = {
         'freight-vic-merbein-2016.json',
         ['melbourne', 'geelong', 'gheringhap', 'ballarat',
          'northwest1', 'northwest2', 'northwest3']),
+    # Maroona–Portland (2026-12-29): MTP section 600/601 is blank
+    # (no booked paths), but the corridor line is still embedded.
+    # portland1/portland2 are the Maroona–Hamilton / Hamilton–
+    # Portland geometry chunks (westvic/gheringhap only reach
+    # Willaura, warnambool starts east of Hamilton).
+    'maroona-portland': (
+        'freight-maroona-portland.json', ['portland1', 'portland2']),
+    # Sydney-Brisbane + Hunter Valley freight (2026-12-29,
+    # scripts/build-freight-north.py). hunterwest1-3 cover
+    # Muswellbrook-Gulgong-Dubbo-Narromine-Parkes and moree1-3
+    # Muswellbrook-Werris Creek-Narrabri-Moree, which the hunter
+    # region (east of Muswellbrook) does not reach.
+    'sydney-brisbane': (
+        'freight-sydney-brisbane.json',
+        ['newcastle', 'hunter', 'northcoast1', 'northcoast2',
+         'northcoast3', 'northcoast4', 'brisbane']),
+    'hunter-valley': (
+        'freight-hunter-valley.json',
+        ['newcastle', 'hunter', 'hunterwest1', 'hunterwest2',
+         'hunterwest3', 'narromine1']),
+    'hunter-moree': (
+        'freight-hunter-moree.json', ['moree1', 'moree2', 'moree3']),
+    # Western freight (2026-12-29, scripts/build-freight-west.py):
+    # Adelaide–Kalgoorlie (Dry Creek–Spencer Junction–Cook–
+    # Parkeston) and Sydney–Adelaide via Broken Hill (modelled
+    # Cootamundra West–Crystal Brook). sa-north1-4 / nullarbor1-6
+    # and brokenhill1-7 are the OSM geometry chunks along them.
+    'adelaide-kalgoorlie': (
+        'freight-adelaide-kalgoorlie.json',
+        ['sa-north1', 'sa-north2', 'sa-north3', 'sa-north4',
+         'nullarbor1', 'nullarbor2', 'nullarbor3', 'nullarbor4',
+         'nullarbor5', 'nullarbor6']),
+    'broken-hill': (
+        'freight-broken-hill.json',
+        ['brokenhill1', 'brokenhill2', 'brokenhill3', 'brokenhill4',
+         'brokenhill5', 'brokenhill6', 'brokenhill7']),
 }
 CORRIDOR = sys.argv[1] if len(sys.argv) > 1 else 'melbourne-adelaide'
 DATA_FILE, REGIONS = CORRIDORS[CORRIDOR]
