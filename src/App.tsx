@@ -497,7 +497,7 @@ export default function App() {
             </section>
           ))}
 
-          {tab === 'live' && <LiveTrains onWatchRailcam={openRailcam} />}
+          {tab === 'live' && <LiveTrains profile={profile} onWatchRailcam={openRailcam} />}
           {tab === 'news' && <News me={profile} />}
           {tab === 'games' && <Games me={profile} profiles={profiles} />}
           {tab === 'heritage' && <Heritage />}

@@ -4,6 +4,8 @@ import 'leaflet/dist/leaflet.css';
 import { trainIconSvg } from '../lib/trainIcon';
 import { lineColour, lineTextColour } from '../lib/lineColours';
 import { addRailcamMarkers } from '../lib/railcams';
+import LinesideCheckin from './LinesideCheckin';
+import type { Profile } from '../lib/types';
 import { supabase } from '../lib/supabase';
 import {
   predictFreight, isActiveNow,
@@ -671,7 +673,7 @@ interface TreeLine { key: string; label: string; count: number }
 interface TreeService { name: string; lines: TreeLine[] }
 interface TreeState { name: string; services: TreeService[] }
 
-export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (channelId: string) => void }) {
+export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profile; onWatchRailcam?: (channelId: string) => void }) {
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
   const [trains, setTrains] = useState<LiveTrain[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -1358,6 +1360,11 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
 
   return (
     <section aria-label="Live trains near you">
+      <LinesideCheckin
+        profile={profile}
+        railSegmentsFor={railSegmentsFor}
+        freightCorridors={FREIGHT_CORRIDORS}
+      />
       <div className="card">
         <h2>📡 Live trains near you</h2>
         <p className="muted small">

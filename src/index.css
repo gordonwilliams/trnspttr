@@ -233,6 +233,14 @@ table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(
 .railcam-next { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--signal);
   border-radius: 10px; background: rgba(255,199,44,.08); line-height: 1.45; }
 
+/* Lineside check-in (Supporter/Admin perk, top of Live tab).
+   Locked state is greyed out for everyone else, labelled as a perk. */
+.pill-supporter { background: linear-gradient(135deg,#00bfa5,#64ffda); color: #00332b;
+  border-color: #a7ffeb; vertical-align: middle; }
+.lineside-card h2 { margin-top: 0; }
+.lineside-locked { opacity: .62; filter: grayscale(.75); }
+.lineside-locked .pill-supporter { filter: none; }
+
 /* Railcam map markers (Map + Live): navy camera badge, tap = watch that cam */
 .railcam-marker { width: 34px; height: 34px; border-radius: 50%; background: rgba(10,31,51,.94);
   border: 2px solid var(--signal); display: flex; align-items: center; justify-content: center;
