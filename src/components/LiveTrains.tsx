@@ -212,6 +212,8 @@ export const FREIGHT_CORRIDORS = [
   // (Gordon's PDF, effective 4 July 2016). Clearly labelled 2016 —
   // times may have changed; his lineside observations suggest the
   // Pakenham timing of the Maryvale paper train is still similar.
+  // Pakenham<->Maryvale paper mill times are estimated from
+  // distance/speed (~96 km, ~110 min), labelled in the UI/data.
   { label: 'Melbourne–Gippsland (Maryvale paper train, 2016)', file: '/freight-vic-gippsland-2016.json', group: 'Vic freight (2016 timetable)' },
   { label: 'Craigieburn–Brooklyn Hanson (2016)', file: '/freight-vic-brooklyn-2016.json', group: 'Vic freight (2016 timetable)' },
   { label: 'Craigieburn–Melbourne Port (2016)', file: '/freight-vic-port-2016.json', group: 'Vic freight (2016 timetable)' },
@@ -1421,7 +1423,9 @@ export default function LiveTrains({ onWatchRailcam }: { onWatchRailcam?: (chann
             {freightUpcoming[c.label].map((u) => (
               <div className="muted small" key={u}>{u}</div>
             ))}
-            <div className="muted small">{c.group.startsWith('Vic freight')
+            <div className="muted small">{c.label.includes('Maryvale')
+              ? 'Booked paths from a 2016 timetable — times may have changed, and freight may run early, late or not at all. Times beyond Pakenham to/from Maryvale paper mill are estimated from distance and average speed (~96 km, ~110 min), not from the 2016 PDF. Grey dashed line on the map is the corridor; pins follow the actual railway.'
+              : c.group.startsWith('Vic freight')
               ? 'Booked paths from a 2016 timetable — times may have changed, and freight may run early, late or not at all. Grey dashed line on the map is the corridor; pins follow the actual railway.'
               : 'Booked paths from the ARTC Master Train Plan — freight may run early, late or not at all. Grey dashed line on the map is the corridor; pins follow the actual railway.'}</div>
           </div>

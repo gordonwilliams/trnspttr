@@ -12,8 +12,16 @@ still similar, so the routes ship clearly labelled as a 2016 timetable.
 Only clear scheduled paths are included, grouped into three corridors
 that each follow one rail line (the client interpolates pins along a
 single polyline per corridor, built by build-freight-line.py):
-  - Melbourne-Gippsland: Qube 9475 Maryvale paper train, daily.
-    The PDF ends at Pakenham ("To MPM"); no times beyond are invented.
+  - Melbourne-Gippsland: Qube 9475/9476 Maryvale paper train, daily.
+    The PDFs stop at Pakenham ("To MPM" / from Pakenham), so at
+    Gordon's request (2026-12-29) Pakenham<->Maryvale paper mill is
+    ESTIMATED from distance/speed and labelled as such: Pakenham
+    (56.9 km) to Maryvale Junction (148.3 km) plus ~5 km siding to
+    the mill is ~96 km; at ~52 km/h average (80 km/h line speed,
+    freight pathing/loops, slow siding) that is ~110 min, with
+    intermediate times proportional to chainage. 9475 arrives mill
+    ~22:50 Mon-Fri / 22:46 weekends; 9476 leaves mill ~11:13 /
+    11:30 to make Pakenham 13:03 / 13:20.
   - Craigieburn-Brooklyn Hanson: Qube 9342, Mon-Fri + Sat.
   - Craigieburn-Melbourne Port: 9372/9306/9374, weekday evenings.
 Excluded: as-required paths (9142, 0082/0086, 9141, 0081/0085),
@@ -30,7 +38,11 @@ ROOT = os.path.join(os.path.dirname(__file__), '..', 'public')
 SOURCE = ('V/Line Network Service Plan freight schedules, '
           'effective 4 July 2016 — 2016 timetable, times may have changed')
 GIPPSLAND_SOURCE = (SOURCE + "; Gordon's lineside observations suggest "
-                    'the Pakenham timing is still similar')
+                    'the Pakenham timing is still similar. Times '
+                    'beyond Pakenham to/from Maryvale paper mill are '
+                    'estimated from distance and average speed '
+                    '(~96 km, ~110 min) — they are not in the '
+                    '2016 PDF')
 NOTE = ('Booked paths from a 2016 timetable (estimate). Freight may run '
         'early, late or not at all; times may have changed since 2016. '
         'Stops are [timing point, minutes since midnight on start day].')
@@ -67,25 +79,65 @@ CORRIDORS = {
             'Dandenong': [-37.9890, 145.2140],
             'Berwick': [-38.0410, 145.3470],
             'Pakenham': [-38.0770, 145.4840],
+            # Estimated extension Pakenham -> Maryvale paper mill
+            # (see header). Coords are station/junction locations;
+            # build-freight-line.py projects them onto the track,
+            # including the Maryvale siding in the gippsland geometry.
+            'Nar Nar Goon': [-38.0814, 145.5690],
+            'Garfield': [-38.0830, 145.6190],
+            'Bunyip': [-38.0989, 145.7194],
+            'Drouin': [-38.1350, 145.8560],
+            'Warragul': [-38.1646, 145.9324],
+            'Yarragon': [-38.2033, 146.0674],
+            'Trafalgar': [-38.2100, 146.1530],
+            'Moe': [-38.1770, 146.2620],
+            'Morwell': [-38.2370, 146.3990],
+            'Maryvale Junction': [-38.2300, 146.4420],
+            'Maryvale paper mill': [-38.1870, 146.4470],
         },
         'paths': (
             path('9475', [1, 2, 3, 4, 5], 'Qube', 'Paper products',
-                 'Dynon', 'Maryvale (via Pakenham)', [
+                 'Dynon', 'Maryvale paper mill', [
                      ('Dynon', '1915'), ('Flinders Street', '1937'),
                      ('Caulfield', '2002'), ('Oakleigh', '2010'),
                      ('Westall', '2018'), ('Dandenong', '2030'),
-                     ('Berwick', '2045'), ('Pakenham', '2100')])
+                     ('Berwick', '2045'), ('Pakenham', '2100'),
+                     # Estimated beyond Pakenham (not in PDF):
+                     ('Nar Nar Goon', '2109'), ('Garfield', '2114'),
+                     ('Bunyip', '2124'), ('Drouin', '2138'),
+                     ('Warragul', '2147'), ('Yarragon', '2201'),
+                     ('Trafalgar', '2210'), ('Moe', '2223'),
+                     ('Morwell', '2242'),
+                     ('Maryvale Junction', '2244'),
+                     ('Maryvale paper mill', '2250')])
             + path('9475', [6, 0], 'Qube', 'Paper products',
-                   'Dynon', 'Maryvale (via Pakenham)', [
+                   'Dynon', 'Maryvale paper mill', [
                        ('Dynon', '1940'), ('Flinders Street', '1955'),
                        ('Caulfield', '2014'), ('Oakleigh', '2022'),
                        ('Westall', '2028'), ('Dandenong', '2036'),
-                       ('Berwick', '2046'), ('Pakenham', '2056')])
+                       ('Berwick', '2046'), ('Pakenham', '2056'),
+                       # Estimated beyond Pakenham (not in PDF):
+                       ('Nar Nar Goon', '2105'), ('Garfield', '2110'),
+                       ('Bunyip', '2120'), ('Drouin', '2134'),
+                       ('Warragul', '2143'), ('Yarragon', '2157'),
+                       ('Trafalgar', '2206'), ('Moe', '2219'),
+                       ('Morwell', '2238'),
+                       ('Maryvale Junction', '2240'),
+                       ('Maryvale paper mill', '2246')])
             # Return working 9476 ex Maryvale (Central Westbound CW1,
-            # CW3 Sat, CW4 Sun). PDF starts at Pakenham; no earlier
-            # times invented.
+            # CW3 Sat, CW4 Sun). PDF starts at Pakenham; times before
+            # Pakenham are the same distance/speed estimate in
+            # reverse (~110 min mill -> Pakenham).
             + path('9476', [1, 2, 3, 4, 5], 'Qube', 'Paper products',
-                   'Maryvale (via Pakenham)', 'Westgate Port Siding', [
+                   'Maryvale paper mill', 'Westgate Port Siding', [
+                       # Estimated mill -> Pakenham (not in PDF):
+                       ('Maryvale paper mill', '1113'),
+                       ('Maryvale Junction', '1119'),
+                       ('Morwell', '1121'), ('Moe', '1140'),
+                       ('Trafalgar', '1153'), ('Yarragon', '1202'),
+                       ('Warragul', '1216'), ('Drouin', '1225'),
+                       ('Bunyip', '1239'), ('Garfield', '1249'),
+                       ('Nar Nar Goon', '1254'),
                        ('Pakenham', '1303'), ('Berwick', '1316'),
                        ('Dandenong', '1329'), ('Westall', '1340'),
                        ('Oakleigh', '1347'), ('Caulfield', '1356'),
@@ -94,7 +146,15 @@ CORRIDORS = {
                        ('Dynon', '1505'),
                        ('Westgate Port Siding', '1520')], 'west')
             + path('9476', [6, 0], 'Qube', 'Paper products',
-                   'Maryvale (via Pakenham)', 'Westgate Port Siding', [
+                   'Maryvale paper mill', 'Westgate Port Siding', [
+                       # Estimated mill -> Pakenham (not in PDF):
+                       ('Maryvale paper mill', '1130'),
+                       ('Maryvale Junction', '1136'),
+                       ('Morwell', '1138'), ('Moe', '1157'),
+                       ('Trafalgar', '1210'), ('Yarragon', '1219'),
+                       ('Warragul', '1233'), ('Drouin', '1242'),
+                       ('Bunyip', '1256'), ('Garfield', '1306'),
+                       ('Nar Nar Goon', '1311'),
                        ('Pakenham', '1320'), ('Berwick', '1332'),
                        ('Dandenong', '1346'), ('Westall', '1357'),
                        ('Oakleigh', '1404'), ('Caulfield', '1413'),
