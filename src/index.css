@@ -16,13 +16,17 @@ html, body { margin: 0; padding: 0; }
 html, body { touch-action: pan-x pan-y; overscroll-behavior-y: auto;
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 button, a { touch-action: pan-x pan-y; }
-.chat-list, .modal, .notif-panel { touch-action: pan-x pan-y; overscroll-behavior: contain; }
+.modal, .notif-panel { touch-action: pan-x pan-y; overscroll-behavior: contain; }
+/* Chat/DM lists must NOT contain overscroll: the list auto-scrolls to the
+   latest message, and contain trapped the gesture there so the page could
+   never chain-scroll to reveal the reply box above the tab bar. */
+.chat-list { touch-action: pan-x pan-y; overscroll-behavior-y: auto; }
 .map { touch-action: none; }
 body { background: var(--navy); color: var(--ink); }
 a { color: var(--signal); }
 button { font: inherit; cursor: pointer; }
 input, textarea, select { font: inherit; }
-.app { max-width: 1100px; margin: 0 auto; padding: 0 14px 152px; }
+.app { max-width: 1100px; margin: 0 auto; padding: 0 14px calc(140px + env(safe-area-inset-bottom)); }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 2px 8px; }
 .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .brand-emblem { height: clamp(48px, 15vw, 64px); width: auto; display: block; }
@@ -96,8 +100,13 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--signal); ou
 .chat-chip { position: relative; border: 1px solid var(--border); background: rgba(255,255,255,.05); color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: .85rem; cursor: pointer; }
 .chat-chip-active { background: var(--signal); border-color: var(--signal); color: #12212f; font-weight: 700; }
 .chat-chip .unread-dot { position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #e31837; border: 2px solid var(--card, #1b2a3a); }
-.chat-list { max-height: 56vh; overflow-y: auto; padding-right: 4px; }
-.chat-form { display: flex; gap: 8px; margin-top: 12px; }
+/* Height leaves room for header, card heading, reply box and the two-row
+   tab bar, so the latest message + reply sit above the icons (dvh tracks
+   the phone browser chrome/keyboard better than vh). */
+.chat-list { max-height: clamp(240px, calc(100dvh - 540px), 56dvh); overflow-y: auto; padding-right: 4px; }
+.chat-form { display: flex; gap: 8px; margin-top: 12px;
+  position: sticky; bottom: calc(124px + env(safe-area-inset-bottom)); z-index: 5;
+  background: var(--card); padding: 8px 0; }
 .chat-form input { flex: 1; margin-top: 0; }
 .msg-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .msg-head .when { color: var(--muted); font-size: 0.78rem; }
