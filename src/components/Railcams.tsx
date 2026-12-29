@@ -3,6 +3,162 @@ import {
   loadRailcams, railcamCountry, railcamKey, type Railcam, type RailcamsData,
 } from '../lib/railcams';
 
+// ---- "Next train" countdown for cams on live-feed lines ----
+// Gordon's idea: while watching South Yarra / Sunshine, show the next
+// train due past the camera with a time to arrival, auto-updating.
+// Data is the same /api/trains live feed as the Live tab (VIC PTV).
+// The feed gives position/bearing/route/destination but no speed, so
+// ETA is estimated from distance at a typical line speed — always
+// labelled "~". Only routes that actually pass the cam are counted
+// (plenty of other lines run nearby in inner Melbourne). To add a cam,
+// add its id + passing routes here; it needs live-feed coverage.
+const NEXT_TRAIN_ROUTES: Record<string, string[]> = {
+  'south-yarra': ['Sandringham', 'Frankston', 'Pakenham', 'Cranbourne', 'Traralgon', 'Bairnsdale'],
+  sunshine: ['Sunbury', 'Ballarat', 'Bendigo', 'Geelong', 'Warrnambool', 'Ararat', 'Maryborough', 'Echuca', 'Swan Hill'],
+};
+
+interface FeedTrain {
+  mode: string;
+  label: string;
+  route: string | null;
+  destination: string | null;
+  lat: number;
+  lng: number;
+  bearing: number | null;
+  distanceKm: number;
+  atStation?: boolean;
+}
+
+interface NextTrain {
+  key: string;
+  title: string;
+  etaAt: number; // epoch ms, estimated
+  distanceKm: number;
+  passing: boolean;
+}
+
+function bearingTo(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const y = Math.sin(toRad(lng2 - lng1)) * Math.cos(toRad(lat2));
+  const x = Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
+    Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(toRad(lng2 - lng1));
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+
+function estimateNextTrains(cam: Railcam, trains: FeedTrain[], now: number): NextTrain[] {
+  const routes = NEXT_TRAIN_ROUTES[cam.id ?? ''] ?? [];
+  const seen = new Set<string>();
+  const out: NextTrain[] = [];
+  for (const t of trains) {
+    if (!t.route || !routes.includes(t.route)) continue;
+    if (seen.has(t.label)) continue; // feed sometimes duplicates a set
+    seen.add(t.label);
+    const dist = t.distanceKm;
+    if (dist > 14) continue;
+    // Approaching? Train's bearing should roughly point at the cam.
+    // Very close trains count as passing whatever the bearing says.
+    const passing = dist < 0.4;
+    if (!passing && t.bearing != null && cam.lat != null && cam.lng != null) {
+      const toCam = bearingTo(t.lat, t.lng, cam.lat, cam.lng);
+      const diff = Math.abs(((t.bearing - toCam + 540) % 360) - 180);
+      if (diff > 75) continue; // heading away / on a diverging line
+    }
+    // Straight-line distance understates track distance; typical
+    // average speeds incl. stops: Metro ~42, V/Line ~65 km/h.
+    const speedKmh = t.mode === 'V/Line' ? 65 : 42;
+    let etaMin = (dist * 1.2) / speedKmh * 60;
+    if (t.atStation && dist > 0.5) etaMin += 0.7; // dwell + getting away
+    if (!passing && etaMin > 20) continue;
+    const dest = t.destination && t.destination !== t.route
+      ? ` to ${t.destination}` : '';
+    out.push({
+      key: t.label,
+      title: `${t.mode === 'V/Line' ? 'V/Line ' : ''}${t.route} line${dest}`,
+      etaAt: now + etaMin * 60000,
+      distanceKm: dist,
+      passing,
+    });
+  }
+  return out.sort((a, b) => a.etaAt - b.etaAt).slice(0, 3);
+}
+
+function etaText(train: NextTrain, now: number): string {
+  if (train.passing) return 'passing now! 👀';
+  const mins = (train.etaAt - now) / 60000;
+  const clock = new Date(train.etaAt).toLocaleTimeString('en-AU', {
+    hour: 'numeric', minute: '2-digit',
+  });
+  if (mins < 0.75) return `due any moment (~${clock})`;
+  if (mins < 1.75) return `arriving in ~1 min (${clock})`;
+  return `arriving in ~${Math.round(mins)} min (${clock})`;
+}
+
+function NextTrainBoard({ cam }: { cam: Railcam }) {
+  const [next, setNext] = useState<NextTrain[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [now, setNow] = useState(Date.now());
+
+  useEffect(() => {
+    let alive = true;
+    const load = async () => {
+      if (document.hidden) return;
+      try {
+        const res = await fetch(`/api/trains?lat=${cam.lat}&lng=${cam.lng}`);
+        if (!res.ok) throw new Error('feed');
+        const data = await res.json();
+        if (!alive) return;
+        setNext(estimateNextTrains(cam, data.trains ?? [], Date.now()));
+        setFailed(false);
+      } catch {
+        if (alive) setFailed(true);
+      }
+    };
+    load();
+    const poll = window.setInterval(load, 20000);
+    const tick = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => {
+      alive = false;
+      window.clearInterval(poll);
+      window.clearInterval(tick);
+    };
+  }, [cam]);
+
+  if (failed && !next) {
+    return (
+      <div className="railcam-next muted small">
+        🚂 Next train: live times unavailable right now — keep watching!
+      </div>
+    );
+  }
+  if (!next) {
+    return <div className="railcam-next muted small">🚂 Next train: checking live trains…</div>;
+  }
+  if (next.length === 0) {
+    return (
+      <div className="railcam-next">
+        🚂 <strong>Next train:</strong> none due past the camera in the next ~20 min
+      </div>
+    );
+  }
+  const [first, ...rest] = next;
+  return (
+    <div className="railcam-next">
+      <div>
+        🚂 <strong>Next train:</strong> {first.title} — <strong>{etaText(first, now)}</strong>
+        {!first.passing && (
+          <span className="muted small"> · {first.distanceKm.toFixed(1)} km away</span>
+        )}
+      </div>
+      {rest.map((t) => (
+        <div key={t.key} className="muted small">
+          then {t.title} — {etaText(t, now)}
+        </div>
+      ))}
+      <div className="muted small">Estimated from live train positions — times are approximate.</div>
+    </div>
+  );
+}
+
 function CamCard({ cam, focused, channelCamCount }: { cam: Railcam; focused: boolean; channelCamCount: number }) {
   const [playing, setPlaying] = useState(focused);
   const cardRef = useRef<HTMLElement | null>(null);
@@ -69,6 +225,8 @@ function CamCard({ cam, focused, channelCamCount }: { cam: Railcam; focused: boo
           <span className="railcam-watch">▶ Watch live</span>
         </button>
       )}
+
+      {playing && cam.id && NEXT_TRAIN_ROUTES[cam.id] && <NextTrainBoard cam={cam} />}
 
       <p>{cam.notes}</p>
       <p className="muted small">
