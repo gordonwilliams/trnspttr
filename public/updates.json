@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "updates": [
     {
       "date": "2026-12-29",
@@ -8,7 +8,7 @@
         "📹 Railcam Next train board — while watching the South Yarra or Sunshine cam, a board under the video counts down what's coming past the camera, so no more staring at empty platforms wondering!\n• Live passenger trains: line, destination, ~minutes and clock time, estimated from live positions, refreshing every 5 seconds with a seconds countdown\n• Next freight: the next booked freight path due past the camera (train number, operator, destination and ~time) from the ARTC booked paths and 2016 Vic freight timetables — booked paths are estimates, freight may run early, late or not at all",
         "🚂 A big day for freight on Live — tick Freight (timetable estimate) in Choose lines. Booked paths only: freight may run early, late or not at all, so tell us in Chat what you actually see!\n• Freight goes national: ARTC paths for Sydney–Brisbane, Adelaide–Kalgoorlie (for Perth, across the Nullarbor), Sydney–Adelaide via Broken Hill, the Hunter Valley coal lines to Gulgong/Parkes and Moree, and Maroona–Portland (Portland grain runs as-required, so it has a line but no booked pins yet), from the ARTC Master Train Plan (15 Nov 2026). Grey pins follow the actual railway\n• Vic freight (2016 timetable): seven ticks including the Maryvale paper train through Pakenham (9:00 pm weekdays, 8:56 pm weekends; return about 1:03 pm weekdays, 1:20 pm weekends), Craigieburn–Brooklyn Hanson and Craigieburn–Melbourne Port both ways, Melbourne–Sunbury, Melbourne–Werribee, Westall–Craigieburn and the overnight Melbourne–Merbein Mildura line freight via Geelong, Ballarat, Maryborough, Donald and Ouyen. It's a 2016 V/Line timetable so times may have changed — Gordon's lineside watching suggests the Pakenham timing is still similar\n• Maryvale paper train estimated all the way to the mill: 9475 keeps going past Pakenham through Warragul, Moe and Morwell to Maryvale paper mill about 10:50 pm, and 9476 starts at the mill about 11:13 am for Pakenham 1:03 pm. Times beyond Pakenham are estimated from distance and average speed (~96 km, ~110 min), not from the 2016 timetable",
         "✉️ Messages fixed — the latest direct message and reply box no longer hide under the tab icons; the thread scrolls right to the bottom",
-        "🔥 Fire danger today (Tue 29 Dec) — stay cool, check VicEmergency, and stay away from lineside in fire country\n• Puffing Billy closed for extreme fire danger, so Live won't show its estimated trains today\n• Melbourne–Adelaide freight cancelled through catastrophic fire districts — booked-path pins are unlikely to be running"
+        "🔥 Fire danger on Tue 29 Dec — Live reflected the closures for the day\n• Puffing Billy was closed for extreme fire danger, so Live didn't show its estimated trains that day\n• Melbourne–Adelaide freight was cancelled through catastrophic fire districts, so booked-path pins carried a warning that they were unlikely to be running"
       ]
     },
     {
@@ -55,15 +55,6 @@
         "💬 Comments come alive — sighting cards now show the comment count next to the likes, the count glows yellow with a dot when there are comments you haven't read, you get a 🔔 notification when someone comments on your sighting, and you can ❤️ like comments (the commenter gets a notification)",
         "👤 Sightings tab now has a My posts option to see just your own sightings",
         "📡 Live tracker grows up, by member request\n• Shows the 20 closest trains (up from 10), with a filter tree to tick states, services and lines and follow your favourites anywhere in Australia\n• Trains pause at stations instead of gliding through, stop closer to the station, and the live speed readout is steadier between refreshes\n• Interstate and regional trains snap to the track and pause at stations like Victorian ones — Sydney, Brisbane, Perth, Adelaide, Canberra, Gold Coast, Newcastle, Wollongong, Blue Mountains, Central Coast, Hunter, Sunshine Coast, Geelong, Gippsland, Ballarat, Bendigo, Seymour, Warrnambool and Bunbury geometry added"
-      ]
-    },
-    {
-      "date": "2026-12-23",
-      "items": [
-        "🇦🇺 Live tracker goes national — NSW (Sydney Trains, NSW TrainLink and Sydney Metro, with destinations), Queensland Rail, Adelaide Metro trains & trams and Canberra Light Rail join Victoria, with estimated Transperth (WA) trains from the timetable\n• Pins glide smoothly between refreshes and snap onto the railway line, the map no longer recentres on you when it refreshes, trains show a calculated speed when the feed doesn't report one, and your screen stays awake while you're watching the Live tab",
-        "🚂 New Heritage tab with heritage railway timetables Australia-wide — Puffing Billy, Thirlmere, Zig Zag, Kuranda and more — and heritage estimates grow to 21 railways, adding Kuranda, Pemberton, Bennett Brook and Busselton Jetty, each in its own state timezone. The tracker also knows which railways are closed on Christmas Day, so there are no phantom heritage trains 🎄",
-        "📝 New Notes tab for your private free-form notes, saved to your account, and the tab bar is now two rows so every tab fits on screen 🧭",
-        "🎄 Christmas–New Year Spotter Challenge card in the News tab — suburban, regional, heritage and a freight bonus, anywhere in Australia"
       ]
     }
   ]
