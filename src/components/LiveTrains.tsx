@@ -1098,7 +1098,7 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
         className: 'trn-pin-wrap',
         html: `<div class="live-train-icon" aria-hidden="true">
           ${t.bearing != null ? `<span class="live-train-arrow" style="transform: translate(-50%,-50%) rotate(${t.bearing}deg)${colour ? `;color:${colour}` : ''}">▲</span>` : ''}
-          <span style="display:block;${t.predicted ? 'filter:hue-rotate(240deg) saturate(1.6);opacity:.9;' : t.freight ? 'filter:grayscale(70%);opacity:.85;' : ''}${t.bearing != null && t.bearing > 180 ? 'transform: scaleX(-1);' : ''}">${trainIconSvg(t.mode)}</span>
+          <span style="display:block;${t.bearing != null && t.bearing > 180 ? 'transform: scaleX(-1);' : ''}">${trainIconSvg(t.freight || t.predicted ? 'Freight' : t.mode, t.freight || t.predicted ? 58 : 44)}</span>
           <span class="live-train-num"${colour ? ` style="background:${colour};color:${lineTextColour(colour)}"` : ''}>${i + 1}</span>
         </div>`,
         iconSize: [64, 56],
@@ -1533,7 +1533,7 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
           <div className="comment" key={`${t.mode}-${t.label}-${i}`}>
             <div className="msg-head">
               <strong>
-                <span dangerouslySetInnerHTML={{ __html: trainIconSvg(t.mode, 40) }} />{' '}
+                <span dangerouslySetInnerHTML={{ __html: trainIconSvg(t.freight || t.predicted ? 'Freight' : t.mode, t.freight || t.predicted ? 52 : 40) }} />{' '}
                 {i + 1}. {t.mode} {t.label}
               </strong>
               <span className="pill pill-signal">{t.distanceKm.toFixed(2)} km</span>
