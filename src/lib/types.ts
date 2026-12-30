@@ -23,6 +23,8 @@ export interface Profile {
   dm_enabled?: boolean;
   email_notifications?: boolean;
   freight_alerts?: boolean;
+  allow_tags?: boolean;
+  phone_notifications?: boolean;
   created_at: string;
 }
 

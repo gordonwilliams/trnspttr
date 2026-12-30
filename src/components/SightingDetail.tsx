@@ -9,6 +9,7 @@ import AccountBadge from './AccountBadge';
 import PhotoViewer from './PhotoViewer';
 import MapView from './MapView';
 import LikeButton from './LikeButton';
+import { renderTagged, useTagAutocomplete } from './Tagging';
 
 interface Props {
   sighting: Sighting;
@@ -29,6 +30,7 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
   const [commentLikeCounts, setCommentLikeCounts] = useState<Record<string, number>>({});
   const [myCommentLikes, setMyCommentLikes] = useState<Set<string>>(new Set());
   const [body, setBody] = useState('');
+  const tagging = useTagAutocomplete(body, setBody, me.id);
   const [error, setError] = useState<string | null>(null);
   const mine = sighting.user_id === me.id;
 
@@ -212,7 +214,7 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
                 <button type="button" className="btn btn-small btn-ghost" onClick={() => onReport('comment', c.id)}>Report</button>
               )}
             </div>
-            <div>{c.body}</div>
+            <div>{renderTagged(c.body, profiles)}</div>
             <div style={{ marginTop: 6 }}>
               <button
                 type="button"
@@ -229,8 +231,9 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
           </div>
         ))}
         {isApproved(me) ? (
-          <form className="chat-form" onSubmit={addComment}>
-            <input type="text" value={body} onChange={(e) => setBody(e.target.value)} placeholder="Add a comment…" maxLength={1000} aria-label="Add a comment" />
+          <form className="chat-form tag-wrap" onSubmit={addComment}>
+            {tagging.dropdown}
+            <input type="text" value={body} onChange={(e) => tagging.onChange(e.target.value)} placeholder="Add a comment… (@ to tag)" maxLength={1000} aria-label="Add a comment" />
             <button type="submit" className="btn btn-primary" disabled={!body.trim()}>Post</button>
           </form>
         ) : (

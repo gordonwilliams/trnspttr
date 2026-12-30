@@ -3,6 +3,7 @@ import { db } from '../lib/supabase';
 import { formatDateTime, isApproved, profileName, type ChatMessage, type Profile, type ProfileMap } from '../lib/types';
 import Avatar from './Avatar';
 import AccountBadge from './AccountBadge';
+import { renderTagged, useTagAutocomplete } from './Tagging';
 
 interface Props {
   me: Profile;
@@ -72,6 +73,7 @@ export default function Chat({ me, profiles, refreshProfiles, onReport }: Props)
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [unread, setUnread] = useState<Set<string>>(new Set());
   const [body, setBody] = useState('');
+  const tagging = useTagAutocomplete(body, setBody, me.id);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -238,17 +240,18 @@ export default function Chat({ me, profiles, refreshProfiles, onReport }: Props)
                   <button type="button" className="btn btn-small btn-ghost" onClick={() => onReport('chat_message', m.id)}>Report</button>
                 )}
               </div>
-              <div>{m.body}</div>
+              <div>{renderTagged(m.body, profiles)}</div>
             </div>
           ))
         )}
       </div>
       {canPost ? (
-        <form className="chat-form" onSubmit={send}>
+        <form className="chat-form tag-wrap" onSubmit={send}>
+          {tagging.dropdown}
           <input
             type="text"
             value={body}
-            onChange={(e) => setBody(e.target.value)}
+            onChange={(e) => tagging.onChange(e.target.value)}
             placeholder={`Message ${active.label.replace(/^\S+\s/, '')}…`}
             maxLength={1000}
             aria-label="Chat message"

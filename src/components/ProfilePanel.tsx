@@ -4,6 +4,7 @@ import { compressImage } from '../lib/image';
 import Avatar from './Avatar';
 import AccountBadge from './AccountBadge';
 import AdminReports from './AdminReports';
+import { currentPushState, disablePush, enablePush, type PushState } from '../lib/push';
 import {
   effectiveAccountType, formatDateTime, profileName,
   type AccountType, type ApprovalStatus, type InviteCode, type Profile, type ProfileMap, type Report,
@@ -38,6 +39,12 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
   const [typeBusy, setTypeBusy] = useState<string | null>(null);
   const [approvalOverrides, setApprovalOverrides] = useState<Record<string, ApprovalStatus>>({});
   const [approvalBusy, setApprovalBusy] = useState<string | null>(null);
+  const [pushState, setPushState] = useState<PushState | 'loading'>('loading');
+  const [pushBusy, setPushBusy] = useState(false);
+
+  useEffect(() => {
+    void currentPushState().then(setPushState).catch(() => setPushState('unsupported'));
+  }, []);
   const approvalOf = (m: Profile): ApprovalStatus =>
     approvalOverrides[m.id] ?? m.approval_status ?? 'approved';
   const pendingMembers = Object.values(profiles)
@@ -205,6 +212,42 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
     }
   }
 
+  async function setAllowTags(enabled: boolean) {
+    setError(null); setNotice(null);
+    const { data, error: err } = await db()
+      .from('profiles')
+      .update({ allow_tags: enabled })
+      .eq('id', me.id)
+      .select('*')
+      .single();
+    if (err) setError(err.message);
+    else if (data) {
+      onProfileUpdated({ ...(data as Profile), avatarUrl: me.avatarUrl });
+      setNotice(enabled
+        ? 'Tagging on — members can @tag you in chat and comments, and you’ll be notified.'
+        : 'Tagging off — you won’t appear in @tag lists or get tag notifications.');
+    }
+  }
+
+  async function setPhoneNotifications(enabled: boolean) {
+    setError(null); setNotice(null); setPushBusy(true);
+    try {
+      const state = enabled ? await enablePush(me.id) : await disablePush(me.id);
+      setPushState(state);
+      onProfileUpdated({ ...me, phone_notifications: state === 'on' });
+      if (state === 'on') setNotice('Phone notifications on — messages, comments, likes and tags will buzz this phone.');
+      else if (state === 'denied') setError('Notifications are blocked for TRNSPTTR in your browser settings — allow them there, then try again.');
+      else if (state === 'unsupported') setError('Phone notifications need the installed app: on iPhone, add TRNSPTTR to your Home Screen first, then open it from there.');
+      else if (state === 'not-configured') setError('Phone notifications are not set up on the server yet — try again soon.');
+      else setNotice('Phone notifications off.');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not change phone notifications.');
+      void currentPushState().then(setPushState).catch(() => undefined);
+    } finally {
+      setPushBusy(false);
+    }
+  }
+
   async function setAccountType(member: Profile, next: AccountType) {
     setError(null); setNotice(null); setTypeBusy(member.id);
     const { error: err } = await db().rpc('set_account_type', {
@@ -332,6 +375,35 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
             Freight alerts
           </label>
           <span className="hint">Get a notification the moment a member posts a freight sighting, so you can intercept it down the line.</span>
+        </div>
+        <div className="field">
+          <label>
+            <input
+              type="checkbox"
+              checked={pushState === 'on'}
+              disabled={pushBusy || pushState === 'loading'}
+              onChange={(e) => void setPhoneNotifications(e.target.checked)}
+              style={{ width: 'auto', marginRight: 8 }}
+            />
+            Phone notifications
+          </label>
+          <span className="hint">
+            Buzz this phone for direct messages, comments, likes and tags — only if you turn this on.
+            {pushState === 'unsupported' && ' On iPhone this needs TRNSPTTR added to your Home Screen first.'}
+            {pushState === 'denied' && ' Currently blocked in your browser settings.'}
+          </span>
+        </div>
+        <div className="field">
+          <label>
+            <input
+              type="checkbox"
+              checked={Boolean(me.allow_tags)}
+              onChange={(e) => void setAllowTags(e.target.checked)}
+              style={{ width: 'auto', marginRight: 8 }}
+            />
+            Allow members to tag me
+          </label>
+          <span className="hint">Members can @tag you in chat and comments and you’ll get a notification. Off by default — you won’t appear in tag lists while it’s off.</span>
         </div>
         <form onSubmit={saveProfile}>
           <label className="field">

@@ -1,6 +1,6 @@
 /* TRNSPTTR service worker: makes the site installable and keeps the
    app shell available offline. Live data always comes from the network. */
-const CACHE = 'trnspttr-v51';
+const CACHE = 'trnspttr-v52';
 const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -66,5 +66,36 @@ self.addEventListener('fetch', (event) => {
           return res;
         }),
     ),
+  );
+});
+
+
+// Web Push (opt-in phone notifications).
+self.addEventListener('push', (event) => {
+  let data = { title: 'TRNSPTTR', body: 'You have a new notification', url: '/' };
+  try { data = { ...data, ...event.data.json() }; } catch { /* keep defaults */ }
+  event.waitUntil(
+    self.registration.showNotification(data.title, {
+      body: data.body,
+      icon: '/icon-192.png',
+      badge: '/icon-192.png',
+      data: { url: data.url || '/' },
+    }),
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || '/';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if ('focus' in client) {
+          if ('navigate' in client) client.navigate(url).catch(() => undefined);
+          return client.focus();
+        }
+      }
+      return self.clients.openWindow(url);
+    }),
   );
 });
