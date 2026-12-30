@@ -49,14 +49,19 @@ export default function News({ me }: { me: Profile }) {
             train. The Live tab now tracks trains nationally to help you find them.
           </p>
           <p className="muted small" style={{ margin: '4px 0' }}>
-            In Victoria, Christmas Day travel is free (Sunday timetable). Wherever you are, check
-            your local holiday timetable — and the forecast before heading out. Tap
-            📷 Take photo and your pin drops on your spot automatically. Post your catches, like your
-            favourites, and the most-liked becomes Sighting of the Week. Spot it. Snap it. Share it. 📸
+            Final two days! Tonight in Victoria, public transport is free from 6pm to
+            6am with extra trains all night — and in Sydney, extra trains run near
+            24 hours (normal Opal fares, and trains skip Circular Quay from 3pm).
+            New Year's Day runs a Saturday/holiday timetable in most places, so check
+            your local times. Tap 📷 Take photo and your pin drops on your spot
+            automatically. Post your catches, like your favourites, and the most-liked
+            becomes Sighting of the Week. Spot it. Snap it. Share it. 📸
           </p>
           <p className="muted small" style={{ margin: '4px 0' }}>
-            Heads-up: hot days and fire bans can cancel heritage steam (Melbourne is forecast
-            around 36°C on Tuesday 29 Dec) — check the operator before travelling.
+            Heads-up: heritage highlights tonight include SteamRanger's New Year's Eve
+            Express (7:30pm Goolwa → Victor Harbor) — see the Heritage tab and Live.
+            Hot days and fire bans can still cancel heritage steam, so check the
+            operator before travelling.
           </p>
         </div>
       )}
