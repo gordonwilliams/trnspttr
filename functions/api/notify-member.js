@@ -132,12 +132,12 @@ export async function onRequestPost(context) {
       ``,
       `A few quick tips to get started:`,
       `- Post your first sighting: tap 📷 Take photo on the Upload tab to snap a train in-app — the pin drops on your GPS spot automatically. Geotagged older photos pin where they were taken, too. (On Android, open TRNSPTTR in Chrome for uploads.)`,
-      `- Check the Live tab to see the 20 closest trains to you right now — or tap Choose lines and tick your favourite states, services and lines — live across Victoria, NSW, Queensland, South Australia and the ACT, estimated from the timetable in WA, with full coloured route lines on the map (🎨 toggle), destinations and direction, plus scheduled heritage trains within 50 km of you.`,
-      `- The 🔔 bell up top alerts you when someone messages you, comments on or likes your sighting, or likes your comment — tap it to enable phone alerts. A yellow glow on a sighting's 💬 count means a comment you haven't read yet, and Sightings → My posts shows just your own catches.`,
-      `- The 🚂 Heritage tab has timetables and tour dates for heritage railways and operators Australia-wide (Puffing Billy, Thirlmere, Kuranda, Steamrail tours and more), the 📰 News tab has the Christmas challenge, app updates and freight info, and the 🎮 Games tab has Coupling Up (adventure game, autosaves) and the Puffing Billy Driver Simulator, both with member leaderboards.`,
+      `- Check the Live tab to see the 20 closest trains to you right now — or tap Choose lines and tick your favourite states, services and lines — live across VIC, NSW, QLD, SA and the ACT (timetable-estimated in WA), with coloured route lines, destinations, direction, and heritage trains within 50 km.`,
+      `- The 🔔 bell up top alerts you when someone messages you, comments on or likes your sighting, or likes your comment. A yellow glow on a sighting's 💬 count means a comment you haven't read yet, and Sightings → My posts shows just your own catches.`,
+      `- The 🚂 Heritage tab has timetables and tour dates for heritage railways Australia-wide (Puffing Billy, Thirlmere, Kuranda and more), the 📰 News tab has app updates and freight info, and the 🎮 Games tab has Coupling Up (adventure game, autosaves) and the Puffing Billy Driver Simulator, both with member leaderboards.`,
       `- The 💬 Chat tab has channels for General, Announcements, your state, Heritage, Freight and more — say g'day in your state channel.`,
       `- The 📝 Notes tab is your private spot for notes — loco numbers, planned trips, anything. Only you can see yours.`,
-      `- In your Profile you can add a profile picture, turn on "Email me about new sightings" and Freight alerts, and allow direct messages to let other spotters message you.`,
+      `- In your Profile you can add a profile picture and switch on the opt-ins: Phone notifications (buzz for messages, comments, likes and tags), "Notify me when I'm tagged", "Email me about new sightings", Freight alerts, and direct messages so other spotters can message you. All off by default — turn on what suits you.`,
       `- You can also install TRNSPTTR like an app from your browser menu.`,
       ``,
       `It's brand new and growing, so if anything looks odd, message me here and I'll get it fixed. Happy spotting! 📸`,
@@ -170,11 +170,36 @@ export async function onRequestPost(context) {
           ``,
           `Jump in: ${SITE}`,
           ``,
+          `One quick tip before you start: pop into your Profile tab and switch`,
+          `on the opt-ins that suit you — they're all off by default, so nothing`,
+          `buzzes or emails you unless you ask it to:`,
+          ``,
+          `- Phone notifications: your phone buzzes for direct messages, comments,`,
+          `  likes and tags, so you never miss someone heading your way.`,
+          `- Notify me when I'm tagged: members can tag you in chat and comments`,
+          `  with @yourusername — turn this on to hear about it (your tag shows blue).`,
+          `- Allow direct messages: lets other spotters message you privately,`,
+          `  handy for a heads-up about something coming down the line.`,
+          `- Email me about new sightings: a short email when a member posts.`,
+          `- Freight alerts: notified the moment a freight sighting is posted,`,
+          `  while there's still time to intercept it.`,
+          ``,
           `Spot it. Snap it. Share it. 🚂`,
+          ``,
+          `— Gordon, TRNSPTTR admin`,
         ].join('\n'),
         `<p>G'day ${esc(displayName)},</p>` +
           `<p>Good news: Gordon has approved your TRNSPTTR account. Posting, chat, messages and game scores are all unlocked.</p>` +
-          `<p>Jump in: <a href="${SITE}">${SITE}</a></p><p>Spot it. Snap it. Share it. 🚂</p>`,
+          `<p>Jump in: <a href="${SITE}">${SITE}</a></p>` +
+          `<p>One quick tip before you start: pop into your Profile tab and switch on the opt-ins that suit you — they're all off by default, so nothing buzzes or emails you unless you ask it to:</p>` +
+          `<ul>` +
+          `<li><strong>Phone notifications</strong> — your phone buzzes for direct messages, comments, likes and tags.</li>` +
+          `<li><strong>Notify me when I'm tagged</strong> — members can tag you in chat and comments with @yourusername; turn this on to hear about it (your tag shows blue).</li>` +
+          `<li><strong>Allow direct messages</strong> — other spotters can message you privately with a heads-up.</li>` +
+          `<li><strong>Email me about new sightings</strong> — a short email when a member posts.</li>` +
+          `<li><strong>Freight alerts</strong> — notified the moment a freight sighting is posted, while there's still time to intercept it.</li>` +
+          `</ul>` +
+          `<p>Spot it. Snap it. Share it. 🚂</p><p>— Gordon, TRNSPTTR admin</p>`,
       ).catch(() => undefined);
     }
     return json({ sent: 1, note: 'Approval welcome sent.' });
