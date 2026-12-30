@@ -42,7 +42,13 @@ function compass(bearing: number | null): string {
 // timetables (public/heritage.json, refreshed weekly) and show those within
 // 50 km of the member, additional to the 20 closest live trains.
 interface HeritageStation { name: string; lat: number; lng: number }
-interface HeritageJourney { from: number; to: number; dep: string; arr: string; days: string }
+interface HeritageJourney {
+  from: number; to: number; dep: string; arr: string; days: string;
+  // Explicit one-off running dates (YYYY-MM-DD, railway-local), e.g. NYE specials.
+  dates?: string[];
+  // Dates this regular journey does NOT run (replaced by dated journeys).
+  exceptDates?: string[];
+}
 interface HeritageRailway {
   name: string; state: string; url?: string;
   // Annual closures as MM-DD, e.g. Puffing Billy does not run on Christmas Day.
@@ -89,7 +95,10 @@ function estimatedHeritage(
     const mins = Number(get('hour')) % 24 * 60 + Number(get('minute')) + Number(get('second')) / 60;
     if (r.closedMonthDays?.includes(monthDay)) continue;
     if (r.closedDates?.includes(`${get('year')}-${monthDay}`)) continue;
+    const today = `${get('year')}-${monthDay}`;
     for (const j of r.journeys) {
+      if (j.dates && !j.dates.includes(today)) continue;
+      if (j.exceptDates?.includes(today)) continue;
       if (!dayMatches(j.days, day)) continue;
       const dep = minutes(j.dep);
       const arr = minutes(j.arr);
