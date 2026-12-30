@@ -104,9 +104,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--signal); ou
    tab bar, so the latest message + reply sit above the icons (dvh tracks
    the phone browser chrome/keyboard better than vh). */
 .chat-list { max-height: clamp(240px, calc(100dvh - 540px), 56dvh); overflow-y: auto; padding-right: 4px; }
-.chat-form { display: flex; gap: 8px; margin-top: 12px;
-  position: sticky; bottom: calc(124px + env(safe-area-inset-bottom)); z-index: 5;
-  background: var(--card); padding: 8px 0; }
+.chat-form { display: flex; gap: 8px; margin-top: 12px; position: relative; }
 .chat-form input { flex: 1; margin-top: 0; }
 .msg-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .msg-head .when { color: var(--muted); font-size: 0.78rem; }
