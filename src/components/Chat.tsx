@@ -73,7 +73,7 @@ export default function Chat({ me, profiles, refreshProfiles, onReport }: Props)
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [unread, setUnread] = useState<Set<string>>(new Set());
   const [body, setBody] = useState('');
-  const tagging = useTagAutocomplete(body, setBody, me.id);
+  const tagging = useTagAutocomplete(body, setBody, me.id, profiles);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const listRef = useRef<HTMLDivElement | null>(null);

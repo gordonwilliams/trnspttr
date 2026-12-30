@@ -401,9 +401,9 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
               onChange={(e) => void setAllowTags(e.target.checked)}
               style={{ width: 'auto', marginRight: 8 }}
             />
-            Allow members to tag me
+            Notify me when I'm tagged
           </label>
-          <span className="hint">Members can @tag you in chat and comments and you’ll get a notification. Off by default — you won’t appear in tag lists while it’s off.</span>
+          <span className="hint">Members can @tag you in chat and comments either way — turn this on to get a notification (your tag shows blue). Off by default.</span>
         </div>
         <form onSubmit={saveProfile}>
           <label className="field">

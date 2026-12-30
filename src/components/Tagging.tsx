@@ -8,12 +8,14 @@ interface TagCandidate {
   display_name: string;
 }
 
-// @mention autocomplete for chat/comments. Only members who opted in
-// (Profile -> "Allow members to tag me") are listed or notified.
+// @mention autocomplete for chat/comments. Anyone approved can be tagged;
+// only members who opted in (Profile -> "Allow members to tag me") are
+// notified (enforced by the DB trigger). Opted-in tags render blue.
 export function useTagAutocomplete(
   value: string,
   setValue: (v: string) => void,
   meId: string,
+  profiles?: ProfileMap,
 ) {
   const [candidates, setCandidates] = useState<TagCandidate[]>([]);
   const [query, setQuery] = useState<string | null>(null);
@@ -38,7 +40,6 @@ export function useTagAutocomplete(
         let q = db()
           .from('profiles')
           .select('id, username, display_name')
-          .eq('allow_tags', true)
           .eq('approval_status', 'approved')
           .neq('id', meId)
           .limit(6);
@@ -62,7 +63,10 @@ export function useTagAutocomplete(
   )];
   const chips: ReactNode = tags.length > 0 ? (
     <div className="tag-chips" aria-label="Members you are tagging">
-      {tags.map((t) => <span key={t} className="tag-chip">@{t}</span>)}
+      {tags.map((t) => {
+        const prof = profiles ? Object.values(profiles).find((x) => x.username === t) : undefined;
+        return <span key={t} className={prof?.allow_tags ? 'tag-chip' : 'tag-chip tag-chip-plain'}>@{t}</span>;
+      })}
     </div>
   ) : null;
 
@@ -88,8 +92,7 @@ export function useTagAutocomplete(
     <div className="tag-dropdown" role="status"
       style={tags.length ? { bottom: 'calc(100% + 46px)' } : undefined}>
       <div className="tag-empty">
-        No opted-in members match — members turn on
-        “Allow members to tag me” in Profile to be taggable.
+        No members match that name.
       </div>
     </div>
   ) : null;
@@ -97,19 +100,20 @@ export function useTagAutocomplete(
   return { onChange, dropdown, chips };
 }
 
-// Highlight @usernames that belong to opted-in members.
+// Highlight @usernames: blue when that member opted in to tag
+// notifications, usual text colour otherwise.
 export function renderTagged(body: string, profiles: ProfileMap): ReactNode {
-  const taggable = new Set(
-    Object.values(profiles)
-      .filter((p) => p.allow_tags)
-      .map((p) => p.username),
+  if (!body.includes('@')) return body;
+  const byUsername = new Map(
+    Object.values(profiles).map((p) => [p.username, p]),
   );
-  if (!taggable.size || !body.includes('@')) return body;
   const parts = body.split(/(@[a-z0-9_]{3,24})/gi);
   return parts.map((part, i) => {
     const uname = part.startsWith('@') ? part.slice(1).toLowerCase() : null;
-    return uname && taggable.has(uname)
+    const prof = uname ? byUsername.get(uname) : undefined;
+    if (!prof) return part;
+    return prof.allow_tags
       ? <span key={i} className="tag-mention">{part}</span>
-      : part;
+      : <span key={i} className="tag-mention-plain">{part}</span>;
   });
 }

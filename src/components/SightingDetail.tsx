@@ -30,7 +30,7 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
   const [commentLikeCounts, setCommentLikeCounts] = useState<Record<string, number>>({});
   const [myCommentLikes, setMyCommentLikes] = useState<Set<string>>(new Set());
   const [body, setBody] = useState('');
-  const tagging = useTagAutocomplete(body, setBody, me.id);
+  const tagging = useTagAutocomplete(body, setBody, me.id, profiles);
   const [error, setError] = useState<string | null>(null);
   const mine = sighting.user_id === me.id;
 
