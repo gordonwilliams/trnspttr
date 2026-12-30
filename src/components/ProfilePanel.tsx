@@ -75,9 +75,9 @@ Gordon
 TRNSPTTR admin`);
   const [emailBusy, setEmailBusy] = useState(false);
   const [emailResult, setEmailResult] = useState<string | null>(null);
+  const [emailArmed, setEmailArmed] = useState(false);
 
   async function sendMemberEmail() {
-    if (!window.confirm('Send this email to all approved members?')) return;
     setEmailBusy(true);
     setEmailResult(null);
     try {
@@ -493,8 +493,8 @@ TRNSPTTR admin`);
               <textarea value={emailBody} onChange={(e) => setEmailBody(e.target.value)} rows={18} />
             </label>
             <button type="button" className="btn btn-primary" disabled={emailBusy || !emailSubject.trim() || !emailBody.trim()}
-              onClick={() => void sendMemberEmail()}>
-              {emailBusy ? 'Sending…' : 'Send to all approved members'}
+              onClick={() => { if (emailArmed) { setEmailArmed(false); void sendMemberEmail(); } else setEmailArmed(true); }}>
+              {emailBusy ? 'Sending…' : emailArmed ? 'Tap again to confirm send' : 'Send to all approved members'}
             </button>
             {emailResult && <p className="muted small" role="status">{emailResult}</p>}
           </div>
