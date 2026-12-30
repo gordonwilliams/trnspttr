@@ -285,3 +285,8 @@ img.detail-photo { cursor: zoom-in; display: block; }
 .tag-chip-plain { background: rgba(255,255,255,.14); color: var(--ink); font-weight: 600; }
 .comment-form { display: flex; gap: 8px; margin-top: 16px; position: relative; }
 .comment-form input { flex: 1; margin-top: 0; }
+
+.stats-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.stats-table td { padding: 6px 4px; border-bottom: 1px solid var(--border); }
+.stats-table .stats-section th { text-align: left; padding: 14px 4px 4px; color: var(--signal); }
+.stats-table .stats-num { text-align: right; font-weight: 800; color: var(--signal); white-space: nowrap; }

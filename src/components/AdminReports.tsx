@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { db } from '../lib/supabase';
 import type { Profile } from '../lib/types';
 
@@ -50,6 +50,14 @@ interface Stats {
   invitesRemaining: number;
   emailOptIns: number;
   dmEnabled: number;
+  approved: number; pending: number; rejected: number;
+  joinedToday: number; joined30d: number;
+  sightingsToday: number; sightings30d: number; freightSightings: number;
+  comments7d: number; chat7d: number; sightingLikes: number; commentLikes: number;
+  directMessages: number; notifications: number;
+  phoneOptIns: number; tagOptIns: number; freightAlerts: number; pushDevices: number;
+  withAvatar: number; supporters: number; contributors: number;
+  gameScores: number; gamePlayers: number; notes: number;
   topSpotters: { name: string; count: number }[];
   recentMembers: { name: string; username: string; joined: string }[];
 }
@@ -98,6 +106,9 @@ export default function AdminReports({ profiles }: { profiles: Record<string, Pr
       })();
       try {
         const weekAgo = new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString();
+        const monthAgo = new Date(Date.now() - 30 * 24 * 3600 * 1000).toISOString();
+        const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
+        const today = todayStart.toISOString();
         const count = async (table: string, build?: (q: any) => any) => {
           let q = supabase.from(table).select('*', { count: 'exact', head: true });
           if (build) q = build(q);
@@ -105,9 +116,18 @@ export default function AdminReports({ profiles }: { profiles: Record<string, Pr
           if (err) throw err;
           return c ?? 0;
         };
+        const safe = async (table: string, build?: (q: any) => any) => {
+          try { return await count(table, build); } catch { return 0; }
+        };
         const [
           members, members7d, sightings, photos, videos, sightings7d,
           comments, chat, reportsPending, emailOptIns, dmEnabled,
+          approved, pending, rejected, joinedToday, joined30d,
+          sightingsToday, sightings30d, freightSightings,
+          comments7d, chat7d, sightingLikes, commentLikes,
+          directMessages, notifications,
+          phoneOptIns, tagOptIns, freightAlerts, pushDevices,
+          withAvatar, supporters, contributors, gameScores, notes,
         ] = await Promise.all([
           count('profiles'),
           count('profiles', (q) => q.gte('created_at', weekAgo)),
@@ -120,7 +140,32 @@ export default function AdminReports({ profiles }: { profiles: Record<string, Pr
           count('reports', (q) => q.eq('status', 'pending')),
           count('profiles', (q) => q.eq('email_notifications', true)),
           count('profiles', (q) => q.eq('dm_enabled', true)),
+          safe('profiles', (q) => q.eq('approval_status', 'approved')),
+          safe('profiles', (q) => q.eq('approval_status', 'pending')),
+          safe('profiles', (q) => q.eq('approval_status', 'rejected')),
+          safe('profiles', (q) => q.gte('created_at', today)),
+          safe('profiles', (q) => q.gte('created_at', monthAgo)),
+          safe('sightings', (q) => q.gte('created_at', today)),
+          safe('sightings', (q) => q.gte('created_at', monthAgo)),
+          safe('sightings', (q) => q.eq('category', 'freight')),
+          safe('comments', (q) => q.gte('created_at', weekAgo)),
+          safe('chat_messages', (q) => q.gte('created_at', weekAgo)),
+          safe('sighting_likes'),
+          safe('comment_likes'),
+          safe('direct_messages'),
+          safe('notifications'),
+          safe('profiles', (q) => q.eq('phone_notifications', true)),
+          safe('profiles', (q) => q.eq('allow_tags', true)),
+          safe('profiles', (q) => q.eq('freight_alerts', true)),
+          safe('push_subscriptions'),
+          safe('profiles', (q) => q.not('avatar_url', 'is', null)),
+          safe('profiles', (q) => q.eq('account_type', 'supporter')),
+          safe('profiles', (q) => q.eq('account_type', 'contributor')),
+          safe('game_scores'),
+          safe('user_notes'),
         ]);
+        const { data: gameRows } = await supabase.from('game_scores').select('user_id');
+        const gamePlayers = new Set((gameRows ?? []).map((r) => r.user_id)).size;
 
         const { data: invites } = await supabase.from('invite_codes').select('uses, max_uses');
         const invitesUsed = (invites ?? []).reduce((a, i) => a + (i.uses as number), 0);
@@ -156,6 +201,12 @@ export default function AdminReports({ profiles }: { profiles: Record<string, Pr
             members, members7d, sightings, photos, videos, sightings7d,
             comments, chat, reportsPending, invitesUsed, invitesRemaining,
             emailOptIns, dmEnabled, topSpotters, recentMembers,
+            approved, pending, rejected, joinedToday, joined30d,
+            sightingsToday, sightings30d, freightSightings,
+            comments7d, chat7d, sightingLikes, commentLikes,
+            directMessages, notifications,
+            phoneOptIns, tagOptIns, freightAlerts, pushDevices,
+            withAvatar, supporters, contributors, gameScores, gamePlayers, notes,
           });
         }
       } catch (e) {
@@ -165,22 +216,55 @@ export default function AdminReports({ profiles }: { profiles: Record<string, Pr
     return () => { cancelled = true; };
   }, [profiles]);
 
-  const tiles: [string, number | string][] = stats
+  const sections: [string, [string, number][]][] = stats
     ? [
-        ['👥 Members', stats.members],
-        ['⏳ Pending approvals', Object.values(profiles).filter((m) => m.approval_status === 'pending').length],
-        ['🆕 Joined (7 days)', stats.members7d],
-        ['🚂 Sightings', stats.sightings],
-        ['📸 Photos', stats.photos],
-        ['🎬 Videos', stats.videos],
-        ['📈 Sightings (7 days)', stats.sightings7d],
-        ['💬 Comments', stats.comments],
-        ['🗨️ Chat messages', stats.chat],
-        ['📧 Email opt-ins', stats.emailOptIns],
-        ['✉️ DMs enabled', stats.dmEnabled],
-        ['🎟️ Invites used', stats.invitesUsed],
-        ['🎟️ Invites remaining', stats.invitesRemaining],
-        ['🚩 Reports pending', stats.reportsPending],
+        ['Members', [
+          ['Total members', stats.members],
+          ['Approved', stats.approved],
+          ['Pending approvals', stats.pending],
+          ['Rejected', stats.rejected],
+          ['Joined today', stats.joinedToday],
+          ['Joined (7 days)', stats.members7d],
+          ['Joined (30 days)', stats.joined30d],
+          ['With profile picture', stats.withAvatar],
+          ['Supporters', stats.supporters],
+          ['Contributors', stats.contributors],
+        ]],
+        ['Sightings', [
+          ['Total sightings', stats.sightings],
+          ['Photos', stats.photos],
+          ['Videos', stats.videos],
+          ['Freight sightings', stats.freightSightings],
+          ['Sightings today', stats.sightingsToday],
+          ['Sightings (7 days)', stats.sightings7d],
+          ['Sightings (30 days)', stats.sightings30d],
+          ['Sighting likes', stats.sightingLikes],
+        ]],
+        ['Community', [
+          ['Comments', stats.comments],
+          ['Comments (7 days)', stats.comments7d],
+          ['Comment likes', stats.commentLikes],
+          ['Chat messages', stats.chat],
+          ['Chat messages (7 days)', stats.chat7d],
+          ['Direct messages', stats.directMessages],
+          ['Notifications sent', stats.notifications],
+          ['Private notes', stats.notes],
+          ['Game scores', stats.gameScores],
+          ['Members on game boards', stats.gamePlayers],
+        ]],
+        ['Opt-ins', [
+          ['Phone notifications', stats.phoneOptIns],
+          ['Phones registered for push', stats.pushDevices],
+          ['Notify me when tagged', stats.tagOptIns],
+          ['Email opt-ins', stats.emailOptIns],
+          ['DMs enabled', stats.dmEnabled],
+          ['Freight alerts', stats.freightAlerts],
+        ]],
+        ['Admin', [
+          ['Invites used', stats.invitesUsed],
+          ['Invites remaining', stats.invitesRemaining],
+          ['Reports pending', stats.reportsPending],
+        ]],
       ]
     : [];
 
@@ -281,14 +365,18 @@ export default function AdminReports({ profiles }: { profiles: Record<string, Pr
       {!stats && !error && <p className="muted">Loading reports…</p>}
       {stats && (
         <>
-          <div className="stat-grid">
-            {tiles.map(([label, value]) => (
-              <div className="stat-tile" key={label}>
-                <div className="stat-value">{value}</div>
-                <div className="muted small">{label}</div>
-              </div>
-            ))}
-          </div>
+          <table className="stats-table">
+            <tbody>
+              {sections.map(([title, rows]) => (
+                <Fragment key={title}>
+                  <tr className="stats-section"><th colSpan={2}>{title}</th></tr>
+                  {rows.map(([label, value]) => (
+                    <tr key={label}><td>{label}</td><td className="stats-num">{value.toLocaleString('en-AU')}</td></tr>
+                  ))}
+                </Fragment>
+              ))}
+            </tbody>
+          </table>
           {stats.topSpotters.length > 0 && (
             <>
               <h3>🏆 Top spotters</h3>
