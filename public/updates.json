@@ -1,10 +1,12 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "updates": [
     {
       "date": "2026-12-30",
       "items": [
-        "🔔 Phone notifications + @tagging, both opt-in — Profile tab\n• Phone notifications: turn it on and direct messages, comments, likes and tags buzz your phone, even when TRNSPTTR is closed. Off unless you switch it on; iPhone members need TRNSPTTR on their Home Screen first\n• Allow members to tag me: switch it on and members can @tag you in chat and comments (type @ and pick a name) — you'll get a notification. Off by default, and you won't appear in tag lists while it's off"
+        "🔔 Phone notifications + @tagging, both opt-in — Profile tab\n• Phone notifications: turn it on and direct messages, comments, likes and tags buzz your phone, even when TRNSPTTR is closed. Off unless you switch it on; iPhone members need TRNSPTTR on their Home Screen first\n• @tagging: type @ in chat or comments and pick a name to tag a member. Anyone can be tagged, but only members who switch on “Notify me when I'm tagged” get a notification — their tags show blue, everyone else's stay the usual colour",
+        "🚂 Heritage over New Year — Live estimates follow the holiday timetables\n• SteamRanger is running six Cockle Trains each way daily through 3 January, plus a New Year's Eve Express on 31 December (7:30 pm Goolwa to Victor Harbor, 10:30 pm return)\n• Puffing Billy's Gembrook train runs daily on 30–31 December",
+        "✨ Small fixes you'll notice\n• Freight pins on Live now use a bigger, full-colour freight loco icon, so they no longer look like passenger trains\n• The chat message box and the comment reply box sit under the messages instead of floating over the last one"
       ]
     },
     {
@@ -53,14 +55,6 @@
       "items": [
         "🎮 Coupling Up, a train-spotter adventure game, arrives in the News tab — finish Barry's evening and your score lands on the member leaderboard automatically, highest score takes the trophy! It also autosaves to your account as you play, so stop mid-evening and resume where Barry left off, even on another device",
         "🔍 Messages → Message a member is now searchable by name or @username"
-      ]
-    },
-    {
-      "date": "2026-12-24",
-      "items": [
-        "💬 Comments come alive — sighting cards now show the comment count next to the likes, the count glows yellow with a dot when there are comments you haven't read, you get a 🔔 notification when someone comments on your sighting, and you can ❤️ like comments (the commenter gets a notification)",
-        "👤 Sightings tab now has a My posts option to see just your own sightings",
-        "📡 Live tracker grows up, by member request\n• Shows the 20 closest trains (up from 10), with a filter tree to tick states, services and lines and follow your favourites anywhere in Australia\n• Trains pause at stations instead of gliding through, stop closer to the station, and the live speed readout is steadier between refreshes\n• Interstate and regional trains snap to the track and pause at stations like Victorian ones — Sydney, Brisbane, Perth, Adelaide, Canberra, Gold Coast, Newcastle, Wollongong, Blue Mountains, Central Coast, Hunter, Sunshine Coast, Geelong, Gippsland, Ballarat, Bendigo, Seymour, Warrnambool and Bunbury geometry added"
       ]
     }
   ]
