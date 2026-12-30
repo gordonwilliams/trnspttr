@@ -83,5 +83,27 @@ export async function onRequestPost(context) {
     if (res.ok) sent += batch.length;
     else failures.push({ batch: i / 50, status: res.status, detail: (await res.text().catch(() => '')).slice(0, 200) });
   }
+  // Confirmation copy to the admin who sent it.
+  if (sent > 0 && user.email) {
+    await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': brevoKey, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        sender: { name: 'TRNSPTTR', email: emailFrom },
+        to: [{ email: user.email }],
+        subject: `Confirmation: member email sent to ${sent} members — ${subject}`,
+        textContent: [
+          `Your TRNSPTTR member email was sent to ${sent} of ${recipients.length} approved members.`,
+          failures.length ? `Failures: ${JSON.stringify(failures)}` : `No failures.`,
+          ``,
+          `Subject: ${subject}`,
+          ``,
+          `--- Message as sent ---`,
+          ``,
+          text,
+        ].join('\n'),
+      }),
+    }).catch(() => undefined);
+  }
   return json({ sent, recipients: recipients.length, failures });
 }

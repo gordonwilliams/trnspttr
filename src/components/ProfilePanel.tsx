@@ -41,34 +41,14 @@ export default function ProfilePanel({ me, profiles, mySightingCount, onProfileU
   const [approvalBusy, setApprovalBusy] = useState<string | null>(null);
   const [pushState, setPushState] = useState<PushState | 'loading'>('loading');
   const [pushBusy, setPushBusy] = useState(false);
-  const [emailSubject, setEmailSubject] = useState('A couple of new switches in your TRNSPTTR profile');
+  const [emailSubject, setEmailSubject] = useState('TRNSPTTR update');
   const [emailBody, setEmailBody] = useState(`Hi everyone,
 
-Gordon here. Quick update from TRNSPTTR HQ — we've just added a couple of new options to your profile, and they're worth 30 seconds of your time.
+Gordon here with a quick TRNSPTTR update.
 
-What's new
+[Your message here]
 
-Phone notifications — turn this on and your phone will buzz when someone messages you, comments on your sighting, likes your photo, or tags you. No more opening the app just to check if anything's happened. (On iPhone, add TRNSPTTR to your Home Screen first, then switch it on.)
-
-Notify me when I'm tagged — members can now tag each other in chat and comments by typing @ followed by a username, like "@username, this one's heading your way!" Turn this on and you'll actually hear about it — your tag shows up blue so people know you'll get the message.
-
-While you're in there
-
-Your profile also has a few older switches you might not have seen:
-
-- Allow direct messages — lets other members message you privately. Handy if someone spots something heading your way and wants to give you the heads-up.
-- Email me about new sightings — a short email when a member posts a new sighting, so the good stuff finds you.
-- Freight alerts — get notified the moment a member posts a freight sighting, while there's still time to intercept it down the line.
-
-You're in control
-
-Everything is off unless you turn it on, and you can change your mind any time. No spam, no marketing — just the trains and the people you actually want to hear from.
-
-Pop in and set yours up: https://trnspttr.pages.dev — log in, tap the Profile tab (bottom right), and tick what suits you.
-
-And while I've got you: if there's anything you'd like to see in TRNSPTTR — a feature, a fix, a railcam, a heritage railway we're missing — just reply to this email and tell me. Member suggestions have shaped a lot of the app already, and I'd genuinely like to hear yours. Feedback on what's working (or isn't) is just as welcome.
-
-Thanks for being part of this — the sightings, chat and local knowledge you're all sharing is exactly what makes TRNSPTTR work. See you lineside in the new year.
+Thanks for being part of this — the sightings, chat and local knowledge you're all sharing is exactly what makes TRNSPTTR work.
 
 Happy spotting,
 Gordon
@@ -91,7 +71,19 @@ TRNSPTTR admin`);
       });
       const out = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(out.error || `Send failed (${res.status}).`);
-      setEmailResult(`Sent to ${out.sent} of ${out.recipients} approved members.`);
+      setEmailResult(`Sent to ${out.sent} of ${out.recipients} approved members. Confirmation email on its way to you.`);
+      setEmailSubject('TRNSPTTR update');
+      setEmailBody(`Hi everyone,
+
+Gordon here with a quick TRNSPTTR update.
+
+[Your message here]
+
+Thanks for being part of this — the sightings, chat and local knowledge you're all sharing is exactly what makes TRNSPTTR work.
+
+Happy spotting,
+Gordon
+TRNSPTTR admin`);
     } catch (e) {
       setEmailResult(e instanceof Error ? e.message : 'Send failed.');
     } finally {
