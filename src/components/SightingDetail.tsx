@@ -231,8 +231,9 @@ export default function SightingDetail({ sighting, me, profiles, onBack, onEdit,
           </div>
         ))}
         {isApproved(me) ? (
-          <form className="chat-form tag-wrap" onSubmit={addComment}>
+          <form className="comment-form tag-wrap" onSubmit={addComment}>
             {tagging.dropdown}
+            {tagging.chips}
             <input type="text" value={body} onChange={(e) => tagging.onChange(e.target.value)} placeholder="Add a comment… (@ to tag)" maxLength={1000} aria-label="Add a comment" />
             <button type="submit" className="btn btn-primary" disabled={!body.trim()}>Post</button>
           </form>

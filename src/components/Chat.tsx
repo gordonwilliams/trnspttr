@@ -248,6 +248,7 @@ export default function Chat({ me, profiles, refreshProfiles, onReport }: Props)
       {canPost ? (
         <form className="chat-form tag-wrap" onSubmit={send}>
           {tagging.dropdown}
+          {tagging.chips}
           <input
             type="text"
             value={body}

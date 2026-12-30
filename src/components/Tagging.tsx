@@ -17,6 +17,7 @@ export function useTagAutocomplete(
 ) {
   const [candidates, setCandidates] = useState<TagCandidate[]>([]);
   const [query, setQuery] = useState<string | null>(null);
+  const [searched, setSearched] = useState(false);
   const timer = useRef<number | undefined>(undefined);
 
   function onChange(next: string) {
@@ -28,6 +29,7 @@ export function useTagAutocomplete(
   useEffect(() => {
     if (query === null) {
       setCandidates([]);
+      setSearched(false);
       return;
     }
     window.clearTimeout(timer.current);
@@ -43,6 +45,7 @@ export function useTagAutocomplete(
         if (query) q = q.or(`username.ilike.${query}%,display_name.ilike.%${query}%`);
         const { data } = await q;
         setCandidates((data ?? []) as TagCandidate[]);
+        setSearched(true);
       })();
     }, 180);
     return () => window.clearTimeout(timer.current);
@@ -54,14 +57,25 @@ export function useTagAutocomplete(
     setCandidates([]);
   }
 
+  const tags = [...new Set(
+    [...value.matchAll(/@([a-z0-9_]{3,24})/gi)].map((m) => m[1].toLowerCase()),
+  )];
+  const chips: ReactNode = tags.length > 0 ? (
+    <div className="tag-chips" aria-label="Members you are tagging">
+      {tags.map((t) => <span key={t} className="tag-chip">@{t}</span>)}
+    </div>
+  ) : null;
+
   const dropdown: ReactNode = query !== null && candidates.length > 0 ? (
-    <div className="tag-dropdown" role="listbox" aria-label="Tag a member">
+    <div className="tag-dropdown" role="listbox" aria-label="Tag a member"
+      style={tags.length ? { bottom: 'calc(100% + 46px)' } : undefined}>
       {candidates.map((c) => (
         <button
           key={c.id}
           type="button"
           className="tag-option"
           onMouseDown={(e) => { e.preventDefault(); pick(c); }}
+          onTouchStart={(e) => { e.preventDefault(); pick(c); }}
         >
           <strong>@{c.username}</strong>
           {c.display_name && c.display_name !== c.username && (
@@ -70,9 +84,17 @@ export function useTagAutocomplete(
         </button>
       ))}
     </div>
+  ) : query !== null && searched ? (
+    <div className="tag-dropdown" role="status"
+      style={tags.length ? { bottom: 'calc(100% + 46px)' } : undefined}>
+      <div className="tag-empty">
+        No opted-in members match — members turn on
+        “Allow members to tag me” in Profile to be taggable.
+      </div>
+    </div>
   ) : null;
 
-  return { onChange, dropdown };
+  return { onChange, dropdown, chips };
 }
 
 // Highlight @usernames that belong to opted-in members.
