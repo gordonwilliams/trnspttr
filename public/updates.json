@@ -2,6 +2,12 @@
   "updated": "2026-12-31",
   "updates": [
     {
+      "date": "2026-12-31",
+      "items": [
+        "🗑️ Delete my account — Profile tab, bottom of your profile. If you ever decide to leave, you can now permanently delete your account and everything associated with it (sightings, comments, chat, messages, scores) yourself, with an optional quick exit survey. We'll email a confirmation. We hope you stay, but the choice is yours"
+      ]
+    },
+    {
       "date": "2026-12-30",
       "items": [
         "🔔 Phone notifications + @tagging, both opt-in — Profile tab\n• Phone notifications: turn it on and direct messages, comments, likes and tags buzz your phone, even when TRNSPTTR is closed. Off unless you switch it on; iPhone members need TRNSPTTR on their Home Screen first\n• @tagging: type @ in chat or comments and pick a name to tag a member. Anyone can be tagged, but only members who switch on “Notify me when I'm tagged” get a notification — their tags show blue, everyone else's stay the usual colour",

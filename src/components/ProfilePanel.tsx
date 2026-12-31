@@ -56,6 +56,55 @@ TRNSPTTR admin`);
   const [emailBusy, setEmailBusy] = useState(false);
   const [emailResult, setEmailResult] = useState<string | null>(null);
   const [emailArmed, setEmailArmed] = useState(false);
+  const [deleteReason, setDeleteReason] = useState('');
+  const [deleteFeedback, setDeleteFeedback] = useState('');
+  const [deleteConfirm, setDeleteConfirm] = useState('');
+  const [deleteBusy, setDeleteBusy] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [adminDeleteArmed, setAdminDeleteArmed] = useState<string | null>(null);
+  const [adminDeleteBusy, setAdminDeleteBusy] = useState<string | null>(null);
+  const [adminDeleteMsg, setAdminDeleteMsg] = useState<string | null>(null);
+
+  async function callDeleteAccount(body: Record<string, string>) {
+    const { data } = await db().auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) throw new Error('Not signed in.');
+    const res = await fetch('/api/delete-account', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+      body: JSON.stringify(body),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(out.error || `Deletion failed (${res.status}).`);
+    return out;
+  }
+
+  async function deleteMyAccount() {
+    setDeleteBusy(true);
+    setDeleteError(null);
+    try {
+      await callDeleteAccount({ reason: deleteReason, feedback: deleteFeedback });
+      await db().auth.signOut().catch(() => undefined);
+      window.location.reload();
+    } catch (e) {
+      setDeleteError(e instanceof Error ? e.message : 'Deletion failed.');
+      setDeleteBusy(false);
+    }
+  }
+
+  async function adminDeleteMember(m: Profile) {
+    setAdminDeleteBusy(m.id);
+    setAdminDeleteMsg(null);
+    try {
+      await callDeleteAccount({ targetUsername: m.username });
+      setAdminDeleteMsg(`@${m.username} deleted. Confirmation and exit-survey email sent to them; notice sent to you.`);
+      setAdminDeleteArmed(null);
+    } catch (e) {
+      setAdminDeleteMsg(e instanceof Error ? e.message : 'Deletion failed.');
+    } finally {
+      setAdminDeleteBusy(null);
+    }
+  }
 
   async function sendMemberEmail() {
     setEmailBusy(true);
@@ -466,6 +515,39 @@ TRNSPTTR admin`);
             Log out
           </button>
         </div>
+        <div style={{ marginTop: 24, borderTop: '1px solid var(--border)', paddingTop: 16 }}>
+          <h3>Delete my account</h3>
+          <p className="muted small">
+            Permanently deletes your account and everything associated with it — sightings,
+            photos and videos, comments, chat messages, direct messages, likes, notes and
+            game scores. This cannot be undone. We'll email you a confirmation.
+          </p>
+          <label className="field">
+            Why are you leaving? (optional)
+            <select value={deleteReason} onChange={(e) => setDeleteReason(e.target.value)} style={{ width: '100%' }}>
+              <option value="">Prefer not to say</option>
+              <option>Too many notifications</option>
+              <option>Not using it</option>
+              <option>Privacy concerns</option>
+              <option>Found another community</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label className="field">
+            Anything we could do better? (optional)
+            <textarea value={deleteFeedback} onChange={(e) => setDeleteFeedback(e.target.value)} rows={3} maxLength={2000} />
+          </label>
+          <label className="field">
+            Type your username @{me.username} to confirm
+            <input type="text" value={deleteConfirm} onChange={(e) => setDeleteConfirm(e.target.value)} autoComplete="off" />
+          </label>
+          <button type="button" className="btn btn-danger"
+            disabled={deleteBusy || deleteConfirm.trim() !== me.username}
+            onClick={() => void deleteMyAccount()}>
+            {deleteBusy ? 'Deleting…' : 'Permanently delete my account'}
+          </button>
+          {deleteError && <p className="error" role="alert">{deleteError}</p>}
+        </div>
       </div>
 
       {me.is_admin && (
@@ -572,6 +654,7 @@ TRNSPTTR admin`);
             {memberQuery && matchingMembers.length > 0 && (
               <p className="muted small">{matchingMembers.length} matching member{matchingMembers.length === 1 ? '' : 's'}:</p>
             )}
+            {adminDeleteMsg && <p className="muted small" role="status">{adminDeleteMsg}</p>}
             {matchingMembers
               .map((m) => {
                 const current = typeOverrides[m.id] ?? effectiveAccountType(m);
@@ -595,6 +678,16 @@ TRNSPTTR admin`);
                       <option value="supporter">💛 Supporter</option>
                       <option value="admin">★ Admin</option>
                     </select>
+                    {m.id !== me.id && current !== 'admin' && (
+                      <button type="button" className="btn btn-small btn-danger"
+                        disabled={adminDeleteBusy === m.id}
+                        onClick={() => {
+                          if (adminDeleteArmed === m.id) void adminDeleteMember(m);
+                          else setAdminDeleteArmed(m.id);
+                        }}>
+                        {adminDeleteBusy === m.id ? 'Deleting…' : adminDeleteArmed === m.id ? 'Tap again to delete' : 'Delete'}
+                      </button>
+                    )}
                   </div>
                 );
               })}

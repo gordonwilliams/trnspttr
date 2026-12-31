@@ -58,6 +58,7 @@ interface Stats {
   phoneOptIns: number; tagOptIns: number; freightAlerts: number; pushDevices: number;
   withAvatar: number; supporters: number; contributors: number;
   gameScores: number; gamePlayers: number; notes: number;
+  deletions: number; deletions30d: number;
   topSpotters: { name: string; count: number }[];
   recentMembers: { name: string; username: string; joined: string }[];
 }
@@ -128,6 +129,7 @@ export default function AdminReports({ profiles }: { profiles: Record<string, Pr
           directMessages, notifications,
           phoneOptIns, tagOptIns, freightAlerts, pushDevices,
           withAvatar, supporters, contributors, gameScores, notes,
+          deletions, deletions30d,
         ] = await Promise.all([
           count('profiles'),
           count('profiles', (q) => q.gte('created_at', weekAgo)),
@@ -163,6 +165,8 @@ export default function AdminReports({ profiles }: { profiles: Record<string, Pr
           safe('profiles', (q) => q.eq('account_type', 'contributor')),
           safe('game_scores'),
           safe('user_notes'),
+          safe('account_deletions'),
+          safe('account_deletions', (q) => q.gte('deleted_at', monthAgo)),
         ]);
         const { data: gameRows } = await supabase.from('game_scores').select('user_id');
         const gamePlayers = new Set((gameRows ?? []).map((r) => r.user_id)).size;
@@ -207,6 +211,7 @@ export default function AdminReports({ profiles }: { profiles: Record<string, Pr
             directMessages, notifications,
             phoneOptIns, tagOptIns, freightAlerts, pushDevices,
             withAvatar, supporters, contributors, gameScores, gamePlayers, notes,
+            deletions, deletions30d,
           });
         }
       } catch (e) {
@@ -264,6 +269,8 @@ export default function AdminReports({ profiles }: { profiles: Record<string, Pr
           ['Invites used', stats.invitesUsed],
           ['Invites remaining', stats.invitesRemaining],
           ['Reports pending', stats.reportsPending],
+          ['Accounts deleted', stats.deletions],
+          ['Deleted (30 days)', stats.deletions30d],
         ]],
       ]
     : [];
