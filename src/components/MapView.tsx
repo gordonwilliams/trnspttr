@@ -27,6 +27,9 @@ interface Props {
   focusPoint?: { lat: number; lng: number } | null;
   /** Show 📖 curated train-story markers (Map tab toggle). */
   showStories?: boolean;
+  /** Map tab toggles; default true. */
+  showSightings?: boolean;
+  showRailcamPins?: boolean;
   onOpenStory?: (story: TrainStory) => void;
 }
 
@@ -42,7 +45,7 @@ function pinIcon(approx: boolean, sighting?: Sighting): L.DivIcon {
   });
 }
 
-export default function MapView({ sightings, onSelect, picker, className, onWatchRailcam, sightingsLoaded, focusPoint, showStories, onOpenStory }: Props) {
+export default function MapView({ sightings, onSelect, picker, className, onWatchRailcam, sightingsLoaded, focusPoint, showStories, onOpenStory, showSightings = true, showRailcamPins = true }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
@@ -56,6 +59,7 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
   const onWatchRailcamRef = useRef(onWatchRailcam);
   useEffect(() => { onWatchRailcamRef.current = onWatchRailcam; }, [onWatchRailcam]);
   const showRailcams = Boolean(onWatchRailcam) && !picker;
+  const railcamGroupRef = useRef<L.LayerGroup | null>(null);
   useEffect(() => { onSelectRef.current = onSelect; }, [onSelect]);
   useEffect(() => { onPickRef.current = picker?.onPick; }, [picker?.onPick]);
   const isPicker = Boolean(picker);
@@ -122,7 +126,8 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
     }).addTo(map);
     markersRef.current = L.layerGroup().addTo(map);
     if (showRailcams) {
-      addRailcamMarkers(map, (id) => onWatchRailcamRef.current?.(id));
+      railcamGroupRef.current = addRailcamMarkers(map, (id) => onWatchRailcamRef.current?.(id));
+      if (!showRailcamPins) railcamGroupRef.current.remove();
       loadRailcams()
         .then((data) => {
           railcamPointsRef.current = data.cams
@@ -150,6 +155,7 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
       markersRef.current = null;
       pickerMarkerRef.current = null;
       storyGroupRef.current = null;
+      railcamGroupRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -161,7 +167,7 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
     if (!group || !map) return;
     group.clearLayers();
     const bounds: L.LatLngExpression[] = [];
-    for (const s of sightings) {
+    for (const s of showSightings ? sightings : []) {
       const marker = L.marker([s.latitude, s.longitude], {
         icon: pinIcon(s.is_approximate, s),
         title: s.title,
@@ -178,7 +184,16 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
       map.fitBounds(L.latLngBounds(bounds).pad(0.15), { maxZoom: 13 });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sightings, isPicker, sightingsLoaded]);
+  }, [sightings, isPicker, sightingsLoaded, showSightings]);
+
+  // 📹 Railcam markers, toggled from the Map tab.
+  useEffect(() => {
+    const map = mapRef.current;
+    const group = railcamGroupRef.current;
+    if (!map || !group) return;
+    if (showRailcamPins) group.addTo(map);
+    else group.remove();
+  }, [showRailcamPins]);
 
   // 📖 Train-story markers, toggled from the Map tab.
   useEffect(() => {

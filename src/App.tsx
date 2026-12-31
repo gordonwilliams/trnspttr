@@ -105,6 +105,12 @@ export default function App() {
   const [showStories, setShowStories] = useState(
     () => localStorage.getItem('trnspttr-map-stories') !== 'off',
   );
+  const [showMapSightings, setShowMapSightings] = useState(
+    () => localStorage.getItem('trnspttr-map-sightings') !== 'off',
+  );
+  const [showMapRailcams, setShowMapRailcams] = useState(
+    () => localStorage.getItem('trnspttr-map-railcams') !== 'off',
+  );
   const [openStory, setOpenStory] = useState<TrainStory | null>(null);
   const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
   const [reportReason, setReportReason] = useState('');
@@ -444,22 +450,28 @@ export default function App() {
         <>
           {tab === 'map' && (
             <section aria-label="Sightings map">
-              <div className="row" style={{ marginBottom: 8 }}>
-                <button
-                  type="button"
-                  className={`btn btn-small${showStories ? ' btn-primary' : ''}`}
-                  aria-pressed={showStories}
-                  onClick={() => {
-                    const next = !showStories;
-                    setShowStories(next);
-                    localStorage.setItem('trnspttr-map-stories', next ? 'on' : 'off');
-                  }}
-                >
-                  📖 Train stories
-                </button>
-                {showStories && <span className="muted small">Tap a 📖 pin for a story from railway history.</span>}
+              <div className="row" style={{ marginBottom: 8, flexWrap: 'wrap' }} role="group" aria-label="Map layers">
+                {([
+                  { label: '📖 Stories', on: showStories, set: setShowStories, key: 'trnspttr-map-stories' },
+                  { label: '🔭 Sightings', on: showMapSightings, set: setShowMapSightings, key: 'trnspttr-map-sightings' },
+                  { label: '📹 Railcams', on: showMapRailcams, set: setShowMapRailcams, key: 'trnspttr-map-railcams' },
+                ] as const).map((layer) => (
+                  <button
+                    key={layer.key}
+                    type="button"
+                    className={`btn btn-small${layer.on ? ' btn-primary' : ''}`}
+                    aria-pressed={layer.on}
+                    onClick={() => {
+                      const next = !layer.on;
+                      layer.set(next);
+                      localStorage.setItem(layer.key, next ? 'on' : 'off');
+                    }}
+                  >
+                    {layer.label}
+                  </button>
+                ))}
               </div>
-              <MapView className="map map-large" sightings={sightings} sightingsLoaded={sightingsLoaded} focusPoint={mapReturnPoint} onSelect={(s) => { setMapReturnPoint({ lat: s.latitude, lng: s.longitude }); setSelectedId(s.id); }} onWatchRailcam={openRailcam} showStories={showStories} onOpenStory={setOpenStory} />
+              <MapView className="map map-large" sightings={sightings} sightingsLoaded={sightingsLoaded} focusPoint={mapReturnPoint} onSelect={(s) => { setMapReturnPoint({ lat: s.latitude, lng: s.longitude }); setSelectedId(s.id); }} onWatchRailcam={openRailcam} showStories={showStories} onOpenStory={setOpenStory} showSightings={showMapSightings} showRailcamPins={showMapRailcams} />
               <p className="muted small">
                 {sightings.length === 0
                   ? 'No sightings yet — be the first to drop a pin from the Upload tab.'
