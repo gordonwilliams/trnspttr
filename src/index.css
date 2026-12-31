@@ -243,6 +243,9 @@ table.admin td, table.admin th { padding: 7px 6px; border-bottom: 1px solid var(
 .railcam-marker { width: 34px; height: 34px; border-radius: 50%; background: rgba(10,31,51,.94);
   border: 2px solid var(--signal); display: flex; align-items: center; justify-content: center;
   font-size: 17px; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.5); cursor: pointer; }
+.story-marker { width: 34px; height: 34px; border-radius: 50%; background: rgba(62,39,8,.94);
+  border: 2px solid #e8a33d; display: flex; align-items: center; justify-content: center;
+  font-size: 17px; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.5); cursor: pointer; }
 .railcam-card--focused { border-color: var(--signal); box-shadow: 0 0 0 2px rgba(255,199,44,.45); }
 
 /* Fullscreen photo viewer: detail photo only, pinch/double-tap to zoom */

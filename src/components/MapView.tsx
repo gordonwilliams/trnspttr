@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import type { Sighting } from '../lib/types';
 import { sightingIconMode, trainIconSvg } from '../lib/trainIcon';
 import { addRailcamMarkers, loadRailcams, railcamCountry } from '../lib/railcams';
+import { addStoryMarkers, type TrainStory } from '../lib/stories';
 
 interface Props {
   sightings: Sighting[];
@@ -24,6 +25,9 @@ interface Props {
   sightingsLoaded?: boolean;
   /** Return-from-sighting: centre on this pin instead of auto-fitting. */
   focusPoint?: { lat: number; lng: number } | null;
+  /** Show 📖 curated train-story markers (Map tab toggle). */
+  showStories?: boolean;
+  onOpenStory?: (story: TrainStory) => void;
 }
 
 const SYDNEY: [number, number] = [-33.8688, 151.2093];
@@ -38,11 +42,14 @@ function pinIcon(approx: boolean, sighting?: Sighting): L.DivIcon {
   });
 }
 
-export default function MapView({ sightings, onSelect, picker, className, onWatchRailcam, sightingsLoaded, focusPoint }: Props) {
+export default function MapView({ sightings, onSelect, picker, className, onWatchRailcam, sightingsLoaded, focusPoint, showStories, onOpenStory }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markersRef = useRef<L.LayerGroup | null>(null);
   const pickerMarkerRef = useRef<L.Marker | null>(null);
+  const storyGroupRef = useRef<L.LayerGroup | null>(null);
+  const onOpenStoryRef = useRef(onOpenStory);
+  useEffect(() => { onOpenStoryRef.current = onOpenStory; }, [onOpenStory]);
   // Keep latest callbacks without re-creating the map.
   const onSelectRef = useRef(onSelect);
   const onPickRef = useRef(picker?.onPick);
@@ -142,6 +149,7 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
       mapRef.current = null;
       markersRef.current = null;
       pickerMarkerRef.current = null;
+      storyGroupRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -171,6 +179,18 @@ export default function MapView({ sightings, onSelect, picker, className, onWatc
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sightings, isPicker, sightingsLoaded]);
+
+  // 📖 Train-story markers, toggled from the Map tab.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || picker) return;
+    if (showStories && !storyGroupRef.current) {
+      storyGroupRef.current = addStoryMarkers(map, (story) => onOpenStoryRef.current?.(story));
+    } else if (!showStories && storyGroupRef.current) {
+      storyGroupRef.current.remove();
+      storyGroupRef.current = null;
+    }
+  }, [showStories, picker]);
 
   // Picker pin
   useEffect(() => {

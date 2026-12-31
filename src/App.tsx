@@ -24,6 +24,7 @@ import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
 import ProfilePanel from './components/ProfilePanel';
 import PasswordForm from './components/PasswordForm';
+import type { TrainStory } from './lib/stories';
 import Railcams from './components/Railcams';
 import SightingDetail from './components/SightingDetail';
 import SightingForm from './components/SightingForm';
@@ -101,6 +102,10 @@ export default function App() {
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'passenger' | 'freight' | 'heritage' | 'other'>('all');
   const [sort, setSort] = useState<'newest' | 'spotted' | 'mine'>('newest');
   const [legal, setLegal] = useState<LegalPage | null>(null);
+  const [showStories, setShowStories] = useState(
+    () => localStorage.getItem('trnspttr-map-stories') !== 'off',
+  );
+  const [openStory, setOpenStory] = useState<TrainStory | null>(null);
   const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
   const [reportReason, setReportReason] = useState('');
   const [reportNotice, setReportNotice] = useState<string | null>(null);
@@ -439,7 +444,22 @@ export default function App() {
         <>
           {tab === 'map' && (
             <section aria-label="Sightings map">
-              <MapView className="map map-large" sightings={sightings} sightingsLoaded={sightingsLoaded} focusPoint={mapReturnPoint} onSelect={(s) => { setMapReturnPoint({ lat: s.latitude, lng: s.longitude }); setSelectedId(s.id); }} onWatchRailcam={openRailcam} />
+              <div className="row" style={{ marginBottom: 8 }}>
+                <button
+                  type="button"
+                  className={`btn btn-small${showStories ? ' btn-primary' : ''}`}
+                  aria-pressed={showStories}
+                  onClick={() => {
+                    const next = !showStories;
+                    setShowStories(next);
+                    localStorage.setItem('trnspttr-map-stories', next ? 'on' : 'off');
+                  }}
+                >
+                  📖 Train stories
+                </button>
+                {showStories && <span className="muted small">Tap a 📖 pin for a story from railway history.</span>}
+              </div>
+              <MapView className="map map-large" sightings={sightings} sightingsLoaded={sightingsLoaded} focusPoint={mapReturnPoint} onSelect={(s) => { setMapReturnPoint({ lat: s.latitude, lng: s.longitude }); setSelectedId(s.id); }} onWatchRailcam={openRailcam} showStories={showStories} onOpenStory={setOpenStory} />
               <p className="muted small">
                 {sightings.length === 0
                   ? 'No sightings yet — be the first to drop a pin from the Upload tab.'
@@ -585,6 +605,35 @@ export default function App() {
               }}>
               Not now
             </button>
+          </div>
+        </div>
+      )}
+
+      {openStory && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label={openStory.title}>
+          <div className="modal">
+            <p className="muted small" style={{ margin: 0 }}>
+              📖 {openStory.category}{openStory.year ? ` · ${openStory.year}` : ''} · {openStory.place}
+            </p>
+            <h2 style={{ marginTop: 4 }}>{openStory.title}</h2>
+            {openStory.image && (
+              <img
+                src={openStory.image}
+                alt={openStory.title}
+                style={{ width: '100%', borderRadius: 10, display: 'block' }}
+                loading="lazy"
+              />
+            )}
+            {openStory.image && openStory.imageCredit && (
+              <p className="muted small" style={{ marginTop: 4 }}>Photo: {openStory.imageCredit}</p>
+            )}
+            <p>{openStory.story}</p>
+            <div className="row">
+              <a className="btn btn-primary" href={openStory.sourceUrl} target="_blank" rel="noreferrer">
+                Read more at {openStory.sourceName}
+              </a>
+              <button type="button" className="btn btn-ghost" onClick={() => setOpenStory(null)}>Close</button>
+            </div>
           </div>
         </div>
       )}
