@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
 import Legal from './Legal';
+import { sendPasswordResetEmail } from './PasswordForm';
 
 const STATES = ['VIC', 'NSW', 'QLD', 'SA', 'WA', 'TAS', 'ACT', 'NT', 'Outside Australia'];
 const HEARD = ['Facebook', 'YouTube', 'Friend', 'Other'];
@@ -126,6 +127,26 @@ export default function Auth() {
           setNotice('Welcome aboard! Your account is awaiting Gordon’s approval — have a look around, posting unlocks once approved.');
         }
       }
+    } catch (err) {
+      setError(friendlyError(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function forgotPassword() {
+    if (!email.trim()) {
+      setError('Enter your email address above first, then tap “Forgot password?”.');
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    try {
+      await sendPasswordResetEmail(email);
+      setNotice(
+        'If that email has a TRNSPTTR account, a password reset link is on its way. Check your inbox (and spam folder), tap the link, and set a new password.',
+      );
     } catch (err) {
       setError(friendlyError(err));
     } finally {
@@ -280,6 +301,17 @@ export default function Auth() {
             onClick={() => void resendConfirmation()}
           >
             Resend confirmation email
+          </button>
+        )}
+        {mode === 'login' && (
+          <button
+            type="button"
+            className="btn btn-ghost btn-block"
+            style={{ marginTop: 8 }}
+            disabled={busy}
+            onClick={() => void forgotPassword()}
+          >
+            Forgot password?
           </button>
         )}
       </form>

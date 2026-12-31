@@ -23,6 +23,7 @@ import { LOGO_EMBLEM, LOGO_WORDMARK } from './lib/logo';
 import Legal, { type LegalPage } from './components/Legal';
 import MapView from './components/MapView';
 import ProfilePanel from './components/ProfilePanel';
+import PasswordForm from './components/PasswordForm';
 import Railcams from './components/Railcams';
 import SightingDetail from './components/SightingDetail';
 import SightingForm from './components/SightingForm';
@@ -71,6 +72,10 @@ function SetupScreen() {
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  // Arriving from a password-reset email link: prompt for a new password.
+  const [passwordRecovery, setPasswordRecovery] = useState(
+    () => window.location.hash.includes('type=recovery'),
+  );
   const [profile, setProfile] = useState<Profile | null>(null);
   const [profileLoading, setProfileLoading] = useState(false);
   const [profiles, setProfiles] = useState<ProfileMap>({});
@@ -113,7 +118,8 @@ export default function App() {
       setSession(data.session);
       setAuthLoading(false);
     });
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, next) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, next) => {
+      if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true);
       setSession(next);
       setAuthLoading(false);
       if (!next) {
@@ -555,6 +561,32 @@ export default function App() {
             ))}
           </div>
         </nav>
+      )}
+
+      {passwordRecovery && session && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Set a new password">
+          <div className="modal">
+            <h2>Set a new password</h2>
+            <p className="muted small">
+              You followed a password reset link — choose a new password for your account.
+            </p>
+            <PasswordForm
+              requireCurrent={false}
+              submitLabel="Set new password"
+              onDone={() => {
+                setPasswordRecovery(false);
+                window.history.replaceState(null, '', window.location.pathname);
+              }}
+            />
+            <button type="button" className="btn btn-ghost btn-block" style={{ marginTop: 8 }}
+              onClick={() => {
+                setPasswordRecovery(false);
+                window.history.replaceState(null, '', window.location.pathname);
+              }}>
+              Not now
+            </button>
+          </div>
+        </div>
       )}
 
       {legal && (

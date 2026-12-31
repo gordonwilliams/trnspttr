@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { db } from '../lib/supabase';
 import { compressImage } from '../lib/image';
 import Avatar from './Avatar';
+import PasswordForm, { sendPasswordResetEmail } from './PasswordForm';
 import AccountBadge from './AccountBadge';
 import AdminReports from './AdminReports';
 import { currentPushState, disablePush, enablePush, type PushState } from '../lib/push';
@@ -56,6 +57,8 @@ TRNSPTTR admin`);
   const [emailBusy, setEmailBusy] = useState(false);
   const [emailResult, setEmailResult] = useState<string | null>(null);
   const [emailArmed, setEmailArmed] = useState(false);
+  const [resetBusy, setResetBusy] = useState(false);
+  const [resetMsg, setResetMsg] = useState<string | null>(null);
   const [deleteReason, setDeleteReason] = useState('');
   const [deleteFeedback, setDeleteFeedback] = useState('');
   const [deleteConfirm, setDeleteConfirm] = useState('');
@@ -64,6 +67,22 @@ TRNSPTTR admin`);
   const [adminDeleteArmed, setAdminDeleteArmed] = useState<string | null>(null);
   const [adminDeleteBusy, setAdminDeleteBusy] = useState<string | null>(null);
   const [adminDeleteMsg, setAdminDeleteMsg] = useState<string | null>(null);
+
+  async function emailResetLink() {
+    setResetBusy(true);
+    setResetMsg(null);
+    try {
+      const { data } = await db().auth.getUser();
+      const email = data.user?.email;
+      if (!email) throw new Error('Could not find your account email.');
+      await sendPasswordResetEmail(email);
+      setResetMsg(`Reset link sent to ${email}. Check your inbox (and spam folder) — the link lets you set a new password.`);
+    } catch (e) {
+      setResetMsg(e instanceof Error ? e.message : 'Could not send the reset email. Try again in a few minutes.');
+    } finally {
+      setResetBusy(false);
+    }
+  }
 
   async function callDeleteAccount(body: Record<string, string>) {
     const { data } = await db().auth.getSession();
@@ -514,6 +533,21 @@ TRNSPTTR admin`);
           <button type="button" className="btn btn-ghost" onClick={() => void db().auth.signOut()}>
             Log out
           </button>
+        </div>
+        <div style={{ marginTop: 24, borderTop: '1px solid var(--border)', paddingTop: 16 }}>
+          <h3>Password</h3>
+          <p className="muted small">
+            Change your password here. Forgotten your current one? We can email you a
+            reset link instead.
+          </p>
+          <PasswordForm requireCurrent submitLabel="Change password" />
+          <div className="row" style={{ marginTop: 10 }}>
+            <button type="button" className="btn btn-ghost" disabled={resetBusy}
+              onClick={() => void emailResetLink()}>
+              {resetBusy ? 'Sending…' : 'Email me a password reset link'}
+            </button>
+          </div>
+          {resetMsg && <p className="muted small" role="status">{resetMsg}</p>}
         </div>
         <div style={{ marginTop: 24, borderTop: '1px solid var(--border)', paddingTop: 16 }}>
           <h3>Delete my account</h3>
