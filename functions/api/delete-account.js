@@ -58,6 +58,24 @@ export async function onRequestPost(context) {
   if (source === 'admin') {
     if (!callerProfile.is_admin) return json({ error: 'Admin only.' }, 403);
     target = await profileOf(`username=eq.${encodeURIComponent(targetUsername)}`);
+    if (!target && targetUsername.includes('@')) {
+      // Orphan auth account (profile already gone): delete by email.
+      const listRes = await fetch(`${SUPABASE_URL}/auth/v1/admin/users?per_page=1000`, { headers: svc });
+      const listData = listRes.ok ? await listRes.json() : { users: [] };
+      const orphan = (listData.users || []).find(
+        (u) => (u.email || '').toLowerCase() === targetUsername.toLowerCase(),
+      );
+      if (orphan) {
+        target = {
+          id: orphan.id,
+          username: targetUsername.split('@')[0],
+          display_name: null,
+          created_at: orphan.created_at,
+          is_admin: false,
+          avatar_url: null,
+        };
+      }
+    }
     if (!target) return json({ error: 'Member not found.' }, 404);
     if (target.id === caller.id) return json({ error: 'Use self-delete for your own account.' }, 400);
     if (target.is_admin) return json({ error: 'Admin accounts cannot be deleted this way.' }, 403);

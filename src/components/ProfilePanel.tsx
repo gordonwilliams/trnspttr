@@ -651,6 +651,30 @@ TRNSPTTR admin`);
             {memberQuery && matchingMembers.length === 0 && (
               <p className="muted small">No members match “{memberSearch.trim()}”.</p>
             )}
+            {memberSearch.includes('@') && matchingMembers.length === 0 && (
+              <div style={{ marginBottom: 10 }}>
+                <p className="muted small">
+                  No profile for that email — if a sign-in account remains, delete it by email:
+                </p>
+                <button type="button" className="btn btn-small"
+                  disabled={adminDeleteBusy === 'email'}
+                  onClick={() => {
+                    if (adminDeleteArmed === 'email') {
+                      setAdminDeleteBusy('email');
+                      setAdminDeleteMsg(null);
+                      void callDeleteAccount({ targetUsername: memberSearch.trim() })
+                        .then(() => {
+                          setAdminDeleteMsg('Account deleted. Confirmation and exit-survey email sent to them; notice sent to you.');
+                          setAdminDeleteArmed(null);
+                        })
+                        .catch((e) => setAdminDeleteMsg(e instanceof Error ? e.message : 'Deletion failed.'))
+                        .finally(() => setAdminDeleteBusy(null));
+                    } else setAdminDeleteArmed('email');
+                  }}>
+                  {adminDeleteBusy === 'email' ? 'Deleting…' : adminDeleteArmed === 'email' ? 'Tap again to delete' : 'Delete account by email'}
+                </button>
+              </div>
+            )}
             {memberQuery && matchingMembers.length > 0 && (
               <p className="muted small">{matchingMembers.length} matching member{matchingMembers.length === 1 ? '' : 's'}:</p>
             )}
