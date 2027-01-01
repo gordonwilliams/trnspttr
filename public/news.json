@@ -1,236 +1,254 @@
 {
-  "freight": [
-    {
-      "detail": "Freight operators don't publish live GPS positions. On TRNSPTTR, turn on Freight alerts in your Profile and you'll be notified the moment a member posts a freight sighting, so you can intercept it down the line.",
-      "title": "No live freight feed — members are the network"
-    },
-    {
-      "detail": "The Fair Work Commission has suspended notified protected industrial action at ARTC until 26 February 2027, so freight on ARTC's NSW network is expected to operate as normal through the grain harvest and peak season. Planned paths can still change at short notice.",
-      "title": "ARTC industrial action suspended — freight running as normal",
-      "url": "https://transporter.digital/news/artc-industrial-action-suspended-fair-work-commission-november-2026"
-    },
-    {
-      "detail": "Western Australia has agreed to buy back Arc Infrastructure (the 5,500 km WA freight network) for $3.1 billion, with handover expected in the first quarter of 2027 pending ACCC approval. No immediate change to train paths or operators — watch for grain and mineral traffic changes once the transfer completes.",
-      "title": "WA freight network returning to public ownership",
-      "url": "https://mainlinereport.com/articles/western-australia-to-buy-arc-infrastructure-for-3-1-billion"
-    },
-    {
-      "detail": "Pacific National and SCT intermodal services typically depart Melbourne's Dynon terminals in the evening for Adelaide/Perth and Sydney/Brisbane, returning in the early morning. Paths vary daily — treat times as indicative only.",
-      "title": "East–west intermodal (Dynon / South Dynon)"
-    },
-    {
-      "detail": "Paper, cement and container traffic runs through Dandenong–Pakenham–Warragul toward Traralgon/Sale, often overnight or between passenger peaks. Keep an eye on member sightings for the day's workings.",
-      "title": "Gippsland line freight"
-    },
-    {
-      "detail": "Sydney–Melbourne intermodal and steel traffic uses the standard gauge via Seymour and Albury, with regular evening/night paths in both directions.",
-      "title": "North-east standard gauge"
-    },
-    {
-      "detail": "ARTC publishes planned freight paths (the master train plan, current edition effective 19 April 2026) for the interstate network. Planned paths are not live running — trains can run early, late or not at all.",
-      "title": "ARTC master train plan",
-      "url": "https://www.artc.com.au/customers/access/mtp/"
-    }
-  ],
-  "heritage": [
-    {
-      "date": "Sat 23 Jan 2027",
-      "detail": "Vintage diesel day trip from Southern Cross (dep 8:46am) via Seymour (10:31am) and Numurkah to Tocumwal (arr 1:41pm), returning 4:49pm, back at Southern Cross 9:24pm. Times subject to change — check final times on your seating allocation.",
-      "title": "Steamrail Victoria — Tocumwal Trekker (VIC)",
-      "url": "https://www.steamrail.com.au/tours-2026"
-    },
-    {
-      "date": "Sun 21 Feb 2027",
-      "detail": "Choose rail first (Southern Cross dep 10:32am, Geelong arr 12:06pm, ferry back), sail first (Docklands dep 10:40am, train back from Geelong 3:38pm) or rail only both ways. Usually hauled by A2 986 or a K Class; no specific loco guaranteed.",
-      "title": "Steamrail Victoria — Diesel Rail & Sail, Melbourne–Geelong (VIC)",
-      "url": "https://www.steamrail.com.au/rail-and-sail"
-    },
-    {
-      "date": "Sat 6 Mar 2027",
-      "detail": "Vintage diesel special to Ballarat: Southern Cross dep 8:58am, Ballarat arr 12:10pm, return dep 3:30pm, Southern Cross arr 5:51pm. Times subject to change.",
-      "title": "Steamrail Victoria — Eureka Express to Ballarat (VIC)",
-      "url": "https://www.steamrail.com.au/eureka-express"
-    },
-    {
-      "date": "16–19 Apr 2027",
-      "detail": "Four-day standard-gauge diesel heritage tour from Seymour, Melbourne or North Shore to Horsham for the Wimmera Steampunk Festival at Dimboola (Sat 17 Apr, ex-Horsham), with a Serviceton day trip Sun 18 Apr and return Mon 19 Apr. Timings confirmed closer to departure.",
-      "title": "Seymour Railway Heritage Centre — Spirit of Wimmera (VIC)",
-      "url": "https://srhc.org.au/tours/"
-    },
-    {
-      "date": "Sat 17 Apr 2027",
-      "detail": "Steam day tour to Seymour for Tastes of the Goulburn. Full details and timings to be announced — check the operator's day tours page before booking.",
-      "title": "707 Operations — Tastes of the Goulburn and Seymour by Steam (VIC)",
-      "url": "https://www.707operations.com/day"
-    },
-    {
-      "date": "Daily (except Christmas Day)",
-      "detail": "Belgrave to Lakeside departures 10:00, 11:00, 12:30 and 14:15 daily over the summer holidays (22 Dec–3 Jan); from 4 Jan to 25 Feb the 12:30 runs Friday–Sunday only. Belgrave–Gembrook return (11:00 out, back 16:50) Friday–Sunday. No trains on Total Fire Ban days. Bookings essential.",
-      "title": "Puffing Billy Railway — summer timetable (VIC)",
-      "url": "https://puffingbillyrailway.org.au/"
-    },
-    {
-      "date": "Fridays & Sundays",
-      "detail": "From 1 Jan 2027: Fridays Castlemaine dep 11:30, Maldon dep 14:45; Sundays (and select Saturdays) Castlemaine dep 11:00, Maldon dep 14:45, plus a Maldon–Muckleford return dep 13:00. Heritage diesel haulage through January 2027; steam planned other months, weather permitting.",
-      "title": "Victorian Goldfields Railway (Castlemaine–Maldon, VIC)",
-      "url": "https://www.vgr.com.au/goldfields-explorer"
-    },
-    {
-      "date": "Sundays (+ school-holiday Wednesdays)",
-      "detail": "Heritage railmotor trips from Daylesford to Bullarto (1-hour return) every Sunday except Christmas Day, plus Wednesdays and selected Saturdays in Victorian school holidays. Shorter Musk trips on selected days.",
-      "title": "Daylesford Spa Country Railway (VIC)",
-      "url": "https://www.dscr.com.au/"
-    },
-    {
-      "date": "Daily 28 Dec–17 Jan, then Wed/Sat/Sun",
-      "detail": "Thomson River gorge trains depart Walhalla 10:00 and 12:00 (plus 13:30 on weekends/holidays, not always running), returning from Thomson 40 minutes later. Daily in the summer school holidays, otherwise Wednesdays, Saturdays, Sundays and public holidays.",
-      "title": "Walhalla Goldfields Railway (VIC)",
-      "url": "https://www.walhallarail.com.au/"
-    },
-    {
-      "date": "Sundays",
-      "detail": "Heritage trains Moorooduc–Mornington every Sunday, first 2027 running day Sun 3 Jan, departures from Moorooduc 10:00, 11:15, 12:45 and 14:00 (about 1-hour return). Diesel may replace steam on very hot days.",
-      "title": "Mornington Tourist Railway (VIC)",
-      "url": "https://morningtonrailway.org.au/"
-    },
-    {
-      "date": "Selected days — see calendar",
-      "detail": "Queenscliff to Lakers Siding return (45 min) departs 11:00, 12:00 and 14:15 on running days (12:00 only when the Seaside Explorer to Drysdale also runs). January 2027 running days include most Sundays, Tuesdays and Thursdays; February Sundays. Check the calendar before travelling.",
-      "title": "Bellarine Railway — Swan Bay Express (VIC)",
-      "url": "https://bellarinerailway.com.au/swan-bay-express/"
-    },
-    {
-      "date": "Sundays",
-      "detail": "Heritage railmotor trips from Healesville to Tunnel Hill on Sundays and public holidays, with extra school-holiday services.",
-      "title": "Yarra Valley Railway (VIC)",
-      "url": "https://www.yarravalleyrailway.org.au/"
-    },
-    {
-      "date": "26 Dec 2026 – 28 Feb 2027",
-      "detail": "Closed 23–25 December 2026, reopened Boxing Day. Historic 1920s railmotor CPH 18 (not steam) runs Thirlmere–Buxton 40-minute round trips daily through late January, then weekends in February to 28 February. Steam returns March 2027 (weekends). Confirm departure times and bookings with the museum before travelling.",
-      "title": "Thirlmere — NSW Rail Museum summer railmotor (NSW)",
-      "url": "https://nswrailmuseum.com.au/steam-train-rides"
-    },
-    {
-      "date": "Daily — 4 rides",
-      "detail": "Four rides daily, seven days a week: 45-minute Clarence–Top Points returns dep 10:30, 14:00 and 15:00, and a 90-minute Clarence–Bottom Points return dep 11:30. Online booking essential; grey dates on the booking calendar mean no trains that day.",
-      "title": "Zig Zag Railway, Clarence (NSW)",
-      "url": "https://zigzagrailway.com.au/"
-    },
-    {
-      "date": "Operations suspended",
-      "detail": "Railway operations have been suspended since February 2024 and the museum is currently closed — no trains are running. Check the museum's site for any reopening news before travelling.",
-      "title": "Richmond Vale Railway Museum, Kurri Kurri (NSW)",
-      "url": "https://www.richmondvalerailwaymuseum.org/"
-    },
-    {
-      "date": "Monthly rides",
-      "detail": "Heritage rides from Cowra, usually monthly, plus special tours around NSW. Check their site for the next running day.",
-      "title": "Lachlan Valley Railway, Cowra (NSW)",
-      "url": "https://www.lvr.com.au/"
-    },
-    {
-      "date": "Selected dates",
-      "detail": "Vintage train from Sydney along the Illawarra coast and up to Robertson on selected dates. Check their site for the next Cockatoo Run.",
-      "title": "East Coast Heritage Rail — Cockatoo Run (NSW)",
-      "url": "https://eastcoastheritagerail.com.au/"
-    },
-    {
-      "date": "Daily (except Christmas Day)",
-      "detail": "Restored 1949 heritage train converted to solar power, running 3 km between Byron Beach (Shirley Street, town) and North Beach Station (Bayshore Drive), 10 minutes each way. Daily departures from North Beach 10:00am–5:00pm and Byron Beach 10:15am–5:15pm; services can be suspended for maintenance, so check before travelling.",
-      "title": "Byron Bay Solar Train (NSW)",
-      "url": "https://byronbaytrain.com.au/"
-    },
-    {
-      "date": "Open days & tours",
-      "detail": "Heritage NSW rail motors based at Paterson in the Hunter. Depot open days usually on the third Sunday of the month (not December), often with a rail motor return trip to Dungog, plus mainline day tours through the year. Check their tours page for dates.",
-      "title": "The Rail Motor Society, Paterson (NSW)",
-      "url": "https://trms.org.au/home/"
-    },
-    {
-      "date": "Monthly open days",
-      "detail": "Narrow-gauge industrial railway rides at Albion Park Rail, usually on the second Sunday of the month, 10am–2pm, plus special events. Check the museum for the next open day.",
-      "title": "Illawarra Light Railway Museum, Albion Park Rail (NSW)",
-      "url": "https://ilrms.com.au/event/holiday-express/"
-    },
-    {
-      "date": "Selected dates",
-      "detail": "Heritage steam and diesel day trips from Sydney to places like Kiama, Maitland/Dungog and Goulburn on selected dates. Steam trips pause over the hotter summer months and return around March 2027; check their trips page for dates and bookings.",
-      "title": "The Picnic Train (NSW)",
-      "url": "https://www.picnictrain.com.au/trips"
-    },
-    {
-      "date": "Selected dates",
-      "detail": "Mainline heritage trips behind locomotives such as 3801 to destinations across NSW on selected dates through the year, separate from the Thirlmere Loop Line rides. Dates often sell out — check Transport Heritage NSW for the next tour.",
-      "title": "Transport Heritage NSW — mainline steam tours (NSW)",
-      "url": "https://www.thnsw.com.au/post/locomotive-3801-returns-to-passenger-service"
-    },
-    {
-      "date": "Wed, Sat & Sun (+ Thu/Fri high tea)",
-      "detail": "Classic Rattler Run departs Gympie 9:00am Wednesdays, Saturdays and Sundays for Amamoor (back about 1:00pm, Sundays 1:30pm). Silver Bullet High Tea railmotor to Dagun Thursdays and Fridays. Advance booking strongly recommended.",
-      "title": "Mary Valley Rattler, Gympie (QLD)",
-      "url": "https://www.maryvalleyrattler.com.au/the-journey/"
-    },
-    {
-      "date": "Selected weekend days",
-      "detail": "Swanbank Collier heritage rides on selected weekend days — about three times a month April–December and once a month January–March, departing Swanbank 9am, 11am and 1pm on running days. Check the operator's calendar for the next running day; it does not run every Sunday.",
-      "title": "Queensland Pioneer Steam Railway, Swanbank (QLD)",
-      "url": "https://www.qpsr.org/"
-    },
-    {
-      "date": "Daily (except Christmas Day)",
-      "detail": "Cairns to Kuranda departures 8:45am and 9:30am, returning 2:45pm and 3:30pm (temporary timetable to 28 Feb 2027; from 1 Mar the first train reverts to 8:30am out and 2:00pm back). Closed Christmas Day and for 2027 maintenance 10–14 May, 7–11 Jun, 11–15 Oct and 1–5 Nov. Bookings recommended.",
-      "title": "Kuranda Scenic Railway (QLD)",
-      "url": "https://www.ksr.com.au/Pages/Timetables.aspx"
-    },
-    {
-      "date": "Daily to 27 Jan, then Wed/Sat/Sun",
-      "detail": "Cockle Train between Goolwa and Victor Harbor via Port Elliot: daily through the summer holidays to Wed 27 Jan 2027, then Wednesdays, Saturdays and Sundays. Standard departures Goolwa 10:00, 12:15 and 14:45; Victor Harbor 11:00, 13:30 and 15:45. No trains when Victor Harbor is forecast 35°C or above. The Highlander (Mount Barker–Strathalbyn) resumes most Sundays from March.",
-      "title": "SteamRanger Heritage Railway — Cockle Train (SA)",
-      "url": "https://steamrangerheritagerailway.org/"
-    },
-    {
-      "date": "Selected dates, Mar–Nov 2027",
-      "detail": "No trains December–February. The 2027 season starts in March: Sundowner Explorer ex-Quorn 17:00 on 6, 7 and 20 Mar; Pichi Richi Explorer 27–29 Mar; Afghan Express Port Augusta–Quorn on selected Saturdays from 3 Apr (dep 10:30, back about 16:30). Book ahead — dates are selected, not every weekend.",
-      "title": "Pichi Richi Railway, Quorn (SA)",
-      "url": "https://www.pichirichirailway.org.au/"
-    },
-    {
-      "date": "Weekends",
-      "detail": "Forest Train to Etmilyn every Saturday and Sunday (dep Dwellingup 10:30am and 2:00pm) plus public holidays and school-holiday extras. The steam-hauled Steam Ranger to Isandra returns Sundays May–October 2027. Restaurant Train Saturday evenings April–December.",
-      "title": "Hotham Valley Tourist Railway, Dwellingup (WA)",
-      "url": "https://www.hothamvalleyrailway.com.au/"
-    },
-    {
-      "date": "Mon, Tue, Thu, Fri & Sat",
-      "detail": "Tram rides from Pemberton to The Cascades at 10:30am and 2:00pm (plus 12:15pm Saturdays). Closed Wednesdays, Sundays and Christmas/Boxing/New Year's Day.",
-      "title": "Pemberton Tramway (WA)",
-      "url": "https://pemtram.com.au/"
-    },
-    {
-      "date": "Wed, Thu, Sat & Sun",
-      "detail": "Narrow-gauge rides Village Junction–Mussel Pool: weekends and public holidays 11am–4pm (half-hourly from Village Junction), Wednesdays and Thursdays 11am–1pm, daily in WA school holidays. Closed Christmas Day; no trains on Total Fire Ban days or at 38°C+.",
-      "title": "Bennett Brook Railway, Whiteman Park (WA)",
-      "url": "https://www.bbr.org.au/"
-    },
-    {
-      "date": "Daily (except Christmas Day)",
-      "detail": "Train along the 1.8 km Busselton Jetty to the Underwater Observatory, several trips daily.",
-      "title": "Busselton Jetty Train (WA)",
-      "url": "https://www.busseltonjetty.com.au/"
-    },
-    {
-      "date": "Selected days (except Christmas Day)",
-      "detail": "Partial journeys only — the full Queenstown–Strahan run is not operating. From Queenstown, the steam Rinadeena, Rack & Rainforest departs 10:00 (3-hour return, usually Tue–Sat) and the Lynchford Express 14:15 on selected days; from Strahan, the diesel Cryptic Express runs on selected days. Days vary week to week — check the booking calendar.",
-      "title": "West Coast Wilderness Railway (TAS)",
-      "url": "https://www.wcwr.com.au/"
-    },
-    {
-      "date": "Thu–Sun",
-      "detail": "Heritage rides Don to Coles Beach near Devonport Thursday to Sunday, on the hour 10am–2pm (30-minute return); museum open other days.",
-      "title": "Don River Railway (TAS)",
-      "url": "https://donriverrailway.com.au/"
-    }
-  ],
-  "updated": "2026-12-28"
+ "freight": [
+  {
+   "detail": "Freight operators don't publish live GPS positions. On TRNSPTTR, turn on Freight alerts in your Profile and you'll be notified the moment a member posts a freight sighting, so you can intercept it down the line.",
+   "title": "No live freight feed — members are the network"
+  },
+  {
+   "detail": "The Fair Work Commission has suspended notified protected industrial action at ARTC until 26 February 2027, so freight on ARTC's NSW network is expected to operate as normal through the grain harvest and peak season. Planned paths can still change at short notice.",
+   "title": "ARTC industrial action suspended — freight running as normal",
+   "url": "https://transporter.digital/news/artc-industrial-action-suspended-fair-work-commission-november-2026"
+  },
+  {
+   "detail": "Western Australia has agreed to buy back Arc Infrastructure (the 5,500 km WA freight network) for $3.1 billion, with handover expected in the first quarter of 2027 pending ACCC approval. No immediate change to train paths or operators — watch for grain and mineral traffic changes once the transfer completes.",
+   "title": "WA freight network returning to public ownership",
+   "url": "https://mainlinereport.com/articles/western-australia-to-buy-arc-infrastructure-for-3-1-billion"
+  },
+  {
+   "detail": "Pacific National and SCT intermodal services typically depart Melbourne's Dynon terminals in the evening for Adelaide/Perth and Sydney/Brisbane, returning in the early morning. Paths vary daily — treat times as indicative only.",
+   "title": "East–west intermodal (Dynon / South Dynon)"
+  },
+  {
+   "detail": "Paper, cement and container traffic runs through Dandenong–Pakenham–Warragul toward Traralgon/Sale, often overnight or between passenger peaks. Keep an eye on member sightings for the day's workings.",
+   "title": "Gippsland line freight"
+  },
+  {
+   "detail": "Sydney–Melbourne intermodal and steel traffic uses the standard gauge via Seymour and Albury, with regular evening/night paths in both directions.",
+   "title": "North-east standard gauge"
+  },
+  {
+   "detail": "ARTC publishes planned freight paths (the master train plan, current edition effective 19 April 2026) for the interstate network. Planned paths are not live running — trains can run early, late or not at all.",
+   "title": "ARTC master train plan",
+   "url": "https://www.artc.com.au/customers/access/mtp/"
+  }
+ ],
+ "heritage": [
+  {
+   "date": "From Mon 5 Apr 2027",
+   "title": "The Jacobite — Fort William to Mallaig (UK)",
+   "detail": "Morning Jacobite steam runs daily 5 April–29 October 2027 (Fort William 10:15, Mallaig 12:25; return 14:10), afternoon train daily 3 May–24 September. Estimated pins in Live → 🇬🇧 United Kingdom → Heritage.",
+   "url": "https://westcoastrailways.co.uk/jacobite/steam-train-trip"
+  },
+  {
+   "date": "From Sat 20 Mar 2027",
+   "title": "Ffestiniog Railway season opens (UK)",
+   "detail": "2027 season starts Saturday 20 March with Mountain Spirit (Porthmadog 10:15) and Woodland Wanderer (13:45) departures. Estimated pins in Live.",
+   "url": "https://www.festrail.co.uk/"
+  },
+  {
+   "date": "From Wed 24 Mar 2027",
+   "title": "Snowdon Mountain Railway (UK)",
+   "detail": "Diesel trains from 24 March 2027 to Three-Quarter Platform, summit from 1 May, weather permitting. Estimated shuttle pins in Live.",
+   "url": "https://snowdonrailway.co.uk/"
+  },
+  {
+   "date": "Sat 23 Jan 2027",
+   "detail": "Vintage diesel day trip from Southern Cross (dep 8:46am) via Seymour (10:31am) and Numurkah to Tocumwal (arr 1:41pm), returning 4:49pm, back at Southern Cross 9:24pm. Times subject to change — check final times on your seating allocation.",
+   "title": "Steamrail Victoria — Tocumwal Trekker (VIC)",
+   "url": "https://www.steamrail.com.au/tours-2026"
+  },
+  {
+   "date": "Sun 21 Feb 2027",
+   "detail": "Choose rail first (Southern Cross dep 10:32am, Geelong arr 12:06pm, ferry back), sail first (Docklands dep 10:40am, train back from Geelong 3:38pm) or rail only both ways. Usually hauled by A2 986 or a K Class; no specific loco guaranteed.",
+   "title": "Steamrail Victoria — Diesel Rail & Sail, Melbourne–Geelong (VIC)",
+   "url": "https://www.steamrail.com.au/rail-and-sail"
+  },
+  {
+   "date": "Sat 6 Mar 2027",
+   "detail": "Vintage diesel special to Ballarat: Southern Cross dep 8:58am, Ballarat arr 12:10pm, return dep 3:30pm, Southern Cross arr 5:51pm. Times subject to change.",
+   "title": "Steamrail Victoria — Eureka Express to Ballarat (VIC)",
+   "url": "https://www.steamrail.com.au/eureka-express"
+  },
+  {
+   "date": "16–19 Apr 2027",
+   "detail": "Four-day standard-gauge diesel heritage tour from Seymour, Melbourne or North Shore to Horsham for the Wimmera Steampunk Festival at Dimboola (Sat 17 Apr, ex-Horsham), with a Serviceton day trip Sun 18 Apr and return Mon 19 Apr. Timings confirmed closer to departure.",
+   "title": "Seymour Railway Heritage Centre — Spirit of Wimmera (VIC)",
+   "url": "https://srhc.org.au/tours/"
+  },
+  {
+   "date": "Sat 17 Apr 2027",
+   "detail": "Steam day tour to Seymour for Tastes of the Goulburn. Full details and timings to be announced — check the operator's day tours page before booking.",
+   "title": "707 Operations — Tastes of the Goulburn and Seymour by Steam (VIC)",
+   "url": "https://www.707operations.com/day"
+  },
+  {
+   "date": "Daily (except Christmas Day)",
+   "detail": "Belgrave to Lakeside departures 10:00, 11:00, 12:30 and 14:15 daily over the summer holidays (22 Dec–3 Jan); from 4 Jan to 25 Feb the 12:30 runs Friday–Sunday only. Belgrave–Gembrook return (11:00 out, back 16:50) Friday–Sunday. No trains on Total Fire Ban days. Bookings essential.",
+   "title": "Puffing Billy Railway — summer timetable (VIC)",
+   "url": "https://puffingbillyrailway.org.au/"
+  },
+  {
+   "date": "Fridays & Sundays",
+   "detail": "From 1 Jan 2027: Fridays Castlemaine dep 11:30, Maldon dep 14:45; Sundays (and select Saturdays) Castlemaine dep 11:00, Maldon dep 14:45, plus a Maldon–Muckleford return dep 13:00. Heritage diesel haulage through January 2027; steam planned other months, weather permitting.",
+   "title": "Victorian Goldfields Railway (Castlemaine–Maldon, VIC)",
+   "url": "https://www.vgr.com.au/goldfields-explorer"
+  },
+  {
+   "date": "Sundays (+ school-holiday Wednesdays)",
+   "detail": "Heritage railmotor trips from Daylesford to Bullarto (1-hour return) every Sunday except Christmas Day, plus Wednesdays and selected Saturdays in Victorian school holidays. Shorter Musk trips on selected days.",
+   "title": "Daylesford Spa Country Railway (VIC)",
+   "url": "https://www.dscr.com.au/"
+  },
+  {
+   "date": "Daily 28 Dec–17 Jan, then Wed/Sat/Sun",
+   "detail": "Thomson River gorge trains depart Walhalla 10:00 and 12:00 (plus 13:30 on weekends/holidays, not always running), returning from Thomson 40 minutes later. Daily in the summer school holidays, otherwise Wednesdays, Saturdays, Sundays and public holidays.",
+   "title": "Walhalla Goldfields Railway (VIC)",
+   "url": "https://www.walhallarail.com.au/"
+  },
+  {
+   "date": "Sundays",
+   "detail": "Heritage trains Moorooduc–Mornington every Sunday, first 2027 running day Sun 3 Jan, departures from Moorooduc 10:00, 11:15, 12:45 and 14:00 (about 1-hour return). Diesel may replace steam on very hot days.",
+   "title": "Mornington Tourist Railway (VIC)",
+   "url": "https://morningtonrailway.org.au/"
+  },
+  {
+   "date": "Selected days — see calendar",
+   "detail": "Queenscliff to Lakers Siding return (45 min) departs 11:00, 12:00 and 14:15 on running days (12:00 only when the Seaside Explorer to Drysdale also runs). January 2027 running days include most Sundays, Tuesdays and Thursdays; February Sundays. Check the calendar before travelling.",
+   "title": "Bellarine Railway — Swan Bay Express (VIC)",
+   "url": "https://bellarinerailway.com.au/swan-bay-express/"
+  },
+  {
+   "date": "Sundays",
+   "detail": "Heritage railmotor trips from Healesville to Tunnel Hill on Sundays and public holidays, with extra school-holiday services.",
+   "title": "Yarra Valley Railway (VIC)",
+   "url": "https://www.yarravalleyrailway.org.au/"
+  },
+  {
+   "date": "26 Dec 2026 – 28 Feb 2027",
+   "detail": "Closed 23–25 December 2026, reopened Boxing Day. Historic 1920s railmotor CPH 18 (not steam) runs Thirlmere–Buxton 40-minute round trips daily through late January, then weekends in February to 28 February. Steam returns March 2027 (weekends). Confirm departure times and bookings with the museum before travelling.",
+   "title": "Thirlmere — NSW Rail Museum summer railmotor (NSW)",
+   "url": "https://nswrailmuseum.com.au/steam-train-rides"
+  },
+  {
+   "date": "Daily — 4 rides",
+   "detail": "Four rides daily, seven days a week: 45-minute Clarence–Top Points returns dep 10:30, 14:00 and 15:00, and a 90-minute Clarence–Bottom Points return dep 11:30. Online booking essential; grey dates on the booking calendar mean no trains that day.",
+   "title": "Zig Zag Railway, Clarence (NSW)",
+   "url": "https://zigzagrailway.com.au/"
+  },
+  {
+   "date": "Operations suspended",
+   "detail": "Railway operations have been suspended since February 2024 and the museum is currently closed — no trains are running. Check the museum's site for any reopening news before travelling.",
+   "title": "Richmond Vale Railway Museum, Kurri Kurri (NSW)",
+   "url": "https://www.richmondvalerailwaymuseum.org/"
+  },
+  {
+   "date": "Monthly rides",
+   "detail": "Heritage rides from Cowra, usually monthly, plus special tours around NSW. Check their site for the next running day.",
+   "title": "Lachlan Valley Railway, Cowra (NSW)",
+   "url": "https://www.lvr.com.au/"
+  },
+  {
+   "date": "Selected dates",
+   "detail": "Vintage train from Sydney along the Illawarra coast and up to Robertson on selected dates. Check their site for the next Cockatoo Run.",
+   "title": "East Coast Heritage Rail — Cockatoo Run (NSW)",
+   "url": "https://eastcoastheritagerail.com.au/"
+  },
+  {
+   "date": "Daily (except Christmas Day)",
+   "detail": "Restored 1949 heritage train converted to solar power, running 3 km between Byron Beach (Shirley Street, town) and North Beach Station (Bayshore Drive), 10 minutes each way. Daily departures from North Beach 10:00am–5:00pm and Byron Beach 10:15am–5:15pm; services can be suspended for maintenance, so check before travelling.",
+   "title": "Byron Bay Solar Train (NSW)",
+   "url": "https://byronbaytrain.com.au/"
+  },
+  {
+   "date": "Open days & tours",
+   "detail": "Heritage NSW rail motors based at Paterson in the Hunter. Depot open days usually on the third Sunday of the month (not December), often with a rail motor return trip to Dungog, plus mainline day tours through the year. Check their tours page for dates.",
+   "title": "The Rail Motor Society, Paterson (NSW)",
+   "url": "https://trms.org.au/home/"
+  },
+  {
+   "date": "Monthly open days",
+   "detail": "Narrow-gauge industrial railway rides at Albion Park Rail, usually on the second Sunday of the month, 10am–2pm, plus special events. Check the museum for the next open day.",
+   "title": "Illawarra Light Railway Museum, Albion Park Rail (NSW)",
+   "url": "https://ilrms.com.au/event/holiday-express/"
+  },
+  {
+   "date": "Selected dates",
+   "detail": "Heritage steam and diesel day trips from Sydney to places like Kiama, Maitland/Dungog and Goulburn on selected dates. Steam trips pause over the hotter summer months and return around March 2027; check their trips page for dates and bookings.",
+   "title": "The Picnic Train (NSW)",
+   "url": "https://www.picnictrain.com.au/trips"
+  },
+  {
+   "date": "Selected dates",
+   "detail": "Mainline heritage trips behind locomotives such as 3801 to destinations across NSW on selected dates through the year, separate from the Thirlmere Loop Line rides. Dates often sell out — check Transport Heritage NSW for the next tour.",
+   "title": "Transport Heritage NSW — mainline steam tours (NSW)",
+   "url": "https://www.thnsw.com.au/post/locomotive-3801-returns-to-passenger-service"
+  },
+  {
+   "date": "Wed, Sat & Sun (+ Thu/Fri high tea)",
+   "detail": "Classic Rattler Run departs Gympie 9:00am Wednesdays, Saturdays and Sundays for Amamoor (back about 1:00pm, Sundays 1:30pm). Silver Bullet High Tea railmotor to Dagun Thursdays and Fridays. Advance booking strongly recommended.",
+   "title": "Mary Valley Rattler, Gympie (QLD)",
+   "url": "https://www.maryvalleyrattler.com.au/the-journey/"
+  },
+  {
+   "date": "Selected weekend days",
+   "detail": "Swanbank Collier heritage rides on selected weekend days — about three times a month April–December and once a month January–March, departing Swanbank 9am, 11am and 1pm on running days. Check the operator's calendar for the next running day; it does not run every Sunday.",
+   "title": "Queensland Pioneer Steam Railway, Swanbank (QLD)",
+   "url": "https://www.qpsr.org/"
+  },
+  {
+   "date": "Daily (except Christmas Day)",
+   "detail": "Cairns to Kuranda departures 8:45am and 9:30am, returning 2:45pm and 3:30pm (temporary timetable to 28 Feb 2027; from 1 Mar the first train reverts to 8:30am out and 2:00pm back). Closed Christmas Day and for 2027 maintenance 10–14 May, 7–11 Jun, 11–15 Oct and 1–5 Nov. Bookings recommended.",
+   "title": "Kuranda Scenic Railway (QLD)",
+   "url": "https://www.ksr.com.au/Pages/Timetables.aspx"
+  },
+  {
+   "date": "Daily to 27 Jan, then Wed/Sat/Sun",
+   "detail": "Cockle Train between Goolwa and Victor Harbor via Port Elliot: daily through the summer holidays to Wed 27 Jan 2027, then Wednesdays, Saturdays and Sundays. Standard departures Goolwa 10:00, 12:15 and 14:45; Victor Harbor 11:00, 13:30 and 15:45. No trains when Victor Harbor is forecast 35°C or above. The Highlander (Mount Barker–Strathalbyn) resumes most Sundays from March.",
+   "title": "SteamRanger Heritage Railway — Cockle Train (SA)",
+   "url": "https://steamrangerheritagerailway.org/"
+  },
+  {
+   "date": "Selected dates, Mar–Nov 2027",
+   "detail": "No trains December–February. The 2027 season starts in March: Sundowner Explorer ex-Quorn 17:00 on 6, 7 and 20 Mar; Pichi Richi Explorer 27–29 Mar; Afghan Express Port Augusta–Quorn on selected Saturdays from 3 Apr (dep 10:30, back about 16:30). Book ahead — dates are selected, not every weekend.",
+   "title": "Pichi Richi Railway, Quorn (SA)",
+   "url": "https://www.pichirichirailway.org.au/"
+  },
+  {
+   "date": "Weekends",
+   "detail": "Forest Train to Etmilyn every Saturday and Sunday (dep Dwellingup 10:30am and 2:00pm) plus public holidays and school-holiday extras. The steam-hauled Steam Ranger to Isandra returns Sundays May–October 2027. Restaurant Train Saturday evenings April–December.",
+   "title": "Hotham Valley Tourist Railway, Dwellingup (WA)",
+   "url": "https://www.hothamvalleyrailway.com.au/"
+  },
+  {
+   "date": "Mon, Tue, Thu, Fri & Sat",
+   "detail": "Tram rides from Pemberton to The Cascades at 10:30am and 2:00pm (plus 12:15pm Saturdays). Closed Wednesdays, Sundays and Christmas/Boxing/New Year's Day.",
+   "title": "Pemberton Tramway (WA)",
+   "url": "https://pemtram.com.au/"
+  },
+  {
+   "date": "Wed, Thu, Sat & Sun",
+   "detail": "Narrow-gauge rides Village Junction–Mussel Pool: weekends and public holidays 11am–4pm (half-hourly from Village Junction), Wednesdays and Thursdays 11am–1pm, daily in WA school holidays. Closed Christmas Day; no trains on Total Fire Ban days or at 38°C+.",
+   "title": "Bennett Brook Railway, Whiteman Park (WA)",
+   "url": "https://www.bbr.org.au/"
+  },
+  {
+   "date": "Daily (except Christmas Day)",
+   "detail": "Train along the 1.8 km Busselton Jetty to the Underwater Observatory, several trips daily.",
+   "title": "Busselton Jetty Train (WA)",
+   "url": "https://www.busseltonjetty.com.au/"
+  },
+  {
+   "date": "Selected days (except Christmas Day)",
+   "detail": "Partial journeys only — the full Queenstown–Strahan run is not operating. From Queenstown, the steam Rinadeena, Rack & Rainforest departs 10:00 (3-hour return, usually Tue–Sat) and the Lynchford Express 14:15 on selected days; from Strahan, the diesel Cryptic Express runs on selected days. Days vary week to week — check the booking calendar.",
+   "title": "West Coast Wilderness Railway (TAS)",
+   "url": "https://www.wcwr.com.au/"
+  },
+  {
+   "date": "Thu–Sun",
+   "detail": "Heritage rides Don to Coles Beach near Devonport Thursday to Sunday, on the hour 10am–2pm (30-minute return); museum open other days.",
+   "title": "Don River Railway (TAS)",
+   "url": "https://donriverrailway.com.au/"
+  }
+ ],
+ "updated": "2027-01-01"
 }

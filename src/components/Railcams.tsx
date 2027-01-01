@@ -493,7 +493,7 @@ const SCHEDULED_CAMS: Record<string, { railways: string[]; timeZone: string }> =
 };
 
 interface SchedStation { name: string; lat: number; lng: number }
-interface SchedJourney { from: number; to: number; dep: string; arr: string; days: string; dates?: string[]; exceptDates?: string[] }
+interface SchedJourney { from: number; to: number; dep: string; arr: string; days: string; dates?: string[]; exceptDates?: string[]; fromDate?: string; toDate?: string }
 interface SchedRailway {
   name: string; state: string; closedMonthDays?: string[]; closedDates?: string[];
   stations: SchedStation[]; journeys: SchedJourney[];
@@ -502,9 +502,14 @@ interface SchedPassing { key: string; title: string; at: number }
 
 function schedDayMatches(days: string, day: number): boolean {
   if (days === 'daily') return true;
-  if (days === 'fri-sun') return [0, 5, 6].includes(day);
   const map: Record<string, number> = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
-  return days.split(',').some((d) => map[d.trim()] === day);
+  return days.split(',').some((part) => {
+    const [a, b] = part.trim().split('-');
+    if (b === undefined) return map[a] === day;
+    // Range like sat-sun / mon-fri / wed-sun (wraps over Sunday).
+    let d = map[a];
+    for (;;) { if (d === day) return true; if (d === map[b]) return false; d = (d + 1) % 7; }
+  });
 }
 
 function scheduledPassings(
@@ -534,6 +539,8 @@ function scheduledPassings(
       if (r.closedDates?.includes(dateStr)) continue;
       for (const j of r.journeys) {
         if (j.dates && !j.dates.includes(dateStr)) continue;
+        if (j.fromDate && dateStr < j.fromDate) continue;
+        if (j.toDate && dateStr > j.toDate) continue;
         if (j.exceptDates?.includes(dateStr)) continue;
         if (!schedDayMatches(j.days, day)) continue;
         // Walk the leg's station segments; find where the cam sits.
