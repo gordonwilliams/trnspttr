@@ -1,6 +1,6 @@
 /* TRNSPTTR service worker: makes the site installable and keeps the
    app shell available offline. Live data always comes from the network. */
-const CACHE = 'trnspttr-v69';
+const CACHE = 'trnspttr-v70';
 const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
