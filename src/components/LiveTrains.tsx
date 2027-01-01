@@ -785,6 +785,16 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
   const freightRef = useRef<L.LayerGroup | null>(null);
   const routeKeyRef = useRef('');
   const fittedRef = useRef(false);
+  // When the line selection changes, reframe the map once to include
+  // every shown train on the selected lines (e.g. ticking a UK operator
+  // from Australia flies the map to Britain). Only on selection change —
+  // the 20s refresh never fights the member's own pan/zoom.
+  const pendingFitRef = useRef<string | null>(null);
+  useEffect(() => {
+    pendingFitRef.current = filterMode === 'lines'
+      ? [...selectedLines].sort().join(',')
+      : null;
+  }, [filterMode, selectedLines]);
   const trainMarkersRef = useRef(new Map<string, {
     marker: L.Marker; lat: number; lng: number;
     stopUntil?: number; stopLat?: number; stopLng?: number;
@@ -1001,6 +1011,18 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
       }
       try { localStorage.setItem('trnspttr-prev-pos', JSON.stringify([...prevPosRef.current.entries()].slice(-100))); } catch { /* ignore */ }
       setTrains(shown);
+      // Selection just changed: reframe once to include every shown
+      // train on the selected lines.
+      if (filtering && pendingFitRef.current != null && shown.length > 0 && mapRef.current) {
+        pendingFitRef.current = null;
+        const map = mapRef.current;
+        if (shown.length === 1) {
+          map.setView([shown[0].lat, shown[0].lng], Math.max(map.getZoom(), 12));
+        } else {
+          const bounds = L.latLngBounds(shown.map((t) => [t.lat, t.lng] as L.LatLngExpression));
+          map.fitBounds(bounds.pad(0.15), { maxZoom: 14 });
+        }
+      }
       setUpdatedAt(data.updatedAt ?? null);
       setError(null);
     } catch (e) {
