@@ -520,7 +520,7 @@ function scheduledPassings(
         if (at < nowMs - 5 * 60000) continue;
         out.push({
           key: `${r.name}-${dateStr}-${j.dep}-${j.from}-${j.to}`,
-          title: `${r.name} to ${r.stations[j.to].name}`,
+          title: `${r.name} to ${r.stations[j.to > j.from ? r.stations.length - 1 : 0].name}`,
           at,
         });
       }
@@ -568,6 +568,7 @@ function ScheduledBoard({ cam }: { cam: Railcam }) {
     if (mins <= 0) return 'due now 👀';
     if (mins < 60) return `in ~${mins} min`;
     const h = Math.floor(mins / 60);
+    if (h >= 48) return `in ~${Math.floor(h / 24)}d ${h % 24}h`;
     return `in ~${h}h ${String(mins % 60).padStart(2, '0')}m`;
   };
   return (
