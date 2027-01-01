@@ -553,6 +553,38 @@ function regionsAt(lat: number, lng: number): string[] {
     .filter(([, s, w, n, e]) => lat >= s && lat <= n && lng >= w && lng <= e)
     .map(([name]) => name);
 }
+// NZ + UK coloured route lines only (no bundled snap geometry/stations
+// there yet, so these stay out of RAIL_REGIONS). Boxes match
+// scripts/build-route-colours-uknz.py.
+const ROUTE_ONLY_REGIONS: [string, number, number, number, number][] = [
+  ['nz-auckland', -37.85, 174.35, -36.55, 175.35],
+  ['nz-wellington', -41.65, 174.65, -40.55, 175.70],
+  ['nz-christchurch', -43.80, 172.25, -43.30, 172.90],
+  ['nz-dunedin', -46.00, 170.30, -45.60, 170.80],
+  ['uk-london-west-north', 51.48, -0.65, 51.75, -0.05],
+  ['uk-london-west-south', 51.25, -0.65, 51.55, -0.05],
+  ['uk-london-east', 51.25, -0.15, 51.75, 0.35],
+  ['uk-southeast', 50.65, -1.85, 51.30, 1.45],
+  ['uk-southwest', 49.95, -5.75, 51.75, -1.80],
+  ['uk-eastanglia', 51.70, -0.70, 52.95, 1.80],
+  ['uk-midlands-west-north', 52.60, -2.80, 53.35, -1.45],
+  ['uk-midlands-west-south', 51.95, -2.80, 52.70, -1.45],
+  ['uk-midlands-east', 51.95, -1.55, 53.35, -0.10],
+  ['uk-northwest-southwest', 53.10, -3.30, 53.95, -2.55],
+  ['uk-northwest-southeast', 53.10, -2.65, 53.95, -1.95],
+  ['uk-northwest-north', 53.85, -3.30, 54.95, -1.95],
+  ['uk-yorkshire', 53.35, -2.20, 54.55, -0.90],
+  ['uk-northeast', 54.45, -2.20, 55.85, -0.90],
+  ['uk-wales', 51.35, -5.35, 53.45, -2.65],
+  ['uk-scotland-central-west', 54.95, -5.15, 56.75, -3.75],
+  ['uk-scotland-central-east', 54.95, -3.85, 56.75, -2.40],
+  ['uk-scotland-north', 56.55, -6.05, 58.75, -1.95],
+];
+function routeRegionsAt(lat: number, lng: number): string[] {
+  return [...regionsAt(lat, lng), ...ROUTE_ONLY_REGIONS
+    .filter(([, s, w, n, e]) => lat >= s && lat <= n && lng >= w && lng <= e)
+    .map(([name]) => name)];
+}
 export function stationsNear(lat: number, lng: number): [number, number][] {
   const out: [number, number][] = [];
   for (const name of regionsAt(lat, lng)) {
@@ -1076,8 +1108,8 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
       return;
     }
     const needed = new Set<string>();
-    if (pos) for (const name of regionsAt(pos.lat, pos.lng)) needed.add(name);
-    for (const t of trains) for (const name of regionsAt(t.lat, t.lng)) needed.add(name);
+    if (pos) for (const name of routeRegionsAt(pos.lat, pos.lng)) needed.add(name);
+    for (const t of trains) for (const name of routeRegionsAt(t.lat, t.lng)) needed.add(name);
     const key = [...needed].sort().join(',');
     if (!key || key === routeKeyRef.current) return;
     let cancelled = false;
