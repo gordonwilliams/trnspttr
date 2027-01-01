@@ -588,7 +588,7 @@ function ScheduledBoard({ cam }: { cam: Railcam }) {
             </div>
           ))}
           <div className="muted small">
-            From published timetables — trains may run early or late. Freight passes too, unannounced.
+            From published timetables — trains may run early or late. KiwiRail freight passes several times a day too — unpublished, so keep watching.
           </div>
         </>
       )}
