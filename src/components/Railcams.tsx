@@ -473,7 +473,7 @@ function scheduledPassings(
   if (!cfg || cam.lat == null || cam.lng == null) return [];
   const out: SchedPassing[] = [];
   // Check today and the next two days in the cam's timezone.
-  for (let offset = 0; offset < 3; offset++) {
+  for (let offset = 0; offset < 14; offset++) {
     const probe = new Date(nowMs + offset * 86400000);
     const parts = new Intl.DateTimeFormat('en-AU', {
       timeZone: cfg.timeZone, weekday: 'short', year: 'numeric',
@@ -573,7 +573,7 @@ function ScheduledBoard({ cam }: { cam: Railcam }) {
   return (
     <div className="railcam-next">
       {passings.length === 0 ? (
-        <div>🚂 <strong>Next train:</strong> no scheduled passenger trains in the next few days — freight still passes, but KiwiRail publishes no freight times.</div>
+        <div>🚂 <strong>Next train:</strong> no scheduled passenger trains in the next two weeks — freight still passes, but KiwiRail publishes no freight times.</div>
       ) : (
         <>
           <div>
