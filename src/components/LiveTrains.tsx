@@ -660,8 +660,6 @@ function snapToRail(trains: LiveTrain[], segs: RailSegment[]): LiveTrain[] {
 
 // ---- state > service > line filter tree ----
 interface LineSummary { state: string; mode: string; line: string; count: number }
-const STATE_ORDER = ['Victoria', 'New South Wales', 'Queensland', 'South Australia',
-  'Western Australia (estimated)', 'ACT', 'New Zealand', 'Freight (timetable estimate)', 'Heritage (scheduled)'];
 const SERVICE_ORDER = ['Metro', 'V/Line', 'Sydney Trains', 'NSW TrainLink', 'Sydney Metro',
   'Queensland Rail', 'Adelaide Metro', 'Transperth', 'Canberra Light Rail', 'Auckland Transport', 'Metlink', 'ARTC paths', 'Vic freight (2016 timetable)', 'Community predictions',
   'Victoria', 'New South Wales', 'Queensland', 'South Australia', 'Western Australia', 'Tasmania', 'New Zealand'];
@@ -682,6 +680,9 @@ function estimatedKey(t: LiveTrain): string {
 interface TreeLine { key: string; label: string; count: number }
 interface TreeService { name: string; lines: TreeLine[] }
 interface TreeState { name: string; services: TreeService[] }
+interface TreeCountry { name: string; states: TreeState[] }
+const AU_COUNTRY = '🇦🇺 Australia';
+const NZ_COUNTRY = '🇳🇿 New Zealand';
 
 export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profile; onWatchRailcam?: (channelId: string) => void }) {
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
@@ -718,12 +719,19 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
   });
   const [expanded, setExpanded] = useState<Set<string>>(() => {
     // Start with the branches containing ticked lines open.
-    const open = new Set<string>();
+    const open = new Set<string>([AU_COUNTRY, NZ_COUNTRY]);
     try {
       for (const key of JSON.parse(localStorage.getItem('trnspttr-live-lines') || '[]') as string[]) {
         const [state, service] = key.split('|');
-        open.add(state);
-        open.add(`${state}|${service}`);
+        // Country-prefixed expand keys; open both variants so ticked
+        // branches start open whichever country they belong to.
+        for (const country of [AU_COUNTRY, NZ_COUNTRY]) {
+          open.add(`${country}|${state}`);
+          open.add(`${country}|${state}|${service}`);
+          open.add(`${country}|Auckland|${service}`);
+          open.add(`${country}|Wellington|${service}`);
+          open.add(`${country}|Estimated (scheduled)|${service}`);
+        }
       }
     } catch { /* ignore */ }
     return open;
@@ -1285,52 +1293,74 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
     return () => cancelAnimationFrame(raf);
   }, [pos, trains]);
 
-  // Assemble the filter tree from the live summary plus WA/heritage.
-  const tree: TreeState[] = (() => {
-    const byState = new Map<string, Map<string, TreeLine[]>>();
-    const add = (state: string, service: string, line: TreeLine) => {
+  // Assemble the filter tree: country > state/region > service > line.
+  // Selection keys are unchanged from the pre-country tree, so members'
+  // remembered ticks keep working.
+  const tree: TreeCountry[] = (() => {
+    const byCountry = new Map<string, Map<string, Map<string, TreeLine[]>>>();
+    const add = (country: string, state: string, service: string, line: TreeLine) => {
+      if (!byCountry.has(country)) byCountry.set(country, new Map());
+      const byState = byCountry.get(country)!;
       if (!byState.has(state)) byState.set(state, new Map());
       const services = byState.get(state)!;
       if (!services.has(service)) services.set(service, []);
       services.get(service)!.push(line);
     };
     for (const s of summary) {
-      add(s.state, s.mode, { key: `${s.state}|${s.mode}|${s.line}`, label: s.line, count: s.count });
+      const isNZ = s.state === 'New Zealand';
+      const region = isNZ
+        ? (s.mode === 'Auckland Transport' ? 'Auckland' : 'Wellington')
+        : s.state;
+      add(isNZ ? NZ_COUNTRY : AU_COUNTRY, region, s.mode,
+        { key: `${s.state}|${s.mode}|${s.line}`, label: s.line, count: s.count });
     }
     for (const line of WA_LINES) {
       const key = `Western Australia (estimated)|Transperth|${line.name}`;
-      add('Western Australia (estimated)', 'Transperth',
+      add(AU_COUNTRY, 'Western Australia (estimated)', 'Transperth',
         { key, label: line.name, count: estimatedCounts[key] ?? 0 });
     }
     for (const c of FREIGHT_CORRIDORS) {
       const key = freightKey(c.label);
-      add('Freight (timetable estimate)', c.group,
+      add(AU_COUNTRY, 'Freight (timetable estimate)', c.group,
         { key, label: c.label, count: estimatedCounts[key] ?? 0 });
     }
-    add('Freight (timetable estimate)', 'Community predictions',
+    add(AU_COUNTRY, 'Freight (timetable estimate)', 'Community predictions',
       { key: PREDICTED_KEY, label: '🔮 Predicted freight (community)',
         count: predictions.length });
     for (const r of heritageList) {
       const service = STATE_FULL[r.state] ?? r.state;
       const key = `Heritage (scheduled)|${service}|${r.name}`;
-      add('Heritage (scheduled)', service,
-        { key, label: r.name, count: estimatedCounts[key] ?? 0 });
+      if (r.state === 'NZ') {
+        add(NZ_COUNTRY, 'Estimated (scheduled)', 'Long-distance & heritage',
+          { key, label: r.name, count: estimatedCounts[key] ?? 0 });
+      } else {
+        add(AU_COUNTRY, 'Heritage (scheduled)', service,
+          { key, label: r.name, count: estimatedCounts[key] ?? 0 });
+      }
     }
     const order = (list: string[], name: string) => {
       const i = list.indexOf(name);
       return i === -1 ? list.length : i;
     };
-    return [...byState.entries()]
-      .sort((a, b) => order(STATE_ORDER, a[0]) - order(STATE_ORDER, b[0]) || a[0].localeCompare(b[0]))
-      .map(([name, services]) => ({
-        name,
-        services: [...services.entries()]
-          .sort((a, b) => order(SERVICE_ORDER, a[0]) - order(SERVICE_ORDER, b[0]) || a[0].localeCompare(b[0]))
-          .map(([serviceName, lines]) => ({
-            name: serviceName,
-            lines: lines.sort((a, b) =>
-              (a.label === 'Other' ? 1 : 0) - (b.label === 'Other' ? 1 : 0) ||
-              a.label.localeCompare(b.label)),
+    const stateOrder = ['Victoria', 'New South Wales', 'Queensland', 'South Australia',
+      'Western Australia (estimated)', 'ACT', 'Auckland', 'Wellington',
+      'Freight (timetable estimate)', 'Heritage (scheduled)', 'Estimated (scheduled)'];
+    return [AU_COUNTRY, NZ_COUNTRY]
+      .filter((country) => byCountry.has(country))
+      .map((country) => ({
+        name: country,
+        states: [...byCountry.get(country)!.entries()]
+          .sort((a, b) => order(stateOrder, a[0]) - order(stateOrder, b[0]) || a[0].localeCompare(b[0]))
+          .map(([name, services]) => ({
+            name,
+            services: [...services.entries()]
+              .sort((a, b) => order(SERVICE_ORDER, a[0]) - order(SERVICE_ORDER, b[0]) || a[0].localeCompare(b[0]))
+              .map(([serviceName, lines]) => ({
+                name: serviceName,
+                lines: lines.sort((a, b) =>
+                  (a.label === 'Other' ? 1 : 0) - (b.label === 'Other' ? 1 : 0) ||
+                  a.label.localeCompare(b.label)),
+              })),
           })),
       }));
   })();
@@ -1443,31 +1473,44 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
         {filterMode === 'lines' && (
           <p className="muted small" style={{ marginBottom: 0 }}>
             {selectedLines.size === 0
-              ? 'No lines ticked yet — open “Choose lines” and tick a state, service or line.'
+              ? 'No lines ticked yet — open “Choose lines” and tick a country, state, service or line.'
               : `Showing ${trains.length} train${trains.length === 1 ? '' : 's'} on your ticked lines${matchedTotal != null && matchedTotal > 100 ? ` (closest 100 of ${matchedTotal} live matches)` : ''}. Your ticks are remembered on this device.`}
           </p>
         )}
         {treeOpen && (
-          <div className="live-tree" aria-label="Choose states, services and lines">
+          <div className="live-tree" aria-label="Choose countries, states, services and lines">
             {tree.length === 0 && <p className="muted small">Loading lines…</p>}
-            {tree.map((state) => {
-              const stateKeys = state.services.flatMap((s) => s.lines.map((l) => l.key));
-              const stateCount = state.services.reduce(
-                (a, s) => a + s.lines.reduce((x, l) => x + l.count, 0), 0);
+            {tree.map((country) => {
+              const countryKeys = country.states.flatMap(
+                (st) => st.services.flatMap((sv) => sv.lines.map((l) => l.key)));
+              const countryCount = country.states.reduce(
+                (a, st) => a + st.services.reduce(
+                  (x, sv) => x + sv.lines.reduce((y, l) => y + l.count, 0), 0), 0);
               return (
-                <div key={state.name}>
-                  {treeRow(state.name, stateCount, 0, stateKeys, state.name)}
-                  {expanded.has(state.name) && state.services.map((service) => {
-                    const serviceKeys = service.lines.map((l) => l.key);
-                    const serviceCount = service.lines.reduce((a, l) => a + l.count, 0);
-                    const serviceExpandKey = `${state.name}|${service.name}`;
+                <div key={country.name}>
+                  {treeRow(country.name, countryCount, 0, countryKeys, country.name)}
+                  {expanded.has(country.name) && country.states.map((state) => {
+                    const stateKeys = state.services.flatMap((sv) => sv.lines.map((l) => l.key));
+                    const stateCount = state.services.reduce(
+                      (a, sv) => a + sv.lines.reduce((x, l) => x + l.count, 0), 0);
+                    const stateExpandKey = `${country.name}|${state.name}`;
                     return (
-                      <div key={serviceExpandKey}>
-                        {treeRow(service.name, serviceCount, 1, serviceKeys, serviceExpandKey)}
-                        {expanded.has(serviceExpandKey) && service.lines.map((line) =>
-                          treeRow(line.label, line.count, 2, [line.key], null,
-                            lineColour(service.name, line.label) ??
-                            (state.name === 'Heritage (scheduled)' ? '#1d7a3a' : state.name.startsWith('Freight') ? '#6b7280' : null)))}
+                      <div key={stateExpandKey}>
+                        {treeRow(state.name, stateCount, 1, stateKeys, stateExpandKey)}
+                        {expanded.has(stateExpandKey) && state.services.map((service) => {
+                          const serviceKeys = service.lines.map((l) => l.key);
+                          const serviceCount = service.lines.reduce((a, l) => a + l.count, 0);
+                          const serviceExpandKey = `${stateExpandKey}|${service.name}`;
+                          return (
+                            <div key={serviceExpandKey}>
+                              {treeRow(service.name, serviceCount, 2, serviceKeys, serviceExpandKey)}
+                              {expanded.has(serviceExpandKey) && service.lines.map((line) =>
+                                treeRow(line.label, line.count, 3, [line.key], null,
+                                  lineColour(service.name, line.label) ??
+                                  (state.name.includes('scheduled)') ? '#1d7a3a' : state.name.startsWith('Freight') ? '#6b7280' : null)))}
+                            </div>
+                          );
+                        })}
                       </div>
                     );
                   })}
