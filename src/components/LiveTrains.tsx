@@ -83,7 +83,7 @@ function estimatedHeritage(
   const TZ: Record<string, string> = {
     VIC: 'Australia/Melbourne', NSW: 'Australia/Sydney', ACT: 'Australia/Sydney',
     QLD: 'Australia/Brisbane', SA: 'Australia/Adelaide', WA: 'Australia/Perth', TAS: 'Australia/Hobart',
-    NZ: 'Pacific/Auckland',
+    NZ: 'Pacific/Auckland', UK: 'Europe/London',
   };
   for (const r of railways) {
     const parts = new Intl.DateTimeFormat('en-AU', {
@@ -116,7 +116,7 @@ function estimatedHeritage(
       const bearing = (Math.atan2(b.lng - a.lng, b.lat - a.lat) * 180) / Math.PI;
       out.push({
         mode: r.name,
-        label: r.state === 'NZ' ? 'Train (estimated)' : 'Heritage train (estimated)',
+        label: r.state === 'NZ' || r.state === 'UK' ? 'Train (estimated)' : 'Heritage train (estimated)',
         route: `${r.state} heritage`,
         destination: r.stations[j.to].name,
         estimated: true,
@@ -665,7 +665,7 @@ const SERVICE_ORDER = ['Metro', 'V/Line', 'Sydney Trains', 'NSW TrainLink', 'Syd
   'Victoria', 'New South Wales', 'Queensland', 'South Australia', 'Western Australia', 'Tasmania', 'New Zealand'];
 const STATE_FULL: Record<string, string> = {
   VIC: 'Victoria', NSW: 'New South Wales', QLD: 'Queensland', SA: 'South Australia',
-  WA: 'Western Australia', TAS: 'Tasmania', ACT: 'ACT', NZ: 'New Zealand',
+  WA: 'Western Australia', TAS: 'Tasmania', ACT: 'ACT', NZ: 'New Zealand', UK: 'United Kingdom',
 };
 // Full selection key for an estimated train, matching its tree row.
 function estimatedKey(t: LiveTrain): string {
@@ -683,6 +683,25 @@ interface TreeState { name: string; services: TreeService[] }
 interface TreeCountry { name: string; states: TreeState[] }
 const AU_COUNTRY = '🇦🇺 Australia';
 const NZ_COUNTRY = '🇳🇿 New Zealand';
+const UK_COUNTRY = '🇬🇧 United Kingdom';
+// UK operator -> tree region group.
+const UK_GROUPS: Record<string, string> = {
+  'London Underground': 'London TfL', 'Elizabeth line': 'London TfL',
+  'London Overground': 'London TfL',
+  Southeastern: 'London & South East', Southern: 'London & South East',
+  'South Western Railway': 'London & South East', Thameslink: 'London & South East',
+  'Great Northern': 'London & South East', c2c: 'London & South East',
+  'Chiltern Railways': 'London & South East', 'Greater Anglia': 'London & South East',
+  'Gatwick Express': 'London & South East', 'Heathrow Express': 'London & South East',
+  'Island Line': 'London & South East',
+  'Avanti West Coast': 'Intercity', LNER: 'Intercity', 'Great Western Railway': 'Intercity',
+  CrossCountry: 'Intercity', 'East Midlands Railway': 'Intercity', Eurostar: 'Intercity',
+  'TransPennine Express': 'Intercity', 'Grand Central': 'Intercity',
+  'Hull Trains': 'Intercity', Lumo: 'Intercity', 'Caledonian Sleeper': 'Intercity',
+  Northern: 'Regional England', Merseyrail: 'Regional England',
+  'West Midlands Railway': 'Regional England', 'London Northwestern Railway': 'Regional England',
+  ScotRail: 'Scotland', 'Transport for Wales': 'Wales',
+};
 
 export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profile; onWatchRailcam?: (channelId: string) => void }) {
   const [pos, setPos] = useState<{ lat: number; lng: number } | null>(null);
@@ -719,13 +738,13 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
   });
   const [expanded, setExpanded] = useState<Set<string>>(() => {
     // Start with the branches containing ticked lines open.
-    const open = new Set<string>([AU_COUNTRY, NZ_COUNTRY]);
+    const open = new Set<string>([AU_COUNTRY, NZ_COUNTRY, UK_COUNTRY]);
     try {
       for (const key of JSON.parse(localStorage.getItem('trnspttr-live-lines') || '[]') as string[]) {
         const [state, service] = key.split('|');
         // Country-prefixed expand keys; open both variants so ticked
         // branches start open whichever country they belong to.
-        for (const country of [AU_COUNTRY, NZ_COUNTRY]) {
+        for (const country of [AU_COUNTRY, NZ_COUNTRY, UK_COUNTRY]) {
           open.add(`${country}|${state}`);
           open.add(`${country}|${state}|${service}`);
           open.add(`${country}|Auckland|${service}`);
@@ -1005,7 +1024,7 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
     // 📹 railcam markers: always shown, never counted as trains; tap
     // jumps straight to that cam playing in the Railcams tab.
     // Live map keeps Australian cams only (world cams live on the Sightings Map).
-    if (onWatchRailcam) addRailcamMarkers(map, onWatchRailcam, { countries: ['Australia'] });
+    if (onWatchRailcam) addRailcamMarkers(map, onWatchRailcam, { countries: ['Australia', 'New Zealand', 'United Kingdom'] });
     mapRef.current = map;
     const t = window.setTimeout(() => map.invalidateSize(), 150);
     return () => {
@@ -1308,10 +1327,13 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
     };
     for (const s of summary) {
       const isNZ = s.state === 'New Zealand';
-      const region = isNZ
-        ? (s.mode === 'Auckland Transport' ? 'Auckland' : 'Wellington')
-        : s.state;
-      add(isNZ ? NZ_COUNTRY : AU_COUNTRY, region, s.mode,
+      const isUK = s.state === 'United Kingdom';
+      const region = isUK
+        ? (UK_GROUPS[s.mode] ?? 'Regional England')
+        : isNZ
+          ? (s.mode === 'Auckland Transport' ? 'Auckland' : 'Wellington')
+          : s.state;
+      add(isUK ? UK_COUNTRY : isNZ ? NZ_COUNTRY : AU_COUNTRY, region, s.mode,
         { key: `${s.state}|${s.mode}|${s.line}`, label: s.line, count: s.count });
     }
     for (const line of WA_LINES) {
@@ -1333,6 +1355,9 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
       if (r.state === 'NZ') {
         add(NZ_COUNTRY, 'Estimated (scheduled)', 'Long-distance & heritage',
           { key, label: r.name, count: estimatedCounts[key] ?? 0 });
+      } else if (r.state === 'UK') {
+        add(UK_COUNTRY, 'Heritage (scheduled)', 'Heritage railways',
+          { key, label: r.name, count: estimatedCounts[key] ?? 0 });
       } else {
         add(AU_COUNTRY, 'Heritage (scheduled)', service,
           { key, label: r.name, count: estimatedCounts[key] ?? 0 });
@@ -1344,8 +1369,9 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
     };
     const stateOrder = ['Victoria', 'New South Wales', 'Queensland', 'South Australia',
       'Western Australia (estimated)', 'ACT', 'Auckland', 'Wellington',
-      'Freight (timetable estimate)', 'Heritage (scheduled)', 'Estimated (scheduled)'];
-    return [AU_COUNTRY, NZ_COUNTRY]
+      'Freight (timetable estimate)', 'Heritage (scheduled)', 'Estimated (scheduled)',
+      'London TfL', 'London & South East', 'Intercity', 'Regional England', 'Scotland', 'Wales'];
+    return [AU_COUNTRY, NZ_COUNTRY, UK_COUNTRY]
       .filter((country) => byCountry.has(country))
       .map((country) => ({
         name: country,
@@ -1410,7 +1436,7 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
         <p className="muted small">
           By default, the 20 closest live trains to your GPS location — Metro & V/Line (VIC), Sydney Trains, TrainLink & Sydney Metro (NSW), Queensland Rail (QLD), Adelaide Metro trains & trams (SA) and Canberra Light Rail (ACT) — plus estimated Transperth (WA) trains and scheduled heritage trains within 50 km (estimated from timetables, since WA publishes no live feed). Or tap “Choose lines” and tick the states, services and lines you care about, wherever they are — including Melbourne–Adelaide and Sydney–Melbourne freight paths estimated from the ARTC Master Train Plan working timetable (booked paths only; freight may run early, late or not at all). Refreshed every
           20 seconds. Heritage services can be cancelled for fire bans or extreme weather — check with the operator before heading out.
-          Live data: Transport Victoria, Transport for NSW, Translink Queensland, Adelaide Metro and Transport Canberra open data.
+          Live data: Transport Victoria, Transport for NSW, Translink Queensland, Adelaide Metro and Transport Canberra open data. UK live data: railinfo.uk (Network Rail / National Rail Darwin) · Powered by TfL Open Data. UK positions are estimated from signalling, not GPS.
         </p>
         <p className="muted small">
           <span dangerouslySetInnerHTML={{ __html: trainIconSvg('Metro', 36) }} /> Metro suburban

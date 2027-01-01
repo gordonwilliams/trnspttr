@@ -198,6 +198,7 @@ const SA_LINES = {
   INDSTB: 'Outer Harbor', GLNELG: 'Glenelg tram', BTANIC: 'Botanic tram',
 };
 function lineName(route, mode) {
+  if (mode && !['Metro','V/Line','Sydney Trains','NSW TrainLink','Sydney Metro','Queensland Rail','Adelaide Metro','Canberra Light Rail','Auckland Transport','Metlink'].includes(mode)) return route || mode;
   if (mode === 'Canberra Light Rail') return 'Gungahlin – Civic';
   if (mode === 'Auckland Transport' || mode === 'Metlink') {
     return NZ_LINES[String(route || '').replace(/-\d+$/, '')] || 'Other';
@@ -224,6 +225,58 @@ function lineName(route, mode) {
   // Unrecognised feed codes (e.g. empty-stock workings) group as Other.
   if (mode === 'Sydney Trains' || mode === 'Sydney Metro') return 'Other';
   return raw;
+}
+
+
+// UK: estimated positions from railinfo.uk (Network Rail / National Rail
+// Darwin) + London Underground from TfL arrival predictions via railinfo.
+// Free, no key; fair use 240 req/min/IP, feed regenerates ~40s, so cache
+// server-side 45s — one upstream poll regardless of member count.
+let ukCache = { at: 0, trains: [] };
+async function fetchUkTrains() {
+  if (Date.now() - ukCache.at < 45000 && ukCache.trains.length) return ukCache.trains;
+  const headers = { 'user-agent': 'TRNSPTTR/1.0 (trnspttr.pages.dev)', accept: 'application/json' };
+  const out = [];
+  try {
+    const [mainRes, tubeRes] = await Promise.all([
+      fetch('https://api.railinfo.uk/map/trains', { headers, signal: AbortSignal.timeout(10000) }),
+      fetch('https://api.railinfo.uk/map/tube', { headers, signal: AbortSignal.timeout(10000) }),
+    ]);
+    if (mainRes.ok) {
+      const data = await mainRes.json();
+      for (const t of data.trains || []) {
+        if (typeof t.lat !== 'number' || typeof t.lon !== 'number') continue;
+        if (!t.next) continue; // not started / stale ghost
+        if (t.operator === 'London Underground') continue; // Tube feed covers LU properly
+        const operator = t.operator || 'UK train';
+        out.push({
+          uk: true, mode: operator, route: operator,
+          label: `${t.origin} → ${t.destination}`,
+          destination: t.destination, lat: t.lat, lng: t.lon,
+          delayMin: typeof t.delay_min === 'number' ? Math.max(-15, Math.min(120, t.delay_min)) : null,
+          nextStation: t.next?.name || null, nextCrs: t.next?.crs || null,
+          nextEst: t.next?.est || null, lastStation: t.last?.name || null,
+          estimated: true,
+        });
+      }
+    }
+    if (tubeRes.ok) {
+      const data = await tubeRes.json();
+      for (const t of data.trains || []) {
+        if (typeof t.lat !== 'number' || typeof t.lon !== 'number') continue;
+        out.push({
+          uk: true, mode: 'London Underground', route: t.line_name || 'Underground',
+          label: `to ${t.destination}`, destination: t.destination,
+          lat: t.lat, lng: t.lon, delayMin: null,
+          nextStation: t.next || null, nextCrs: null,
+          nextEst: typeof t.due_min === 'number' ? `in ~${t.due_min} min` : null,
+          lastStation: t.location || null, estimated: true,
+        });
+      }
+    }
+  } catch { /* UK layer absent on failure; AU/NZ unaffected */ }
+  if (out.length) ukCache = { at: Date.now(), trains: out };
+  return ukCache.trains;
 }
 
 const MODE_STATE = {
@@ -274,6 +327,17 @@ export async function onRequestGet(context) {
   // and map snapping is skipped below, so this answers fast enough for
   // 5-second polling instead of fetching every national feed (~4s).
   const board = url.searchParams.get('board') === '1';
+  const ukCrs = url.searchParams.get('ukcrs');
+  if (ukCrs) {
+    const uk = await fetchUkTrains();
+    const boardTrains = uk
+      .filter((t) => t.nextCrs === ukCrs)
+      .sort((a, b) => String(a.nextEst).localeCompare(String(b.nextEst)))
+      .slice(0, 3)
+      .map((t) => ({ operator: t.mode, label: t.label, destination: t.destination,
+        delayMin: t.delayMin, nextStation: t.nextStation, nextEst: t.nextEst }));
+    return json({ board: boardTrains, updatedAt: new Date().toISOString() });
+  }
   const all = [];
   const errors = [];
   const feeds = VIC_FEEDS.map((f) => ({ ...f, headers: { KeyID: key } }));
@@ -297,6 +361,10 @@ export async function onRequestGet(context) {
     for (const f of NSW_FEEDS) {
       feeds.push({ ...f, headers: { Authorization: `apikey ${context.env.TFNSW_API_KEY}` } });
     }
+  }
+  if (!board) {
+    try { for (const t of await fetchUkTrains()) all.push(t); }
+    catch { /* UK optional */ }
   }
   await Promise.all(
     feeds.map(async (feed) => {
@@ -334,7 +402,7 @@ export async function onRequestGet(context) {
     const line = lineName(t.route, t.mode) || 'Other';
     const key = `${t.mode}|${line}`;
     const entry = summaryMap.get(key) ||
-      { state: MODE_STATE[t.mode] || 'Other', mode: t.mode, line, count: 0 };
+      { state: t.uk ? 'United Kingdom' : (MODE_STATE[t.mode] || 'Other'), mode: t.mode, line, count: 0 };
     entry.count += 1;
     summaryMap.set(key, entry);
   }
@@ -378,6 +446,15 @@ export async function onRequestGet(context) {
       speedKmh: typeof t.speed === 'number' ? Math.round(t.speed * 3.6) : null,
       distanceKm: Math.round(t.distanceKm * 100) / 100,
       timestamp: t.timestamp || null,
+      estimated: t.estimated || undefined,
+      delayMin: t.delayMin ?? undefined,
+      nextStation: t.nextStation || undefined,
+      nextEst: t.nextEst || undefined,
+      detail: t.uk
+        ? [t.nextStation ? `Next: ${t.nextStation}${t.nextEst ? ` ~${t.nextEst}` : ''}` : null,
+           t.delayMin > 0 ? `${t.delayMin} min late` : t.delayMin < 0 ? `${-t.delayMin} min early` : 'On time',
+           'Estimated position (signalling/Darwin)'].filter(Boolean).join(' · ')
+        : undefined,
       };
     });
 

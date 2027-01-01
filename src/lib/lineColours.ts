@@ -69,6 +69,28 @@ function qldColour(route: string): string | null {
   return null;
 }
 
+
+// UK operator brand colours (approx. published) + TfL Underground lines.
+const UK: Record<string, string> = {
+  'Avanti West Coast': '#004354', 'c2c': '#b7007c', 'Caledonian Sleeper': '#1d2d50',
+  'Chiltern Railways': '#00bfff', 'CrossCountry': '#660f33', 'East Midlands Railway': '#713563',
+  'Elizabeth line': '#6950a1', 'Eurostar': '#00005f', 'Gatwick Express': '#eb1e2d',
+  'Grand Central': '#1d1d1b', 'Great Northern': '#0099d8', 'Great Western Railway': '#0a493e',
+  'Greater Anglia': '#d70428', 'Heathrow Express': '#532e63', 'Hull Trains': '#aa0061',
+  'Island Line': '#1e90ff', 'LNER': '#ce0e2d', 'London Northwestern Railway': '#00bf6f',
+  'London Overground': '#ee7c0e', 'Lumo': '#2b388f', 'Merseyrail': '#f7c600',
+  'Northern': '#262262', 'ScotRail': '#1e3888', 'South Western Railway': '#24398e',
+  'Southeastern': '#00afe8', 'Southern': '#8cc63e', 'Thameslink': '#ff5aa4',
+  'TransPennine Express': '#09a4d8', 'Transport for Wales': '#ff0000',
+  'West Midlands Railway': '#ff8300', 'UK train': '#c8102e',
+};
+const TUBE: Record<string, string> = {
+  Bakerloo: '#b36305', Central: '#e32017', Circle: '#ffd300',
+  District: '#00782a', 'Hammersmith & City': '#f3a9bb', Jubilee: '#a0a5a9',
+  Metropolitan: '#9b0056', Northern: '#000000', Piccadilly: '#003688',
+  Victoria: '#0098d8', 'Waterloo & City': '#95cdba',
+};
+
 /** Line colour for a Live train / filter-tree line, or null if unknown. */
 export function lineColour(mode: string, route: string | null): string | null {
   if (!route) return null;
@@ -95,7 +117,7 @@ export function lineColour(mode: string, route: string | null): string | null {
     case 'Canberra Light Rail':
       return '#e31837';
     default:
-      return null;
+      return mode === 'London Underground' ? (TUBE[route] ?? '#c8102e') : (UK[route] ?? UK[mode] ?? null);
   }
 }
 

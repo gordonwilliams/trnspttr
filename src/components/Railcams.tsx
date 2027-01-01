@@ -442,6 +442,47 @@ function NextTrainBoard({ cam }: { cam: Railcam }) {
 }
 
 
+
+// ---- UK "Next train" board (railinfo/Darwin estimated) ----
+interface UkBoardTrain { operator: string; label: string; destination: string; delayMin: number | null; nextStation: string; nextEst: string }
+function UkNextTrainBoard({ cam }: { cam: Railcam }) {
+  const [trains, setTrains] = useState<UkBoardTrain[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    const load = async () => {
+      if (document.hidden) return;
+      try {
+        const res = await fetch(`/api/trains?lat=${cam.lat}&lng=${cam.lng}&ukcrs=${cam.crs}`,
+          { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+        if (!res.ok) throw new Error('feed');
+        const data = await res.json();
+        if (alive) { setTrains(data.board ?? []); setFailed(false); }
+      } catch { if (alive) setFailed(true); }
+    };
+    load();
+    const poll = window.setInterval(load, 30000);
+    return () => { alive = false; window.clearInterval(poll); };
+  }, [cam]);
+  if (!trains) return <div className="railcam-next muted small">🚂 Next train: {failed ? 'live times unavailable right now — keep watching!' : 'checking live trains…'}</div>;
+  if (!trains.length) return (
+    <div className="railcam-next">
+      <div>🚂 <strong>Next train:</strong> none currently heading for {cam.name} in the live feed</div>
+      <div className="muted small">Estimated from signalling (Darwin via railinfo.uk) — freight passes too, unannounced.</div>
+    </div>);
+  const [first, ...rest] = trains;
+  const delay = (d: number | null) => d == null ? '' : d > 0 ? ` · ${d} min late` : d < 0 ? ` · ${-d} min early` : ' · on time';
+  return (
+    <div className="railcam-next">
+      <div>🚂 <strong>Next train:</strong> {first.operator} to {first.destination} — <strong>~{first.nextEst}</strong>{delay(first.delayMin)}</div>
+      {rest.map((t, i) => (
+        <div key={i} className="muted small">then {t.operator} to {t.destination} — ~{t.nextEst}{delay(t.delayMin)}</div>
+      ))}
+      <div className="muted small">Estimated from signalling (Darwin via railinfo.uk) — times approximate. Freight passes too, unannounced.</div>
+    </div>
+  );
+}
+
 // ---- Scheduled "Next train" board for cams without a live feed ----
 // Pōkeno (NZ): Te Huia + Northern Explorer pass the camera; passings are
 // interpolated from the published timetables in heritage.json (the same
@@ -665,6 +706,7 @@ function CamCard({ cam, focused, channelCamCount }: { cam: Railcam; focused: boo
 
       {playing && cam.id && NEXT_TRAIN_ROUTES[cam.id] && <NextTrainBoard cam={cam} />}
       {playing && cam.id && SCHEDULED_CAMS[cam.id] && <ScheduledBoard cam={cam} />}
+      {playing && cam.crs && <UkNextTrainBoard cam={cam} />}
 
       <p>{cam.notes}</p>
       <p className="muted small">

@@ -19,6 +19,8 @@ export interface Railcam {
   lat?: number;
   lng?: number;
   coordNote?: string;
+  /** UK station CRS code for the Next train board. */
+  crs?: string;
 }
 
 export interface RailcamsData {
