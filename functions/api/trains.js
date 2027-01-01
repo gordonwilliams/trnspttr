@@ -132,6 +132,14 @@ function parseVehicle(bytes) {
   return v;
 }
 
+// Feeds occasionally report a vehicle at 0,0 (Gulf of Guinea) when its
+// GPS has no fix — drop those and any out-of-range coordinates.
+function validPos(lat, lng) {
+  return Number.isFinite(lat) && Number.isFinite(lng) &&
+    lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180 &&
+    !(Math.abs(lat) < 0.5 && Math.abs(lng) < 0.5);
+}
+
 function parseFeed(buf) {
   const trains = [];
   for (const [num, val] of fields(buf)) {
@@ -139,7 +147,7 @@ function parseFeed(buf) {
     for (const [n2, v2] of fields(val)) {
       if (n2 === 4 && v2 instanceof Uint8Array) {
         const v = parseVehicle(v2);
-        if (typeof v.lat === 'number' && typeof v.lng === 'number') trains.push(v);
+        if (validPos(v.lat, v.lng)) trains.push(v);
       }
     }
   }
@@ -245,7 +253,7 @@ async function fetchUkTrains() {
     if (mainRes.ok) {
       const data = await mainRes.json();
       for (const t of data.trains || []) {
-        if (typeof t.lat !== 'number' || typeof t.lon !== 'number') continue;
+        if (!validPos(t.lat, t.lon)) continue;
         if (!t.next) continue; // not started / stale ghost
         if (t.operator === 'London Underground') continue; // Tube feed covers LU properly
         const operator = t.operator || 'UK train';
@@ -263,7 +271,7 @@ async function fetchUkTrains() {
     if (tubeRes.ok) {
       const data = await tubeRes.json();
       for (const t of data.trains || []) {
-        if (typeof t.lat !== 'number' || typeof t.lon !== 'number') continue;
+        if (!validPos(t.lat, t.lon)) continue;
         out.push({
           uk: true, mode: 'London Underground', route: t.line_name || 'Underground',
           label: `to ${t.destination}`, destination: t.destination,
