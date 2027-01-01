@@ -1,13 +1,15 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "updates": [
   {
    "date": "2027-01-01",
    "items": [
     "🇬🇧 UK New Year's Day: Scotland has no trains at all today (ScotRail doesn't run on 1 January), there's no GWR out of London Paddington until 3 January, Southeastern isn't using Charing Cross or Cannon Street until 3 January, and the Piccadilly line has little or no service. England and Wales run a reduced, later-starting timetable — so a quiet UK map this weekend is the real railway, not a bug. Normal service returns around 5 January.",
-    "📖 Train stories on the map — new today\n• Gold 📖 pins on the Sightings map mark 15 stories from Australian railway history: Granville, Violet Town and Sunshine, the Lithgow Zig Zag and Bethungra Spiral, the Nullarbor's longest straight, the Spirit of Progress, the Ghan reaching Darwin, the Tea and Sugar Train and more\n• Tap a pin for a photo, the story in brief, and a link to read more. Toggle them with the “Train stories” button above the map",
-    "🇳🇿 New Zealand rollout: timetable-estimated Live pins for the Northern Explorer, Coastal Pacific, TranzAlpine, Te Huia, Capital Connection and NZ heritage lines, 10 NZ train stories on the Map, and a Next train board on the Pōkeno railcam. Auckland + Wellington live GPS trains are in too.",
-    "🇬🇧 United Kingdom rollout: live estimated trains across Great Britain (operators from ScotRail to Southeastern, plus London Underground lines), 21 UK railcams with Next train boards, 20 UK train stories on the Map, and heritage estimates for the Jacobite, Ffestiniog, Snowdon, NYMR, Severn Valley and more. UK positions are estimated from signalling, not GPS."
+    "📖 Train stories on the map — 45 stories now\n• Gold 📖 pins on the Sightings map mark stories from railway history: 15 Australian (Granville, Violet Town and Sunshine, the Lithgow Zig Zag and Bethungra Spiral, the Nullarbor's longest straight, the Spirit of Progress, the Ghan reaching Darwin, the Tea and Sugar Train and more), plus 10 from New Zealand and 20 from the UK\n• Tap a pin for a photo, the story in brief, and a link to read more\n• Use the Stories / Sightings / Railcams buttons above the map to show or hide each layer",
+    "🇳🇿 New Zealand rollout\n• Live GPS trains for Auckland and Wellington, plus timetable-estimated Live pins for the Northern Explorer, Coastal Pacific, TranzAlpine, Te Huia, Capital Connection and NZ heritage lines\n• Choose lines on Live now starts with countries — Australia, New Zealand and the UK — so pick your country, then your lines\n• The Pōkeno railcam has a Next train board (Te Huia and Northern Explorer) that looks ahead 14 days over the summer break, so it can tell you the next train is days away rather than showing nothing",
+    "🇬🇧 United Kingdom rollout\n• Live estimated trains across Great Britain (operators from ScotRail to Southeastern, plus London Underground lines) — UK positions are estimated from signalling, not GPS\n• 21 UK railcams with Next train boards, 20 UK train stories on the Map, and heritage estimates for the Jacobite, Ffestiniog, Snowdon, NYMR, Severn Valley and more",
+    "🗺️ Live map tidier and more colourful\n• Changing your lines in Choose lines now reframes the map once to show every train you've selected (refreshing doesn't move it)\n• New Zealand and UK trains now run over coloured route lines, like Australian ones\n• Fixed: a train reporting no GPS fix could plot at 0,0 off West Africa and stretch the map to a world view — those ghost positions are now dropped",
+    "🚂 Heritage timetables for January\n• Victorian Goldfields Railway runs on Saturdays 2, 9, 16 and 23 January as well as Sundays, with the same pattern both days — Live estimates follow\n• Daylesford Spa Country Railway's 2027 timetable is in: Sundays to Bullarto at 9:30 am, 11:00 am, 12:45 pm and 2:45 pm, school-holiday Wednesdays 6, 13 and 20 January, and Musk shuttles on 24 January"
    ]
   },
   {
@@ -57,14 +59,6 @@
    "items": [
     "💬 Chat revamped with channels — General, Announcements, a channel for every state and territory, plus Heritage, Freight, ID & photo help, Trip reports & meetups and The Buffet Car, with unread dots",
     "🎮 New Games tab — Coupling Up has moved out of News into its own home, with room for more games to come, and the Sightings tab has a new 🔭 binoculars icon so it's easy to tell apart from Heritage"
-   ]
-  },
-  {
-   "date": "2026-12-26",
-   "items": [
-    "🎨 Live trains wear their line colours — Pakenham cyan, Frankston green, T1 yellow, Gold Coast gold and so on, on the map pins, the list and the Choose lines filter, with the full coloured route lines drawn under the trains (shared corridors show each line's colour side by side). Toggle with the 🎨 Route colours button",
-    "✉️ Messages tab tidied — welcome-only threads no longer clutter Your conversations; members appear there once the chat goes beyond the welcome",
-    "📧 Sign-up confirmation emails fixed — no more “email rate limit exceeded”, and the Log in screen now has a Resend confirmation email button if yours goes missing"
    ]
   }
  ]
