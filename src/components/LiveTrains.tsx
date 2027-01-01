@@ -83,6 +83,7 @@ function estimatedHeritage(
   const TZ: Record<string, string> = {
     VIC: 'Australia/Melbourne', NSW: 'Australia/Sydney', ACT: 'Australia/Sydney',
     QLD: 'Australia/Brisbane', SA: 'Australia/Adelaide', WA: 'Australia/Perth', TAS: 'Australia/Hobart',
+    NZ: 'Pacific/Auckland',
   };
   for (const r of railways) {
     const parts = new Intl.DateTimeFormat('en-AU', {
@@ -115,7 +116,7 @@ function estimatedHeritage(
       const bearing = (Math.atan2(b.lng - a.lng, b.lat - a.lat) * 180) / Math.PI;
       out.push({
         mode: r.name,
-        label: 'Heritage train (estimated)',
+        label: r.state === 'NZ' ? 'Train (estimated)' : 'Heritage train (estimated)',
         route: `${r.state} heritage`,
         destination: r.stations[j.to].name,
         estimated: true,
@@ -660,13 +661,13 @@ function snapToRail(trains: LiveTrain[], segs: RailSegment[]): LiveTrain[] {
 // ---- state > service > line filter tree ----
 interface LineSummary { state: string; mode: string; line: string; count: number }
 const STATE_ORDER = ['Victoria', 'New South Wales', 'Queensland', 'South Australia',
-  'Western Australia (estimated)', 'ACT', 'Freight (timetable estimate)', 'Heritage (scheduled)'];
+  'Western Australia (estimated)', 'ACT', 'New Zealand', 'Freight (timetable estimate)', 'Heritage (scheduled)'];
 const SERVICE_ORDER = ['Metro', 'V/Line', 'Sydney Trains', 'NSW TrainLink', 'Sydney Metro',
-  'Queensland Rail', 'Adelaide Metro', 'Transperth', 'Canberra Light Rail', 'ARTC paths', 'Vic freight (2016 timetable)', 'Community predictions',
-  'Victoria', 'New South Wales', 'Queensland', 'South Australia', 'Western Australia', 'Tasmania'];
+  'Queensland Rail', 'Adelaide Metro', 'Transperth', 'Canberra Light Rail', 'Auckland Transport', 'Metlink', 'ARTC paths', 'Vic freight (2016 timetable)', 'Community predictions',
+  'Victoria', 'New South Wales', 'Queensland', 'South Australia', 'Western Australia', 'Tasmania', 'New Zealand'];
 const STATE_FULL: Record<string, string> = {
   VIC: 'Victoria', NSW: 'New South Wales', QLD: 'Queensland', SA: 'South Australia',
-  WA: 'Western Australia', TAS: 'Tasmania', ACT: 'ACT',
+  WA: 'Western Australia', TAS: 'Tasmania', ACT: 'ACT', NZ: 'New Zealand',
 };
 // Full selection key for an estimated train, matching its tree row.
 function estimatedKey(t: LiveTrain): string {

@@ -441,6 +441,160 @@ function NextTrainBoard({ cam }: { cam: Railcam }) {
   );
 }
 
+
+// ---- Scheduled "Next train" board for cams without a live feed ----
+// Pōkeno (NZ): Te Huia + Northern Explorer pass the camera; passings are
+// interpolated from the published timetables in heritage.json (the same
+// data behind the Live tab's estimated NZ pins), in NZ time. Freight
+// passes too but KiwiRail publishes no freight times.
+const SCHEDULED_CAMS: Record<string, { railways: string[]; timeZone: string }> = {
+  pokeno: { railways: ['Te Huia', 'Northern Explorer'], timeZone: 'Pacific/Auckland' },
+};
+
+interface SchedStation { name: string; lat: number; lng: number }
+interface SchedJourney { from: number; to: number; dep: string; arr: string; days: string; dates?: string[]; exceptDates?: string[] }
+interface SchedRailway {
+  name: string; state: string; closedMonthDays?: string[]; closedDates?: string[];
+  stations: SchedStation[]; journeys: SchedJourney[];
+}
+interface SchedPassing { key: string; title: string; at: number }
+
+function schedDayMatches(days: string, day: number): boolean {
+  if (days === 'daily') return true;
+  if (days === 'fri-sun') return [0, 5, 6].includes(day);
+  const map: Record<string, number> = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+  return days.split(',').some((d) => map[d.trim()] === day);
+}
+
+function scheduledPassings(
+  cam: Railcam, railways: SchedRailway[], nowMs: number,
+): SchedPassing[] {
+  const cfg = SCHEDULED_CAMS[cam.id ?? ''];
+  if (!cfg || cam.lat == null || cam.lng == null) return [];
+  const out: SchedPassing[] = [];
+  // Check today and the next two days in the cam's timezone.
+  for (let offset = 0; offset < 3; offset++) {
+    const probe = new Date(nowMs + offset * 86400000);
+    const parts = new Intl.DateTimeFormat('en-AU', {
+      timeZone: cfg.timeZone, weekday: 'short', year: 'numeric',
+      month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+      second: '2-digit', hour12: false,
+    }).formatToParts(probe);
+    const get = (t: string) => parts.find((x) => x.type === t)?.value ?? '';
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
+    const dateStr = `${get('year')}-${get('month')}-${get('day')}`;
+    const monthDay = `${get('month')}-${get('day')}`;
+    // Minutes since cam-local midnight right now (for offset 0), so a
+    // passing at passMins is (passMins - nowMins) minutes from nowMs.
+    const nowMins = Number(get('hour')) % 24 * 60 + Number(get('minute')) + Number(get('second')) / 60;
+    for (const r of railways) {
+      if (!cfg.railways.includes(r.name)) continue;
+      if (r.closedMonthDays?.includes(monthDay)) continue;
+      if (r.closedDates?.includes(dateStr)) continue;
+      for (const j of r.journeys) {
+        if (j.dates && !j.dates.includes(dateStr)) continue;
+        if (j.exceptDates?.includes(dateStr)) continue;
+        if (!schedDayMatches(j.days, day)) continue;
+        // Walk the leg's station segments; find where the cam sits.
+        const step = j.to > j.from ? 1 : -1;
+        const legMins = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+        const dep = legMins(j.dep);
+        const arr = legMins(j.arr);
+        let best: { frac: number; distKm: number } | null = null;
+        for (let i = j.from; i !== j.to; i += step) {
+          const a = r.stations[i];
+          const b = r.stations[i + step];
+          const kx = 111.32 * Math.cos((cam.lat * Math.PI) / 180);
+          const ax = (a.lng - cam.lng) * kx, ay = (a.lat - cam.lat) * 110.57;
+          const bx = (b.lng - cam.lng) * kx, by = (b.lat - cam.lat) * 110.57;
+          const dx = bx - ax, dy = by - ay;
+          const lenSq = dx * dx + dy * dy;
+          const t = lenSq > 0 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / lenSq)) : 0;
+          const distKm = Math.hypot(ax + dx * t, ay + dy * t);
+          const frac = (Math.abs(i - j.from) + t) / Math.abs(j.to - j.from);
+          if (!best || distKm < best.distKm) best = { frac, distKm };
+        }
+        if (!best || best.distKm > 6) continue; // cam not on this leg
+        const passMins = dep + best.frac * (arr - dep);
+        const at = nowMs + (offset * 1440 + passMins - nowMins) * 60000;
+        if (at < nowMs - 5 * 60000) continue;
+        out.push({
+          key: `${r.name}-${dateStr}-${j.dep}-${j.from}-${j.to}`,
+          title: `${r.name} to ${r.stations[j.to].name}`,
+          at,
+        });
+      }
+    }
+  }
+  // Legs of one service each produce a passing; keep the closest few,
+  // deduped by title within 20 minutes.
+  const sorted = out.sort((a, b) => a.at - b.at);
+  const kept: SchedPassing[] = [];
+  for (const p of sorted) {
+    if (kept.some((k) => k.title === p.title && Math.abs(k.at - p.at) < 20 * 60000)) continue;
+    kept.push(p);
+    if (kept.length >= 3) break;
+  }
+  return kept;
+}
+
+function ScheduledBoard({ cam }: { cam: Railcam }) {
+  const [railways, setRailways] = useState<SchedRailway[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    let alive = true;
+    fetch(`/heritage.json?v=${Date.now()}`)
+      .then((res) => { if (!res.ok) throw new Error('heritage'); return res.json(); })
+      .then((data) => { if (alive) setRailways(data.railways ?? []); })
+      .catch(() => { if (alive) setFailed(true); });
+    const tick = window.setInterval(() => setNow(Date.now()), 30000);
+    return () => { alive = false; window.clearInterval(tick); };
+  }, [cam]);
+
+  if (failed) {
+    return <div className="railcam-next muted small">🚂 Next train: timetable unavailable right now — keep watching!</div>;
+  }
+  if (!railways) {
+    return <div className="railcam-next muted small">🚂 Next train: checking the timetable…</div>;
+  }
+  const cfg = SCHEDULED_CAMS[cam.id ?? ''];
+  const passings = scheduledPassings(cam, railways, now);
+  const fmt = (at: number) => new Intl.DateTimeFormat('en-NZ', {
+    timeZone: cfg.timeZone, weekday: 'short', hour: 'numeric', minute: '2-digit',
+  }).format(new Date(at));
+  const inText = (at: number) => {
+    const mins = Math.round((at - now) / 60000);
+    if (mins <= 0) return 'due now 👀';
+    if (mins < 60) return `in ~${mins} min`;
+    const h = Math.floor(mins / 60);
+    return `in ~${h}h ${String(mins % 60).padStart(2, '0')}m`;
+  };
+  return (
+    <div className="railcam-next">
+      {passings.length === 0 ? (
+        <div>🚂 <strong>Next train:</strong> no scheduled passenger trains in the next few days — freight still passes, but KiwiRail publishes no freight times.</div>
+      ) : (
+        <>
+          <div>
+            🚂 <strong>Next train:</strong> {passings[0].title} —{' '}
+            <strong>{inText(passings[0].at)}</strong>
+            <span className="muted small"> · ~{fmt(passings[0].at)} NZ time</span>
+          </div>
+          {passings.slice(1).map((p) => (
+            <div key={p.key} className="muted small">
+              then {p.title} — {inText(p.at)} (~{fmt(p.at)} NZ time)
+            </div>
+          ))}
+          <div className="muted small">
+            From published timetables — trains may run early or late. Freight passes too, unannounced.
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 function CamCard({ cam, focused, channelCamCount }: { cam: Railcam; focused: boolean; channelCamCount: number }) {
   const [playing, setPlaying] = useState(focused);
   const cardRef = useRef<HTMLElement | null>(null);
@@ -509,6 +663,7 @@ function CamCard({ cam, focused, channelCamCount }: { cam: Railcam; focused: boo
       )}
 
       {playing && cam.id && NEXT_TRAIN_ROUTES[cam.id] && <NextTrainBoard cam={cam} />}
+      {playing && cam.id && SCHEDULED_CAMS[cam.id] && <ScheduledBoard cam={cam} />}
 
       <p>{cam.notes}</p>
       <p className="muted small">

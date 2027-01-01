@@ -47,6 +47,14 @@ const WA: Record<string, string> = {
   'Ellenbrook Line': '#d32737',
 };
 
+// NZ colours from the AT / Metlink GTFS route_color values.
+const NZ: Record<string, string> = {
+  'Eastern–Western': '#97c93d', 'Onehunga–Western': '#00aeef',
+  'Southern–City': '#d52923', 'Te Huia': '#111111',
+  'Kāpiti Line': '#d4d110', 'Melling Line': '#ffab2f', 'Wairarapa Line': '#feca0a',
+  'Hutt Valley Line': '#ffab2f', 'Johnsonville Line': '#42c3dc',
+};
+
 // Brisbane route names are end-pairings like "Airport / Gold Coast" or
 // "Ferny Grove / Beenleigh"; match on either end.
 function qldColour(route: string): string | null {
@@ -78,6 +86,9 @@ export function lineColour(mode: string, route: string | null): string | null {
       return qldColour(route);
     case 'Adelaide Metro':
       return SA[route] ?? null;
+    case 'Auckland Transport':
+    case 'Metlink':
+      return NZ[route] ?? null;
     case 'Transperth':
     case 'Transperth (estimated)':
       return WA[route] ?? null;

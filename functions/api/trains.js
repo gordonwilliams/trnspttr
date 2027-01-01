@@ -23,6 +23,28 @@ const SA_FEEDS = [
     headers: { accept: 'application/x-google-protobuf' },
     filter: (t) => SA_TRAIN_ROUTES.has(String(t.route || '').toUpperCase()) },
 ];
+// NZ: Auckland Transport + Metlink (Wellington) GTFS-Realtime vehicle
+// positions. Free keys: dev-portal.at.govt.nz (AT_API_KEY, header
+// Ocp-Apim-Subscription-Key) and opendata.metlink.org.nz
+// (METLINK_API_KEY, header x-api-key). Env-gated like NSW/ACT.
+const NZ_FEEDS = [
+  { mode: 'Auckland Transport', env: 'AT_API_KEY',
+    url: 'https://api.at.govt.nz/realtime/legacy/vehiclelocations',
+    headers: (k) => ({ 'Ocp-Apim-Subscription-Key': k, accept: 'application/x-protobuf' }),
+    // Train routes only (CRL-era pattern names + Te Huia); buses/ferries excluded.
+    filter: (t) => /^(E-W|O-W|S-C|HUIA)-/.test(String(t.route || '')) },
+  { mode: 'Metlink', env: 'METLINK_API_KEY',
+    url: 'https://api.opendata.metlink.org.nz/v1/gtfs-rt/vehiclepositions',
+    headers: (k) => ({ 'x-api-key': k, accept: 'application/x-protobuf' }),
+    // Route ids 2-6 are the five Wellington train lines.
+    filter: (t) => ['2', '3', '4', '5', '6'].includes(String(t.route || '')) },
+];
+const NZ_LINES = {
+  'E-W': 'Eastern–Western', 'O-W': 'Onehunga–Western', 'S-C': 'Southern–City',
+  HUIA: 'Te Huia',
+  2: 'Kāpiti Line', 3: 'Melling Line', 4: 'Wairarapa Line',
+  5: 'Hutt Valley Line', 6: 'Johnsonville Line',
+};
 const NSW_FEEDS = [
   { mode: 'Sydney Trains', url: 'https://api.transport.nsw.gov.au/v2/gtfs/vehiclepos/sydneytrains' },
   { mode: 'NSW TrainLink', url: 'https://api.transport.nsw.gov.au/v1/gtfs/vehiclepos/nswtrains',
@@ -177,6 +199,9 @@ const SA_LINES = {
 };
 function lineName(route, mode) {
   if (mode === 'Canberra Light Rail') return 'Gungahlin – Civic';
+  if (mode === 'Auckland Transport' || mode === 'Metlink') {
+    return NZ_LINES[String(route || '').replace(/-\d+$/, '')] || 'Other';
+  }
   if (!route) return null;
   const raw = String(route);
   if (mode === 'Queensland Rail') {
@@ -208,6 +233,7 @@ const MODE_STATE = {
   'Queensland Rail': 'Queensland',
   'Adelaide Metro': 'South Australia',
   'Canberra Light Rail': 'ACT',
+  'Auckland Transport': 'New Zealand', Metlink: 'New Zealand',
 };
 function lineKey(t) {
   return `${t.mode}|${lineName(t.route, t.mode) || 'Other'}`;
@@ -260,6 +286,12 @@ export async function onRequestGet(context) {
       // Light rail vehicles report route ids containing LR / RAIL; buses are numeric/R-routes.
       filter: (t) => /lr|rail|light/i.test(String(t.route || '')) || /lr|rail/i.test(String(t.label || '')),
     });
+  }
+  if (!board) {
+    for (const f of NZ_FEEDS) {
+      const k = context.env[f.env];
+      if (k) feeds.push({ mode: f.mode, url: f.url, headers: f.headers(k), filter: f.filter });
+    }
   }
   if (!board && context.env.TFNSW_API_KEY) {
     for (const f of NSW_FEEDS) {
