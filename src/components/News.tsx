@@ -66,6 +66,30 @@ export default function News({ me }: { me: Profile }) {
         </div>
       )}
 
+      {new Date() < new Date('2027-01-04T00:00:00+11:00') && (
+        <div className="card">
+          <h3>🚂 Heritage trains on Live this weekend</h3>
+          <p className="muted small" style={{ margin: '4px 0' }}>
+            Saturday: Victorian Goldfields Railway runs its first school-holiday Saturday
+            of the new timetable — Castlemaine 11:00 to Maldon (heritage diesel through
+            January), Maldon–Muckleford return at 13:00, back from Maldon 14:45. Puffing
+            Billy runs the full Belgrave–Gembrook line (11:00 out), Walhalla has its extra
+            Saturday trains, and SteamRanger's six Cockle Trains each way continue at
+            Goolwa–Victor Harbor.
+          </p>
+          <p className="muted small" style={{ margin: '4px 0' }}>
+            Sunday: Bellarine Railway's Swan Bay Express (10:30 Drysdale to Queenscliff,
+            13:45 back) plus the midday Seaside Explorer, and SteamRanger's last
+            six-train day before the normal three return Monday.
+          </p>
+          <p className="muted small" style={{ margin: '4px 0' }}>
+            Heritage pins on Live are timetable estimates — confirm with the operator
+            before travelling. Fire danger in Victoria's Central district is Moderate
+            today with no Total Fire Ban, but conditions can change.
+          </p>
+        </div>
+      )}
+
       <BarrieVideo me={me} />
 
       {updates && updates.updates.length > 0 && (
