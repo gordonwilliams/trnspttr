@@ -444,7 +444,7 @@ function NextTrainBoard({ cam }: { cam: Railcam }) {
 
 
 // ---- UK "Next train" board (railinfo/Darwin estimated) ----
-interface UkBoardTrain { operator: string; label: string; destination: string; delayMin: number | null; nextStation: string; nextEst: string }
+interface UkBoardTrain { operator: string; label: string; destination: string; delayMin: number | null; nextStation: string; nextEst: string; passing?: boolean }
 function UkNextTrainBoard({ cam }: { cam: Railcam }) {
   const [trains, setTrains] = useState<UkBoardTrain[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -474,9 +474,9 @@ function UkNextTrainBoard({ cam }: { cam: Railcam }) {
   const delay = (d: number | null) => d == null ? '' : d > 0 ? ` · ${d} min late` : d < 0 ? ` · ${-d} min early` : ' · on time';
   return (
     <div className="railcam-next">
-      <div>🚂 <strong>Next train:</strong> {first.operator} to {first.destination} — <strong>~{first.nextEst}</strong>{delay(first.delayMin)}</div>
+      <div>🚂 <strong>Next train:</strong> {first.operator} to {first.destination} — <strong>{first.passing ? 'passing now' : `~${first.nextEst}`}</strong>{delay(first.delayMin)}</div>
       {rest.map((t, i) => (
-        <div key={i} className="muted small">then {t.operator} to {t.destination} — ~{t.nextEst}{delay(t.delayMin)}</div>
+        <div key={i} className="muted small">then {t.operator} to {t.destination} — {t.passing ? 'passing now' : `~${t.nextEst}`}{delay(t.delayMin)}</div>
       ))}
       <div className="muted small">Estimated from signalling (Darwin via railinfo.uk) — times approximate. Freight passes too, unannounced.</div>
     </div>

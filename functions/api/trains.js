@@ -255,7 +255,7 @@ async function fetchUkTrains() {
           destination: t.destination, lat: t.lat, lng: t.lon,
           delayMin: typeof t.delay_min === 'number' ? Math.max(-15, Math.min(120, t.delay_min)) : null,
           nextStation: t.next?.name || null, nextCrs: t.next?.crs || null,
-          nextEst: t.next?.est || null, lastStation: t.last?.name || null,
+          nextEst: t.next?.est || null, lastStation: t.last?.name || null, lastCrs: t.last?.crs || null,
           estimated: true,
         });
       }
@@ -331,11 +331,11 @@ export async function onRequestGet(context) {
   if (ukCrs) {
     const uk = await fetchUkTrains();
     const boardTrains = uk
-      .filter((t) => t.nextCrs === ukCrs)
+      .filter((t) => t.nextCrs === ukCrs || t.lastCrs === ukCrs)
       .sort((a, b) => String(a.nextEst).localeCompare(String(b.nextEst)))
       .slice(0, 3)
       .map((t) => ({ operator: t.mode, label: t.label, destination: t.destination,
-        delayMin: t.delayMin, nextStation: t.nextStation, nextEst: t.nextEst }));
+        delayMin: t.delayMin, nextStation: t.nextStation, nextEst: t.nextEst, passing: t.lastCrs === ukCrs && t.nextCrs !== ukCrs }));
     return json({ board: boardTrains, updatedAt: new Date().toISOString() });
   }
   const all = [];
