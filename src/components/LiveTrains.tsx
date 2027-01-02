@@ -894,12 +894,32 @@ export default function LiveTrains({ profile, onWatchRailcam }: { profile: Profi
           .map((k) => k.split('|').slice(1).join('|'));
         params.set('lines', liveKeys.join(','));
       }
-      const res = await fetch(`/api/trains?${params.toString()}`);
-      const data = (await res.json()) as {
+      // One retry: a deploy blip or slow feed can make Cloudflare return
+      // an HTML error page, which must never surface as a raw JSON parse
+      // error or wipe the trains already on screen.
+      type TrainsResponse = {
         trains?: LiveTrain[]; error?: string; updatedAt?: string;
         summary?: LineSummary[]; matchedTotal?: number;
       };
-      if (!res.ok) throw new Error(data.error || 'Live train data is unavailable right now.');
+      let data: TrainsResponse | null = null;
+      for (let attempt = 0; attempt < 2 && !data; attempt++) {
+        try {
+          const res = await fetch(`/api/trains?${params.toString()}`);
+          const type = res.headers.get('content-type') || '';
+          if (!type.includes('application/json')) throw new Error('non-json');
+          const parsed = await res.json() as TrainsResponse;
+          if (!res.ok) throw new Error(parsed?.error || 'Live train data is unavailable right now.');
+          data = parsed;
+        } catch (e) {
+          if (attempt === 1) {
+            throw new Error(e instanceof Error && !/non-json|Unexpected token|not valid JSON/i.test(e.message)
+              ? e.message
+              : 'Live trains are taking a moment — retrying automatically. Tap Refresh trains if this stays.');
+          }
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+      }
+      if (!data) throw new Error('Live train data is unavailable right now.');
       const live = data.trains ?? [];
       setSummary(data.summary ?? []);
       setMatchedTotal(data.matchedTotal ?? null);

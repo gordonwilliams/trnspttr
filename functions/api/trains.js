@@ -370,14 +370,13 @@ export async function onRequestGet(context) {
       feeds.push({ ...f, headers: { Authorization: `apikey ${context.env.TFNSW_API_KEY}` } });
     }
   }
-  if (!board) {
-    try { for (const t of await fetchUkTrains()) all.push(t); }
-    catch { /* UK optional */ }
-  }
+  // UK in parallel with AU/NZ feeds — awaiting it first added seconds
+  // and could push the whole response into a Cloudflare HTML error page.
+  const ukPromise = board ? Promise.resolve([]) : fetchUkTrains().catch(() => []);
   await Promise.all(
     feeds.map(async (feed) => {
       try {
-        const res = await fetch(feed.url, { headers: feed.headers, signal: AbortSignal.timeout(8000) });
+        const res = await fetch(feed.url, { headers: feed.headers, signal: AbortSignal.timeout(6000) });
         if (!res.ok) {
           errors.push(`${feed.mode}: HTTP ${res.status}`);
           return;
@@ -389,6 +388,7 @@ export async function onRequestGet(context) {
       }
     }),
   );
+  for (const t of await ukPromise) all.push(t);
 
   // Destination lookup from the static GTFS timetable (trip_headsign),
   // bundled as a static asset and refreshed weekly.
