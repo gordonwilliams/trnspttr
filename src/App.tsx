@@ -100,7 +100,7 @@ export default function App() {
   const [editing, setEditing] = useState<Sighting | null>(null);
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'passenger' | 'freight' | 'heritage' | 'other'>('all');
-  const [sort, setSort] = useState<'newest' | 'spotted' | 'mine'>('newest');
+  const [sort, setSort] = useState<'newest' | 'spotted' | 'liked' | 'mine'>('newest');
   const [legal, setLegal] = useState<LegalPage | null>(null);
   const [showStories, setShowStories] = useState(
     () => localStorage.getItem('trnspttr-map-stories') !== 'off',
@@ -306,13 +306,17 @@ export default function App() {
             .includes(q),
         )
       : [...byCategory];
-    rows.sort((a, b) =>
-      sort === 'spotted'
+    rows.sort((a, b) => {
+      if (sort === 'liked') {
+        const byLikes = (likeCounts[b.id] ?? 0) - (likeCounts[a.id] ?? 0);
+        if (byLikes !== 0) return byLikes;
+      }
+      return sort === 'spotted'
         ? b.spotted_at.localeCompare(a.spotted_at)
-        : b.created_at.localeCompare(a.created_at),
-    );
+        : b.created_at.localeCompare(a.created_at);
+    });
     return rows;
-  }, [sightings, search, sort, profiles, categoryFilter, profile]);
+  }, [sightings, search, sort, profiles, categoryFilter, profile, likeCounts]);
 
 
   async function submitReport(e: FormEvent) {
@@ -502,6 +506,7 @@ export default function App() {
                 <div className="toggle-row" role="group" aria-label="Sort sightings">
                   <button type="button" className="btn btn-small" aria-pressed={sort === 'newest'} onClick={() => setSort('newest')}>Newest posted</button>
                   <button type="button" className="btn btn-small" aria-pressed={sort === 'spotted'} onClick={() => setSort('spotted')}>Recently spotted</button>
+                  <button type="button" className="btn btn-small" aria-pressed={sort === 'liked'} onClick={() => setSort('liked')}>Most liked</button>
                   <button type="button" className="btn btn-small" aria-pressed={sort === 'mine'} onClick={() => setSort('mine')}>My posts</button>
                 </div>
               </div>
