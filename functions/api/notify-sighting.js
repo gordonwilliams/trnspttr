@@ -17,6 +17,7 @@ export async function onRequestPost(context) {
   const serviceKey = context.env.SUPABASE_SERVICE_ROLE_KEY;
   const brevoKey = context.env.BREVO_API_KEY;
   const emailFrom = context.env.EMAIL_FROM;
+  const adminEmail = context.env.ADMIN_EMAIL;
   if (!serviceKey || !brevoKey || !emailFrom) {
     return json({ error: 'Email notifications are not configured yet.' }, 503);
   }
@@ -125,6 +126,7 @@ export async function onRequestPost(context) {
     headers: { 'api-key': brevoKey, 'content-type': 'application/json' },
     body: JSON.stringify({
       sender: { name: 'TRNSPTTR', email: emailFrom },
+      replyTo: { name: 'Gordon — TRNSPTTR', email: adminEmail || emailFrom },
       subject,
       textContent,
       htmlContent,

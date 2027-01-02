@@ -21,6 +21,7 @@ export async function onRequestPost(context) {
   const serviceKey = context.env.SUPABASE_SERVICE_ROLE_KEY;
   const brevoKey = context.env.BREVO_API_KEY;
   const emailFrom = context.env.EMAIL_FROM;
+  const adminEmail = context.env.ADMIN_EMAIL; // optional: admin inbox override
   if (!secret || !serviceKey || !brevoKey || !emailFrom) {
     return json({ error: 'Member notifications are not configured yet.' }, 503);
   }
@@ -84,9 +85,11 @@ export async function onRequestPost(context) {
   const usersRes = await fetch(`${SUPABASE_URL}/auth/v1/admin/users?per_page=1000`, { headers: svc });
   const usersData = usersRes.ok ? await usersRes.json() : { users: [] };
   const emailById = new Map((usersData.users || []).map((u) => [u.id, u.email]));
-  const recipients = admins
-    .map((a) => ({ email: emailById.get(a.id), name: a.display_name || a.username }))
-    .filter((r) => r.email);
+  const recipients = adminEmail
+    ? [{ email: adminEmail, name: 'TRNSPTTR admin' }]
+    : admins
+        .map((a) => ({ email: emailById.get(a.id), name: a.display_name || a.username }))
+        .filter((r) => r.email);
   const memberEmail = emailById.get(member.id) || 'unknown';
   const displayName = member.display_name || member.username;
   const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -97,6 +100,7 @@ export async function onRequestPost(context) {
       headers: { 'api-key': brevoKey, 'content-type': 'application/json' },
       body: JSON.stringify({
         sender: { name: 'TRNSPTTR', email: emailFrom },
+        replyTo: { name: 'Gordon — TRNSPTTR', email: adminEmail || emailFrom },
         subject,
         textContent,
         htmlContent,

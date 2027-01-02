@@ -19,6 +19,7 @@ export async function onRequestPost(context) {
   const serviceKey = context.env.SUPABASE_SERVICE_ROLE_KEY;
   const brevoKey = context.env.BREVO_API_KEY;
   const emailFrom = context.env.EMAIL_FROM;
+  const adminEmail = context.env.ADMIN_EMAIL;
   if (!serviceKey || !brevoKey || !emailFrom) {
     return json({ error: 'Member email is not configured yet.' }, 503);
   }
@@ -73,7 +74,7 @@ export async function onRequestPost(context) {
       headers: { 'api-key': brevoKey, 'content-type': 'application/json' },
       body: JSON.stringify({
         sender: { name: 'TRNSPTTR', email: emailFrom },
-        replyTo: { name: 'Gordon — TRNSPTTR', email: emailFrom },
+        replyTo: { name: 'Gordon — TRNSPTTR', email: adminEmail || emailFrom },
         subject,
         textContent: text,
         htmlContent,
@@ -84,13 +85,13 @@ export async function onRequestPost(context) {
     else failures.push({ batch: i / 50, status: res.status, detail: (await res.text().catch(() => '')).slice(0, 200) });
   }
   // Confirmation copy to the admin who sent it.
-  if (sent > 0 && user.email) {
+  if (sent > 0 && (adminEmail || user.email)) {
     await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: { 'api-key': brevoKey, 'content-type': 'application/json' },
       body: JSON.stringify({
         sender: { name: 'TRNSPTTR', email: emailFrom },
-        to: [{ email: user.email }],
+        to: [{ email: adminEmail || user.email }],
         subject: `Confirmation: member email sent to ${sent} members — ${subject}`,
         textContent: [
           `Your TRNSPTTR member email was sent to ${sent} of ${recipients.length} approved members.`,

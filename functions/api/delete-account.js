@@ -22,6 +22,7 @@ export async function onRequestPost(context) {
   const serviceKey = context.env.SUPABASE_SERVICE_ROLE_KEY;
   const brevoKey = context.env.BREVO_API_KEY;
   const emailFrom = context.env.EMAIL_FROM;
+  const adminEmail = context.env.ADMIN_EMAIL;
   if (!serviceKey || !brevoKey || !emailFrom) {
     return json({ error: 'Account deletion is not configured yet.' }, 503);
   }
@@ -91,8 +92,12 @@ export async function onRequestPost(context) {
     { headers: svc },
   );
   const admins = adminsRes.ok ? await adminsRes.json() : [];
-  const adminEmails = (source === 'admin' ? [caller.email] : admins.map((a) => emailById.get(a.id)))
-    .filter(Boolean);
+  const adminEmails = (adminEmail
+    ? [adminEmail]
+    : source === 'admin'
+      ? [caller.email]
+      : admins.map((a) => emailById.get(a.id))
+  ).filter(Boolean);
 
   // Storage files: sighting media + avatar.
   const sightingsRes = await fetch(
@@ -145,7 +150,7 @@ export async function onRequestPost(context) {
     headers: { 'api-key': brevoKey, 'content-type': 'application/json' },
     body: JSON.stringify({
       sender: { name: 'TRNSPTTR', email: emailFrom },
-      replyTo: { name: 'Gordon — TRNSPTTR', email: emailFrom },
+      replyTo: { name: 'Gordon — TRNSPTTR', email: adminEmail || emailFrom },
       to: to.map((email) => ({ email })),
       subject,
       textContent: text,

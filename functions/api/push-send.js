@@ -48,7 +48,7 @@ async function vapidJwt(endpoint, env) {
   const payload = bytesToB64url(new TextEncoder().encode(JSON.stringify({
     aud,
     exp: Math.floor(Date.now() / 1000) + 12 * 3600,
-    sub: env.VAPID_SUBJECT || 'mailto:corporatetactics@gmail.com',
+    sub: env.VAPID_SUBJECT || 'mailto:trnspttr.pages.dev@gmail.com',
   })));
   const pub = b64urlToBytes(env.VAPID_PUBLIC_KEY);
   const jwk = {
